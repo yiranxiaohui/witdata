@@ -12,6 +12,7 @@
     <modules>
         <module>witdata-api</module>
         <module>witdata-common</module>
+        <module>witdata-framework</module>
     </modules>
 
     <properties>
