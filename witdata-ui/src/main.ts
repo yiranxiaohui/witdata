@@ -1,4 +1,23 @@
 import { createApp } from "vue";
 import App from "./App.vue";
+import { router } from "./router"
+import { Icon, Tabbar, TabbarItem, Image, Form, Field, CellGroup, Button} from "vant";
+import { createPinia } from "pinia";
 
-createApp(App).mount("#app");
+import 'vant/lib/index.css';
+
+const pinia = createPinia();
+const app = createApp(App);
+app.use(router);
+app.use(pinia);
+
+app.use(Tabbar);
+app.use(TabbarItem);
+app.use(Icon);
+app.use(Image);
+app.use(Form);
+app.use(Field);
+app.use(CellGroup);
+app.use(Button);
+
+app.mount("#app");
