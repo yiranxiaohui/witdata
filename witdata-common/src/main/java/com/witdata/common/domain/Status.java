@@ -1,0 +1,72 @@
+package com.witdata.common.domain;
+
+import lombok.Getter;
+import lombok.ToString;
+
+/**
+ * DATETIME: 2023/12/1 20:40
+ * USER: admin
+ **/
+@Getter
+@ToString
+public enum Status {
+    USERINFOSEARCHSUCCESS(200, "用户信息查找成功"),
+    LOGINSUCCESS(200, "登录成功！"),
+    REGISTERSUCCESS(200, "注册成功！"),
+    LOGOUTSUCCESS(200, "注销成功！"),
+    UPLOADSUCCESS(200,"上传成功！"),
+    SELECTSUCCESS(200, "查询成功！"),
+    ARTICLEEDITSUCCESS(200, "文章修改成功！"),
+    SUCCESS(200, "获取成功！"),
+    UPDATESUCCESS(200, "修改成功！"),
+    UPDATEERROR(200, "修改失败！"),
+    SAVESUCCESS(200, "保存成功"),
+    DELETESUCCESS(200, "删除成功"),
+    DELETEERROR(3000, "删除失败"),
+    USERNOTFOUND(420, "用户不存在"),
+    TOKENEXCEPTION(421, "未获取到有效Token，请检查Token"),
+    USERALREADYFOUND(422, "用户已存在"),
+    USERPARAMERROR(423, "你输入的参数错误"),
+    PASSWORDERROR(424, "你输入的密码错误"),
+    LOGOUTERROR(425, "注销失败"),
+    UPLOADERROR(426, "上传失败"),
+    AUTHNOTFOUND(427, "你还未登录！"),
+    TOKENFAILURE(428, "Token已失效，请重新登录"),
+    LOGINERROR(430, "登录异常！"),
+    AUTHERROR(430, "认证失败！"),
+    LONGUSERNOTFOUND(431, "对不起，您的用户不存在"),
+    LOGINUSERISDELETED(431, "对不起，您的账号已被删除"),
+    LOGINUSERISDEACTIVATED(432, "对不起，您的账号已被禁用"),
+    CAPTCHAERROR(433, "验证码错误！"),
+    CAPTCHAOVERDUE(434, "验证码已过期！"),
+    USERPERMDEFICIENCY(440, "您没有权限访问该资源"),
+    TOKENBUILDERROR(520, "Token生成错误"),
+    USERINFOUPDATEERROR(531, "用户信息修改失败"),
+    USERPASSWORDUPDATEERROR(532, "用户密码修改失败"),
+    ARTICLEISEMPTY(4000, "文章为空"),
+    ARTICLEEDITERROR(4001, "文章修改失败"),
+    ARTICLENOTFOUND(4002, "文章不存在"),
+    LIKEERROR(4010, "你已经点赞该文章，无需重复点赞！"),
+    ARTICLEREVIEWNOTFOUND(4020, "文章评论为空！"),
+    ARTICLEREVIEPUBLISHERROR(4021, "文章评论发布失败！"),
+    ARTICLEREVIEPUBLISHSUCCESS(4022, "文章评论发布成功！"),
+    SUBJECTNOTFOUND(5000, "你没有权限访问该题单"),
+    SAVEERROR(500, "保存错误"),
+    SELECTERROR(555, "查询错误"),
+    APIERROR(600, "API请求错误"),
+    USERFOLLOWESUCCESS(6011, "关注成功！"),
+    USERFOLLOWERROR(6010, "您已经关注该用户，不能再次关注！"),
+    USERFOLLOWEMYRROR(6011, "您不能关注自己！"),
+    CREATESESSIONERROR(6030, "创建会话失败！"),
+    GETERROR(550, "获取失败！"),
+    UNAUTHORIZED(551, "未授权！"),
+    COURSENOTFOUND(7010, "课程为空");
+
+    private final Integer code;
+    private final String msg;
+    Status(Integer code, String msg) {
+        this.code = code;
+        this.msg = msg;
+    }
+
+}
