@@ -6,16 +6,18 @@
 
     <groupId>com.witdata</groupId>
     <artifactId>witdata</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>${witdata.version}</version>
 
     <packaging>pom</packaging>
     <modules>
         <module>witdata-api</module>
         <module>witdata-common</module>
         <module>witdata-framework</module>
+        <module>witdata-security</module>
     </modules>
 
     <properties>
+        <witdata.version>1.0.0</witdata.version>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -26,11 +28,36 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
+                <groupId>com.witdata</groupId>
+                <artifactId>witdata</artifactId>
+                <version>${witdata.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
                 <version>${springboot.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.witdata</groupId>
+                <artifactId>witdata-common</artifactId>
+                <version>${witdata.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.witdata</groupId>
+                <artifactId>witdata-framework</artifactId>
+                <version>${witdata.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.witdata</groupId>
+                <artifactId>witdata-security</artifactId>
+                <version>${witdata.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.witdata</groupId>
+                <artifactId>witdata-api</artifactId>
+                <version>${witdata.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

@@ -6,5 +6,15 @@
     <RouterView />
 </template>
 
-<style scoped lang="scss">
+<style lang="scss">
+html, body {
+    height: 100%;
+    width: 100%;
+}
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
 </style>

@@ -1,26 +1,25 @@
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
-import { resolve } from "path";
+import path from 'path';
 
 const host = process.env.TAURI_DEV_HOST;
 
 // https://vitejs.dev/config/
 export default defineConfig(async () => ({
+  css: {
+    preprocessorOptions: {
+      scss: {
+        api: 'modern-compiler'
+      }
+    }
+  },
+
   plugins: [vue()],
 
   resolve: {
     alias: {
-      "@": resolve(__dirname, './src'),
-      "assets": resolve('./src/assets'),
-    }
-  },
-
-  css: {
-    preprocessorOptions: {
-      scss: {
-        api: "modern-compiler" // or 'modern'
-      }
-    }
+      '@': path.resolve(__dirname, './src'), // 配置 @ 指向 src 目录
+    },
   },
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
