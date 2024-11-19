@@ -1,9 +1,9 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://120.25.125.227:18206/yanmeng?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
-    username: yanmeng
-    password: yanmeng
+    url: jdbc:mysql://web.yunnet.top:13006/witdata?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: witdata
+    password: witdata
   data:
     redis:
       host: 120.25.125.227

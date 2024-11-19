@@ -20,6 +20,10 @@
             <groupId>com.witdata</groupId>
             <artifactId>witdata-security</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.witdata</groupId>
+            <artifactId>witdata-common</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

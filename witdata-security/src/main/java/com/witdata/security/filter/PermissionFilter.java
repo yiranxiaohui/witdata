@@ -27,7 +27,7 @@ public class PermissionFilter extends OncePerRequestFilter {
 //            throw new MyAccessDeniedException(Status.TOKENEXCEPTION);
         }else if(!PermUtils.verify(request.getRequestURI(), claims.getPermissions())){
 //            log.error(request.getRequestURI());
-            log.error("对于来自"+request.getLocalAddr()+request.getRequestURI()+"的请求,返回" + Status.USERPERMDEFICIENCY.getCode()+",错误信息为：" + Status.USERPERMDEFICIENCY.getMsg());
+            log.error("对于来自{}{}的请求,返回{},错误信息为：{}", request.getLocalAddr(), request.getRequestURI(), Status.USERPERMDEFICIENCY.getCode(), Status.USERPERMDEFICIENCY.getMsg());
             throw new AccessDeniedException("Access Denied due to insufficient permissions");
         }
         filterChain.doFilter(request, response);

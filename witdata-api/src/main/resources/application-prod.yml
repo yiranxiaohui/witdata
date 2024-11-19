@@ -1,0 +1,137 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://web.yunnet.top:13006/witdata?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: witdata
+    password: witdata
+  data:
+    redis:
+      host: 120.25.125.227
+      port: 16379
+      database: 2
+      password: myRedis
+  neo4j:
+    authentication:
+      password: yanmeng
+      username: neo4j
+    uri: bolt://120.25.125.227
+  servlet:
+    multipart:
+      max-request-size: 100MB
+      max-file-size: 100MB
+server:
+  port: 16888
+safety:
+  token:
+    # 令牌自定义标识
+    header: "Authorization"
+    # 令牌自定义前缀
+    prefix: "Bearer"
+    # 令牌密钥
+    secret: abcdefghijklmnopqrstuvwxyz
+    # 令牌有效期（默认3天，1000 * 60 * 60 * 24 * 3，单位毫秒）
+    expireTime: 259200000
+    # web 令牌过期（默认三小时，1000 * 60 * 60 * 3，单位毫秒）
+    expireTimeWeb: 10800000
+  snowflake:
+    epoch: 1701490209054
+    workerId: 1
+    dataCenterId: 1
+  qiniu:
+    accessKey: RRlIIMx8YqVbBLZ4cETt9SyFQ4LDBoogFSqXlSeU
+    secretKey: w-JranjpxtC30ch9_ESsefeNz8ZDK7jXQrgWuDBH
+    bucketName: yanmeng-oss
+    domain: http://cdn.huinao.top
+  security:
+    ignoreUrls:
+      - /auth/login
+      - /auth/logout
+      - /auth/captcha
+      - /auth/register
+      - /chat/sse
+      - /swagger-resources/**
+      - /webjars/**
+      - /api-docs/**
+      - /v3/**
+      - /swagger-ui/**
+      - /swagger-ui.html/**
+      - /v3/api-docs/**
+      - /error
+      - HttpMethod.OPTIONS
+      - /chat/websocket/**
+      - /context-path/**
+      - /chat/**
+      - /school/predict/**
+      - /ai/**
+      - /ai/image/**
+      - /*/chat/websocket
+      - /doc.html/**
+      - /doc.html#/**
+mybatis-flex:
+  mapper-locations: classpath:mapper/*/*Mapper.xml
+chatgpt:
+  apiKey: sk-ftzo4RMP98h7ZuQA15C6F94759C54922A8A23f7f151098A7
+  mode: gpt-4o
+  chatEndpoint: https://xiaoai.plus/v1/chat/completions
+  maxTokens: 4096
+  temperature: 0.6
+  maxChatNum: 15
+  isContinuous: true
+  langchainUrl: http://114.132.83.76:7861
+  langchainMode: openai-api #通义千问: Qwen-1_8B-Chat-Int4(本地)
+  knowledgeBaseName: UniversityData
+minio:
+  url: http://120.25.125.227:19100
+  accessKey: dhWuDIUXTtza9yRmA1rD
+  secretKey: qZvKQZxWxKBRA6ITeZANfpa74DmN8xBmZrbtyM4j
+  bucketName: yanmeng
+dify:
+  url: https://api.dify.ai/v1/chat-messages
+  key: app-5dQ5zISSHN1e62FfaZhPuo0S
+yanmeng:
+  alioss:
+    # 阿里云oss的endpoint
+    endpoint: oss-cn-shenzhen.aliyuncs.com
+    # 阿里云oss的accessKeyId
+    access-key-id: LTAI5tAmfeAvEu6dJAEvKwH6
+    # 阿里云oss的accessKeySecret
+    access-key-secret: drdOFzEckbgDvT8MY3X0hsOuaMR15F
+    # 阿里云oss的bucketName，新建的文件名称
+    bucket-name: yanmengoss
+emqx:
+  broker: ws://120.25.125.227:8083
+  username: Server
+  password: 123456
+# springdoc-openapi项目配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.yanmeng.controller
+# knife4j接口文档配置，访问地址：http://localhost:16888/doc.html
+knife4j:
+  enable: true
+  documents:
+    - group: 1.0
+      name: yanmeng接口文档
+      locations: classpath:sign/*.md
+  setting:
+    language: zh_cn
+  cors: false # 是否开启跨域
+  basic:
+    enable: false # 是否开启基础认证
+    username: test
+    password: 12313
+logging:
+  file:
+    name: ./log/main.log
+  level:
+    root: info
+    com:
+      yanmeng: DEBUG

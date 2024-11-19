@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:13006/witdata?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: witdata
+    password: witdata
+  servlet:
+    multipart:
+      max-request-size: 100MB
+      max-file-size: 100MB
+server:
+  port: 16888
+mybatis-flex:
+  mapper-locations: classpath:mapper/*/*Mapper.xml
+logging:
+  file:
+    name: ./log/main.log
+  level:
+    root: info
+    com:
+      yanmeng: DEBUG
+safety:
+  token:
+    # 令牌自定义标识
+    header: "Authorization"
+    # 令牌自定义前缀
+    prefix: "Bearer"
+    # 令牌密钥
+    secret: abcdefghijklmnopqrstuvwxyz
+    # 令牌有效期（默认3天，1000 * 60 * 60 * 24 * 3，单位毫秒）
+    expireTime: 259200000
+    # web 令牌过期（默认三小时，1000 * 60 * 60 * 3，单位毫秒）
+    expireTimeWeb: 10800000
+  snowflake:
+    epoch: 1701490209054
+    workerId: 1
+    dataCenterId: 1

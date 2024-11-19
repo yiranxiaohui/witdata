@@ -27,14 +27,16 @@ public class MyAuthenticationEntryPoint implements AuthenticationEntryPoint {
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException {
         response.setContentType("application/json;charset=utf-8");
         PrintWriter out = response.getWriter();
-        log.error("{}",authException.toString());
         if(authException.getClass() == BadCredentialsException.class){
             out.write(JSON.toJSONString(Result.ok(Status.PASSWORDERROR)));
         } else if(authException.getClass() == InsufficientAuthenticationException.class){
             out.write(JSON.toJSONString(Result.ok(Status.USERPERMDEFICIENCY)));
+            log.error("对于来自{}的请求{},返回{}--->{}", request.getLocalAddr(), request.getRequestURI(), Status.USERPERMDEFICIENCY.getCode(), Status.USERPERMDEFICIENCY.getMsg());
         } else if(authException.getClass() == MyAccessDeniedException.class){
             out.write(JSON.toJSONString(Result.ok(((MyAccessDeniedException) authException).getStatus())));
         }
+//        log.error("对于来自{}的请求{},返回{}", request.getLocalAddr(), request.getRequestURI(), authException.getMessage());
+//        log.error("对于请求{},返回{}", request.getRequestURI(), authException.toString());
         out.flush();
         out.close();
     }

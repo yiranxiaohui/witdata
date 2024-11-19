@@ -23,7 +23,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <springboot.version>3.3.4</springboot.version>
         <lombok.version>1.18.32</lombok.version>
-        <mybatis-flex.version>1.9.9</mybatis-flex.version>
+        <mybatis-flex.version>1.10.0</mybatis-flex.version>
         <fastjson2.version>2.0.53</fastjson2.version>
         <jwt.version>4.4.0</jwt.version>
         <hutool.version>5.8.32</hutool.version>

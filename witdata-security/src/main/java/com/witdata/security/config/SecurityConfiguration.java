@@ -33,8 +33,10 @@ public class SecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         List<String> ignoreUrls = ignoreUrlsConfiguration.getIgnoreUrls();
         http.authorizeHttpRequests(auth -> {
-            for(String url : ignoreUrls){
-                auth.requestMatchers(url).permitAll();
+            if (ignoreUrls != null) {
+                for(String url : ignoreUrls){
+                    auth.requestMatchers(url).permitAll();
+                }
             }
             // 对于其他路径，则需要进行认证
             auth.anyRequest().authenticated();

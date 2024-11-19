@@ -1,0 +1,1 @@
+mvn -s "config\settings.xml" clean install -Dmaven.test.skip=true

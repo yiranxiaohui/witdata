@@ -1,18 +1,10 @@
 package com.witdata.security.service.impl;
 
-import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.security.domain.LoginUser;
 import com.witdata.security.service.LoginUserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.CollectionUtils;
-import org.springframework.util.ObjectUtils;
-
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 
 /**
  * DATETIME: 2024/2/7 21:25
