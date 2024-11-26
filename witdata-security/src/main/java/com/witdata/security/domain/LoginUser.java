@@ -1,6 +1,7 @@
 package com.witdata.security.domain;
 
 import com.witdata.common.domain.entity.TUser;
+import com.witdata.framework.domain.dto.UserDto;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.GrantedAuthority;
@@ -16,10 +17,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/**
- * DATETIME: 2024/2/7 13:46
- * USER: admin
- **/
 @Data
 @Slf4j
 @ToString
@@ -74,30 +71,30 @@ public class LoginUser implements UserDetails {
     /**
      * 用户信息
      */
-    private TUser tUser;
+    private UserDto userDto;
 
     /**
      * 角色集合
      */
     private Set<String> roles;
 
-    public LoginUser(Long userId, Set<String> permissions, Set<String> roles, TUser tUser) {
+    public LoginUser(Long userId, Set<String> permissions, Set<String> roles, UserDto userDto) {
         authorities = new ArrayList<>();
         roles.forEach(i -> authorities.add(new SimpleGrantedAuthority(i)));
         this.roles = roles;
         this.userId = userId;
         this.permissions = permissions;
-        this.tUser = tUser;
+        this.userDto = userDto;
     }
 
-    public LoginUser(Long userId, String ipAddr, Set<String> permissions, Set<String> roles, TUser tUser) {
+    public LoginUser(Long userId, String ipAddr, Set<String> permissions, Set<String> roles, UserDto userDto) {
         authorities = new ArrayList<>();
         roles.forEach(i -> authorities.add(new SimpleGrantedAuthority(i)));
         this.roles = roles;
         this.userId = userId;
         this.ipAddr = ipAddr;
         this.permissions = permissions;
-        this.tUser = tUser;
+        this.userDto = userDto;
     }
 
     public Set<String> getRole(){
@@ -112,13 +109,13 @@ public class LoginUser implements UserDetails {
 
     @Override
     public String getPassword() {
-        return this.tUser.getPassword();
+        return this.userDto.getPassword();
     }
 
     @Override
     public String getUsername() {
-        if(ObjectUtils.isEmpty(tUser)) return null;
-        return tUser.getUsername();
+        if(ObjectUtils.isEmpty(userDto)) return null;
+        return userDto.getUsername();
     }
 
     /**

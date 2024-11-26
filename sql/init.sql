@@ -42,6 +42,7 @@ drop table if exists t_perm;
 create table t_perm (
     id bigint not null auto_increment primary key comment '权限ID',
     name varchar(64) comment '权限名称',
+    code varchar(32) comment '权限编码',
     path varchar(64) comment '路径',
     level int comment '权限级别',
     status boolean default true comment '权限状态（true正常、false停用）',

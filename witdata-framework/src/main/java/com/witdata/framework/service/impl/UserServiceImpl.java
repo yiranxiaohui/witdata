@@ -17,7 +17,6 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDto getUserDtoByUsername(String username) {
         TUser tUser = userBaseService.getOne(new QueryWrapper().eq("username", username));
-        UserMapper.INSTANCE
-        return null;
+        return UserMapper.INSTANCE.toUserDTO(tUser);
     }
 }

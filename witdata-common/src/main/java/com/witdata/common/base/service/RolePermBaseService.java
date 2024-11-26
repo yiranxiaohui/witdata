@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TRolePerm;
  * 角色权限表 服务层。
  *
  * @author admin
- * @since 2024-11-19
+ * @since 2024-11-26
  */
 public interface RolePermBaseService extends IService<TRolePerm> {
 

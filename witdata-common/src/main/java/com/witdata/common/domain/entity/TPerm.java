@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
  * 权限表 实体类。
  *
  * @author admin
- * @since 2024-11-19
+ * @since 2024-11-26
  */
 @Data
 @Builder
@@ -37,6 +37,11 @@ public class TPerm implements Serializable {
      * 权限名称
      */
     private String name;
+
+    /**
+     * 权限编码
+     */
+    private String code;
 
     /**
      * 路径
