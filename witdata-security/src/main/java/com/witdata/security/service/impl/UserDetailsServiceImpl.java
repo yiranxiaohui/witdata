@@ -12,10 +12,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
-/**
- * DATETIME: 2024/2/2 12:14
- * USER: admin
- **/
 @Service
 @Slf4j
 @RequiredArgsConstructor

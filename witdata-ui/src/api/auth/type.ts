@@ -1,3 +1,5 @@
+import { User } from "../user/type"
+
 export type Login = {
     username: string,
     password: string, // 密码
@@ -16,4 +18,9 @@ export type LoginResult = {
     refreshToken: string,
     expires: string,
     tokenType: string,
+}
+
+export type Register = {
+    user: User,
+    captcha: Captcha
 }

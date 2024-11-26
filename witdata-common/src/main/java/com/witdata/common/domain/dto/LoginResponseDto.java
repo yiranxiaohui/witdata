@@ -11,7 +11,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-public class LoginResponse {
+public class LoginResponseDto {
     private String accessToken;
     private String tokenType;
     private String refreshToken;

@@ -13,6 +13,5 @@ import YInfo from './components/y-info.vue';
 <style lang="scss" scoped>
 .container {
     display: flex;
-
 }
 </style>

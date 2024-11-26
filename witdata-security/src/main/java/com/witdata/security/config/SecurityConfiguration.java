@@ -8,6 +8,7 @@ import com.witdata.security.service.impl.UserDetailsServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -37,6 +38,7 @@ public class SecurityConfiguration {
                 for(String url : ignoreUrls){
                     auth.requestMatchers(url).permitAll();
                 }
+                System.out.println("ignoreUrls = " + ignoreUrls);
             }
             // 对于其他路径，则需要进行认证
             auth.anyRequest().authenticated();
@@ -44,17 +46,17 @@ public class SecurityConfiguration {
         http.userDetailsService(userDetailsService);
         // 因为不需要session，所以关闭csrf
         http.csrf(AbstractHttpConfigurer::disable);
+        // 默认跨域
         http.cors(Customizer.withDefaults());
+        // 定义异常处理
         http.exceptionHandling(e -> {
             e.authenticationEntryPoint(myAuthenticationEntryPoint);
             e.accessDeniedHandler(myAccessDeniedHandler);
         });
-//        http.sessionManagement(s -> {
-//            s.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-//        });
+        // 添加JWT认证过滤器
         http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+        // 添加权限过滤器
         http.addFilterBefore(permissionFilter, AuthorizationFilter.class);
-//        http.authenticationManager(authenticationManager);
         return http.build();
     }
 

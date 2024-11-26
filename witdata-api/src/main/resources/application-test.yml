@@ -35,3 +35,6 @@ safety:
     epoch: 1701490209054
     workerId: 1
     dataCenterId: 1
+  security:
+    ignoreUrls:
+      - /auth/login

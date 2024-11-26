@@ -1,20 +1,22 @@
 package com.witdata.common.domain.entity;
 
 import com.mybatisflex.annotation.Id;
+import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
-
 /**
  * 用户表 实体类。
  *
  * @author admin
- * @since 2024-09-11
+ * @since 2024-11-19
  */
 @Data
 @Builder
@@ -28,7 +30,7 @@ public class TUser implements Serializable {
     /**
      * 用户ID
      */
-    @Id
+    @Id(keyType = KeyType.Auto)
     private Long id;
 
     /**
@@ -72,12 +74,12 @@ public class TUser implements Serializable {
     private String email;
 
     /**
-     * 账号状态（1启用、0停用）
+     * 账号状态（true启用、false停用）
      */
     private Boolean status;
 
     /**
-     * 删除标志（0存在、1删除）
+     * 删除标志（false存在、true删除）
      */
     private Boolean delFlag;
 

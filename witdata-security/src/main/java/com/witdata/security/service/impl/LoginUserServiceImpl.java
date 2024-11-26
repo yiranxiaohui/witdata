@@ -1,5 +1,8 @@
 package com.witdata.security.service.impl;
 
+import com.witdata.common.base.service.UserBaseService;
+import com.witdata.framework.service.PermService;
+import com.witdata.framework.service.RoleService;
 import com.witdata.security.domain.LoginUser;
 import com.witdata.security.service.LoginUserService;
 import lombok.RequiredArgsConstructor;
@@ -14,14 +17,16 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @RequiredArgsConstructor
 public class LoginUserServiceImpl implements LoginUserService {
+    private final UserBaseService userbaseService;
+    private final PermService permService;
+    private final RoleService roleService;
+
     @Override
     public LoginUser getLoginUserByUsername(String username) {
         return null;
     }
 
-//    private final UserBaseService userbaseService;
-//    private final PermService permService;
-//    private final RoleService roleService;
+
 //
 //    @Override
 //    @Transactional

@@ -7,7 +7,7 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.interfaces.Claim;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.witdata.common.constant.Constants;
-import com.witdata.common.domain.dto.LoginResponse;
+import com.witdata.common.domain.dto.LoginResponseDto;
 //import com.witdata.common.utils.RedisUtils;
 import com.witdata.security.domain.Claims;
 import com.witdata.security.domain.LoginUser;
@@ -136,11 +136,11 @@ public class JwtUtils {
 //        redisUtils.setCacheObject(userKey, loginUser, accessTokenExpireTime, TimeUnit.MINUTES);
 //    }
 
-    public LoginResponse getLoginResponse(LoginUser loginUser){
+    public LoginResponseDto getLoginResponse(LoginUser loginUser){
         loginUser.setExpiresAt(System.currentTimeMillis());
         String accessToken = buildAccessToken(loginUser);
         String refreshToken = buildRefreshToken(loginUser);
-        return LoginResponse.builder()
+        return LoginResponseDto.builder()
                 .accessToken(accessToken)
                 .refreshToken(refreshToken)
                 .tokenType(prefix).expires(String.valueOf(loginUser.getExpiresAt() + accessTokenExpireTime))

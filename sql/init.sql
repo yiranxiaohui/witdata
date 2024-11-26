@@ -40,8 +40,8 @@ insert into t_role values (null, '用户','USER', null, null, now(), null, null)
 
 drop table if exists t_perm;
 create table t_perm (
-    perm_id bigint not null auto_increment primary key comment '权限ID',
-    perm_name varchar(64) comment '权限名称',
+    id bigint not null auto_increment primary key comment '权限ID',
+    name varchar(64) comment '权限名称',
     path varchar(64) comment '路径',
     level int comment '权限级别',
     status boolean default true comment '权限状态（true正常、false停用）',

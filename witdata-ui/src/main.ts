@@ -15,9 +15,9 @@ app.use(Tabbar);
 app.use(TabbarItem);
 app.use(Icon);
 app.use(Image);
-app.use(Form);
 app.use(Field);
 app.use(CellGroup);
 app.use(Button);
+app.use(Form);
 
 app.mount("#app");

@@ -21,6 +21,8 @@ const back = () => {
     display: flex;
     background-color: white;
     flex-basis: 50px;
+    flex-direction: column;
+    justify-content: center;
     .icon {
         display: flex;
         align-items: center;

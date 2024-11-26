@@ -15,11 +15,11 @@ public class Result<T> {
     private T data;
 
     public static <T> Result<T> ok(){
-        return new Result<T>(200, "", null);
+        return new Result<>(200, "", null);
     }
 
     public static <T> Result<T> ok(String msg){
-        return new Result<T>(200, msg, null);
+        return new Result<>(200, msg, null);
     }
 
     public static <T> Result<T> ok(Status status){

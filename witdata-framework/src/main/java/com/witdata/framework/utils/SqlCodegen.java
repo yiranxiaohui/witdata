@@ -6,16 +6,12 @@ import com.mybatisflex.codegen.config.GlobalConfig;
 import com.mybatisflex.codegen.dialect.IDialect;
 import com.zaxxer.hikari.HikariDataSource;
 
-/**
- * DATETIME: 2023/12/23 15:18
- * USER: admin
- **/
 public class SqlCodegen {
     public static void main(String[] args) {
         HikariDataSource dataSource = new HikariDataSource();
-        dataSource.setJdbcUrl("jdbc:mysql://192.168.1.177:3306/yanmeng?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai");
-        dataSource.setUsername("yanmeng");
-        dataSource.setPassword("yanmeng");
+        dataSource.setJdbcUrl("jdbc:mysql://localhost:3306/witdata?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai");
+        dataSource.setUsername("witdata");
+        dataSource.setPassword("witdata");
 
         //创建配置内容，两种风格都可以。
         GlobalConfig globalConfig = createGlobalConfigUseStyle();
@@ -28,7 +24,7 @@ public class SqlCodegen {
     }
 
     public static GlobalConfig createGlobalConfigUseStyle() {
-        String sourceDir = System.getProperty("user.dir") + "/yanmeng-common";
+        String sourceDir = System.getProperty("user.dir") + "/witdata-common";
         //创建配置内容
         GlobalConfig globalConfig = new GlobalConfig();
 
@@ -36,7 +32,7 @@ public class SqlCodegen {
         globalConfig.setSourceDir(sourceDir + "/src/main/java");
 
         //设置根包
-        globalConfig.setBasePackage("com.yanmeng.common");
+        globalConfig.setBasePackage("com.witdata.common");
 
         //设置表前缀和只生成哪些表
         globalConfig.setTablePrefix("t_");

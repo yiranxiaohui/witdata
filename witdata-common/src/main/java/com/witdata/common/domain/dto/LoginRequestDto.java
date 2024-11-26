@@ -8,8 +8,8 @@ import lombok.*;
 @Builder
 @Data
 @ToString
-public class LoginRequest {
+public class LoginRequestDto {
     private String username;
     private String password;
-    private Captcha captcha;
+    private CaptchaDto captchaDto;
 }
