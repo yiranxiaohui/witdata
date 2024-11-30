@@ -11,8 +11,8 @@ create table t_user (
     avatar varchar(128) comment '头像路径',
     phone varchar(32) comment '电话',
     email varchar(32) comment '邮箱',
-    status boolean default true comment '账号状态（true启用、false停用）',
-    del_flag boolean default false comment '删除标志（false存在、true删除）',
+    status int1 default 1 not null comment '账号状态（1启用、0停用）',
+    deleted int1 default 0 not null comment '删除标志（0存在、1删除）',
     last_login_ip varchar(128) default '' comment '最后登录IP',
     last_login_time datetime comment '最后登录时间',
     create_time datetime comment '创建时间',
@@ -20,8 +20,8 @@ create table t_user (
     remark varchar(500) default null comment '备注'
 ) engine InnoDB default charset = utf8mb4 comment '用户表';
 
-insert into t_user values (null,'xiaoming','fcd92f52d5134f33bb60f6032255c5f8$aae7ed27d74de818a26d6e4f571fdbd3','fcd92f52d5134f33bb60f6032255c5f8','小明',null,null,null,null, null , null,null,now(), now(),  null, null);
-insert into t_user values (null,'admin','fcd92f52d5134f33bb60f6032255c5f8$aae7ed27d74de818a26d6e4f571fdbd3','fcd92f52d5134f33bb60f6032255c5f8','管理员',null,null,null,null, null , null,null,now(),now(), null,null);
+insert into t_user values (null,'xiaoming','fcd92f52d5134f33bb60f6032255c5f8$aae7ed27d74de818a26d6e4f571fdbd3','fcd92f52d5134f33bb60f6032255c5f8','小明',null,null,null,null, 1 , 0,null,now(), now(),  null, null);
+insert into t_user values (null,'admin','2744504e3828528d0daad470ef6e0af8','fcd92f52d5134f33bb60f6032255c5f8','管理员',null,null,null,null, 1 , 0,null,now(),now(), null,null);
 
 drop table if exists t_role;
 create table t_role (

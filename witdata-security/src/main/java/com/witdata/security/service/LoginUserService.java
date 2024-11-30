@@ -3,10 +3,6 @@ package com.witdata.security.service;
 
 import com.witdata.security.domain.LoginUser;
 
-/**
- * DATETIME: 2024/2/7 21:25
- * USER: admin
- **/
 public interface LoginUserService {
 
     /**

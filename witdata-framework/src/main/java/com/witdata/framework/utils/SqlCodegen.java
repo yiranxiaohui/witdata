@@ -1,6 +1,5 @@
 package com.witdata.framework.utils;
 
-
 import com.mybatisflex.codegen.Generator;
 import com.mybatisflex.codegen.config.GlobalConfig;
 import com.mybatisflex.codegen.dialect.IDialect;

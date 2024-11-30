@@ -2,6 +2,7 @@ package com.witdata.controller.user;
 
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.req.LoginRequest;
+import com.witdata.common.domain.req.RegisterRequest;
 import com.witdata.security.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,6 +19,12 @@ public class AuthController {
     @PostMapping("/login")
     public Result<String> login(@RequestBody LoginRequest loginRequest) {
         authService.login(loginRequest);
+        return Result.ok();
+    }
+
+    @PostMapping("/register")
+    public Result<String> register(@RequestBody RegisterRequest registerRequest) {
+        authService.register(registerRequest);
         return Result.ok();
     }
 

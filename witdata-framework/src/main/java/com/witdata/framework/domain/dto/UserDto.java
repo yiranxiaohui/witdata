@@ -16,4 +16,8 @@ public class UserDto {
 
     private String password;
 
+    private Integer deleted;
+
+    private Integer status;
+
 }

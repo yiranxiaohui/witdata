@@ -28,7 +28,7 @@
         <jwt.version>4.4.0</jwt.version>
         <hutool.version>5.8.32</hutool.version>
         <HikariCP.version>5.0.1</HikariCP.version>
-        <mysql.version>8.2.0</mysql.version>
+        <mysql.version>9.1.0</mysql.version>
         <mapstruct.version>1.6.3</mapstruct.version>
     </properties>
 

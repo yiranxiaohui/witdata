@@ -74,14 +74,14 @@ public class TUser implements Serializable {
     private String email;
 
     /**
-     * 账号状态（true启用、false停用）
+     * 账号状态（1启用、0停用）
      */
-    private Boolean status;
+    private Integer status;
 
     /**
-     * 删除标志（false存在、true删除）
+     * 删除标志（0存在、1删除）
      */
-    private Boolean delFlag;
+    private Integer deleted;
 
     /**
      * 最后登录IP

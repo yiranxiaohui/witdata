@@ -24,10 +24,10 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         if(ObjectUtils.isEmpty(loginUser)){
             log.info("登录用户：{} 不存在。", username);
             throw new GlobalException(Status.LONGUSERNOTFOUND);
-        } else if (loginUser.getTUser().getDelFlag()){
+        } else if (loginUser.getUserDto().getDeleted() == 1){
             log.info("登录用户：{} 已被删除。", username);
             throw new GlobalException(Status.LOGINUSERISDELETED);
-        } else if (loginUser.getTUser().getStatus()){
+        } else if (loginUser.getUserDto().getStatus() == 0){
             log.info("登录用户：{} 已被停用。", username);
             throw new GlobalException(Status.LOGINUSERISDEACTIVATED);
         }
