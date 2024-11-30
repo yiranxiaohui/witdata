@@ -1,4 +1,4 @@
-package com.witdata.common.utils;//package com.yanmeng.common.utils;
+package com.witdata.common.util;//package com.yanmeng.common.utils;
 //
 //import com.aliyun.dysmsapi20170525.models.SendSmsRequest;
 //import com.aliyun.tea.TeaException;

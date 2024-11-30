@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
  * 权限表 实体类。
  *
  * @author admin
- * @since 2024-11-26
+ * @since 2024-11-30
  */
 @Data
 @Builder

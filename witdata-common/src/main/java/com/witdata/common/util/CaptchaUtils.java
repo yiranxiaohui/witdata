@@ -1,4 +1,4 @@
-package com.witdata.common.utils;
+package com.witdata.common.util;
 
 import cn.hutool.captcha.CaptchaUtil;
 import cn.hutool.captcha.LineCaptcha;

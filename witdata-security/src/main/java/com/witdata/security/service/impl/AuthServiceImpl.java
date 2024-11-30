@@ -1,39 +1,64 @@
 package com.witdata.security.service.impl;
 
+import com.mybatisflex.core.query.QueryWrapper;
+import com.witdata.common.base.service.UserBaseService;
+import com.witdata.common.domain.Status;
+import com.witdata.common.domain.entity.TUser;
 import com.witdata.common.domain.req.LoginRequest;
 import com.witdata.common.domain.req.RegisterRequest;
+import com.witdata.common.domain.res.LoginResponse;
+import com.witdata.common.exception.GlobalException;
+import com.witdata.common.util.RedisUtils;
+import com.witdata.common.util.SnowflakeUtils;
 import com.witdata.framework.mapper.UserMapper;
+import com.witdata.security.domain.LoginUser;
 import com.witdata.security.service.AuthService;
+import com.witdata.security.utils.PasswordUtil;
+import com.witdata.security.utils.TokenUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 
 @Service
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
     private final AuthenticationManager authenticationManager;
+    private final UserBaseService userBaseService;
+    private final SnowflakeUtils snowflakeUtils;
+    private final TokenUtils tokenUtils;
 
     @Override
-    public void login(LoginRequest loginRequest) {
+    public LoginResponse login(LoginRequest loginRequest) {
+        LoginResponse loginResponse = new LoginResponse();
         // 创建认证对象
         UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(loginRequest.getUsername(), loginRequest.getPassword());
         // 利用认证信息，执行认证操作
         Authentication authentication = authenticationManager.authenticate(usernamePasswordAuthenticationToken);
-        System.out.println("authentication = " + authentication);
         Object principal = authentication.getPrincipal();
-        System.out.println("principal = " + principal);
+        if (principal instanceof LoginUser loginUser) {
+            loginResponse.setToken(tokenUtils.createToken(loginUser));
+        }
+        return loginResponse;
     }
 
     @Override
     public void register(RegisterRequest registerRequest) {
-        String encodePassword = BCryptPasswordEncoderImpl.encrypt(registerRequest.getPassword(), "123");
+        if (registerRequest.getUsername() == null || registerRequest.getPassword() == null) throw new GlobalException(Status.USERNAMEPASSWORDNOTFOUND);
+        boolean exists = userBaseService.exists(new QueryWrapper().eq("username", registerRequest.getUsername()));
+        if(exists) throw new GlobalException(Status.USERALREADYFOUND);
+        String encodePassword = PasswordUtil.encode(registerRequest.getPassword());
         // 设置加密后的密码
         registerRequest.setPassword(encodePassword);
         // 转换为TUser
-        UserMapper.INSTANCE.toTUser(registerRequest);
+        TUser tUser = UserMapper.INSTANCE.toTUser(registerRequest);
+        tUser.setId(snowflakeUtils.nextId());
+        tUser.setCreateTime(LocalDateTime.now());
+        boolean save = userBaseService.save(tUser);
+        if (!save) throw new GlobalException(Status.USERREGISTERERROR);
     }
 
 }

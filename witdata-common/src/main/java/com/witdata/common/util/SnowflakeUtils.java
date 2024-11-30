@@ -1,4 +1,4 @@
-package com.witdata.common.utils;
+package com.witdata.common.util;
 
 import cn.hutool.core.date.SystemClock;
 import cn.hutool.core.lang.Assert;
@@ -7,13 +7,13 @@ import cn.hutool.core.util.StrUtil;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-/**
- * DATETIME: 2023/12/2 11:48
- * USER: admin
- **/
+import java.io.Serial;
+import java.io.Serializable;
+
 @Component
-public class SnowflakeUtils {
+public class SnowflakeUtils implements Serializable {
     // 序列化版本号
+    @Serial
     private static final long serialVersionUID = 1L;
     // 默认的开始时间戳
     public static long DEFAULT_TWEPOCH = 1701490209054L;

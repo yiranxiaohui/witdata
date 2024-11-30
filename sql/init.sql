@@ -5,7 +5,6 @@ create table t_user (
     id bigint not null auto_increment primary key comment '用户ID',
     username varchar(32) comment '用户名',
     password varchar(65) comment '密码',
-    salt varchar(32) comment '盐加密',
     nickname varchar(32) comment '昵称',
     sex varchar(2) default '未知' comment '性别',
     avatar varchar(128) comment '头像路径',
@@ -20,8 +19,8 @@ create table t_user (
     remark varchar(500) default null comment '备注'
 ) engine InnoDB default charset = utf8mb4 comment '用户表';
 
-insert into t_user values (null,'xiaoming','fcd92f52d5134f33bb60f6032255c5f8$aae7ed27d74de818a26d6e4f571fdbd3','fcd92f52d5134f33bb60f6032255c5f8','小明',null,null,null,null, 1 , 0,null,now(), now(),  null, null);
-insert into t_user values (null,'admin','2744504e3828528d0daad470ef6e0af8','fcd92f52d5134f33bb60f6032255c5f8','管理员',null,null,null,null, 1 , 0,null,now(),now(), null,null);
+insert into t_user values (null,'xiaoming','fcd92f52d5134f33bb60f6032255c5f8$aae7ed27d74de818a26d6e4f571fdbd3','小明',null,null,null,null, 1 , 0,null,now(), now(),  null, null);
+insert into t_user values (null,'admin','2744504e3828528d0daad470ef6e0af8','管理员',null,null,null,null, 1 , 0,null,now(),now(), null,null);
 
 drop table if exists t_role;
 create table t_role (

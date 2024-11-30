@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
  * 用户表 实体类。
  *
  * @author admin
- * @since 2024-11-26
+ * @since 2024-11-30
  */
 @Data
 @Builder
@@ -42,11 +42,6 @@ public class TUser implements Serializable {
      * 密码
      */
     private String password;
-
-    /**
-     * 盐加密
-     */
-    private String salt;
 
     /**
      * 昵称

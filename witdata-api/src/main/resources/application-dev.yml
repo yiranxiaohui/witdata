@@ -1,13 +1,19 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://web.yunnet.top:13306/witdata?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://web.yunnet.top:12306/witdata?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
     username: witdata
     password: witdata
   servlet:
     multipart:
       max-request-size: 100MB
       max-file-size: 100MB
+  data:
+    redis:
+      host: web.yunnet.top
+      username: default
+      password: my20030428.
+      port: 12379
 server:
   port: 12888
 mybatis-flex:
@@ -38,3 +44,5 @@ safety:
   security:
     ignoreUrls:
       - /auth/login
+      - /auth/register
+      - /error

@@ -2,10 +2,11 @@ package com.witdata.security.service;
 
 import com.witdata.common.domain.req.LoginRequest;
 import com.witdata.common.domain.req.RegisterRequest;
+import com.witdata.common.domain.res.LoginResponse;
 
 public interface AuthService {
 
-    void login(LoginRequest loginRequest);
+    LoginResponse login(LoginRequest loginRequest);
 
     void register(RegisterRequest registerRequest);
 }

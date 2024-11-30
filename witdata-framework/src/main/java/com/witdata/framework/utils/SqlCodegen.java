@@ -8,7 +8,7 @@ import com.zaxxer.hikari.HikariDataSource;
 public class SqlCodegen {
     public static void main(String[] args) {
         HikariDataSource dataSource = new HikariDataSource();
-        dataSource.setJdbcUrl("jdbc:mysql://localhost:3306/witdata?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai");
+        dataSource.setJdbcUrl("jdbc:mysql://web.yunnet.top:12306/witdata?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai");
         dataSource.setUsername("witdata");
         dataSource.setPassword("witdata");
 

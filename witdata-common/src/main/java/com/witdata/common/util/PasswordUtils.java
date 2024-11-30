@@ -1,4 +1,4 @@
-package com.witdata.common.utils;
+package com.witdata.common.util;
 
 import org.springframework.util.DigestUtils;
 import org.springframework.util.StringUtils;
