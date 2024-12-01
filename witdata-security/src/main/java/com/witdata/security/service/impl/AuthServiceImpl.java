@@ -22,6 +22,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDateTime;
 
@@ -51,7 +52,8 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public void register(RegisterRequest registerRequest) {
-        if (registerRequest.getUser().getUsername() == null || registerRequest.getUser().getPassword() == null) throw new GlobalException(Status.USERNAMEPASSWORDNOTFOUND);
+        if (ObjectUtils.isEmpty(registerRequest.getUser())) throw new GlobalException(Status.PARAMERROR);
+        if (ObjectUtils.isEmpty(registerRequest.getUser().getUsername()) || ObjectUtils.isEmpty(registerRequest.getUser().getPassword())) throw new GlobalException(Status.USERNAMEPASSWORDNOTFOUND);
         boolean exists = userBaseService.exists(new QueryWrapper().eq("username", registerRequest.user.getUsername()));
         if(exists) throw new GlobalException(Status.USERALREADYFOUND);
         Long userId = snowflakeUtils.nextId();

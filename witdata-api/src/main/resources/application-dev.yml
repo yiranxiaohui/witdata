@@ -47,6 +47,7 @@ safety:
       - /auth/register
       - /error
       - /auth/captcha
+      - /auth/perm/add
 minio:
   endpoint: http://web.yunnet.top:12900
   accessKey: 8mi4SSOW3m2KlW5ta5SW

@@ -4,15 +4,26 @@ import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.base.service.PermBaseService;
 import com.witdata.common.base.service.RolePermBaseService;
 import com.witdata.common.base.service.UserPermBaseService;
+import com.witdata.common.base.service.impl.UserRoleBaseServiceImpl;
+import com.witdata.common.domain.Status;
+import com.witdata.common.domain.dto.PermDto;
 import com.witdata.common.domain.entity.TPerm;
 import com.witdata.common.domain.entity.TRolePerm;
 import com.witdata.common.domain.entity.TUserPerm;
+import com.witdata.common.exception.GlobalException;
+import com.witdata.common.util.SnowflakeUtils;
+import com.witdata.framework.mapper.PermMapper;
 import com.witdata.framework.service.PermService;
 import com.witdata.framework.service.RoleService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.util.ObjectUtils;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -20,12 +31,15 @@ import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
+@Lazy
 public class PermServiceImpl implements PermService {
 
     private final PermBaseService permBaseService;
     private final UserPermBaseService userPermBaseService;
-    private final RoleService roleService;
+    private RoleService roleService;
     private final RolePermBaseService rolePermBaseService;
+    private final HttpServletRequest request;
+    private SnowflakeUtils snowflakeUtils;
 
     @Override
     public List<String> getPermCodeListByUserId(Long userId) {
@@ -62,5 +76,29 @@ public class PermServiceImpl implements PermService {
         return new HashSet<>(permList);
     }
 
+    @Override
+    public void savePerm(PermDto permDto) {
+        boolean exists = permBaseService.exists(new QueryWrapper().eq("name", permDto.getName()));
+        if (exists) throw new GlobalException(Status.PERMALREADYEXISTS);
+        Long userId = (Long) request.getAttribute("userId");
+        TPerm tPerm = PermMapper.INSTANCE.toTPerm(permDto);
+        long id = snowflakeUtils.nextId();
+        tPerm.setId(id);
+        tPerm.setCreateTime(LocalDateTime.now());
+        // 设置创建者
+        tPerm.setCreateBy(userId);
+        permBaseService.save(tPerm);
+    }
 
+
+    @Autowired
+    @Lazy
+    public void setRoleService(RoleService roleService) {
+        this.roleService = roleService;
+    }
+
+    @Autowired
+    public void setSnowflakeUtils(SnowflakeUtils snowflakeUtils) {
+        this.snowflakeUtils = snowflakeUtils;
+    }
 }

@@ -42,10 +42,10 @@ public class TokenUtils {
         String token = request.getHeader(header);
         if (StringUtils.hasText(token)) {
             token = token.substring(prefix.length()).trim();
-            System.out.println("token = " + token);
-            Object object = redisUtils.getCacheObject(token);
-            System.out.println("object = " + object);
-            return (LoginUser) object;
+            Object object = redisUtils.getCacheObject(token, LoginUser.class);
+            if (object instanceof LoginUser loginUser) {
+                return loginUser;
+            }
         }
         return null;
     }

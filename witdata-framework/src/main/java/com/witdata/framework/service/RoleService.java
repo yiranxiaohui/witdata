@@ -1,6 +1,6 @@
 package com.witdata.framework.service;
 
-import com.witdata.common.domain.entity.TRole;
+import com.witdata.common.domain.dto.RolePermDto;
 
 import java.util.List;
 import java.util.Set;
@@ -13,5 +13,5 @@ public interface RoleService {
 
     Set<String> getRoleCodeSetByUserId(Long userId);
 
-
+    void addPermById(RolePermDto rolePerm);
 }

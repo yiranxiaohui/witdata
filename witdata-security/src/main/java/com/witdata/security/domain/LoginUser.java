@@ -1,5 +1,6 @@
 package com.witdata.security.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.witdata.common.domain.dto.UserDto;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
@@ -16,12 +17,12 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@Data
 @Slf4j
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@Data
 public class LoginUser implements UserDetails {
 
     @Serial
@@ -79,26 +80,13 @@ public class LoginUser implements UserDetails {
 
     public LoginUser(Long userId, Set<String> permissions, Set<String> roles, UserDto userDto) {
         authorities = new ArrayList<>();
-        roles.forEach(i -> authorities.add(new SimpleGrantedAuthority(i)));
+        if (!CollectionUtils.isEmpty(roles)) {
+            roles.forEach(i -> authorities.add(new SimpleGrantedAuthority(i)));
+        }
         this.roles = roles;
         this.userId = userId;
         this.permissions = permissions;
         this.userDto = userDto;
-    }
-
-    public LoginUser(Long userId, String ipAddr, Set<String> permissions, Set<String> roles, UserDto userDto) {
-        authorities = new ArrayList<>();
-        roles.forEach(i -> authorities.add(new SimpleGrantedAuthority(i)));
-        this.roles = roles;
-        this.userId = userId;
-        this.ipAddr = ipAddr;
-        this.permissions = permissions;
-        this.userDto = userDto;
-    }
-
-    public Set<String> getRole(){
-        if(CollectionUtils.isEmpty(authorities)) return null;
-        return authorities.stream().map(SimpleGrantedAuthority::getAuthority).collect(Collectors.toSet());
     }
 
     @Override
@@ -140,6 +128,7 @@ public class LoginUser implements UserDetails {
      * @return true
      */
     @Override
+    @JsonIgnore
     public boolean isCredentialsNonExpired() {
         return true;
     }
@@ -149,6 +138,7 @@ public class LoginUser implements UserDetails {
      * @return true
      */
     @Override
+    @JsonIgnore
     public boolean isEnabled() {
         return true;
     }

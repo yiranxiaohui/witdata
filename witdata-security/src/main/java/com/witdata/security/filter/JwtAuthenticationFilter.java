@@ -1,6 +1,5 @@
 package com.witdata.security.filter;
 
-import com.witdata.security.domain.Claims;
 import com.witdata.security.domain.LoginUser;
 import com.witdata.security.utils.JwtUtils;
 import com.witdata.security.utils.TokenUtils;
@@ -12,7 +11,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -36,9 +34,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(@NotNull HttpServletRequest request, @NotNull HttpServletResponse response, @NotNull FilterChain chain) throws IOException, ServletException {
-        System.out.println("request = " + request);
         LoginUser loginUser = tokenUtils.getLoginUser(request);
         System.out.println("loginUser = " + loginUser);
+        if (!ObjectUtils.isEmpty(loginUser)) {
+            request.setAttribute("userId", loginUser.getUserId());
+            SecurityContext context = SecurityContextHolder.getContext();
+            UsernamePasswordAuthenticationToken authenticationToken =
+                    new UsernamePasswordAuthenticationToken(loginUser.getUsername(), loginUser.getPassword(), loginUser.getAuthorities());
+            context.setAuthentication(authenticationToken);
+        }
 //        Claims claims = jwtUtils.getClaims(request);
 //        if(!ObjectUtils.isEmpty(claims)){
 //            jwtUtils.verityToken(claims);

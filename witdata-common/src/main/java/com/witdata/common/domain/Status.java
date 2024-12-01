@@ -26,7 +26,7 @@ public enum Status {
     USERNOTFOUND(420, "用户不存在"),
     TOKENEXCEPTION(421, "未获取到有效Token，请检查Token"),
     USERALREADYFOUND(422, "用户已存在"),
-    USERPARAMERROR(423, "你输入的参数错误"),
+    PARAMERROR(423, "你输入的参数错误"),
     PASSWORDERROR(424, "你输入的密码错误"),
     LOGOUTERROR(425, "注销失败"),
     UPLOADERROR(426, "上传失败"),
@@ -62,7 +62,8 @@ public enum Status {
     CREATESESSIONERROR(6030, "创建会话失败！"),
     GETERROR(550, "获取失败！"),
     UNAUTHORIZED(551, "未授权！"),
-    COURSENOTFOUND(7010, "课程为空");
+    COURSENOTFOUND(7010, "课程为空"),
+    PERMALREADYEXISTS(5100, "该权限已存在！");
 
     private final Integer code;
     private final String msg;
