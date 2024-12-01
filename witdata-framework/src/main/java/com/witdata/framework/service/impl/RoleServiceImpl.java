@@ -4,19 +4,26 @@ import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.base.service.RoleBaseService;
 import com.witdata.common.base.service.RolePermBaseService;
 import com.witdata.common.base.service.UserRoleBaseService;
-import com.witdata.common.base.service.impl.RolePermBaseServiceImpl;
+import com.witdata.common.domain.Status;
+import com.witdata.common.domain.dto.RoleDto;
 import com.witdata.common.domain.dto.RolePermDto;
 import com.witdata.common.domain.entity.TRole;
 import com.witdata.common.domain.entity.TRolePerm;
 import com.witdata.common.domain.entity.TUserRole;
+import com.witdata.common.exception.GlobalException;
 import com.witdata.common.util.SnowflakeUtils;
+import com.witdata.framework.mapper.RoleMapper;
 import com.witdata.framework.service.PermService;
 import com.witdata.framework.service.RoleService;
+import com.witdata.framework.utils.IdUtls;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
+import org.springframework.util.ObjectUtils;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -31,6 +38,7 @@ public class RoleServiceImpl implements RoleService {
     private final RolePermBaseService rolePermBaseService;
     private final SnowflakeUtils snowflakeUtils;
     private final PermService permService;
+    private final IdUtls idUtls;
 
     @Override
     public List<String> getRoleCodeListByUserId(Long userId) {
@@ -51,14 +59,27 @@ public class RoleServiceImpl implements RoleService {
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
-    public void addPermById(RolePermDto rolePerm) {
-        long permId = snowflakeUtils.nextId();
+    public void addPerm(RolePermDto rolePerm) {
         rolePermBaseService.save(TRolePerm.builder()
-                .roleId(rolePerm.role.getId())
-                .permId(permId)
+                .id(snowflakeUtils.nextId())
+                .roleId(rolePerm.getRoleId())
+                .permId(rolePerm.getPermId())
                 .build());
-        permService.savePerm(rolePerm.perm);
+    }
+
+    @Override
+    public void saveRole(RoleDto roleDto) {
+        if (ObjectUtils.isEmpty(roleDto) || ObjectUtils.isEmpty(roleDto.getCode()) || ObjectUtils.isEmpty(roleDto.getName()))
+            throw new GlobalException(Status.PARAMERROR);
+        boolean exists = roleBaseService.exists(new QueryWrapper().eq("code", roleDto.getCode()));
+        if (exists) throw new GlobalException(Status.ROLEALREADYEXISTS);
+        long id = snowflakeUtils.nextId();
+        TRole tRole = RoleMapper.INSTANCE.toTRole(roleDto);
+        tRole.setId(id);
+        tRole.setCreateTime(LocalDateTime.now());
+        tRole.setCreateBy(idUtls.getIdByRequest());
+        boolean save = roleBaseService.save(tRole);
+        if (!save) throw new GlobalException(Status.ROLESAVEERROR);
     }
 
     public List<TRole> getRoleListByUserId(Long userId) {

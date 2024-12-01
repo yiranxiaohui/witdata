@@ -2,9 +2,12 @@ package com.witdata.security.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.base.service.UserBaseService;
+import com.witdata.common.base.service.UserRoleBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.CaptchaDto;
+import com.witdata.common.domain.dto.UserRoleDto;
 import com.witdata.common.domain.entity.TUser;
+import com.witdata.common.domain.entity.TUserRole;
 import com.witdata.common.domain.req.LoginRequest;
 import com.witdata.common.domain.req.RegisterRequest;
 import com.witdata.common.domain.res.LoginResponse;
@@ -35,6 +38,7 @@ public class AuthServiceImpl implements AuthService {
     private final TokenUtils tokenUtils;
     private final CaptchaUtils captchaUtils;
     private final ImageService imageService;
+    private final UserRoleBaseService userRoleBaseService;
 
     @Override
     public LoginResponse login(LoginRequest loginRequest) {
@@ -77,6 +81,13 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public CaptchaDto getCaptcha() {
         return captchaUtils.getCaptcha();
+    }
+
+    @Override
+    public void saveUserRole(UserRoleDto userRole) {
+        TUserRole tUserRole = UserMapper.INSTANCE.toTUserRole(userRole);
+        tUserRole.setId(snowflakeUtils.nextId());
+        userRoleBaseService.save(tUserRole);
     }
 
 }

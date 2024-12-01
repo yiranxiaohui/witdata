@@ -1,6 +1,8 @@
-package com.witdata.controller.user;
+package com.witdata.controller.auth;
 
 import com.witdata.common.domain.Result;
+import com.witdata.common.domain.Status;
+import com.witdata.common.domain.dto.RoleDto;
 import com.witdata.common.domain.dto.RolePermDto;
 import com.witdata.framework.service.RoleService;
 import lombok.RequiredArgsConstructor;
@@ -16,10 +18,16 @@ public class RoleController {
 
     public final RoleService roleService;
 
+    @PostMapping("/add")
+    public Result<String> add(@RequestBody RoleDto roleDto) {
+        roleService.saveRole(roleDto);
+        return Result.ok(Status.ROLESAVESUCCESS);
+    }
+
     @PostMapping("/perm/add")
     public Result<String> addPerm(@RequestBody RolePermDto rolePerm) {
-        roleService.addPermById(rolePerm);
-        return Result.ok();
+        roleService.addPerm(rolePerm);
+        return Result.ok(Status.ROLEPERMSAVESUCCESS);
     }
 
 }

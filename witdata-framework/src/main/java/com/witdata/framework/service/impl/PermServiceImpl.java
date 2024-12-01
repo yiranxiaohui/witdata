@@ -62,7 +62,7 @@ public class PermServiceImpl implements PermService {
 
     @Override
     public List<String> getPermListByRoleIdList(List<Long> roleIdList) {
-        List<TRolePerm> tRolePermList = rolePermBaseService.listByIds(roleIdList);
+        List<TRolePerm> tRolePermList = rolePermBaseService.list(new QueryWrapper().in("role_id", roleIdList));
         if (CollectionUtils.isEmpty(tRolePermList)) return List.of();
         List<Long> permIdList = tRolePermList.stream().map(TRolePerm::getPermId).toList();
         List<TPerm> tPermList = permBaseService.listByIds(permIdList);

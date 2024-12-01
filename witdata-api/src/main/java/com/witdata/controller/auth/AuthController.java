@@ -1,8 +1,9 @@
-package com.witdata.controller.user;
+package com.witdata.controller.auth;
 
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.CaptchaDto;
+import com.witdata.common.domain.dto.UserRoleDto;
 import com.witdata.common.domain.req.LoginRequest;
 import com.witdata.common.domain.req.RegisterRequest;
 import com.witdata.common.domain.res.LoginResponse;
@@ -32,6 +33,12 @@ public class AuthController {
     public Result<CaptchaDto> getCaptcha() {
         CaptchaDto captcha = authService.getCaptcha();
         return Result.ok(Status.SUCCESS.getMsg(), captcha);
+    }
+
+    @PostMapping("/user/role/add")
+    public Result<String> addUserRole(@RequestBody UserRoleDto userRole) {
+        authService.saveUserRole(userRole);
+        return Result.ok(Status.ROLESAVESUCCESS);
     }
 
 }

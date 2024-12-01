@@ -63,7 +63,14 @@ public enum Status {
     GETERROR(550, "获取失败！"),
     UNAUTHORIZED(551, "未授权！"),
     COURSENOTFOUND(7010, "课程为空"),
-    PERMALREADYEXISTS(5100, "该权限已存在！");
+    PERMALREADYEXISTS(5101, "该权限已存在！"),
+    PERMSAVESUCCESS(5100, "权限添加成功！"),
+    ROLESAVEERROR(5201, "角色添加错误！"),
+    ROLESAVESUCCESS(5200, "角色添加成功！"),
+    ROLEPERMSAVESUCCESS(5200, "角色权限添加成功！"),
+    ROLEALREADYEXISTS(5200, "角色已经存在！"),
+    USERROLESAVESUCCESS(5200, "用户角色添加成功！");
+
 
     private final Integer code;
     private final String msg;

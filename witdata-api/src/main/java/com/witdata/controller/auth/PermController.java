@@ -1,6 +1,7 @@
-package com.witdata.controller.user;
+package com.witdata.controller.auth;
 
 import com.witdata.common.domain.Result;
+import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.PermDto;
 import com.witdata.framework.service.PermService;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +20,7 @@ public class PermController {
     @PostMapping("/add")
     public Result<String> addPerm(@RequestBody PermDto perm) {
         permService.savePerm(perm);
-        return Result.ok();
+        return Result.ok(Status.REGISTERSUCCESS);
     }
 
 
