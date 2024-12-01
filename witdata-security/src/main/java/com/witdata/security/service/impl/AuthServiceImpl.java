@@ -3,14 +3,16 @@ package com.witdata.security.service.impl;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.base.service.UserBaseService;
 import com.witdata.common.domain.Status;
+import com.witdata.common.domain.dto.CaptchaDto;
 import com.witdata.common.domain.entity.TUser;
 import com.witdata.common.domain.req.LoginRequest;
 import com.witdata.common.domain.req.RegisterRequest;
 import com.witdata.common.domain.res.LoginResponse;
 import com.witdata.common.exception.GlobalException;
-import com.witdata.common.util.RedisUtils;
+import com.witdata.common.util.CaptchaUtils;
 import com.witdata.common.util.SnowflakeUtils;
 import com.witdata.framework.mapper.UserMapper;
+import com.witdata.framework.service.ImageService;
 import com.witdata.security.domain.LoginUser;
 import com.witdata.security.service.AuthService;
 import com.witdata.security.utils.PasswordUtil;
@@ -30,6 +32,8 @@ public class AuthServiceImpl implements AuthService {
     private final UserBaseService userBaseService;
     private final SnowflakeUtils snowflakeUtils;
     private final TokenUtils tokenUtils;
+    private final CaptchaUtils captchaUtils;
+    private final ImageService imageService;
 
     @Override
     public LoginResponse login(LoginRequest loginRequest) {
@@ -47,18 +51,30 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public void register(RegisterRequest registerRequest) {
-        if (registerRequest.getUsername() == null || registerRequest.getPassword() == null) throw new GlobalException(Status.USERNAMEPASSWORDNOTFOUND);
-        boolean exists = userBaseService.exists(new QueryWrapper().eq("username", registerRequest.getUsername()));
+        if (registerRequest.getUser().getUsername() == null || registerRequest.getUser().getPassword() == null) throw new GlobalException(Status.USERNAMEPASSWORDNOTFOUND);
+        boolean exists = userBaseService.exists(new QueryWrapper().eq("username", registerRequest.user.getUsername()));
         if(exists) throw new GlobalException(Status.USERALREADYFOUND);
-        String encodePassword = PasswordUtil.encode(registerRequest.getPassword());
+        Long userId = snowflakeUtils.nextId();
+        String avatar = imageService.uploadAvatar(userId, registerRequest.user.getAvatar());
+        String encodePassword = PasswordUtil.encode(registerRequest.user.getPassword());
         // 设置加密后的密码
-        registerRequest.setPassword(encodePassword);
+        registerRequest.user.setPassword(encodePassword);
         // 转换为TUser
-        TUser tUser = UserMapper.INSTANCE.toTUser(registerRequest);
-        tUser.setId(snowflakeUtils.nextId());
+        TUser tUser = TUser.builder()
+                .nickname(registerRequest.user.getNickname())
+                .username(registerRequest.user.getUsername()).password(encodePassword)
+                .phone(registerRequest.user.getPhone()).email(registerRequest.user.getEmail())
+                .avatar(avatar)
+                .build();
+        tUser.setId(userId);
         tUser.setCreateTime(LocalDateTime.now());
         boolean save = userBaseService.save(tUser);
         if (!save) throw new GlobalException(Status.USERREGISTERERROR);
+    }
+
+    @Override
+    public CaptchaDto getCaptcha() {
+        return captchaUtils.getCaptcha();
     }
 
 }

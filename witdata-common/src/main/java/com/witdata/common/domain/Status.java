@@ -12,7 +12,7 @@ import lombok.ToString;
 public enum Status {
     USERINFOSEARCHSUCCESS(200, "用户信息查找成功"),
     LOGINSUCCESS(200, "登录成功！"),
-    REGISTERSUCCESS(200, "注册成功！"),
+    REGISTERSUCCESS(2000, "注册成功！"),
     LOGOUTSUCCESS(200, "注销成功！"),
     UPLOADSUCCESS(200,"上传成功！"),
     SELECTSUCCESS(200, "查询成功！"),

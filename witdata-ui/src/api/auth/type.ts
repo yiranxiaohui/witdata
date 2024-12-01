@@ -17,10 +17,16 @@ export type LoginResult = {
     accessToken: string,
     refreshToken: string,
     expires: string,
-    tokenType: string,
+    token: Token,
 }
 
 export type Register = {
     user: User,
     captcha: Captcha
+}
+
+export type Token = {
+    header: string,
+    prefix: string,
+    token: string,
 }

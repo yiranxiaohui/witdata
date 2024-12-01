@@ -3,6 +3,8 @@ package com.witdata.common.domain.entity;
 import com.mybatisflex.annotation.Id;
 import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
+
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -25,6 +27,7 @@ import lombok.NoArgsConstructor;
 @Table("t_user")
 public class TUser implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

@@ -1,18 +1,20 @@
 import { doLogin } from "@/api/auth";
 import { LoginResult } from "@/api/auth/type";
-import { getUserVO } from "@/api/user";
+import { getUserInfo } from "@/api/user";
 import { router } from "@/router";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
-import { useUserStore } from "./user";
-import { UserVO } from "@/api/user/type";
 
 export const useAuthStore = defineStore('auth', () => {
-    const tokenType = ref('');
+    const prefix = ref('');
     const accessToken = ref('');
     const refreshToken = ref('');
     const expires = ref('');
-    const getToken = computed(() => tokenType.value +' '+ accessToken.value)
+    const token = ref('')
+    const getToken = computed(() => `${prefix.value} ${token.value}`)
+    // function getToken() {
+    //     return `${tokenType.value} ${token.value}`;
+    // }
     function login(username : string, password : string) {
         doLogin({
             username, password,
@@ -24,20 +26,26 @@ export const useAuthStore = defineStore('auth', () => {
             }
         }).then((res) => {
             const result = res.data as LoginResult;
-            accessToken.value = result.accessToken;
-            expires.value = result.expires;
-            refreshToken.value = result.refreshToken;
-            tokenType.value = result.tokenType;
-            getUserVO().then((res) => {
+            token.value = result.token;
+            prefix.value = result.prefix;
+            console.log(token.value);
+            getUserInfo().then((res) => {
                 console.log(res);
-                const useStore = useUserStore();
-                useStore.userVO = res.data as UserVO;
             })
+            // accessToken.value = result.accessToken;
+            // expires.value = result.expires;
+            // refreshToken.value = result.refreshToken;
+            // tokenType.value = result.tokenType;
+            // getUser().then((res) => {
+            //     console.log(res);
+            //     const useStore = useUserStore();
+            //     useStore.userVO = res.data as User;
+            // })
             router.push("/my");
         })
     }
     return {
-        tokenType, accessToken, refreshToken, expires,
+        prefix, accessToken, refreshToken, expires,
         getToken,
         login
     }

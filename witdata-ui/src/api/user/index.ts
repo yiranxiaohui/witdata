@@ -1,5 +1,5 @@
 import request from "@/utils/request";
 
-export const getUserVO = () => {
-    return request.get("/user/vo");
+export const getUserInfo = () => {
+    return request.get("/user/info");
 }

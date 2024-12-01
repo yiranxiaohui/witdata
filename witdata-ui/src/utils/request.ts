@@ -1,13 +1,18 @@
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import { showToast } from "vant";
 
 const instance = axios.create(getConfig())
 
 instance.interceptors.request.use(
     (request) => {
+        console.log("222222")
         const useStore = useAuthStore();
+        console.log(useStore.getToken);
         if (request.url?.startsWith('/auth')){
         }else {
+            console.log("111111")
+            console.log(useStore.getToken);
             request.headers.setAuthorization(useStore.getToken);
         }
         return request; 
@@ -21,6 +26,9 @@ instance.interceptors.response.use(
     (response) => {
         const { code, msg} = response.data as Result;
         if(code === 200) {
+            return response.data;
+        } else if (code == 2000) {
+            showToast(msg);
             return response.data;
         }
         return Promise.reject(new Error(msg || "Error"));

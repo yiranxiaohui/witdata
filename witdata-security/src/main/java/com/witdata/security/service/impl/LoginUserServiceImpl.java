@@ -2,7 +2,7 @@ package com.witdata.security.service.impl;
 
 import com.witdata.common.domain.Status;
 import com.witdata.common.exception.GlobalException;
-import com.witdata.framework.domain.dto.UserDto;
+import com.witdata.common.domain.dto.UserDto;
 import com.witdata.framework.service.PermService;
 import com.witdata.framework.service.RoleService;
 import com.witdata.framework.service.UserService;

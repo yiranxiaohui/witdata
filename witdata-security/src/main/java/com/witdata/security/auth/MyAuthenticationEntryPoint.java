@@ -16,10 +16,6 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.io.PrintWriter;
 
-/**
- * DATETIME: 2024/2/2 23:08
- * USER: admin
- **/
 @Component
 @Slf4j
 public class MyAuthenticationEntryPoint implements AuthenticationEntryPoint {
@@ -35,8 +31,6 @@ public class MyAuthenticationEntryPoint implements AuthenticationEntryPoint {
         } else if(authException.getClass() == MyAccessDeniedException.class){
             out.write(JSON.toJSONString(Result.ok(((MyAccessDeniedException) authException).getStatus())));
         }
-//        log.error("对于来自{}的请求{},返回{}", request.getLocalAddr(), request.getRequestURI(), authException.getMessage());
-//        log.error("对于请求{},返回{}", request.getRequestURI(), authException.toString());
         out.flush();
         out.close();
     }

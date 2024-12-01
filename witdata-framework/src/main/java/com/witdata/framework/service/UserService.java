@@ -1,6 +1,6 @@
 package com.witdata.framework.service;
 
-import com.witdata.framework.domain.dto.UserDto;
+import com.witdata.common.domain.dto.UserDto;
 
 public interface UserService {
 

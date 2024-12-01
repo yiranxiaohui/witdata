@@ -48,7 +48,6 @@ const onSubmit = (values: { username: string, password: string}) => {
         </van-form>
         <div class="register">
             <RouterLink to="/register">注册账号</RouterLink>
-            <!-- <p>注册账号</p> -->
         </div>
     </div>
 </template>

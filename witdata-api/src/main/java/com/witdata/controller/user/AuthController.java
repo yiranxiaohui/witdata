@@ -2,15 +2,13 @@ package com.witdata.controller.user;
 
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
+import com.witdata.common.domain.dto.CaptchaDto;
 import com.witdata.common.domain.req.LoginRequest;
 import com.witdata.common.domain.req.RegisterRequest;
 import com.witdata.common.domain.res.LoginResponse;
 import com.witdata.security.service.AuthService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/auth")
@@ -19,9 +17,9 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/login")
-    public Result<String> login(@RequestBody LoginRequest loginRequest) {
+    public Result<LoginResponse> login(@RequestBody LoginRequest loginRequest) {
         LoginResponse loginResponse = authService.login(loginRequest);
-        return Result.ok(Status.LOGINSUCCESS);
+        return Result.ok(Status.LOGINSUCCESS, loginResponse);
     }
 
     @PostMapping("/register")
@@ -30,5 +28,10 @@ public class AuthController {
         return Result.ok(Status.REGISTERSUCCESS);
     }
 
+    @GetMapping("/captcha")
+    public Result<CaptchaDto> getCaptcha() {
+        CaptchaDto captcha = authService.getCaptcha();
+        return Result.ok(Status.SUCCESS.getMsg(), captcha);
+    }
 
 }

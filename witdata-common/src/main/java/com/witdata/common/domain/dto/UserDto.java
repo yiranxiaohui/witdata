@@ -1,4 +1,4 @@
-package com.witdata.framework.domain.dto;
+package com.witdata.common.domain.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,12 +12,19 @@ import lombok.ToString;
 public class UserDto {
     private Long id;
 
+    private String nickname;
+
     private String username;
 
     private String password;
 
+    private String email;
+
+    private String phone;
+
+    private String avatar;
+
     private Integer deleted;
 
     private Integer status;
-
 }

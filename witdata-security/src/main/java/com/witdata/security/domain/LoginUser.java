@@ -1,7 +1,6 @@
 package com.witdata.security.domain;
 
-import com.witdata.common.domain.entity.TUser;
-import com.witdata.framework.domain.dto.UserDto;
+import com.witdata.common.domain.dto.UserDto;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.GrantedAuthority;

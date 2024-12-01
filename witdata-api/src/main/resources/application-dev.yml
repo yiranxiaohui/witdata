@@ -46,3 +46,9 @@ safety:
       - /auth/login
       - /auth/register
       - /error
+      - /auth/captcha
+minio:
+  endpoint: http://web.yunnet.top:12900
+  accessKey: 8mi4SSOW3m2KlW5ta5SW
+  secretKey: BtuX0cztmOwpXSBvJRz2HGAaZ1oCO6zTixPmHSnP
+  bucketName: witdata

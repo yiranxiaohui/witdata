@@ -1,6 +1,7 @@
 package com.witdata.common.domain.req;
 
 import com.witdata.common.domain.dto.CaptchaDto;
+import com.witdata.common.domain.dto.UserDto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -12,16 +13,8 @@ import lombok.ToString;
 @ToString
 public class RegisterRequest {
 
-    private String nickname;
+    public UserDto user;
 
-    private String username;
-
-    private String password;
-
-    private String email;
-
-    private String phone;
-
-    private CaptchaDto captchaDto;
+    public CaptchaDto captcha;
 
 }

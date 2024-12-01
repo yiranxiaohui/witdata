@@ -1,5 +1,6 @@
 package com.witdata.security.utils;
 
+import com.witdata.common.domain.dto.TokenDto;
 import com.witdata.common.util.RedisUtils;
 import com.witdata.security.domain.LoginUser;
 import jakarta.servlet.http.HttpServletRequest;
@@ -7,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
 
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -25,11 +27,27 @@ public class TokenUtils {
     @Value("${safety.token.prefix}")
     private String prefix;
 
-    public String createToken(LoginUser loginUser) {
+    public TokenDto createToken(LoginUser loginUser) {
         String token = UUID.randomUUID().toString();
         redisUtils.setCacheObject(token, loginUser, 7, TimeUnit.DAYS);
         response.addHeader(header, prefix + " " + token);
-        return token;
+        return TokenDto.builder()
+                .token(token)
+                .prefix(prefix)
+                .header(header)
+                .build();
+    }
+
+    public LoginUser getLoginUser(HttpServletRequest request) {
+        String token = request.getHeader(header);
+        if (StringUtils.hasText(token)) {
+            token = token.substring(prefix.length()).trim();
+            System.out.println("token = " + token);
+            Object object = redisUtils.getCacheObject(token);
+            System.out.println("object = " + object);
+            return (LoginUser) object;
+        }
+        return null;
     }
 
 }

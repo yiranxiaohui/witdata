@@ -1,7 +1,12 @@
 <script lang="ts" setup>
-import { Register } from '@/api/auth/type';
+import { doGetCaptcha, doRegister } from '@/api/auth';
+import { Captcha, Register } from '@/api/auth/type';
 import YHeader from '@/components/YHeader.vue';
-import { ref } from 'vue';
+import { router } from '@/router';
+import { showToast } from 'vant';
+import { onMounted, ref } from 'vue';
+
+const upload = ref([])
 
 const register = ref({
     user: {},
@@ -9,7 +14,36 @@ const register = ref({
 } as Register)
 
 const onSubmit = () => {
+    doRegister(register.value).then((res) => {
+        router.push("/my/login");
+    })
+}
 
+const uploadAvatar = (file: object, detail: object) => {
+    const upload = file as Upload;
+    console.log("上传成功！");
+    console.log(file);
+    register.value.user.avatar = upload.content;
+    console.log(upload.content);
+}
+
+const getCaptcha = () => {
+    doGetCaptcha().then((res) => {
+        const data = res.data as Captcha;
+        register.value.captcha = data;
+    });
+}
+
+onMounted(() => {
+    getCaptcha();
+})
+
+type Upload = {
+    content: string,
+    file: File,
+    message: string,
+    objectUrl: string,
+    status: string
 }
 
 </script>
@@ -19,9 +53,19 @@ const onSubmit = () => {
         <YHeader></YHeader>
         <div class="body">
             <van-form @submit="onSubmit">
+                <div class="avatar">
+                    <van-uploader :v-model="upload" :after-read="uploadAvatar" multiple>
+                        <van-image
+                            :round="true"
+                            width="160"
+                            height="160"
+                            :src="register.user.avatar"
+                        />
+                    </van-uploader>
+                </div>
                 <van-cell-group inset>
                     <van-field
-                        v-model="register.user.username"
+                        v-model="register.user.nickname"
                         name="昵称"
                         label="昵称"
                         placeholder="昵称"
@@ -66,10 +110,11 @@ const onSubmit = () => {
                                     :rules="[{ required: true, message: '请填写验证码' }]"
                                 />
                                 <van-image
+                                    @click="getCaptcha"
                                     class="image"
                                     width="200"
                                     height="30"
-                                    src="https://fastly.jsdelivr.net/npm/@vant/assets/cat.jpeg"
+                                    :src="register.captcha.captchaBase64"
                                 />
                             </div>
                         </template>
@@ -100,6 +145,12 @@ const onSubmit = () => {
         .van-form {
             display: flex;
             flex-direction: column;
+        }
+        .avatar {
+            display: flex;
+            justify-content: center;
+            margin: 5%;
+            border-radius: 15%;
         }
     }
 }

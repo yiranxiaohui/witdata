@@ -1,7 +1,9 @@
 package com.witdata.security.filter;
 
 import com.witdata.security.domain.Claims;
+import com.witdata.security.domain.LoginUser;
 import com.witdata.security.utils.JwtUtils;
+import com.witdata.security.utils.TokenUtils;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -30,22 +32,26 @@ import java.util.List;
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtUtils jwtUtils;
+    private final TokenUtils tokenUtils;
 
     @Override
     protected void doFilterInternal(@NotNull HttpServletRequest request, @NotNull HttpServletResponse response, @NotNull FilterChain chain) throws IOException, ServletException {
-        Claims claims = jwtUtils.getClaims(request);
-        if(!ObjectUtils.isEmpty(claims)){
-            jwtUtils.verityToken(claims);
-            request.setAttribute("userId", claims.getUserId());
-            request.setAttribute("claims", claims);
-            SecurityContext context = SecurityContextHolder.getContext();
-            List<SimpleGrantedAuthority> authorities = new ArrayList<>();
-            claims.getRoles().forEach(i -> {
-                authorities.add(new SimpleGrantedAuthority(i));
-            });
-            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(claims, null, authorities);
-            context.setAuthentication(auth);
-        }
+        System.out.println("request = " + request);
+        LoginUser loginUser = tokenUtils.getLoginUser(request);
+        System.out.println("loginUser = " + loginUser);
+//        Claims claims = jwtUtils.getClaims(request);
+//        if(!ObjectUtils.isEmpty(claims)){
+//            jwtUtils.verityToken(claims);
+//            request.setAttribute("userId", claims.getUserId());
+//            request.setAttribute("claims", claims);
+//            SecurityContext context = SecurityContextHolder.getContext();
+//            List<SimpleGrantedAuthority> authorities = new ArrayList<>();
+//            claims.getRoles().forEach(i -> {
+//                authorities.add(new SimpleGrantedAuthority(i));
+//            });
+//            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(claims, null, authorities);
+//            context.setAuthentication(auth);
+//        }
         chain.doFilter(request, response);
     }
 }

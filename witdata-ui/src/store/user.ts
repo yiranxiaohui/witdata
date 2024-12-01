@@ -1,4 +1,5 @@
-import { UserVO } from "@/api/user/type";
+import { getUserInfo } from "@/api/user";
+import { User } from "@/api/user/type";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
@@ -14,12 +15,12 @@ import { ref } from "vue";
 export const useUserStore = defineStore('user', {
     state: () => {
         return {
-            userVO: ref({} as UserVO)
+            user: ref({} as User)
         }
     },
     getters: {
-        getUserVO(state) {
-            return state.userVO;
+        async getUser(state) {
+            return state.user;
         }
     }
 })
