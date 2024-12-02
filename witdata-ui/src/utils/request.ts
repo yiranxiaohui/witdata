@@ -36,15 +36,14 @@ instance.interceptors.response.use(
 )
 
 function getConfig() {
-    let config = {
+    return {
         baseURL: import.meta.env.VITE_BASE_API,
         timeout: 35000,
         headers: {
             "Content-Type": "application/json;charset=utf-8",
             "Authorization": ""
         }
-    }
-    return config;
+    };
 }
 
 export type Result = {
