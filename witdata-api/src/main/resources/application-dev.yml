@@ -43,13 +43,8 @@ safety:
     dataCenterId: 1
   security:
     ignoreUrls:
-      - /auth/**
-#      - /auth/login
-#      - /auth/register
+      - /**
       - /error
-#      - /auth/captcha
-#      - /auth/perm/add
-#      - /auth/role/add
 minio:
   endpoint: http://web.yunnet.top:12900
   accessKey: 8mi4SSOW3m2KlW5ta5SW

@@ -17,4 +17,5 @@ html, body {
     height: 100%;
     width: 100%;
 }
+@import "@/assets/iconfont.css";
 </style>

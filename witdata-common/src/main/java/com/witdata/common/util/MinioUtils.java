@@ -20,6 +20,7 @@ import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 @Slf4j
@@ -221,6 +222,27 @@ public class MinioUtils {
                         .bucket(bucketName)
                         .prefix(prefix)
                         .recursive(recursive)
+                        .build());
+    }
+
+    /**
+     * 使用MultipartFile进行文件上传
+     *
+     * @param file        文件名
+     * @param objectName  对象名
+     * @param contentType 类型
+     * @return
+     */
+    @SneakyThrows(Exception.class)
+    public ObjectWriteResponse uploadFile(MultipartFile file, String objectName, String contentType) {
+        String bucketName = minioConfiguration.getBucketName();
+        InputStream inputStream = file.getInputStream();
+        String decode = URLDecoder.decode(objectName, StandardCharsets.UTF_8);
+        return minioClient.putObject(
+                PutObjectArgs.builder()
+                        .bucket(bucketName)
+                        .object(decode)
+                        .stream(inputStream, inputStream.available(), -1)
                         .build());
     }
 

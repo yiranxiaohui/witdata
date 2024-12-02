@@ -35,7 +35,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(@NotNull HttpServletRequest request, @NotNull HttpServletResponse response, @NotNull FilterChain chain) throws IOException, ServletException {
         LoginUser loginUser = tokenUtils.getLoginUser(request);
-        System.out.println("loginUser = " + loginUser);
         if (!ObjectUtils.isEmpty(loginUser)) {
             request.setAttribute("userId", loginUser.getUserId());
             SecurityContext context = SecurityContextHolder.getContext();
@@ -43,19 +42,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     new UsernamePasswordAuthenticationToken(loginUser.getUsername(), loginUser.getPassword(), loginUser.getAuthorities());
             context.setAuthentication(authenticationToken);
         }
-//        Claims claims = jwtUtils.getClaims(request);
-//        if(!ObjectUtils.isEmpty(claims)){
-//            jwtUtils.verityToken(claims);
-//            request.setAttribute("userId", claims.getUserId());
-//            request.setAttribute("claims", claims);
-//            SecurityContext context = SecurityContextHolder.getContext();
-//            List<SimpleGrantedAuthority> authorities = new ArrayList<>();
-//            claims.getRoles().forEach(i -> {
-//                authorities.add(new SimpleGrantedAuthority(i));
-//            });
-//            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(claims, null, authorities);
-//            context.setAuthentication(auth);
-//        }
         chain.doFilter(request, response);
     }
 }

@@ -1,6 +1,7 @@
 package com.witdata.controller.user;
 
 import com.witdata.common.domain.Result;
+import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.UserDto;
 import com.witdata.framework.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -16,9 +17,9 @@ public class UserController {
     private final UserService userService;
 
     @GetMapping("/info")
-    public Result<UserDto> getUser() {
-
-        return Result.ok();
+    public Result<UserDto> getUserInfo() {
+        UserDto userDto = userService.getUserInfo();
+        return Result.ok(Status.SUCCESS, userDto);
     }
 
 }

@@ -6,13 +6,9 @@ const instance = axios.create(getConfig())
 
 instance.interceptors.request.use(
     (request) => {
-        console.log("222222")
         const useStore = useAuthStore();
-        console.log(useStore.getToken);
         if (request.url?.startsWith('/auth')){
         }else {
-            console.log("111111")
-            console.log(useStore.getToken);
             request.headers.setAuthorization(useStore.getToken);
         }
         return request; 

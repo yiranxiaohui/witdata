@@ -3,7 +3,6 @@ import { doGetCaptcha, doRegister } from '@/api/auth';
 import { Captcha, Register } from '@/api/auth/type';
 import YHeader from '@/components/YHeader.vue';
 import { router } from '@/router';
-import { showToast } from 'vant';
 import { onMounted, ref } from 'vue';
 
 const upload = ref([])

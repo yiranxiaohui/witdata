@@ -6,4 +6,5 @@ public interface UserService {
 
     UserDto getUserDtoByUsername(String username);
 
+    UserDto getUserInfo();
 }

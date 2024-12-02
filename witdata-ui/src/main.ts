@@ -1,7 +1,7 @@
 import { createApp } from "vue";
 import App from "./App.vue";
 import { router } from "./router"
-import { Icon, Tabbar, TabbarItem, Image, Form, Field, CellGroup, Button, Uploader, Toast} from "vant";
+import { Icon, Tabbar, TabbarItem, Image, Form, Field, CellGroup, Button, Uploader, Toast, Grid, GridItem} from "vant";
 import { createPinia } from "pinia";
 
 import 'vant/lib/index.css';
@@ -21,5 +21,7 @@ app.use(Button);
 app.use(Form);
 app.use(Uploader);
 app.use(Toast);
+app.use(Grid);
+app.use(GridItem);
 
 app.mount("#app");

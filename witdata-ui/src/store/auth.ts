@@ -26,8 +26,8 @@ export const useAuthStore = defineStore('auth', () => {
             }
         }).then((res) => {
             const result = res.data as LoginResult;
-            token.value = result.token;
-            prefix.value = result.prefix;
+            token.value = result.token.token;
+            prefix.value = result.token.prefix;
             console.log(token.value);
             getUserInfo().then((res) => {
                 console.log(res);
