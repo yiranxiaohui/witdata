@@ -18,8 +18,7 @@ onUpdated(async () => {
 
 const check = () => {
     const useStore = useUserStore();
-    const isLogin = useStore.getIsLogin;
-    return isLogin;
+    return useStore.getIsLogin;
 }
 
 const goLogin = () => {
