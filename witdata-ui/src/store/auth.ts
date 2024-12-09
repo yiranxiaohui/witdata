@@ -1,52 +1,57 @@
 import { doLogin } from "@/api/auth";
-import { LoginResult } from "@/api/auth/type";
-import { getUserInfo } from "@/api/user";
+import { LoginResult, Token } from "@/api/auth/type";
 import { router } from "@/router";
+import { getStore, Store } from "@tauri-apps/plugin-store";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
+import { useUserStore } from "./user";
+
 
 export const useAuthStore = defineStore('auth', () => {
-    const prefix = ref('');
-    const accessToken = ref('');
-    const refreshToken = ref('');
-    const expires = ref('');
-    const token = ref('')
-    const getToken = computed(() => `${prefix.value} ${token.value}`)
-    // function getToken() {
-    //     return `${tokenType.value} ${token.value}`;
-    // }
+    const isLogin = ref(false)
+    const token = ref({} as Token)
+    const getToken = computed(() => `${token.value.prefix} ${token.value.content}`)
+    const getIsLogin = computed(() => isLogin.value)
     function login(username : string, password : string) {
         doLogin({
-            username, password,
-            rememberMe: false,
+            username, password, rememberMe: false,
             captcha: {
                 captchaBase64: '',
                 captchaKey: '',
                 captchaCode: ''
             }
         }).then((res) => {
-            const result = res.data as LoginResult;
-            token.value = result.token.token;
-            prefix.value = result.token.prefix;
-            console.log(token.value);
-            getUserInfo().then((res) => {
-                console.log(res);
-            })
-            // accessToken.value = result.accessToken;
-            // expires.value = result.expires;
-            // refreshToken.value = result.refreshToken;
-            // tokenType.value = result.tokenType;
-            // getUser().then((res) => {
-            //     console.log(res);
-            //     const useStore = useUserStore();
-            //     useStore.userVO = res.data as User;
-            // })
+            const data = res.data as LoginResult;
+            token.value = data.token;
+            isLogin.value = true;
+            saveStatus();
             router.push("/my");
         })
     }
+    async function init() {
+        const store = await Store.load("store.auth");
+        if (store != null) {
+            const get = await store.get("token") as Token;
+            if (get != null && typeof get == 'object') {
+                token.value = get as Token;
+                isLogin.value = true
+            }
+        }
+        if (isLogin.value) {
+            const userStore = useUserStore();
+            userStore.doGetUserInfo();
+        }
+    }
+    async function saveStatus() {
+        const store = await Store.load("store.auth");
+        if (store != null) {
+            store.set("token", token.value);
+            await store.save();
+        }
+    }
     return {
-        prefix, accessToken, refreshToken, expires,
-        getToken,
-        login
+        token,
+        getToken, getIsLogin,
+        login, init
     }
 })

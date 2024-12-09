@@ -25,6 +25,7 @@ const click = () => {
 <template>
     <div class="icon-content" :style="{background: color}" @click="click">
         <div>
+            <!-- <van-icon :class-prefix="`witdata witdata-${props.name}`" name="extra" :size="props.size"/> -->
             <i :class="`custom-icon custom-icon-${props.name}`" :style="{fontSize: props.size+'px'}"></i>
         </div>
         <div v-if="props.text != undefined">

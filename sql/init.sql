@@ -71,3 +71,11 @@ create table t_user_role (
     user_id bigint comment '用户ID',
     role_id bigint comment '角色ID'
 ) engine InnoDB default charset = utf8mb4 comment '用户角色表';
+
+drop table if exists t_user_follow;
+create table t_user_follow (
+    id bigint primary key auto_increment comment '关注ID',
+    user_id bigint comment '用户ID',
+    followee_id bigint comment '被关注者ID',
+    is_del boolean default false comment '是否删除'
+) engine = InnoDB charset = utf8mb4 comment '关注表';

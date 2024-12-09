@@ -57,7 +57,8 @@ public enum Status {
     SELECTERROR(555, "查询错误"),
     APIERROR(600, "API请求错误"),
     USERFOLLOWESUCCESS(6011, "关注成功！"),
-    USERFOLLOWERROR(6010, "您已经关注该用户，不能再次关注！"),
+    USERFOLLOWERROR(6009, "关注失败！"),
+    USERFOLLOWISEXIST(6010, "您已经关注该用户，不能再次关注！"),
     USERFOLLOWEMYRROR(6011, "您不能关注自己！"),
     CREATESESSIONERROR(6030, "创建会话失败！"),
     GETERROR(550, "获取失败！"),
@@ -69,7 +70,8 @@ public enum Status {
     ROLESAVESUCCESS(5200, "角色添加成功！"),
     ROLEPERMSAVESUCCESS(5200, "角色权限添加成功！"),
     ROLEALREADYEXISTS(5200, "角色已经存在！"),
-    USERROLESAVESUCCESS(5200, "用户角色添加成功！");
+    USERROLESAVESUCCESS(5200, "用户角色添加成功！"),
+    USERIDNOTFOUND(5001, "用户ID不能为空");
 
 
     private final Integer code;

@@ -7,7 +7,7 @@ import lombok.Data;
 @Builder
 public class TokenDto {
 
-    private String token;
+    private String content;
 
     private String prefix;
 

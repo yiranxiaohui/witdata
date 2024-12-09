@@ -2,11 +2,11 @@
 import { ref } from 'vue';
 const active = ref(0)
 const tabbars = ref([
-    { url: "/home", title: "主页", icon: "/tabbar/index" },
-    { url: "/teacher", title: "助教", icon: "/tabbar/teacher" },
-    { url: "/community", title: "社区", icon: "/tabbar/community" },
-    { url: "/message", title: "消息", icon: "/tabbar/message" },
-    { url: "/my", title: "我的", icon: "/tabbar/my" }
+    { url: "/home", title: "主页", icon: "/src/assets/tabbar/index" },
+    { url: "/teacher", title: "助手", icon: "/src/assets/tabbar/teacher" },
+    { url: "/community", title: "社区", icon: "/src/assets/tabbar/community" },
+    { url: "/message", title: "消息", icon: "/src/assets/tabbar/message" },
+    { url: "/my", title: "我的", icon: "/src/assets/tabbar/my" }
 ])
 </script>
 

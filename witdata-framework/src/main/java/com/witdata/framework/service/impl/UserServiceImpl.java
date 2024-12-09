@@ -2,9 +2,12 @@ package com.witdata.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.base.service.UserBaseService;
+import com.witdata.common.base.service.UserFollowBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.entity.TUser;
 import com.witdata.common.domain.dto.UserDto;
+import com.witdata.common.domain.entity.TUserFollow;
+import com.witdata.common.domain.vo.UserVo;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.framework.mapper.UserMapper;
 import com.witdata.framework.service.UserService;
@@ -12,11 +15,15 @@ import com.witdata.framework.utils.IdUtls;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
+import org.springframework.util.StringUtils;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
     private final UserBaseService userBaseService;
+    private final UserFollowBaseService userFollowBaseService;
     private final IdUtls idUtls;
 
     @Override
@@ -26,10 +33,39 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserDto getUserInfo() {
-        Long userId = idUtls.getIdByRequest();
-        if (ObjectUtils.isEmpty(userId)) throw new GlobalException(Status.USERNOTFOUND);
+    public UserDto getUserInfoById(Long userId) {
+        if (ObjectUtils.isEmpty(userId)) throw new GlobalException(Status.USERIDNOTFOUND);
         TUser tUser = userBaseService.getById(userId);
         return UserMapper.INSTANCE.toUserDTO(tUser);
+    }
+
+    @Override
+    public List<UserVo> getUserList() {
+        List<TUser> tUserList = userBaseService.list();
+        return UserMapper.INSTANCE.toUserVoList(tUserList);
+    }
+
+    @Override
+    public List<UserVo> searchUserList(String keyword) {
+        Long userId = idUtls.getIdByRequest();
+        QueryWrapper queryWrapper = new QueryWrapper().notIn("id", userId);
+        if (StringUtils.hasText(keyword)) {
+            queryWrapper.like("nickname", keyword);
+        }
+        List<TUser> tUserList = userBaseService.list(queryWrapper);
+        return UserMapper.INSTANCE.toUserVoList(tUserList);
+    }
+
+    @Override
+    public void follow(Long followeeId) {
+        if (ObjectUtils.isEmpty(followeeId)) throw new GlobalException(Status.PARAMERROR);
+        Long userId = idUtls.getIdByRequest();
+        if (followeeId.equals(userId)) throw new GlobalException(Status.USERFOLLOWEMYRROR);
+        if (userFollowBaseService.exists(new QueryWrapper().eq("followee_id", followeeId))) throw new GlobalException(Status.USERFOLLOWISEXIST);
+        TUserFollow tUserFollow = TUserFollow.builder()
+                .id(idUtls.createId())
+                .userId(userId).followeeId(followeeId).build();
+        boolean save = userFollowBaseService.save(tUserFollow);
+        if (!save) throw new GlobalException(Status.USERFOLLOWERROR);
     }
 }

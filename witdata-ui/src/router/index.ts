@@ -1,5 +1,6 @@
 import { createMemoryHistory, createRouter } from "vue-router";
 import IndexView from "@/views/index.vue"
+import { Child } from "@tauri-apps/plugin-shell";
 
 const routes = [
     {
@@ -29,7 +30,6 @@ const routes = [
             },
         ]
     },
-    
     {
         path: '/login',
         component: () => import('@/views/my/login/index.vue')
@@ -37,6 +37,15 @@ const routes = [
     {
         path: '/register',
         component: () => import('@/views/my/register/index.vue')
+    },
+    {
+        path: '/message/search',
+        component: () => import('@/views/message/search/index.vue')
+    },
+    {
+        path: '/user/index/:id',
+        component: () => import('@/views/my/index/index.vue'),
+        props: true
     }
 ]
 

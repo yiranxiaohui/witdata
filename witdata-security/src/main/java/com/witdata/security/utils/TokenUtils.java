@@ -32,7 +32,7 @@ public class TokenUtils {
         redisUtils.setCacheObject(token, loginUser, 7, TimeUnit.DAYS);
         response.addHeader(header, prefix + " " + token);
         return TokenDto.builder()
-                .token(token)
+                .content(token)
                 .prefix(prefix)
                 .header(header)
                 .build();

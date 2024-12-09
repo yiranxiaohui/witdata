@@ -1,10 +1,19 @@
 package com.witdata.framework.service;
 
 import com.witdata.common.domain.dto.UserDto;
+import com.witdata.common.domain.vo.UserVo;
+
+import java.util.List;
 
 public interface UserService {
 
     UserDto getUserDtoByUsername(String username);
 
-    UserDto getUserInfo();
+    UserDto getUserInfoById(Long userId);
+
+    List<UserVo> getUserList();
+
+    List<UserVo> searchUserList(String searchRequst);
+
+    void follow(Long followeeId);
 }

@@ -26,11 +26,13 @@ instance.interceptors.response.use(
         } else if (code == 2000) {
             showToast(msg);
             return response.data;
-        }
+        } 
+        showToast(msg);
         return Promise.reject(new Error(msg || "Error"));
     },
     (error) => {
         console.log(error);
+        showToast(error);
         return Promise.reject(error);
     }
 )

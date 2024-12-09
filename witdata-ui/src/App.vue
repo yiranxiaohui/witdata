@@ -1,5 +1,11 @@
 <script setup lang="ts">
+import { onMounted } from 'vue';
+import { useAuthStore } from './store/auth';
 
+onMounted(async () => {
+    const authStore = useAuthStore();
+    await authStore.init();
+})
 </script>
 
 <template>

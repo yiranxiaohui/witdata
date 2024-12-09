@@ -1,24 +1,22 @@
 <script setup lang="ts">
 import { User } from '@/api/user/type';
 import { router } from '@/router';
+import { useAuthStore } from '@/store/auth';
 import { useUserStore } from '@/store/user';
-import { onMounted, onUpdated, ref } from 'vue';
+import { onMounted, ref } from 'vue';
 
 const user = ref({} as User)
 
 onMounted(async () => {
-    const useStore = useUserStore();
-    user.value = await useStore.doGetUserInfo();
-})
-
-onUpdated(async () => {
-    const useStore = useUserStore();
-    user.value = await useStore.doGetUserInfo();
+    if (check()) {
+        const useStore = useUserStore();
+        user.value = await useStore.doGetUserInfo();
+    }
 })
 
 const check = () => {
-    const useStore = useUserStore();
-    return useStore.getIsLogin;
+    const authStore = useAuthStore();
+    return authStore.getIsLogin;
 }
 
 const goLogin = () => {

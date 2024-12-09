@@ -1,5 +1,8 @@
 package com.witdata.common.domain.dto;
 
+import com.alibaba.fastjson2.annotation.JSONField;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -10,6 +13,7 @@ import lombok.ToString;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserDto {
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long id;
 
     private String nickname;
@@ -24,7 +28,9 @@ public class UserDto {
 
     private String avatar;
 
+    @JSONField(serialize = false)
     private Integer deleted;
 
+    @JSONField(serialize = false)
     private Integer status;
 }

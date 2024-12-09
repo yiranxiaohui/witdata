@@ -23,6 +23,7 @@ const back = () => {
     flex-basis: 50px;
     flex-direction: column;
     justify-content: center;
+    border-bottom: 1px rgba(0, 0, 0, 0.13) solid;
     .icon {
         display: flex;
         align-items: center;

@@ -14,9 +14,6 @@ export type Captcha = {
 }
 
 export type LoginResult = {
-    accessToken: string,
-    refreshToken: string,
-    expires: string,
     token: Token,
 }
 
@@ -28,5 +25,5 @@ export type Register = {
 export type Token = {
     header: string,
     prefix: string,
-    token: string,
+    content: string,
 }

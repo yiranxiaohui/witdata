@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TRolePerm;
  * 角色权限表 映射层。
  *
  * @author admin
- * @since 2024-11-30
+ * @since 2024-12-07
  */
 public interface RolePermBaseMapper extends BaseMapper<TRolePerm> {
 
