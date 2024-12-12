@@ -7,10 +7,8 @@ export const useMessageStore = defineStore('message', () => {
     const init = async () => {
         const userStore = useUserStore();
         const userId = userStore.getId;
-        console.log("start---->");
-        console.log("userId = ",userId);
+        console.log("start_mqtt---->");
         await invoke('start_mqtt', {userId: userId});
-        console.log("end---->");
     }
 
     return {

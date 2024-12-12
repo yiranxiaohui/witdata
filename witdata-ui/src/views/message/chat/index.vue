@@ -81,22 +81,22 @@ const send = async () => {
                             </div>
                             <div class="left-right">
                                 <div class="info">
-                                    <p style="margin: 0%; font-size: 14px; margin-left: 3%;">{{ messageList.receiver.nickname }}</p>
+                                    <p style="margin: 0%; font-size: 14px; margin-right: 3%; margin-left: 3%;">{{ messageList.receiver.nickname }}</p>
                                     <p style="margin: 0%; font-size: 14px;">{{ item.sendTime }}</p>
                                 </div>
-                                <div class="content">
-                                    <p style="display: flex; margin: 2%;">{{ item.content }}</p>
+                                <div class="content-text">
+                                    <p class="text">{{ item.content }}</p>
                                 </div>
                             </div>
                         </div>
                         <div class="right" v-else-if="userId === item.senderId">
                             <div class="right-left">
                                 <div class="info">
-                                    <p style="margin: 0%; font-size: 14px; margin-right: 3%;">{{ messageList.sender.nickname }}</p>
                                     <p style="margin: 0%; font-size: 14px;">{{ item.sendTime }}</p>
+                                    <p style="margin: 0%; font-size: 14px; margin-right: 3%; margin-left: 3%;">{{ messageList.sender.nickname }}</p>
                                 </div>
-                                <div class="content">
-                                    <p style="display: flex; margin: 2%;">{{ item.content }}</p>
+                                <div class="content-text">
+                                    <p class="text">{{ item.content }}</p>
                                 </div>
                             </div>
                             <div>
@@ -122,6 +122,12 @@ const send = async () => {
 </template>
 
 <style lang="scss" scoped>
+.text {
+    padding: 4%;
+    background-color: white;
+    margin: 0%;
+    border-radius: 15px;
+}
 .container {
     .content {
         display: flex;
@@ -151,13 +157,12 @@ const send = async () => {
                             align-items: right;
                             .info {
                                 display: flex;
-                                justify-content: left;
+                                align-items: center;
                             }
-                            .content {
+                            .content-text {
                                 height: 100%;
                                 display: flex;
                                 justify-content: start;
-                                background-color: white;
                                 border-radius: 10px;
                                 margin-top: 1%;
                                 margin-left: 2%;
@@ -179,15 +184,16 @@ const send = async () => {
                             .info {
                                 display: flex;
                                 justify-content: right;
+                                align-items: center;
                             }
-                            .content {
+                            .content-text {
                                 height: 100%;
                                 display: flex;
                                 justify-content: start;
-                                background-color: white;
                                 border-radius: 10px;
                                 margin-top: 1%;
                                 margin-right: 2%;
+                                justify-content: right;
                             }
                         }
                     }

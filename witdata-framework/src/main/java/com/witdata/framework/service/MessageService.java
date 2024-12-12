@@ -7,4 +7,6 @@ public interface MessageService {
     MessageListDto getMessageList(Long sessionId);
 
     void sendMessage(MessageDto message);
+
+    MessageDto getLatestMessage(Long sessionId);
 }

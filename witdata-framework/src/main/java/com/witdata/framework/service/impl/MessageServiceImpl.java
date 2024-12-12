@@ -8,6 +8,7 @@ import com.witdata.common.domain.dto.SessionDto;
 import com.witdata.common.domain.dto.UserDto;
 import com.witdata.common.domain.entity.TSessionMessage;
 import com.witdata.common.domain.vo.UserVo;
+import com.witdata.common.util.DateTimeUtils;
 import com.witdata.framework.domain.dto.MessageListDto;
 import com.witdata.framework.mapper.MessageMapper;
 import com.witdata.framework.service.MessageService;
@@ -48,5 +49,11 @@ public class MessageServiceImpl implements MessageService {
         tSessionMessage.setId(idUtls.createId());
         tSessionMessage.setSendTime(LocalDateTime.now());
         sessionMessageBaseService.save(tSessionMessage);
+    }
+
+    @Override
+    public MessageDto getLatestMessage(Long sessionId) {
+        TSessionMessage tSessionMessage = sessionMessageBaseService.getOne(new QueryWrapper().eq("session_id", sessionId).orderBy("send_time"));
+        return MessageMapper.INSTANCE.toMessageDto(tSessionMessage);
     }
 }

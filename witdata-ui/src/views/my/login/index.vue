@@ -59,6 +59,7 @@ const onSubmit = (values: { username: string, password: string}) => {
     align-items: center;
     height: 100%;
     width: 100%;
+    background-image: url('http://web.yunnet.top:12900/witdata/background/login.png');
     .text {
         width: 90%;
         display: flex;

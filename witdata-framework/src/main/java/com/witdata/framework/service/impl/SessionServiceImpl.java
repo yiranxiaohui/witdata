@@ -3,14 +3,22 @@ package com.witdata.framework.service.impl;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.base.service.UserSessionBaseService;
 import com.witdata.common.domain.Status;
+import com.witdata.common.domain.dto.MessageDto;
 import com.witdata.common.domain.dto.SessionDto;
 import com.witdata.common.domain.entity.TUserSession;
+import com.witdata.common.domain.vo.UserVo;
 import com.witdata.common.exception.GlobalException;
+import com.witdata.framework.domain.res.SessionResponse;
 import com.witdata.framework.mapper.SessionMapper;
+import com.witdata.framework.service.MessageService;
 import com.witdata.framework.service.SessionService;
+import com.witdata.framework.service.UserService;
 import com.witdata.framework.utils.IdUtls;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 
 import java.util.ArrayList;
@@ -20,6 +28,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SessionServiceImpl implements SessionService {
     private final UserSessionBaseService userSessionBaseService;
+    private MessageService messageService;
+    private final UserService userService;
     private final IdUtls idUtls;
 
     @Override
@@ -59,14 +69,42 @@ public class SessionServiceImpl implements SessionService {
         return SessionMapper.INSTANCE.toSessionDto(tUserSession);
     }
 
-    @Override
-    public List<SessionDto> getSessionList() {
+    public List<SessionDto> getSessionListByUserId(Long userId) {
         List<TUserSession> tUserSessionList = new ArrayList<>();
-        Long userId = idUtls.getUserIdByRequest();
         List<TUserSession> senderList = userSessionBaseService.list(new QueryWrapper().eq("sender_id", userId));
         List<TUserSession> receiverList = userSessionBaseService.list(new QueryWrapper().eq("receiver_id", userId));
         tUserSessionList.addAll(senderList);
         tUserSessionList.addAll(receiverList);
         return SessionMapper.INSTANCE.toSessionDtoList(tUserSessionList);
+    }
+
+    @Override
+    public List<SessionResponse> getSessionList() {
+        List<SessionResponse> sessionResponseList = new ArrayList<>();
+        Long userId = idUtls.getUserIdByRequest();
+        List<SessionDto> sessionDtoList = getSessionListByUserId(userId);
+        if (CollectionUtils.isEmpty(sessionDtoList)) return List.of();
+        sessionDtoList.forEach(sessionDto -> {
+            MessageDto latestMessage = messageService.getLatestMessage(sessionDto.getSessionId());
+            SessionResponse sessionResponse = SessionResponse.builder()
+                    .sessionId(sessionDto.getSessionId())
+                    .latestMessage(latestMessage)
+                    .build();
+            if (sessionDto.getSenderId().equals(userId)) {
+                UserVo receiver = userService.getUserVoById(sessionDto.getReceiverId());
+                sessionResponse.setReceiver(receiver);
+            } else {
+                UserVo sender = userService.getUserVoById(sessionDto.getSenderId());
+                sessionResponse.setReceiver(sender);
+            }
+            sessionResponseList.add(sessionResponse);
+        });
+        return sessionResponseList;
+    }
+
+    @Lazy
+    @Autowired
+    public void setMessageService(MessageService messageService) {
+        this.messageService = messageService;
     }
 }

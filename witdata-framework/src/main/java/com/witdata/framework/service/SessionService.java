@@ -1,6 +1,7 @@
 package com.witdata.framework.service;
 
 import com.witdata.common.domain.dto.SessionDto;
+import com.witdata.framework.domain.res.SessionResponse;
 
 import java.util.List;
 
@@ -18,5 +19,5 @@ public interface SessionService {
 
     SessionDto getSession(Long sessionId);
 
-    List<SessionDto> getSessionList();
+    List<SessionResponse> getSessionList();
 }

@@ -1,5 +1,6 @@
 package com.witdata.common.domain.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.AllArgsConstructor;
@@ -22,6 +23,7 @@ public class MessageDto {
 
     private String content;
 
+    @JsonFormat(pattern = "HH:mm:dd", timezone = "GMT+8")
     private LocalDateTime sendTime;
 
 }

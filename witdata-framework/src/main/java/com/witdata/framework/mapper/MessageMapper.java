@@ -13,7 +13,8 @@ public interface MessageMapper {
 
     List<MessageDto> toMessageDtoList(List<TSessionMessage> tSessionMessageList);
 
-
     TSessionMessage toTSessionMessage(MessageDto messageDto);
+
+    MessageDto toMessageDto(TSessionMessage tSessionMessage);
 
 }

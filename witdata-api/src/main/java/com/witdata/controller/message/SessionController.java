@@ -4,6 +4,7 @@ import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.SessionDto;
 import com.witdata.common.exception.GlobalException;
+import com.witdata.framework.domain.res.SessionResponse;
 import com.witdata.framework.service.SessionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.util.ObjectUtils;
@@ -34,8 +35,8 @@ public class SessionController {
     }
 
     @GetMapping("/list")
-    public Result<List<SessionDto>> getSessionList() {
-        List<SessionDto> sessionList = sessionService.getSessionList();
+    public Result<List<SessionResponse>> getSessionList() {
+        List<SessionResponse> sessionList = sessionService.getSessionList();
         return Result.ok(Status.SUCCESS, sessionList);
     }
 

@@ -19,3 +19,9 @@ export type Session = {
     senderId: string,
     receiverId: string
 }
+
+export type SessionInfo = {
+    sessionId: string,
+    receiver: User,
+    latestMessage: Message
+}
