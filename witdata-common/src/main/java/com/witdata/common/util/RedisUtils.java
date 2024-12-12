@@ -90,14 +90,14 @@ public class RedisUtils implements Serializable {
         return null;
     }
 
-//    /**
-//     * 删除单个对象
-//     * @param key 缓存的键值
-//     */
-//    public boolean deleteObject(final String key)
-//    {
-//        return Boolean.TRUE.equals(redisTemplate.delete(key));
-//    }
+    /**
+     * 删除单个对象
+     * @param key 缓存的键值
+     */
+    public boolean deleteObject(final String key)
+    {
+        return Boolean.TRUE.equals(redisTemplate.delete(key));
+    }
 
 //    /**
 //     * 模糊删除key

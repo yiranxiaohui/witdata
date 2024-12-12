@@ -6,7 +6,6 @@ const value = ref('');
 
 onMounted(() => {
     invoke('greet', {name: 'Rust'}).then((res) => {
-        console.log(res);
         value.value = res as string;
     })
 })

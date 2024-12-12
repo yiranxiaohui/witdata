@@ -1,23 +1,22 @@
 import { getUserInfo } from "@/api/user";
 import { User } from "@/api/user/type";
-import { info } from "@tauri-apps/plugin-log";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
 export const useUserStore = defineStore('user', () => {
     const user = ref({} as User);
     const getUser = computed(() => user.value)
+    const getId = computed(() => user.value.id)
     async function doGetUserInfo() {
         if (Object.keys(user.value).length == 0) {
             const res = await getUserInfo();
             user.value = res.data as User;
-            // info('user = '+JSON.stringify(user.value));
         }
         return user.value;
     }
     return {
         user,
-        getUser,
+        getUser, getId,
         doGetUserInfo
     }
 })

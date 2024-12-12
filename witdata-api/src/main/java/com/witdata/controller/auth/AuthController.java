@@ -29,6 +29,12 @@ public class AuthController {
         return Result.ok(Status.REGISTERSUCCESS);
     }
 
+    @PostMapping("/logout")
+    public Result<String> logout() {
+        authService.logout();
+        return Result.ok(Status.LOGOUTSUCCESS);
+    }
+
     @GetMapping("/captcha")
     public Result<CaptchaDto> getCaptcha() {
         CaptchaDto captcha = authService.getCaptcha();

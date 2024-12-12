@@ -22,7 +22,7 @@ public class UserController {
 
     @GetMapping("/info")
     public Result<UserDto> getUserInfo(@RequestParam(value = "userId", required = false) Long userId) {
-        if(ObjectUtils.isEmpty(userId)) userId = idUtls.getIdByRequest();
+        if(ObjectUtils.isEmpty(userId)) userId = idUtls.getUserIdByRequest();
         UserDto userDto = userService.getUserInfoById(userId);
         return Result.ok(Status.SUCCESS, userDto);
     }

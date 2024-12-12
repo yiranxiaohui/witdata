@@ -15,4 +15,6 @@ public interface AuthService {
     CaptchaDto getCaptcha();
 
     void saveUserRole(UserRoleDto userRole);
+
+    void logout();
 }

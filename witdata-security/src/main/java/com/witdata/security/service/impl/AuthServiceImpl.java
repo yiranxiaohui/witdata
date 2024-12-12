@@ -90,4 +90,10 @@ public class AuthServiceImpl implements AuthService {
         userRoleBaseService.save(tUserRole);
     }
 
+    @Override
+    public void logout() {
+        boolean removed = tokenUtils.removeToken();
+        if (!removed) throw new GlobalException(Status.TOKENREMOVEERROR);
+    }
+
 }

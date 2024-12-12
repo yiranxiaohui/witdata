@@ -16,10 +16,8 @@ import com.witdata.framework.mapper.RoleMapper;
 import com.witdata.framework.service.PermService;
 import com.witdata.framework.service.RoleService;
 import com.witdata.framework.utils.IdUtls;
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 
@@ -77,7 +75,7 @@ public class RoleServiceImpl implements RoleService {
         TRole tRole = RoleMapper.INSTANCE.toTRole(roleDto);
         tRole.setId(id);
         tRole.setCreateTime(LocalDateTime.now());
-        tRole.setCreateBy(idUtls.getIdByRequest());
+        tRole.setCreateBy(idUtls.getUserIdByRequest());
         boolean save = roleBaseService.save(tRole);
         if (!save) throw new GlobalException(Status.ROLESAVEERROR);
     }

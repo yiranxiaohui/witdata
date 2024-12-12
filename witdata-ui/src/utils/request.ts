@@ -7,9 +7,12 @@ const instance = axios.create(getConfig())
 instance.interceptors.request.use(
     (request) => {
         const useStore = useAuthStore();
-        if (request.url?.startsWith('/auth')){
-        }else {
-            request.headers.setAuthorization(useStore.getToken);
+        if (request.url !== undefined) {
+            const url = request.url;
+            if (!url.startsWith('/auth/login') &&
+                !url.startsWith('/auth/register')) {
+                request.headers.setAuthorization(useStore.getToken);
+            }
         }
         return request; 
     },
@@ -26,7 +29,10 @@ instance.interceptors.response.use(
         } else if (code == 2000) {
             showToast(msg);
             return response.data;
-        } 
+        } else if (code == 4500) {
+            const authStore = useAuthStore();
+            authStore.goLogin();
+        }
         showToast(msg);
         return Promise.reject(new Error(msg || "Error"));
     },

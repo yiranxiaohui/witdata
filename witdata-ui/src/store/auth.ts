@@ -1,10 +1,11 @@
-import { doLogin } from "@/api/auth";
+import { doLogin, doLogout } from "@/api/auth";
 import { LoginResult, Token } from "@/api/auth/type";
 import { router } from "@/router";
 import { getStore, Store } from "@tauri-apps/plugin-store";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import { useUserStore } from "./user";
+import { User } from "@/api/user/type";
 
 
 export const useAuthStore = defineStore('auth', () => {
@@ -28,6 +29,14 @@ export const useAuthStore = defineStore('auth', () => {
             router.push("/my");
         })
     }
+    function logout() {
+        doLogout().then(() => {
+            isLogin.value = false;
+            token.value = {} as Token;
+            const userStore = useUserStore();
+            userStore.user = {} as User;
+        });
+    }
     async function init() {
         const store = await Store.load("store.auth");
         if (store != null) {
@@ -39,7 +48,7 @@ export const useAuthStore = defineStore('auth', () => {
         }
         if (isLogin.value) {
             const userStore = useUserStore();
-            userStore.doGetUserInfo();
+            await userStore.doGetUserInfo();
         }
     }
     async function saveStatus() {
@@ -49,9 +58,12 @@ export const useAuthStore = defineStore('auth', () => {
             await store.save();
         }
     }
+    function goLogin() {
+        router.push("/login");
+    }
     return {
         token,
         getToken, getIsLogin,
-        login, init
+        login, logout, init, goLogin
     }
 })

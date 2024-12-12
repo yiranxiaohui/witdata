@@ -18,6 +18,7 @@ import java.util.concurrent.TimeUnit;
 public class TokenUtils {
     private final RedisUtils redisUtils;
     private final HttpServletResponse response;
+    private final HttpServletRequest request;
 
     // 令牌自定义标识
     @Value("${safety.token.header}")
@@ -38,6 +39,10 @@ public class TokenUtils {
                 .build();
     }
 
+    public String getToken() {
+        return request.getHeader(header);
+    }
+
     public LoginUser getLoginUser(HttpServletRequest request) {
         String token = request.getHeader(header);
         if (StringUtils.hasText(token)) {
@@ -50,4 +55,13 @@ public class TokenUtils {
         return null;
     }
 
+    public boolean removeToken() {
+        String token = getToken();
+        if (StringUtils.hasText(token)) {
+            String key = token.replace(prefix, "").trim();
+            System.out.println("key = " + key);
+            return redisUtils.deleteObject(key);
+        }
+        return false;
+    }
 }

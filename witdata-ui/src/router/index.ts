@@ -1,6 +1,5 @@
 import { createMemoryHistory, createRouter } from "vue-router";
 import IndexView from "@/views/index.vue"
-import { Child } from "@tauri-apps/plugin-shell";
 
 const routes = [
     {
@@ -46,10 +45,19 @@ const routes = [
         path: '/user/index/:id',
         component: () => import('@/views/my/index/index.vue'),
         props: true
+    },
+    {
+        name: 'MessageChat',
+        path: '/message/chat',
+        component: () => import('@/views/message/chat/index.vue'),
+        props: true
+        // props: route => ({
+        //     receiverId: route.query.receiverId
+        // })
     }
 ]
 
 export const router = createRouter({
     history: createMemoryHistory(),
-    routes,
+    routes: routes,
 })

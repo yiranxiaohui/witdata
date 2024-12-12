@@ -13,3 +13,7 @@ export const doGetCaptcha = () => {
 export const doRegister = (register: Register) => {
     return request.post("/auth/register", register)
 }
+
+export const doLogout = () => {
+    return request.post("/auth/logout");
+}

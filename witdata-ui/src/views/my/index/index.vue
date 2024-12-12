@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { getUserInfo, getUserInfoById } from '@/api/user';
+import { getUserInfoById } from '@/api/user';
 import { User } from '@/api/user/type';
 import YHeader from '@/components/YHeader.vue';
+import YIcon from '@/components/YIcon.vue';
+import { router } from '@/router';
 import { onMounted, ref } from 'vue';
 
 const props = defineProps({
@@ -18,6 +20,15 @@ onMounted(() => {
     }
 })
 
+const toChat = () => {
+    router.push({
+        name: "MessageChat",
+        query: {
+            receiverId: userInfo.value.id
+        }
+    });
+}
+
 </script>
 
 <template>
@@ -25,8 +36,18 @@ onMounted(() => {
         <YHeader></YHeader>
         <div class="content">
             <div class="info">
-                <van-image :src="userInfo.avatar" round width="80" height="80"/>
-                <p style="margin: 0%;">{{ userInfo.nickname }}</p>
+                <div class="left">
+                    <van-image :src="userInfo.avatar" round width="80" height="80"/>
+                    <div class="row">
+                        <p class="text">{{ userInfo.nickname }}</p>
+                        <YIcon class="icon" name="xingbie-nv" v-if="userInfo.sex == '女'"></YIcon>
+                        <YIcon class="icon" name="xingbie-nan" v-else></YIcon>
+                    </div>
+                </div>
+                <div class="right">
+                    <van-button @click="toChat" type="primary" style="margin-right: 5%;">私信</van-button>
+                    <van-button type="primary">关注</van-button>
+                </div>
             </div>
         </div>
     </div>
@@ -40,10 +61,30 @@ onMounted(() => {
         flex-direction: column;
         .info {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             justify-content: center;
             align-items: center;
-            width: 30%;
+            width: 100%;
+            .left {
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                .row {
+                    width: 100%;
+                    display: flex;
+                    justify-content: center;
+                    .text {
+                        margin: 0%;
+                    }
+                }
+            }
+            .right {
+                flex-grow: 1;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+            }
         }
     }
 }

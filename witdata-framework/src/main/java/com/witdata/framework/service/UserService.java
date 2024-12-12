@@ -11,6 +11,8 @@ public interface UserService {
 
     UserDto getUserInfoById(Long userId);
 
+    UserVo getUserVoById(Long userId);
+
     List<UserVo> getUserList();
 
     List<UserVo> searchUserList(String searchRequst);

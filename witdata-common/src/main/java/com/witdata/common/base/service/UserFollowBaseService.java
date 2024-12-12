@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TUserFollow;
  * 关注表 服务层。
  *
  * @author admin
- * @since 2024-12-07
+ * @since 2024-12-09
  */
 public interface UserFollowBaseService extends IService<TUserFollow> {
 

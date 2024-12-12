@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
  * 关注表 实体类。
  *
  * @author admin
- * @since 2024-12-07
+ * @since 2024-12-09
  */
 @Data
 @Builder

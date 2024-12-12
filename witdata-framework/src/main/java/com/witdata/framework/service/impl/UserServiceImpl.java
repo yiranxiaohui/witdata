@@ -40,6 +40,13 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public UserVo getUserVoById(Long userId) {
+        if (ObjectUtils.isEmpty(userId)) throw new GlobalException(Status.USERIDNOTFOUND);
+        TUser tUser = userBaseService.getById(userId);
+        return UserMapper.INSTANCE.toUserVo(tUser);
+    }
+
+    @Override
     public List<UserVo> getUserList() {
         List<TUser> tUserList = userBaseService.list();
         return UserMapper.INSTANCE.toUserVoList(tUserList);
@@ -47,7 +54,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserVo> searchUserList(String keyword) {
-        Long userId = idUtls.getIdByRequest();
+        Long userId = idUtls.getUserIdByRequest();
         QueryWrapper queryWrapper = new QueryWrapper().notIn("id", userId);
         if (StringUtils.hasText(keyword)) {
             queryWrapper.like("nickname", keyword);
@@ -59,7 +66,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public void follow(Long followeeId) {
         if (ObjectUtils.isEmpty(followeeId)) throw new GlobalException(Status.PARAMERROR);
-        Long userId = idUtls.getIdByRequest();
+        Long userId = idUtls.getUserIdByRequest();
         if (followeeId.equals(userId)) throw new GlobalException(Status.USERFOLLOWEMYRROR);
         if (userFollowBaseService.exists(new QueryWrapper().eq("followee_id", followeeId))) throw new GlobalException(Status.USERFOLLOWISEXIST);
         TUserFollow tUserFollow = TUserFollow.builder()
