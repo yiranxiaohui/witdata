@@ -9,7 +9,7 @@ const back = () => {
 </script>
 
 <template>
-    <div class="container">
+    <div class="container-icon">
         <div class="icon">
             <van-icon @click="back" name="arrow-left" size="32" />
         </div>
@@ -17,10 +17,10 @@ const back = () => {
 </template>
 
 <style lang="scss" scoped>
-.container {
+.container-icon {
     display: flex;
     background-color: white;
-    flex-basis: 50px;
+    flex-basis: 5%;
     flex-direction: column;
     justify-content: center;
     border-bottom: 1px rgba(0, 0, 0, 0.13) solid;

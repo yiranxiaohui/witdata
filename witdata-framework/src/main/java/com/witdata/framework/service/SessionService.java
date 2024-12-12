@@ -19,5 +19,7 @@ public interface SessionService {
 
     SessionDto getSession(Long sessionId);
 
+    Long getReceiverIdByUserId(Long sessionId, Long userId);
+
     List<SessionResponse> getSessionList();
 }

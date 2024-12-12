@@ -65,6 +65,7 @@ public enum Status {
     SESSIONISEXISTS(6031, "会话存在，无法创建！"),
     CREATESESSIONSUCCESS(200, "创建会话成功！"),
     SENDMESSAGESUCCESS(200, "发送消息成功！"),
+    SENDMESSAGEERROR(6032, "发送消息失败！"),
     GETERROR(550, "获取失败！"),
     UNAUTHORIZED(551, "未授权！"),
     COURSENOTFOUND(7010, "课程为空"),

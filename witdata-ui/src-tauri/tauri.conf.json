@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "witdata-ui",
+        "title": "witdata",
         "width": 430,
         "height": 932
       }

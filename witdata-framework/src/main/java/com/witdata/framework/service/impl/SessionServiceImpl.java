@@ -69,6 +69,14 @@ public class SessionServiceImpl implements SessionService {
         return SessionMapper.INSTANCE.toSessionDto(tUserSession);
     }
 
+    @Override
+    public Long getReceiverIdByUserId(Long sessionId, Long userId) {
+        SessionDto sessionDto = getSession(sessionId);
+        if (ObjectUtils.isEmpty(sessionDto)) throw new GlobalException(Status.SESSIONISEXISTS);
+        if (sessionDto.getSenderId().equals(userId)) return sessionDto.getReceiverId();
+        return sessionDto.getSenderId();
+    }
+
     public List<SessionDto> getSessionListByUserId(Long userId) {
         List<TUserSession> tUserSessionList = new ArrayList<>();
         List<TUserSession> senderList = userSessionBaseService.list(new QueryWrapper().eq("sender_id", userId));
