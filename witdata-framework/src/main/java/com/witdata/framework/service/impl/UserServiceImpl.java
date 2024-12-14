@@ -14,6 +14,7 @@ import com.witdata.framework.service.UserService;
 import com.witdata.framework.utils.IdUtls;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
 
@@ -74,5 +75,17 @@ public class UserServiceImpl implements UserService {
                 .userId(userId).followeeId(followeeId).build();
         boolean save = userFollowBaseService.save(tUserFollow);
         if (!save) throw new GlobalException(Status.USERFOLLOWERROR);
+    }
+
+    @Override
+    public List<UserDto> getUserInfoList() {
+        List<TUser> tUserList = userBaseService.list();
+        return UserMapper.INSTANCE.toUserDtoList(tUserList);
+    }
+
+    @Override
+    @Transactional
+    public void deleteUserByUserId(Long userId) {
+        userBaseService.removeById(userId);
     }
 }

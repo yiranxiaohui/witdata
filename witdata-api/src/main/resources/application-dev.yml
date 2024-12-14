@@ -26,6 +26,10 @@ spring:
 server:
   port: 12888
 mybatis-flex:
+  global-config:
+    logic-delete-column: deleted
+    deleted-value-of-logic-delete: 1
+    normal-value-of-logic-delete: 0
   mapper-locations: classpath:mapper/*/*Mapper.xml
 logging:
   file:

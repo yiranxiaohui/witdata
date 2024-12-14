@@ -18,4 +18,8 @@ public interface UserService {
     List<UserVo> searchUserList(String searchRequst);
 
     void follow(Long followeeId);
+
+    List<UserDto> getUserInfoList();
+
+    void deleteUserByUserId(Long userId);
 }

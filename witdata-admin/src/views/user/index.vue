@@ -1,0 +1,68 @@
+<script setup lang="ts">
+import { deleteUser, getUserInfoList } from '@/api/user';
+import type { User, UserInfo } from '@/api/user/type';
+import { ElMessage, ElMessageBox } from 'element-plus';
+import { onMounted, ref } from 'vue';
+import YUserInfoEdit from './components/YUserInfoEdit.vue';
+
+const tableData = ref([] as UserInfo[]);
+const drawer = ref(false);
+const item = ref({} as UserInfo);
+
+onMounted(() => {
+    getUserInfoList().then((res) => {
+        tableData.value = res as UserInfo[];
+    })
+})
+
+const openDelete = (userId: string) => {
+    ElMessageBox.confirm('你确认要继续删除该用户吗？','确认删除',{
+        confirmButtonText: '继续',
+        cancelButtonText: '取消',
+        type: 'warning',
+    }).then(() => {
+        deleteUser(userId);
+    })
+    .catch(() => {
+        ElMessage({
+            type: 'info',
+            message: '取消删除！',
+        })
+    })
+}
+
+const openEdit = (userInfo: UserInfo) => {
+    item.value = userInfo;
+    drawer.value = true;
+}
+
+</script>
+
+<template>
+    <div>
+        <el-table :data="tableData" style="width: 100%" stripe border>
+            <el-table-column prop="nickname" label="昵称" />
+            <el-table-column prop="username" label="用户名" />
+            <el-table-column prop="sex" label="性别" />
+            <el-table-column prop="email" label="邮箱" />
+            <el-table-column prop="phone" label="电话" />
+            <el-table-column label="状态">
+                <template #default="scope">
+                    <el-button type="success" v-if="scope.row.status === 1">正常</el-button>
+                    <el-button type="warning" v-else>停用</el-button>
+                </template>
+            </el-table-column>
+            <el-table-column fixed="right" label="操作" min-width="120">
+                <template #default="scope">
+                    <el-button link type="primary" size="small" @click="openDelete(scope.row.id)">删除</el-button>
+                    <el-button link type="primary" size="small" @click="openEdit(scope.row)">修改</el-button>
+                </template>
+            </el-table-column>
+        </el-table>
+        <YUserInfoEdit v-model:userInfo="item" v-model:drawer="drawer"></YUserInfoEdit>
+    </div>
+</template>
+
+<style lang="scss" scoped>
+
+</style>

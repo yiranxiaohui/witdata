@@ -1,9 +1,11 @@
 package com.witdata.controller.user;
 
+import com.jfinal.template.stat.ast.Stat;
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.UserDto;
 import com.witdata.common.domain.vo.UserVo;
+import com.witdata.common.exception.GlobalException;
 import com.witdata.framework.service.UserService;
 import com.witdata.framework.utils.IdUtls;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +29,12 @@ public class UserController {
         return Result.ok(Status.SUCCESS, userDto);
     }
 
+    @GetMapping("/info/list")
+    public Result<List<UserDto>> getUserInfoList() {
+        List<UserDto> userInfoList = userService.getUserInfoList();
+        return Result.ok(Status.SUCCESS, userInfoList);
+    }
+
     @GetMapping("/list")
     public Result<List<UserVo>> getUserList() {
         List<UserVo> userList = userService.getUserList();
@@ -37,6 +45,13 @@ public class UserController {
     public Result<List<UserVo>> searchUserList(@RequestParam("keyword") String keyword) {
         List<UserVo> userList = userService.searchUserList(keyword);
         return Result.ok(Status.SUCCESS, userList);
+    }
+
+    @DeleteMapping("/delete")
+    public Result<String> deleteUser(@RequestParam("userId") Long userId) {
+        if(ObjectUtils.isEmpty(userId)) throw new GlobalException(Status.PARAMERROR);
+        userService.deleteUserByUserId(userId);
+        return Result.ok(Status.DELETESUCCESS);
     }
 
 }
