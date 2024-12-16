@@ -13,7 +13,6 @@ import com.witdata.common.domain.entity.TUserRole;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.util.SnowflakeUtils;
 import com.witdata.framework.mapper.RoleMapper;
-import com.witdata.framework.service.PermService;
 import com.witdata.framework.service.RoleService;
 import com.witdata.framework.utils.IdUtls;
 import lombok.RequiredArgsConstructor;
@@ -35,7 +34,6 @@ public class RoleServiceImpl implements RoleService {
     private final UserRoleBaseService userRoleBaseService;
     private final RolePermBaseService rolePermBaseService;
     private final SnowflakeUtils snowflakeUtils;
-    private final PermService permService;
     private final IdUtls idUtls;
 
     @Override
@@ -78,6 +76,12 @@ public class RoleServiceImpl implements RoleService {
         tRole.setCreateBy(idUtls.getUserIdByRequest());
         boolean save = roleBaseService.save(tRole);
         if (!save) throw new GlobalException(Status.ROLESAVEERROR);
+    }
+
+    @Override
+    public List<RoleDto> getRoleList() {
+        List<TRole> tRoleList = roleBaseService.list();
+        return RoleMapper.INSTANCE.toRoleDtoList(tRoleList);
     }
 
     public List<TRole> getRoleListByUserId(Long userId) {

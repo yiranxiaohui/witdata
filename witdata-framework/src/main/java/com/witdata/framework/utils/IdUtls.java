@@ -25,6 +25,11 @@ public class IdUtls {
         return userId;
     }
 
+    public Long buildDockerPort() {
+
+        return null;
+    }
+
     public Long createId() {
         return snowflakeUtils.nextId();
     }

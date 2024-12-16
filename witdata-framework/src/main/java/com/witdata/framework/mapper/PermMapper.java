@@ -5,6 +5,8 @@ import com.witdata.common.domain.entity.TPerm;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
+import java.util.List;
+
 @Mapper
 public interface PermMapper {
 
@@ -13,5 +15,8 @@ public interface PermMapper {
     PermDto toPermDto(TPerm tPerm);
 
     TPerm toTPerm(PermDto permDto);
+
+    List<PermDto> toPermDtoList(List<TPerm> tPermList);
+
 
 }

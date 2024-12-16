@@ -6,10 +6,9 @@ import com.witdata.common.domain.dto.RoleDto;
 import com.witdata.common.domain.dto.RolePermDto;
 import com.witdata.framework.service.RoleService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -28,6 +27,12 @@ public class RoleController {
     public Result<String> addPerm(@RequestBody RolePermDto rolePerm) {
         roleService.addPerm(rolePerm);
         return Result.ok(Status.ROLEPERMSAVESUCCESS);
+    }
+
+    @GetMapping("/list")
+    public Result<List<RoleDto>> list() {
+        List<RoleDto> roleList = roleService.getRoleList();
+        return Result.ok(Status.SUCCESS, roleList);
     }
 
 }

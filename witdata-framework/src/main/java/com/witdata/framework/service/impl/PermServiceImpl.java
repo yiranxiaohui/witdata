@@ -4,7 +4,6 @@ import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.base.service.PermBaseService;
 import com.witdata.common.base.service.RolePermBaseService;
 import com.witdata.common.base.service.UserPermBaseService;
-import com.witdata.common.base.service.impl.UserRoleBaseServiceImpl;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.PermDto;
 import com.witdata.common.domain.entity.TPerm;
@@ -21,7 +20,6 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -88,6 +86,12 @@ public class PermServiceImpl implements PermService {
         // 设置创建者
         tPerm.setCreateBy(userId);
         permBaseService.save(tPerm);
+    }
+
+    @Override
+    public List<PermDto> getPermList() {
+        List<TPerm> tPermList = permBaseService.list();
+        return PermMapper.INSTANCE.toPermDtoList(tPermList);
     }
 
 

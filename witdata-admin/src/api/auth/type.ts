@@ -27,3 +27,33 @@ export type Token = {
     prefix: string,
     content: string,
 }
+
+export type Perm = {
+    /**
+     * 权限名
+     */
+    name: string,
+    /**
+     * 权限编码
+     */
+    code: string,
+    /**
+     * 权限路径
+     */
+    path: string,
+    /**
+     * 权限级别
+     */
+    level: number
+}
+
+export type Role = {
+    /**
+     * 角色名
+     */
+    name: string,
+    /**
+     * 角色编码
+     */
+    code: string,
+}

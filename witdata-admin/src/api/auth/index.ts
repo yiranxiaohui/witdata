@@ -16,3 +16,11 @@ export const doRegister = (register: Register) => {
 export const doLogout = () => {
     return request.post("/auth/logout");
 }
+
+export const getPermList = () => {
+    return request.get("/auth/perm/list");
+}
+
+export const getRoleList = () => {
+    return request.get("/auth/role/list");
+}

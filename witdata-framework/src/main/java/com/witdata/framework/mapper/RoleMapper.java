@@ -5,6 +5,8 @@ import com.witdata.common.domain.entity.TRole;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
+import java.util.List;
+
 @Mapper
 public interface RoleMapper {
 
@@ -13,5 +15,7 @@ public interface RoleMapper {
     RoleDto toRoleDto(TRole tRole);
 
     TRole toTRole(RoleDto RoleDto);
+
+    List<RoleDto> toRoleDtoList(List<TRole> tRoleList);
 
 }

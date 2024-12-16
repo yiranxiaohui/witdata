@@ -9,8 +9,6 @@ import { isPermissionGranted, requestPermission, sendNotification } from '@tauri
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
-const loading = ref(true);
-const finished = ref(true);
 const messageList = ref({} as MessageList);
 const userId = ref('');
 const msg = ref('');
@@ -61,6 +59,7 @@ const send = async () => {
         console.log(res);
     }
     await sendMessage(session.value.sessionId, userId.value, msg.value);
+    await refresh();
     msg.value = '';
 }
 

@@ -12,6 +12,16 @@ const router = createRouter({
 					path: '/user',
 					name: 'user',
 					component: () => import('@/views/user/index.vue')
+				},
+				{
+					path: '/perm',
+					name: 'perm',
+					component: () => import('@/views/perm/index.vue')
+				},
+				{
+					path: '/role',
+					name: 'role',
+					component: () => import('@/views/role/index.vue')
 				}
 			]
 		},

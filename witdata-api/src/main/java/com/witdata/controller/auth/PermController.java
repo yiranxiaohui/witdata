@@ -5,10 +5,9 @@ import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.PermDto;
 import com.witdata.framework.service.PermService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -21,6 +20,12 @@ public class PermController {
     public Result<String> addPerm(@RequestBody PermDto perm) {
         permService.savePerm(perm);
         return Result.ok(Status.REGISTERSUCCESS);
+    }
+
+    @GetMapping("/list")
+    public Result<List<PermDto>> getPermList() {
+        List<PermDto> permList = permService.getPermList();
+        return Result.ok(Status.SUCCESS, permList);
     }
 
 

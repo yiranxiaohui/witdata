@@ -17,4 +17,6 @@ public interface RoleService {
     void addPerm(RolePermDto rolePerm);
 
     void saveRole(RoleDto roleDto);
+
+    List<RoleDto> getRoleList();
 }

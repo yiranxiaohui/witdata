@@ -34,6 +34,14 @@ const handleClose = () => {
                     <el-icon><User /></el-icon>
                     <span>用户管理</span>
                 </el-menu-item>
+                <el-menu-item index="perm">
+                    <el-icon><View /></el-icon>
+                    <span>权限管理</span>
+                </el-menu-item>
+                <el-menu-item index="role">
+                    <el-icon><Place /></el-icon>
+                    <span>角色管理</span>
+                </el-menu-item>
             </el-menu>
         </div>
         <div class="body">
