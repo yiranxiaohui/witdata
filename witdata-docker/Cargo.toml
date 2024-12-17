@@ -4,5 +4,9 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-bollard = "*"
-tokio = "1.42.0"
+bollard = "0.18.1"
+tokio = { version = "1.42.0", features = ["rt", "rt-multi-thread", "macros"] }
+futures = "0.3.31"
+axum = "0.7.9"
+serde = { version = "1.0.216", features = ["derive"] }
+toml = "0.8.19"
