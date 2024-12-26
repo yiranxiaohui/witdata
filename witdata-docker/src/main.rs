@@ -1,15 +1,18 @@
+use std::{thread::sleep, time::Duration};
+
+use crate::features::mqtt;
 mod docker;
 mod router;
 mod config;
-
-use futures::StreamExt;
-use std::ops::{Deref, DerefMut};
-use tokio::io::AsyncWriteExt;
-use crate::docker::ping;
+mod features;
+mod model;
 
 #[tokio::main]
 async fn main() {
+    features::init().await;
+    mqtt::init();
     // router::init().await;
     // docker::init().await;
-    ping().await;
+    // ping().await;
+    loop {}
 }

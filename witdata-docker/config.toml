@@ -1,2 +1,19 @@
 [axum]
 port = 15050
+
+[mqtt]
+name = "docker"
+host = "web.yunnet.top"
+port = 12883
+username = "docker"
+password = "docker"
+topics = [
+    "/sql/send"
+]
+
+[mysql]
+host = "web.yunnet.top"
+port = 12306
+username = "witdata"
+password = "witdata"
+database = "witdata"
