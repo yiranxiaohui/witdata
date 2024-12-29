@@ -14,6 +14,7 @@
         <module>witdata-common</module>
         <module>witdata-framework</module>
         <module>witdata-security</module>
+        <module>witdata-grpc</module>
     </modules>
 
     <properties>
@@ -37,6 +38,11 @@
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>com.witdata</groupId>
+                <artifactId>witdata-grpc</artifactId>
+                <version>${witdata.version}</version>
+            </dependency>
             <dependency>
                 <groupId>com.witdata</groupId>
                 <artifactId>witdata</artifactId>

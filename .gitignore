@@ -12,6 +12,7 @@ buildNumber.properties
 .idea
 Repository
 log
+server
 
 # Added by cargo
 

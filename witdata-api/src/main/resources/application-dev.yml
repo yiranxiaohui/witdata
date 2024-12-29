@@ -71,3 +71,5 @@ mqtt:
 docker:
   host: tcp://web.yunnet.top:12375
   mysqlImage: registry.cn-hangzhou.aliyuncs.com/witdata/mysql:8.4.3
+grpc:
+  port: 12890

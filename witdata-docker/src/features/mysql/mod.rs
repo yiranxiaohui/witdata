@@ -1,3 +1,5 @@
+mod table;
+
 use std::cell::LazyCell;
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;

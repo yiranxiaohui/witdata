@@ -29,6 +29,10 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>com.witdata</groupId>
+            <artifactId>witdata-grpc</artifactId>
+        </dependency>
     </dependencies>
 
 </project>
