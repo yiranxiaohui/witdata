@@ -1,8 +1,10 @@
 mod mysql;
+mod grpc;
 
 use std::fs;
 use std::sync::LazyLock;
 use serde::Deserialize;
+use crate::config::grpc::Grpc;
 use crate::config::mysql::Mysql;
 
 #[derive(Deserialize, Debug)]
@@ -24,7 +26,8 @@ pub struct Mqtt {
 pub struct Config {
     pub axum: Axum,
     mqtt: Mqtt,
-    mysql: Mysql
+    mysql: Mysql,
+    grpc: Grpc
 }
 
 impl Config {
@@ -34,6 +37,10 @@ impl Config {
 
     pub fn get_mysql(&self) -> Mysql {
         self.mysql.clone()
+    }
+
+    pub fn get_grpc(&self) -> Grpc {
+        self.grpc.clone()
     }
 }
 

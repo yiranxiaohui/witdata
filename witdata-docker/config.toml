@@ -17,3 +17,6 @@ port = 12306
 username = "witdata"
 password = "witdata"
 database = "witdata"
+
+[grpc]
+url = "http://localhost:12890"

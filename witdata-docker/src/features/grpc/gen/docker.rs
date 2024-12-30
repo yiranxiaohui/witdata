@@ -11,7 +11,9 @@ pub struct ExecRequest {
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ExecReply {
     #[prost(string, tag = "1")]
-    pub message: ::prost::alloc::string::String,
+    pub r#type: ::prost::alloc::string::String,
+    #[prost(string, tag = "2")]
+    pub status: ::prost::alloc::string::String,
 }
 /// Generated client implementations.
 pub mod docker_client {

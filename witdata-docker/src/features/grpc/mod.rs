@@ -1,54 +1,62 @@
 use futures::{FutureExt, SinkExt, StreamExt};
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 use log::{error, info};
 use tokio::spawn;
-use tokio::sync::mpsc;
+use tokio::sync::{mpsc, Mutex};
 use tokio::sync::mpsc::error::SendError;
+use tokio::sync::mpsc::Sender;
+use tokio::time::sleep;
 use tokio_stream::wrappers::ReceiverStream;
 use tonic::transport::Channel;
 use tonic::{IntoRequest, IntoStreamingRequest, Request, Streaming};
+use crate::config::CONFIG;
+use crate::features::grpc::display::display;
 use crate::features::grpc::gen::docker::docker_client::DockerClient;
 use crate::features::grpc::gen::docker::ExecRequest;
 
 mod gen;
+mod display;
 
 pub static CLIENT: OnceLock<DockerClient<Channel>> = OnceLock::new();
+pub static SENDER: OnceLock<Arc<Mutex<Sender<ExecRequest>>>> = OnceLock::new();
 
 pub async fn init() {
-    let mut client = DockerClient::connect("http://localhost:12890").await.unwrap();
-    let (tx, rx) = mpsc::channel(10000);
+    let grpc = CONFIG.get_grpc();
+    let mut client = DockerClient::connect(grpc.url).await.unwrap();
+    let (tx, rx) = mpsc::channel(1000);
     let req_stream = ReceiverStream::new(rx);
-    spawn(async move {
-        loop {
-            let request = ExecRequest {
-                r#type: "hello".to_string(),
-                status: "".to_string(),
-            };
-            match tx.send(request).await {
-                Ok(_) => {
-                    info!("Successfully executed");
-                }
-                Err(err) => {
-                    error!("{}", err);
-                }
-            };
-            tokio::time::sleep(Duration::from_secs(1)).await;
-        }
-    });
-    spawn(async move {
-        info!("Starting runtime");
-        tokio::time::sleep(Duration::from_secs(5)).await;
-    });
     if let Ok(response) = client.exec(Request::new(req_stream)).await {
         info!("response = {:?}", response);
         spawn(async move {
             let mut res_stream = response.into_inner();
             while let Some(item) = res_stream.next().await {
-                info!("received: {}", item.unwrap().message);
+                if let Ok(reply) = item {
+                    spawn(display(reply));
+                }
             }
-            info!("received: {:?}", res_stream);
         });
     }
-    CLIENT.get_or_init(|| client.clone());
+    set_sender(Arc::new(Mutex::new(tx))).await;
+    set_client(client).await;
+}
+
+pub async fn set_sender(tx: Arc<Mutex<Sender<ExecRequest>>>) {
+    match SENDER.set(tx) {
+        Ok(_) => {}
+        Err(err) => {
+            sleep(Duration::from_secs(5)).await;
+            set_sender(err)
+        }
+    };
+}
+
+pub async fn set_client(client: DockerClient<Channel>) {
+    match CLIENT.set(client.clone()) {
+        Ok(_) => {}
+        Err(err) => {
+            sleep(Duration::from_secs(5)).await;
+            set_client(err)
+        }
+    }
 }
