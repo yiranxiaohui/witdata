@@ -20,18 +20,6 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
                     return;
                 }
                 if (type.startsWith("hello")) {
-                    responseObserver.onNext(ExecReply.newBuilder().setMessage("hello").build());
-                    new Thread(() -> {
-                        while (true) {
-                            responseObserver.onNext(ExecReply.newBuilder().setMessage("hello").build());
-                            log.info("执行成功！");
-                            try {
-                                Thread.sleep(1000);
-                            } catch (InterruptedException e) {
-                                throw new RuntimeException(e);
-                            }
-                        }
-                    }).start();
                 }
             }
 

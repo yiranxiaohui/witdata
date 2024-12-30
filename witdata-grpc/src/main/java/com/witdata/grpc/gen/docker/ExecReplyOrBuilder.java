@@ -10,14 +10,26 @@ public interface ExecReplyOrBuilder extends
     com.google.protobuf.MessageOrBuilder {
 
   /**
-   * <code>string message = 1;</code>
-   * @return The message.
+   * <code>string type = 1;</code>
+   * @return The type.
    */
-  String getMessage();
+  String getType();
   /**
-   * <code>string message = 1;</code>
-   * @return The bytes for message.
+   * <code>string type = 1;</code>
+   * @return The bytes for type.
    */
   com.google.protobuf.ByteString
-      getMessageBytes();
+      getTypeBytes();
+
+  /**
+   * <code>string status = 2;</code>
+   * @return The status.
+   */
+  String getStatus();
+  /**
+   * <code>string status = 2;</code>
+   * @return The bytes for status.
+   */
+  com.google.protobuf.ByteString
+      getStatusBytes();
 }

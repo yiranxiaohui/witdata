@@ -45,11 +45,11 @@ public final class DockerProto {
   static {
     String[] descriptorData = {
       "\n\014docker.proto\022\006docker\"+\n\013ExecRequest\022\014\n" +
-      "\004type\030\001 \001(\t\022\016\n\006status\030\002 \001(\t\"\034\n\tExecReply" +
-      "\022\017\n\007message\030\001 \001(\t2<\n\006Docker\0222\n\004exec\022\023.do" +
-      "cker.ExecRequest\032\021.docker.ExecReply(\0010\001B" +
-      "2\n\033com.witdata.grpc.gen.dockerB\013DockerPr" +
-      "otoP\001\242\002\003HLWb\006proto3"
+      "\004type\030\001 \001(\t\022\016\n\006status\030\002 \001(\t\")\n\tExecReply" +
+      "\022\014\n\004type\030\001 \001(\t\022\016\n\006status\030\002 \001(\t2<\n\006Docker" +
+      "\0222\n\004exec\022\023.docker.ExecRequest\032\021.docker.E" +
+      "xecReply(\0010\001B2\n\033com.witdata.grpc.gen.doc" +
+      "kerB\013DockerProtoP\001\242\002\003HLWb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -66,7 +66,7 @@ public final class DockerProto {
     internal_static_docker_ExecReply_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_docker_ExecReply_descriptor,
-        new String[] { "Message", });
+        new String[] { "Type", "Status", });
     descriptor.resolveAllFeaturesImmutable();
   }
 

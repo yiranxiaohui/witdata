@@ -17,5 +17,6 @@ message ExecRequest {
 }
 
 message ExecReply {
-  string message = 1;
+  string type = 1;
+  string status = 2;
 }

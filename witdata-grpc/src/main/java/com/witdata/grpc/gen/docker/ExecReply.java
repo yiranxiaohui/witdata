@@ -27,7 +27,8 @@ private static final long serialVersionUID = 0L;
     super(builder);
   }
   private ExecReply() {
-    message_ = "";
+    type_ = "";
+    status_ = "";
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor
@@ -43,39 +44,78 @@ private static final long serialVersionUID = 0L;
             ExecReply.class, Builder.class);
   }
 
-  public static final int MESSAGE_FIELD_NUMBER = 1;
+  public static final int TYPE_FIELD_NUMBER = 1;
   @SuppressWarnings("serial")
-  private volatile Object message_ = "";
+  private volatile Object type_ = "";
   /**
-   * <code>string message = 1;</code>
-   * @return The message.
+   * <code>string type = 1;</code>
+   * @return The type.
    */
   @Override
-  public String getMessage() {
-    Object ref = message_;
+  public String getType() {
+    Object ref = type_;
     if (ref instanceof String) {
       return (String) ref;
     } else {
       com.google.protobuf.ByteString bs = 
           (com.google.protobuf.ByteString) ref;
       String s = bs.toStringUtf8();
-      message_ = s;
+      type_ = s;
       return s;
     }
   }
   /**
-   * <code>string message = 1;</code>
-   * @return The bytes for message.
+   * <code>string type = 1;</code>
+   * @return The bytes for type.
    */
   @Override
   public com.google.protobuf.ByteString
-      getMessageBytes() {
-    Object ref = message_;
+      getTypeBytes() {
+    Object ref = type_;
     if (ref instanceof String) {
       com.google.protobuf.ByteString b = 
           com.google.protobuf.ByteString.copyFromUtf8(
               (String) ref);
-      message_ = b;
+      type_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int STATUS_FIELD_NUMBER = 2;
+  @SuppressWarnings("serial")
+  private volatile Object status_ = "";
+  /**
+   * <code>string status = 2;</code>
+   * @return The status.
+   */
+  @Override
+  public String getStatus() {
+    Object ref = status_;
+    if (ref instanceof String) {
+      return (String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      String s = bs.toStringUtf8();
+      status_ = s;
+      return s;
+    }
+  }
+  /**
+   * <code>string status = 2;</code>
+   * @return The bytes for status.
+   */
+  @Override
+  public com.google.protobuf.ByteString
+      getStatusBytes() {
+    Object ref = status_;
+    if (ref instanceof String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (String) ref);
+      status_ = b;
       return b;
     } else {
       return (com.google.protobuf.ByteString) ref;
@@ -96,8 +136,11 @@ private static final long serialVersionUID = 0L;
   @Override
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(message_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 1, message_);
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(type_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 1, type_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(status_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 2, status_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -108,8 +151,11 @@ private static final long serialVersionUID = 0L;
     if (size != -1) return size;
 
     size = 0;
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(message_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(1, message_);
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(type_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(1, type_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(status_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(2, status_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -126,8 +172,10 @@ private static final long serialVersionUID = 0L;
     }
     ExecReply other = (ExecReply) obj;
 
-    if (!getMessage()
-        .equals(other.getMessage())) return false;
+    if (!getType()
+        .equals(other.getType())) return false;
+    if (!getStatus()
+        .equals(other.getStatus())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -139,8 +187,10 @@ private static final long serialVersionUID = 0L;
     }
     int hash = 41;
     hash = (19 * hash) + getDescriptor().hashCode();
-    hash = (37 * hash) + MESSAGE_FIELD_NUMBER;
-    hash = (53 * hash) + getMessage().hashCode();
+    hash = (37 * hash) + TYPE_FIELD_NUMBER;
+    hash = (53 * hash) + getType().hashCode();
+    hash = (37 * hash) + STATUS_FIELD_NUMBER;
+    hash = (53 * hash) + getStatus().hashCode();
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -272,7 +322,8 @@ private static final long serialVersionUID = 0L;
     public Builder clear() {
       super.clear();
       bitField0_ = 0;
-      message_ = "";
+      type_ = "";
+      status_ = "";
       return this;
     }
 
@@ -307,7 +358,10 @@ private static final long serialVersionUID = 0L;
     private void buildPartial0(ExecReply result) {
       int from_bitField0_ = bitField0_;
       if (((from_bitField0_ & 0x00000001) != 0)) {
-        result.message_ = message_;
+        result.type_ = type_;
+      }
+      if (((from_bitField0_ & 0x00000002) != 0)) {
+        result.status_ = status_;
       }
     }
 
@@ -323,9 +377,14 @@ private static final long serialVersionUID = 0L;
 
     public Builder mergeFrom(ExecReply other) {
       if (other == ExecReply.getDefaultInstance()) return this;
-      if (!other.getMessage().isEmpty()) {
-        message_ = other.message_;
+      if (!other.getType().isEmpty()) {
+        type_ = other.type_;
         bitField0_ |= 0x00000001;
+        onChanged();
+      }
+      if (!other.getStatus().isEmpty()) {
+        status_ = other.status_;
+        bitField0_ |= 0x00000002;
         onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
@@ -355,10 +414,15 @@ private static final long serialVersionUID = 0L;
               done = true;
               break;
             case 10: {
-              message_ = input.readStringRequireUtf8();
+              type_ = input.readStringRequireUtf8();
               bitField0_ |= 0x00000001;
               break;
             } // case 10
+            case 18: {
+              status_ = input.readStringRequireUtf8();
+              bitField0_ |= 0x00000002;
+              break;
+            } // case 18
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -376,74 +440,146 @@ private static final long serialVersionUID = 0L;
     }
     private int bitField0_;
 
-    private Object message_ = "";
+    private Object type_ = "";
     /**
-     * <code>string message = 1;</code>
-     * @return The message.
+     * <code>string type = 1;</code>
+     * @return The type.
      */
-    public String getMessage() {
-      Object ref = message_;
+    public String getType() {
+      Object ref = type_;
       if (!(ref instanceof String)) {
         com.google.protobuf.ByteString bs =
             (com.google.protobuf.ByteString) ref;
         String s = bs.toStringUtf8();
-        message_ = s;
+        type_ = s;
         return s;
       } else {
         return (String) ref;
       }
     }
     /**
-     * <code>string message = 1;</code>
-     * @return The bytes for message.
+     * <code>string type = 1;</code>
+     * @return The bytes for type.
      */
     public com.google.protobuf.ByteString
-        getMessageBytes() {
-      Object ref = message_;
+        getTypeBytes() {
+      Object ref = type_;
       if (ref instanceof String) {
         com.google.protobuf.ByteString b = 
             com.google.protobuf.ByteString.copyFromUtf8(
                 (String) ref);
-        message_ = b;
+        type_ = b;
         return b;
       } else {
         return (com.google.protobuf.ByteString) ref;
       }
     }
     /**
-     * <code>string message = 1;</code>
-     * @param value The message to set.
+     * <code>string type = 1;</code>
+     * @param value The type to set.
      * @return This builder for chaining.
      */
-    public Builder setMessage(
+    public Builder setType(
         String value) {
       if (value == null) { throw new NullPointerException(); }
-      message_ = value;
+      type_ = value;
       bitField0_ |= 0x00000001;
       onChanged();
       return this;
     }
     /**
-     * <code>string message = 1;</code>
+     * <code>string type = 1;</code>
      * @return This builder for chaining.
      */
-    public Builder clearMessage() {
-      message_ = getDefaultInstance().getMessage();
+    public Builder clearType() {
+      type_ = getDefaultInstance().getType();
       bitField0_ = (bitField0_ & ~0x00000001);
       onChanged();
       return this;
     }
     /**
-     * <code>string message = 1;</code>
-     * @param value The bytes for message to set.
+     * <code>string type = 1;</code>
+     * @param value The bytes for type to set.
      * @return This builder for chaining.
      */
-    public Builder setMessageBytes(
+    public Builder setTypeBytes(
         com.google.protobuf.ByteString value) {
       if (value == null) { throw new NullPointerException(); }
       checkByteStringIsUtf8(value);
-      message_ = value;
+      type_ = value;
       bitField0_ |= 0x00000001;
+      onChanged();
+      return this;
+    }
+
+    private Object status_ = "";
+    /**
+     * <code>string status = 2;</code>
+     * @return The status.
+     */
+    public String getStatus() {
+      Object ref = status_;
+      if (!(ref instanceof String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        String s = bs.toStringUtf8();
+        status_ = s;
+        return s;
+      } else {
+        return (String) ref;
+      }
+    }
+    /**
+     * <code>string status = 2;</code>
+     * @return The bytes for status.
+     */
+    public com.google.protobuf.ByteString
+        getStatusBytes() {
+      Object ref = status_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (String) ref);
+        status_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <code>string status = 2;</code>
+     * @param value The status to set.
+     * @return This builder for chaining.
+     */
+    public Builder setStatus(
+        String value) {
+      if (value == null) { throw new NullPointerException(); }
+      status_ = value;
+      bitField0_ |= 0x00000002;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string status = 2;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearStatus() {
+      status_ = getDefaultInstance().getStatus();
+      bitField0_ = (bitField0_ & ~0x00000002);
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string status = 2;</code>
+     * @param value The bytes for status to set.
+     * @return This builder for chaining.
+     */
+    public Builder setStatusBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) { throw new NullPointerException(); }
+      checkByteStringIsUtf8(value);
+      status_ = value;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
