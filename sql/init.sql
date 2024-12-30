@@ -96,3 +96,13 @@ create table t_user_session (
     receiver_id bigint comment '接收者ID',
     session_id bigint comment '会话ID'
 ) engine = InnoDB charset = utf8mb4 comment '用户会话表';
+
+drop table if exists t_user_docker;
+create table t_user_docker (
+    id bigint primary key auto_increment comment 'Docker容器ID',
+    user_id bigint comment '用户ID',
+    status int1 comment '容器状态',
+    del_flag int1 comment '是否删除',
+    created datetime comment '创建时间',
+    updated datetime comment '更新时间'
+) engine = InnoDB charset = utf8mb4 comment '用户Docker表';

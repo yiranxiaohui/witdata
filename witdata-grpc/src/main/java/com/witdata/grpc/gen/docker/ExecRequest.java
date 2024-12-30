@@ -44,11 +44,22 @@ private static final long serialVersionUID = 0L;
             ExecRequest.class, Builder.class);
   }
 
-  public static final int TYPE_FIELD_NUMBER = 1;
+  public static final int ID_FIELD_NUMBER = 1;
+  private long id_ = 0L;
+  /**
+   * <code>int64 id = 1;</code>
+   * @return The id.
+   */
+  @Override
+  public long getId() {
+    return id_;
+  }
+
+  public static final int TYPE_FIELD_NUMBER = 2;
   @SuppressWarnings("serial")
   private volatile Object type_ = "";
   /**
-   * <code>string type = 1;</code>
+   * <code>string type = 2;</code>
    * @return The type.
    */
   @Override
@@ -65,7 +76,7 @@ private static final long serialVersionUID = 0L;
     }
   }
   /**
-   * <code>string type = 1;</code>
+   * <code>string type = 2;</code>
    * @return The bytes for type.
    */
   @Override
@@ -83,11 +94,11 @@ private static final long serialVersionUID = 0L;
     }
   }
 
-  public static final int STATUS_FIELD_NUMBER = 2;
+  public static final int STATUS_FIELD_NUMBER = 3;
   @SuppressWarnings("serial")
   private volatile Object status_ = "";
   /**
-   * <code>string status = 2;</code>
+   * <code>string status = 3;</code>
    * @return The status.
    */
   @Override
@@ -104,7 +115,7 @@ private static final long serialVersionUID = 0L;
     }
   }
   /**
-   * <code>string status = 2;</code>
+   * <code>string status = 3;</code>
    * @return The bytes for status.
    */
   @Override
@@ -136,11 +147,14 @@ private static final long serialVersionUID = 0L;
   @Override
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
+    if (id_ != 0L) {
+      output.writeInt64(1, id_);
+    }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(type_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 1, type_);
+      com.google.protobuf.GeneratedMessage.writeString(output, 2, type_);
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(status_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 2, status_);
+      com.google.protobuf.GeneratedMessage.writeString(output, 3, status_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -151,11 +165,15 @@ private static final long serialVersionUID = 0L;
     if (size != -1) return size;
 
     size = 0;
+    if (id_ != 0L) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeInt64Size(1, id_);
+    }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(type_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(1, type_);
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(2, type_);
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(status_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(2, status_);
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(3, status_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -172,6 +190,8 @@ private static final long serialVersionUID = 0L;
     }
     ExecRequest other = (ExecRequest) obj;
 
+    if (getId()
+        != other.getId()) return false;
     if (!getType()
         .equals(other.getType())) return false;
     if (!getStatus()
@@ -187,6 +207,9 @@ private static final long serialVersionUID = 0L;
     }
     int hash = 41;
     hash = (19 * hash) + getDescriptor().hashCode();
+    hash = (37 * hash) + ID_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+        getId());
     hash = (37 * hash) + TYPE_FIELD_NUMBER;
     hash = (53 * hash) + getType().hashCode();
     hash = (37 * hash) + STATUS_FIELD_NUMBER;
@@ -322,6 +345,7 @@ private static final long serialVersionUID = 0L;
     public Builder clear() {
       super.clear();
       bitField0_ = 0;
+      id_ = 0L;
       type_ = "";
       status_ = "";
       return this;
@@ -358,9 +382,12 @@ private static final long serialVersionUID = 0L;
     private void buildPartial0(ExecRequest result) {
       int from_bitField0_ = bitField0_;
       if (((from_bitField0_ & 0x00000001) != 0)) {
-        result.type_ = type_;
+        result.id_ = id_;
       }
       if (((from_bitField0_ & 0x00000002) != 0)) {
+        result.type_ = type_;
+      }
+      if (((from_bitField0_ & 0x00000004) != 0)) {
         result.status_ = status_;
       }
     }
@@ -377,14 +404,17 @@ private static final long serialVersionUID = 0L;
 
     public Builder mergeFrom(ExecRequest other) {
       if (other == ExecRequest.getDefaultInstance()) return this;
+      if (other.getId() != 0L) {
+        setId(other.getId());
+      }
       if (!other.getType().isEmpty()) {
         type_ = other.type_;
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000002;
         onChanged();
       }
       if (!other.getStatus().isEmpty()) {
         status_ = other.status_;
-        bitField0_ |= 0x00000002;
+        bitField0_ |= 0x00000004;
         onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
@@ -413,16 +443,21 @@ private static final long serialVersionUID = 0L;
             case 0:
               done = true;
               break;
-            case 10: {
-              type_ = input.readStringRequireUtf8();
+            case 8: {
+              id_ = input.readInt64();
               bitField0_ |= 0x00000001;
               break;
-            } // case 10
+            } // case 8
             case 18: {
-              status_ = input.readStringRequireUtf8();
+              type_ = input.readStringRequireUtf8();
               bitField0_ |= 0x00000002;
               break;
             } // case 18
+            case 26: {
+              status_ = input.readStringRequireUtf8();
+              bitField0_ |= 0x00000004;
+              break;
+            } // case 26
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -440,9 +475,41 @@ private static final long serialVersionUID = 0L;
     }
     private int bitField0_;
 
+    private long id_ ;
+    /**
+     * <code>int64 id = 1;</code>
+     * @return The id.
+     */
+    @Override
+    public long getId() {
+      return id_;
+    }
+    /**
+     * <code>int64 id = 1;</code>
+     * @param value The id to set.
+     * @return This builder for chaining.
+     */
+    public Builder setId(long value) {
+
+      id_ = value;
+      bitField0_ |= 0x00000001;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>int64 id = 1;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearId() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      id_ = 0L;
+      onChanged();
+      return this;
+    }
+
     private Object type_ = "";
     /**
-     * <code>string type = 1;</code>
+     * <code>string type = 2;</code>
      * @return The type.
      */
     public String getType() {
@@ -458,7 +525,7 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
-     * <code>string type = 1;</code>
+     * <code>string type = 2;</code>
      * @return The bytes for type.
      */
     public com.google.protobuf.ByteString
@@ -475,7 +542,7 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
-     * <code>string type = 1;</code>
+     * <code>string type = 2;</code>
      * @param value The type to set.
      * @return This builder for chaining.
      */
@@ -483,22 +550,22 @@ private static final long serialVersionUID = 0L;
         String value) {
       if (value == null) { throw new NullPointerException(); }
       type_ = value;
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
     /**
-     * <code>string type = 1;</code>
+     * <code>string type = 2;</code>
      * @return This builder for chaining.
      */
     public Builder clearType() {
       type_ = getDefaultInstance().getType();
-      bitField0_ = (bitField0_ & ~0x00000001);
+      bitField0_ = (bitField0_ & ~0x00000002);
       onChanged();
       return this;
     }
     /**
-     * <code>string type = 1;</code>
+     * <code>string type = 2;</code>
      * @param value The bytes for type to set.
      * @return This builder for chaining.
      */
@@ -507,14 +574,14 @@ private static final long serialVersionUID = 0L;
       if (value == null) { throw new NullPointerException(); }
       checkByteStringIsUtf8(value);
       type_ = value;
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
 
     private Object status_ = "";
     /**
-     * <code>string status = 2;</code>
+     * <code>string status = 3;</code>
      * @return The status.
      */
     public String getStatus() {
@@ -530,7 +597,7 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
-     * <code>string status = 2;</code>
+     * <code>string status = 3;</code>
      * @return The bytes for status.
      */
     public com.google.protobuf.ByteString
@@ -547,7 +614,7 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
-     * <code>string status = 2;</code>
+     * <code>string status = 3;</code>
      * @param value The status to set.
      * @return This builder for chaining.
      */
@@ -555,22 +622,22 @@ private static final long serialVersionUID = 0L;
         String value) {
       if (value == null) { throw new NullPointerException(); }
       status_ = value;
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
     /**
-     * <code>string status = 2;</code>
+     * <code>string status = 3;</code>
      * @return This builder for chaining.
      */
     public Builder clearStatus() {
       status_ = getDefaultInstance().getStatus();
-      bitField0_ = (bitField0_ & ~0x00000002);
+      bitField0_ = (bitField0_ & ~0x00000004);
       onChanged();
       return this;
     }
     /**
-     * <code>string status = 2;</code>
+     * <code>string status = 3;</code>
      * @param value The bytes for status to set.
      * @return This builder for chaining.
      */
@@ -579,7 +646,7 @@ private static final long serialVersionUID = 0L;
       if (value == null) { throw new NullPointerException(); }
       checkByteStringIsUtf8(value);
       status_ = value;
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }

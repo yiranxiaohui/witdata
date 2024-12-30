@@ -12,11 +12,13 @@ service Docker {
 }
 
 message ExecRequest {
-  string type = 1;
-  string status = 2;
+  int64 id = 1;
+  string type = 2;
+  string status = 3;
 }
 
 message ExecReply {
-  string type = 1;
-  string status = 2;
+  int64 id = 1;
+  string type = 2;
+  string status = 3;
 }

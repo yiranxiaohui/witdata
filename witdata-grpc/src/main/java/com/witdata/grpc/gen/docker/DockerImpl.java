@@ -2,17 +2,25 @@ package com.witdata.grpc.gen.docker;
 
 import io.grpc.stub.StreamObserver;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Slf4j
 public class DockerImpl extends DockerGrpc.DockerImplBase{
 
+    public static StreamObserver<ExecReply> sender;
+    public static Map<Long, ExecRequest> dataMap = new ConcurrentHashMap<>();
 
     @Override
     public StreamObserver<ExecRequest> exec(StreamObserver<ExecReply> responseObserver) {
         return new StreamObserver<>() {
             @Override
             public void onNext(ExecRequest execRequest) {
+                sender = responseObserver;
                 String type = execRequest.getType();
                 log.info(execRequest.getType());
                 if (!StringUtils.hasLength(type)) {
@@ -20,6 +28,9 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
                     return;
                 }
                 if (type.startsWith("hello")) {
+                } else if (type.startsWith("create")) {
+                    log.info(execRequest.toString());
+                    dataMap.put(execRequest.getId(), execRequest);
                 }
             }
 
@@ -35,5 +46,28 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
         };
     }
 
+    public static ExecRequest waitRecv(ExecReply reply) {
+        if (!ObjectUtils.isEmpty(DockerImpl.sender)) {
+            DockerImpl.sender.onNext(reply);
+            log.info("发送成功！");
+        }else {
+            log.error("发送失败！");
+        }
+        int i = 0;
+        while (i <= 10) {
+            ExecRequest execRequest = dataMap.get(reply.getId());
+            if (ObjectUtils.isEmpty(execRequest)) {
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+                i++;
+                continue;
+            }
+            return execRequest;
+        }
+        return null;
+    }
 
 }

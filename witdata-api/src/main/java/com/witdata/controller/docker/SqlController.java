@@ -16,7 +16,6 @@ public class SqlController {
     @PostMapping("/create")
     public Result<String> createSqlContainer() {
         sqlService.createSqlContainer();
-
         return Result.ok();
     }
 

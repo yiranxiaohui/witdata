@@ -76,7 +76,8 @@ public enum Status {
     ROLEPERMSAVESUCCESS(5200, "角色权限添加成功！"),
     ROLEALREADYEXISTS(5200, "角色已经存在！"),
     USERROLESAVESUCCESS(5200, "用户角色添加成功！"),
-    USERIDNOTFOUND(5001, "用户ID不能为空");
+    USERIDNOTFOUND(5001, "用户ID不能为空"),
+    CREATECONTAINERERROR(6070, "创建容器失败！");
 
 
     private final Integer code;
