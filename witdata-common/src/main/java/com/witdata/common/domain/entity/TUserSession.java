@@ -3,8 +3,6 @@ package com.witdata.common.domain.entity;
 import com.mybatisflex.annotation.Id;
 import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
-
-import java.io.Serial;
 import java.io.Serializable;
 
 
@@ -17,7 +15,7 @@ import lombok.NoArgsConstructor;
  * 用户会话表 实体类。
  *
  * @author admin
- * @since 2024-12-09
+ * @since 2024-12-30
  */
 @Data
 @Builder
@@ -26,7 +24,6 @@ import lombok.NoArgsConstructor;
 @Table("t_user_session")
 public class TUserSession implements Serializable {
 
-    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

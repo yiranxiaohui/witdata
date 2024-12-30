@@ -29,7 +29,7 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
                 }
                 if (type.startsWith("hello")) {
                 } else if (type.startsWith("create")) {
-                    log.info(execRequest.toString());
+//                    log.info(execRequest.toString());
                     dataMap.put(execRequest.getId(), execRequest);
                 }
             }
@@ -49,9 +49,6 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
     public static ExecRequest waitRecv(ExecReply reply) {
         if (!ObjectUtils.isEmpty(DockerImpl.sender)) {
             DockerImpl.sender.onNext(reply);
-            log.info("发送成功！");
-        }else {
-            log.error("发送失败！");
         }
         int i = 0;
         while (i <= 10) {
@@ -65,6 +62,7 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
                 i++;
                 continue;
             }
+            dataMap.remove(execRequest.getId());
             return execRequest;
         }
         return null;

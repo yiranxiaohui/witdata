@@ -1,7 +1,9 @@
 package com.witdata.framework.service.docker.impl;
 
 import com.alibaba.fastjson2.JSON;
+import com.witdata.common.base.service.UserDockerBaseService;
 import com.witdata.common.domain.Status;
+import com.witdata.common.domain.entity.TUserDocker;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.framework.domain.dto.CreateContainer;
 import com.witdata.framework.service.docker.DockerService;
@@ -14,11 +16,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
+import java.time.LocalDateTime;
+
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class DockerServiceImpl implements DockerService {
     private final IdUtls idUtls;
+    private final UserDockerBaseService userDockerBaseService;
 
     public void createContainer(String image, String name) {
         Long id = idUtls.createId();
@@ -33,7 +38,17 @@ public class DockerServiceImpl implements DockerService {
                 .build();
         ExecRequest recv = DockerImpl.waitRecv(build);
         if (ObjectUtils.isEmpty(recv)) throw new GlobalException(Status.CREATECONTAINERERROR);
-
+        log.info("create container: {}", recv);
+        Long userId = idUtls.getUserIdByRequest();
+        boolean save = userDockerBaseService.save(TUserDocker.builder()
+                .id(id)
+                .userId(userId)
+                .status(0)
+                .delFlag(false)
+                .created(LocalDateTime.now())
+                .updated(LocalDateTime.now())
+                .build());
+        if (!save) throw new GlobalException(Status.SAVECONTAINERERROR);
     }
 
 }
