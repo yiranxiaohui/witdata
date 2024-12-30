@@ -44,13 +44,14 @@ public final class DockerProto {
       descriptor;
   static {
     String[] descriptorData = {
-      "\n\014docker.proto\022\006docker\"7\n\013ExecRequest\022\n\n" +
-      "\002id\030\001 \001(\003\022\014\n\004type\030\002 \001(\t\022\016\n\006status\030\003 \001(\t\"" +
-      "5\n\tExecReply\022\n\n\002id\030\001 \001(\003\022\014\n\004type\030\002 \001(\t\022\016" +
-      "\n\006status\030\003 \001(\t2<\n\006Docker\0222\n\004exec\022\023.docke" +
-      "r.ExecRequest\032\021.docker.ExecReply(\0010\001B2\n\033" +
-      "com.witdata.grpc.gen.dockerB\013DockerProto" +
-      "P\001\242\002\003HLWb\006proto3"
+      "\n\014docker.proto\022\006docker\"R\n\013ExecRequest\022\n\n" +
+      "\002id\030\001 \001(\003\022\014\n\004code\030\002 \001(\003\022\013\n\003msg\030\003 \001(\t\022\014\n\004" +
+      "type\030\004 \001(\t\022\016\n\006status\030\005 \001(\t\"P\n\tExecReply\022" +
+      "\n\n\002id\030\001 \001(\003\022\014\n\004code\030\002 \001(\003\022\013\n\003msg\030\003 \001(\t\022\014" +
+      "\n\004type\030\004 \001(\t\022\016\n\006status\030\005 \001(\t2<\n\006Docker\0222" +
+      "\n\004exec\022\023.docker.ExecRequest\032\021.docker.Exe" +
+      "cReply(\0010\001B2\n\033com.witdata.grpc.gen.docke" +
+      "rB\013DockerProtoP\001\242\002\003HLWb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -61,13 +62,13 @@ public final class DockerProto {
     internal_static_docker_ExecRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_docker_ExecRequest_descriptor,
-        new String[] { "Id", "Type", "Status", });
+        new String[] { "Id", "Code", "Msg", "Type", "Status", });
     internal_static_docker_ExecReply_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_docker_ExecReply_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_docker_ExecReply_descriptor,
-        new String[] { "Id", "Type", "Status", });
+        new String[] { "Id", "Code", "Msg", "Type", "Status", });
     descriptor.resolveAllFeaturesImmutable();
   }
 

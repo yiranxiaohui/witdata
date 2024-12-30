@@ -16,24 +16,42 @@ public interface ExecReplyOrBuilder extends
   long getId();
 
   /**
-   * <code>string type = 2;</code>
+   * <code>int64 code = 2;</code>
+   * @return The code.
+   */
+  long getCode();
+
+  /**
+   * <code>string msg = 3;</code>
+   * @return The msg.
+   */
+  String getMsg();
+  /**
+   * <code>string msg = 3;</code>
+   * @return The bytes for msg.
+   */
+  com.google.protobuf.ByteString
+      getMsgBytes();
+
+  /**
+   * <code>string type = 4;</code>
    * @return The type.
    */
   String getType();
   /**
-   * <code>string type = 2;</code>
+   * <code>string type = 4;</code>
    * @return The bytes for type.
    */
   com.google.protobuf.ByteString
       getTypeBytes();
 
   /**
-   * <code>string status = 3;</code>
+   * <code>string status = 5;</code>
    * @return The status.
    */
   String getStatus();
   /**
-   * <code>string status = 3;</code>
+   * <code>string status = 5;</code>
    * @return The bytes for status.
    */
   com.google.protobuf.ByteString

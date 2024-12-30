@@ -51,4 +51,9 @@ public class DockerServiceImpl implements DockerService {
         if (!save) throw new GlobalException(Status.SAVECONTAINERERROR);
     }
 
+    public void startContainer(Long containerId) {
+        if (ObjectUtils.isEmpty(containerId)) throw new GlobalException(Status.DOCKERCONTAINERIDERROR);
+
+    }
+
 }
