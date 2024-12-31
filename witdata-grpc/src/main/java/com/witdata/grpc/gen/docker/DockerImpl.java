@@ -5,7 +5,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -27,11 +26,7 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
                     log.error("Grpc请求类型为空！");
                     return;
                 }
-                if (type.startsWith("hello")) {
-                } else if (type.startsWith("create")) {
-//                    log.info(execRequest.toString());
-                    dataMap.put(execRequest.getId(), execRequest);
-                }
+                dataMap.put(execRequest.getId(), execRequest);
             }
 
             @Override

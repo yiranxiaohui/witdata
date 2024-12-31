@@ -22,6 +22,11 @@ const router = createRouter({
 					path: '/role',
 					name: 'role',
 					component: () => import('@/views/role/index.vue')
+				},
+				{
+					path: '/docker',
+					name: 'docker',
+					component: () => import('@/views/docker/index.vue')
 				}
 			]
 		},

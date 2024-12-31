@@ -3,10 +3,12 @@ package com.witdata.framework.service.docker.impl;
 import com.alibaba.fastjson2.JSON;
 import com.witdata.common.base.service.UserDockerBaseService;
 import com.witdata.common.domain.Status;
+import com.witdata.common.domain.dto.UserContainerDto;
 import com.witdata.common.domain.entity.TUserDocker;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.framework.domain.dto.docker.CreateContainer;
 import com.witdata.framework.domain.dto.docker.StartContainer;
+import com.witdata.framework.mapper.DockerMapper;
 import com.witdata.framework.service.docker.DockerService;
 import com.witdata.framework.utils.IdUtls;
 import com.witdata.grpc.gen.docker.DockerImpl;
@@ -18,6 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @Slf4j
@@ -54,7 +57,7 @@ public class DockerServiceImpl implements DockerService {
     }
 
     @Override
-    public void startContainer(String containerId) {
+    public void startContainer(Long containerId) {
         if (ObjectUtils.isEmpty(containerId)) throw new GlobalException(Status.DOCKERCONTAINERIDERROR);
         TUserDocker tUserDocker = userDockerBaseService.getById(containerId);
         if (ObjectUtils.isEmpty(tUserDocker)) throw new GlobalException(Status.DOCKERCONTAINERIDERROR);
@@ -69,8 +72,48 @@ public class DockerServiceImpl implements DockerService {
                 .build();
         ExecRequest recv = DockerImpl.waitRecv(reply);
         if (ObjectUtils.isEmpty(recv)) throw new GlobalException(Status.CREATECONTAINERERROR);
+    }
 
+    @Override
+    public List<UserContainerDto> getContainerList() {
+        List<TUserDocker> tUserDockerList = userDockerBaseService.list();
+        return DockerMapper.INSTANCE.toUserContainerDtoList(tUserDockerList);
+    }
 
+    @Override
+    public void removeContainer(Long containerId) {
+        if (ObjectUtils.isEmpty(containerId)) throw new GlobalException(Status.DOCKERCONTAINERIDERROR);
+        TUserDocker tUserDocker = userDockerBaseService.getById(containerId);
+        if (ObjectUtils.isEmpty(tUserDocker)) throw new GlobalException(Status.DOCKERCONTAINERIDERROR);
+        Long id = idUtls.createId();
+        StartContainer startContainer = StartContainer.builder()
+                .name(tUserDocker.getName())
+                .build();
+        ExecReply reply = ExecReply.newBuilder()
+                .setId(id)
+                .setType("remove")
+                .setStatus(JSON.toJSONString(startContainer))
+                .build();
+        ExecRequest recv = DockerImpl.waitRecv(reply);
+        if (ObjectUtils.isEmpty(recv)) throw new GlobalException(Status.CREATECONTAINERERROR);
+    }
+
+    @Override
+    public void stopContainer(Long containerId) {
+        if (ObjectUtils.isEmpty(containerId)) throw new GlobalException(Status.DOCKERCONTAINERIDERROR);
+        TUserDocker tUserDocker = userDockerBaseService.getById(containerId);
+        if (ObjectUtils.isEmpty(tUserDocker)) throw new GlobalException(Status.DOCKERCONTAINERIDERROR);
+        Long id = idUtls.createId();
+        StartContainer startContainer = StartContainer.builder()
+                .name(tUserDocker.getName())
+                .build();
+        ExecReply reply = ExecReply.newBuilder()
+                .setId(id)
+                .setType("stop")
+                .setStatus(JSON.toJSONString(startContainer))
+                .build();
+        ExecRequest recv = DockerImpl.waitRecv(reply);
+        if (ObjectUtils.isEmpty(recv)) throw new GlobalException(Status.CREATECONTAINERERROR);
     }
 
 }

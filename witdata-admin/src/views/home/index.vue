@@ -42,6 +42,10 @@ const handleClose = () => {
                     <el-icon><Place /></el-icon>
                     <span>角色管理</span>
                 </el-menu-item>
+                <el-menu-item index="docker">
+                    <el-icon><TakeawayBox /></el-icon>
+                    <span>Docker管理</span>
+                </el-menu-item>
             </el-menu>
         </div>
         <div class="body">

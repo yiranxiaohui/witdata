@@ -24,7 +24,7 @@ public class SqlServiceImpl implements SqlService {
     }
 
     @Override
-    public void startSqlContainer(String containerId) {
+    public void startSqlContainer(Long containerId) {
         dockerService.startContainer(containerId);
     }
 }
