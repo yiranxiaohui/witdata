@@ -100,6 +100,7 @@ create table t_user_session (
 drop table if exists t_user_docker;
 create table t_user_docker (
     id bigint primary key auto_increment comment 'Docker容器ID',
+    name varchar(64) comment '容器名',
     user_id bigint comment '用户ID',
     status int1 comment '容器状态',
     del_flag boolean comment '是否删除',

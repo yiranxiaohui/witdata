@@ -21,10 +21,10 @@ public class SqlServiceImpl implements SqlService {
     public void createSqlContainer() {
         log.info("mysqlImage = {}", mysqlImage);
         dockerService.createContainer(mysqlImage, UUID.randomUUID().toString().replace("-", ""));
-//        CreateContainerResponse container = DockerUtils.createContainer(mysqlImage);
-//        System.out.println("container = " + container);
-//        String id = container.getId();
-//        System.out.println("id = " + id);
+    }
 
+    @Override
+    public void startSqlContainer(String containerId) {
+        dockerService.startContainer(containerId);
     }
 }

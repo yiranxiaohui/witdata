@@ -34,6 +34,11 @@ public class TUserDocker implements Serializable {
     private Long id;
 
     /**
+     * 容器名
+     */
+    private String name;
+
+    /**
      * 用户ID
      */
     private Long userId;
