@@ -1,6 +1,7 @@
 mod exec;
 
-use bollard::container::{Config, CreateContainerOptions, RemoveContainerOptions, StartContainerOptions};
+use std::future::Future;
+use bollard::container::{Config, CreateContainerOptions, RemoveContainerOptions, StartContainerOptions, StopContainerOptions};
 use bollard::exec::{CreateExecOptions, StartExecOptions, StartExecResults};
 use bollard::Docker;
 use futures::StreamExt;
@@ -60,9 +61,9 @@ pub async fn create_container(image: String, name: String) -> Result<ContainerCr
     Err(String::new())
 }
 
-pub async fn start(id: String) -> Result<(), String> {
+pub async fn start_container(name: String) -> Result<(), String> {
     if let Ok(docker) = get_docker() {
-        return match docker.start_container::<String>(&id, None).await {
+        return match docker.start_container(name.as_str(), None::<StartContainerOptions<String>>).await {
             Ok(_res) => {
                 Ok(())
             }
@@ -76,8 +77,40 @@ pub async fn start(id: String) -> Result<(), String> {
     Err(String::new())
 }
 
+pub async fn stop_container(name: String) -> Result<(), String> {
+    if let Ok(docker) = get_docker() {
+        return match docker.stop_container(name.as_str(), None::<StopContainerOptions>).await {
+            Err(err) => {
+                error!("停止容器失败！");
+                error!("error = {:?}", err);
+                Err(String::new())
+            }
+            _ => {
+                Ok(())
+            }
+        };
+    }
+    Err(String::new())
+}
+
+pub async fn remove_container(name: String) -> Result<(), String> {
+    if let Ok(docker) = get_docker() {
+        return match docker.remove_container(name.as_str(), None::<RemoveContainerOptions>).await {
+            Err(err) => {
+                error!("删除容器失败！");
+                error!("error = {:?}", err);
+                Err(String::new())
+            }
+            _ => {
+                Ok(())
+            }
+        };
+    }
+    Err(String::new())
+}
+
 pub async fn exec(command: String) {
     if let Ok(dockerExec) = DockerExec::new("".to_string()).await {
-        dockerExec.run(command).await;
+        dockerExec.run(command).await.expect("TODO: panic message");
     }
 }

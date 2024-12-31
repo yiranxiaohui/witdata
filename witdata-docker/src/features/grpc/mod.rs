@@ -2,6 +2,7 @@ use futures::{FutureExt, SinkExt, StreamExt};
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 use log::{error, info};
+use serde_json::{json, Value};
 use tokio::spawn;
 use tokio::sync::{mpsc, Mutex};
 use tokio::sync::mpsc::error::SendError;
@@ -21,11 +22,24 @@ mod display;
 pub static CLIENT: OnceLock<DockerClient<Channel>> = OnceLock::new();
 pub static SENDER: OnceLock<Arc<Mutex<Sender<ExecRequest>>>> = OnceLock::new();
 
+impl ExecRequest {
+    pub fn ok(id: i64, r#type: &str, status: Option<Value>) -> ExecRequest{
+        ExecRequest {
+            id,
+            code: 200,
+            msg: "".to_string(),
+            r#type: r#type.to_string(),
+            status: status.unwrap_or(json!({})).to_string(),
+        }
+    }
+}
+
 pub async fn init() {
     let grpc = CONFIG.get_grpc();
     let mut client = DockerClient::connect(grpc.url).await.unwrap();
     let (tx, rx) = mpsc::channel(1000);
     let req_stream = ReceiverStream::new(rx);
+    tx.send(ExecRequest::ok(0, "hello", None)).await.unwrap();
     if let Ok(response) = client.exec(Request::new(req_stream)).await {
         info!("response = {:?}", response);
         spawn(async move {
@@ -46,9 +60,8 @@ pub async fn set_sender(tx: Arc<Mutex<Sender<ExecRequest>>>) {
         Ok(_) => {}
         Err(err) => {
             sleep(Duration::from_secs(5)).await;
-            set_sender(err)
         }
-    };
+    }
 }
 
 pub async fn set_client(client: DockerClient<Channel>) {
@@ -56,7 +69,6 @@ pub async fn set_client(client: DockerClient<Channel>) {
         Ok(_) => {}
         Err(err) => {
             sleep(Duration::from_secs(5)).await;
-            set_client(err)
         }
     }
 }

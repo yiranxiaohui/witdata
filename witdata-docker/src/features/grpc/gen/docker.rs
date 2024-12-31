@@ -2,17 +2,29 @@
 #[derive(serde::Serialize, serde::Deserialize)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ExecRequest {
-    #[prost(string, tag = "1")]
+    #[prost(int64, tag = "1")]
+    pub id: i64,
+    #[prost(int64, tag = "2")]
+    pub code: i64,
+    #[prost(string, tag = "3")]
+    pub msg: ::prost::alloc::string::String,
+    #[prost(string, tag = "4")]
     pub r#type: ::prost::alloc::string::String,
-    #[prost(string, tag = "2")]
+    #[prost(string, tag = "5")]
     pub status: ::prost::alloc::string::String,
 }
 #[derive(serde::Serialize, serde::Deserialize)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ExecReply {
-    #[prost(string, tag = "1")]
+    #[prost(int64, tag = "1")]
+    pub id: i64,
+    #[prost(int64, tag = "2")]
+    pub code: i64,
+    #[prost(string, tag = "3")]
+    pub msg: ::prost::alloc::string::String,
+    #[prost(string, tag = "4")]
     pub r#type: ::prost::alloc::string::String,
-    #[prost(string, tag = "2")]
+    #[prost(string, tag = "5")]
     pub status: ::prost::alloc::string::String,
 }
 /// Generated client implementations.
