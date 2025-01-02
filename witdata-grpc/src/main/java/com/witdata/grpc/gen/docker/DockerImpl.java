@@ -55,11 +55,11 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
             DockerImpl.sender.onNext(reply);
         }
         int i = 0;
-        while (i <= 10) {
+        while (i <= 50) {
             ExecRequest execRequest = dataMap.get(reply.getId());
             if (ObjectUtils.isEmpty(execRequest)) {
                 try {
-                    Thread.sleep(1000);
+                    Thread.sleep(100);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }

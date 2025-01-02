@@ -81,7 +81,8 @@ public enum Status {
     CREATECONTAINERERROR(6070, "创建容器失败！"),
     SAVECONTAINERERROR(6071, "保存容器失败！"),
     DOCKERCONTAINERIDERROR(6072, "Docker容器ID不正确！"),
-    STARTCONTAINER(6073, "启动容器失败！");
+    STARTCONTAINER(6073, "启动容器失败！"),
+    STOPDOCKER(200, "停止容器成功！");
 
 
     private final Integer code;

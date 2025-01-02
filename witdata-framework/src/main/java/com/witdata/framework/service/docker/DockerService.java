@@ -6,14 +6,17 @@ import java.util.List;
 
 public interface DockerService {
 
-    void createContainer(String image, String name);
+    void createContainer(Long id, String image, String name);
 
-    void startContainer(Long containerId);
+    void startContainer(Long id, Long containerId);
 
-    List<UserContainerDto> getContainerList();
+    List<UserContainerDto> getContainerList(Long id);
 
-    void removeContainer(Long containerId);
+    void removeContainer(Long id, Long containerId);
 
-    void stopContainer(Long containerId);
+    void stopContainer(Long id, Long containerId);
 
+    void create_execute(Long id, String containerName);
+
+    void start_execute(Long id, String containerName, String command);
 }

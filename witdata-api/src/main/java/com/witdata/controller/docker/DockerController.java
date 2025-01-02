@@ -4,6 +4,7 @@ import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.UserContainerDto;
 import com.witdata.framework.service.docker.DockerService;
+import com.witdata.framework.utils.IdUtls;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,31 +14,35 @@ import java.util.List;
 @RequestMapping("/docker")
 @RequiredArgsConstructor
 public class DockerController {
-
+    private final IdUtls idUtls;
     private final DockerService dockerService;
 
     @GetMapping("/container/list")
     public Result<List<UserContainerDto>> getDockerList() {
-        List<UserContainerDto> userDockerDtoList = dockerService.getContainerList();
+        Long id = idUtls.createId();
+        List<UserContainerDto> userDockerDtoList = dockerService.getContainerList(id);
         return Result.ok(Status.SUCCESS, userDockerDtoList);
     }
 
     @PostMapping("/container/start")
     public Result<String> startContainer(@RequestParam("containerId") Long containerId) {
-        dockerService.startContainer(containerId);
+        Long id = idUtls.createId();
+        dockerService.startContainer(id, containerId);
         return Result.ok();
     }
 
     @DeleteMapping("/container/remove")
     public Result<String> removeContainer(@RequestParam("containerId") Long containerId) {
-        dockerService.removeContainer(containerId);
-        return Result.ok();
+        Long id = idUtls.createId();
+        dockerService.removeContainer(id, containerId);
+        return Result.ok(Status.DELETESUCCESS);
     }
 
     @PostMapping("/container/stop")
     public Result<String> stopContainer(@RequestParam("containerId") Long containerId) {
-        dockerService.stopContainer(containerId);
-        return Result.ok();
+        Long id = idUtls.createId();
+        dockerService.stopContainer(id, containerId);
+        return Result.ok(Status.STOPDOCKER);
     }
 
 }
