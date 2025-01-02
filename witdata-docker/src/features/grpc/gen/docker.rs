@@ -27,6 +27,64 @@ pub struct ExecReply {
     #[prost(string, tag = "5")]
     pub status: ::prost::alloc::string::String,
 }
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct HealthCheckRequest {
+    #[prost(string, tag = "1")]
+    pub service: ::prost::alloc::string::String,
+}
+#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct HealthCheckResponse {
+    #[prost(enumeration = "health_check_response::ServingStatus", tag = "1")]
+    pub status: i32,
+}
+/// Nested message and enum types in `HealthCheckResponse`.
+pub mod health_check_response {
+    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum ServingStatus {
+        Unknown = 0,
+        Serving = 1,
+        NotServing = 2,
+        ServiceUnknown = 3,
+    }
+    impl ServingStatus {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Unknown => "UNKNOWN",
+                Self::Serving => "SERVING",
+                Self::NotServing => "NOT_SERVING",
+                Self::ServiceUnknown => "SERVICE_UNKNOWN",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "UNKNOWN" => Some(Self::Unknown),
+                "SERVING" => Some(Self::Serving),
+                "NOT_SERVING" => Some(Self::NotServing),
+                "SERVICE_UNKNOWN" => Some(Self::ServiceUnknown),
+                _ => None,
+            }
+        }
+    }
+}
 /// Generated client implementations.
 pub mod docker_client {
     #![allow(
@@ -134,10 +192,31 @@ pub mod docker_client {
                     )
                 })?;
             let codec = tonic::codec::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static("/docker.Docker/exec");
+            let path = http::uri::PathAndQuery::from_static("/docker.Docker/Exec");
             let mut req = request.into_streaming_request();
-            req.extensions_mut().insert(GrpcMethod::new("docker.Docker", "exec"));
+            req.extensions_mut().insert(GrpcMethod::new("docker.Docker", "Exec"));
             self.inner.streaming(req, path, codec).await
+        }
+        pub async fn check(
+            &mut self,
+            request: impl tonic::IntoRequest<super::HealthCheckRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::HealthCheckResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static("/docker.Docker/Check");
+            let mut req = request.into_request();
+            req.extensions_mut().insert(GrpcMethod::new("docker.Docker", "Check"));
+            self.inner.unary(req, path, codec).await
         }
     }
 }
@@ -154,8 +233,8 @@ pub mod docker_server {
     /// Generated trait containing gRPC methods that should be implemented for use with DockerServer.
     #[async_trait]
     pub trait Docker: std::marker::Send + std::marker::Sync + 'static {
-        /// Server streaming response type for the exec method.
-        type execStream: tonic::codegen::tokio_stream::Stream<
+        /// Server streaming response type for the Exec method.
+        type ExecStream: tonic::codegen::tokio_stream::Stream<
                 Item = std::result::Result<super::ExecReply, tonic::Status>,
             >
             + std::marker::Send
@@ -163,7 +242,14 @@ pub mod docker_server {
         async fn exec(
             &self,
             request: tonic::Request<tonic::Streaming<super::ExecRequest>>,
-        ) -> std::result::Result<tonic::Response<Self::execStream>, tonic::Status>;
+        ) -> std::result::Result<tonic::Response<Self::ExecStream>, tonic::Status>;
+        async fn check(
+            &self,
+            request: tonic::Request<super::HealthCheckRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::HealthCheckResponse>,
+            tonic::Status,
+        >;
     }
     #[derive(Debug)]
     pub struct DockerServer<T> {
@@ -241,13 +327,13 @@ pub mod docker_server {
         }
         fn call(&mut self, req: http::Request<B>) -> Self::Future {
             match req.uri().path() {
-                "/docker.Docker/exec" => {
+                "/docker.Docker/Exec" => {
                     #[allow(non_camel_case_types)]
-                    struct execSvc<T: Docker>(pub Arc<T>);
+                    struct ExecSvc<T: Docker>(pub Arc<T>);
                     impl<T: Docker> tonic::server::StreamingService<super::ExecRequest>
-                    for execSvc<T> {
+                    for ExecSvc<T> {
                         type Response = super::ExecReply;
-                        type ResponseStream = T::execStream;
+                        type ResponseStream = T::ExecStream;
                         type Future = BoxFuture<
                             tonic::Response<Self::ResponseStream>,
                             tonic::Status,
@@ -269,7 +355,7 @@ pub mod docker_server {
                     let max_encoding_message_size = self.max_encoding_message_size;
                     let inner = self.inner.clone();
                     let fut = async move {
-                        let method = execSvc(inner);
+                        let method = ExecSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
@@ -281,6 +367,51 @@ pub mod docker_server {
                                 max_encoding_message_size,
                             );
                         let res = grpc.streaming(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/docker.Docker/Check" => {
+                    #[allow(non_camel_case_types)]
+                    struct CheckSvc<T: Docker>(pub Arc<T>);
+                    impl<
+                        T: Docker,
+                    > tonic::server::UnaryService<super::HealthCheckRequest>
+                    for CheckSvc<T> {
+                        type Response = super::HealthCheckResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::HealthCheckRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as Docker>::check(&inner, request).await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = CheckSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
                         Ok(res)
                     };
                     Box::pin(fut)

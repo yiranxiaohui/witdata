@@ -9,7 +9,7 @@ use tokio::sync::mpsc::error::SendError;
 use tokio::sync::mpsc::Sender;
 use tokio::time::sleep;
 use tokio_stream::wrappers::ReceiverStream;
-use tonic::transport::Channel;
+use tonic::transport::{Channel, Error};
 use tonic::{IntoRequest, IntoStreamingRequest, Request, Streaming};
 use crate::config::CONFIG;
 use crate::features::grpc::display::display;
@@ -18,6 +18,7 @@ use crate::features::grpc::gen::docker::ExecRequest;
 
 mod gen;
 mod display;
+mod check;
 
 pub static CLIENT: OnceLock<DockerClient<Channel>> = OnceLock::new();
 pub static SENDER: OnceLock<Arc<Mutex<Sender<ExecRequest>>>> = OnceLock::new();
@@ -34,12 +35,28 @@ impl ExecRequest {
     }
 }
 
+pub async fn get_client() -> DockerClient<Channel> {
+    loop {
+        let grpc = CONFIG.get_grpc();
+        match  DockerClient::connect(grpc.url).await {
+            Ok(client) => {
+                info!("Grpc初始化成功！");
+                return client;
+            }
+            Err(err) => {
+                error!("error = {}", err.to_string());
+            }
+        }
+        sleep(Duration::from_secs(1)).await;
+    }
+}
+
 pub async fn init() {
-    let grpc = CONFIG.get_grpc();
-    let mut client = DockerClient::connect(grpc.url).await.unwrap();
+    let mut client = get_client().await;
     let (tx, rx) = mpsc::channel(1000);
     let req_stream = ReceiverStream::new(rx);
     tx.send(ExecRequest::ok(0, "hello", None)).await.unwrap();
+    spawn(check::init(client.clone()));
     if let Ok(response) = client.exec(Request::new(req_stream)).await {
         info!("response = {:?}", response);
         spawn(async move {

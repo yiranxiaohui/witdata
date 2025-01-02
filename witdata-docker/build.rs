@@ -5,7 +5,7 @@ fn main() {
         .type_attribute(".", "#[derive(serde::Serialize, serde::Deserialize)]")
         .out_dir(Path::new("src/features/grpc/gen"))
         .compile_protos(
-        &["docker.proto", "health.proto"], &["../proto"]) {
+        &["docker.proto"], &["../proto"]) {
         Ok(_ok) => {
             println!("生成proto成功！");
         }

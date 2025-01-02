@@ -16,7 +16,7 @@ struct Container {
 pub async fn display_create(data: ExecReply) {
     let create: Container = serde_json::from_str(data.status.as_str()).unwrap();
     let res = create_container(create.image.unwrap(), create.name.unwrap()).await.unwrap();
-    let req = ExecRequest::ok(data.id, "create", Some(json!({
+    let req = ExecRequest::ok(data.id, "/container/create", Some(json!({
         "id": res.id
     })));
     send(req).await;
@@ -27,7 +27,7 @@ pub async fn display_start(data: ExecReply) {
     info!("start => {:?}", start.name);
     match start_container(start.name.unwrap()).await {
         Ok(_) => {
-            let req = ExecRequest::ok(data.id, "start", None);
+            let req = ExecRequest::ok(data.id, "/container/start", None);
             send(req).await;
         }
         Err(_) => {}
@@ -39,7 +39,7 @@ pub async fn display_stop(data: ExecReply) {
     info!("start => {:?}", start.name);
     match stop_container(start.name.unwrap()).await {
         Ok(_) => {
-            let req = ExecRequest::ok(data.id, "stop", None);
+            let req = ExecRequest::ok(data.id, "/container/stop", None);
             send(req).await;
         }
         Err(_) => {}
@@ -51,7 +51,7 @@ pub async fn display_remove(data: ExecReply) {
     info!("start => {:?}", start.name);
     match remove_container(start.name.unwrap()).await {
         Ok(_) => {
-            let req = ExecRequest::ok(data.id, "remove", None);
+            let req = ExecRequest::ok(data.id, "/container/remove", None);
             send(req).await;
         }
         Err(_) => {}

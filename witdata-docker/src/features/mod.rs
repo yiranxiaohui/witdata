@@ -10,5 +10,5 @@ pub async fn init() {
     mysql::init().await;
     mqtt::init();
     // nacos::init().await;
-    grpc::init().await;
+    tokio::spawn(grpc::init());
 }

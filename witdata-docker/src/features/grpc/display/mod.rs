@@ -8,13 +8,13 @@ use serde_json::json;
 use crate::features::grpc::SENDER;
 
 pub async fn display(data: ExecReply) {
-    if data.r#type.starts_with("create") {
+    if data.r#type.starts_with("/container/create") {
         display_create(data).await;
-    } else if data.r#type.starts_with("start") {
+    } else if data.r#type.starts_with("/container/start") {
         display_start(data).await;
-    } else if data.r#type.starts_with("stop") {
+    } else if data.r#type.starts_with("/container/stop") {
         display_stop(data).await;
-    } else if data.r#type.starts_with("remove") {
+    } else if data.r#type.starts_with("/container/remove") {
         display_remove(data).await;
     }
 }

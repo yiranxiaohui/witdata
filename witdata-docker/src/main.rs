@@ -7,7 +7,7 @@ mod model;
 
 #[tokio::main(flavor = "multi_thread", worker_threads = 10)]
 async fn main() {
-    tokio::spawn(features::init());
+    features::init().await;
     // 等待 Ctrl+C 信号
     println!("Press Ctrl+C to stop.");
     signal::ctrl_c().await.expect("Failed to listen for Ctrl+C");
