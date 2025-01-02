@@ -23,7 +23,8 @@ public class GrpcServer {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+        // Runtime.getRuntime().addShutdownHook(
+        new Thread(() -> {
             System.err.println("*** shutting down gRPC server since JVM is shutting down");
             try {
                 GrpcServer.this.stop();
@@ -31,7 +32,7 @@ public class GrpcServer {
                 e.printStackTrace(System.err);
             }
             System.err.println("*** server shut down");
-        }));
+        });
         new Thread(() -> {
             if (server != null) {
                 blockUntilShutdown();

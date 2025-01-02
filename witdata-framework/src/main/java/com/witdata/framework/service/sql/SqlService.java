@@ -4,4 +4,6 @@ public interface SqlService {
     void createSqlContainer();
 
     void startSqlContainer(Long containerId);
+
+    void executeSql();
 }
