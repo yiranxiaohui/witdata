@@ -41,6 +41,14 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
         };
     }
 
+    @Override
+    public void check(HealthCheckRequest request, StreamObserver<HealthCheckResponse> responseObserver) {
+        HealthCheckResponse checkResponse = HealthCheckResponse.newBuilder()
+                .setStatusValue(1)
+                .build();
+        responseObserver.onNext(checkResponse);
+    }
+
     public static ExecRequest waitRecv(ExecReply reply) {
         if (!ObjectUtils.isEmpty(DockerImpl.sender)) {
             DockerImpl.sender.onNext(reply);
@@ -62,5 +70,4 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
         }
         return null;
     }
-
 }
