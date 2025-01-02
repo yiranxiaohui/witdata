@@ -47,6 +47,7 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
                 .setStatusValue(1)
                 .build();
         responseObserver.onNext(checkResponse);
+        responseObserver.onCompleted();
     }
 
     public static ExecRequest waitRecv(ExecReply reply) {

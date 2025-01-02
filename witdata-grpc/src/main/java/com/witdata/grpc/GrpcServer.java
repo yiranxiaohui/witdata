@@ -45,7 +45,6 @@ public class GrpcServer {
         }
     }
 
-
     private void blockUntilShutdown() {
         if (server != null) {
             try {
