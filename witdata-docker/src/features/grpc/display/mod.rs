@@ -1,10 +1,17 @@
-mod docker;
+mod container;
+mod image;
+mod sql;
+mod execute;
 
 use log::error;
-use crate::features::grpc::display::docker::{display_create, display_remove, display_start, display_stop};
+use crate::features::grpc::display::container::{display_create, display_remove, display_start, display_stop};
 use crate::features::grpc::gen::docker::{ExecReply, ExecRequest};
 use serde::Deserialize;
 use serde_json::json;
+use crate::features::grpc::display::image::image_list;
+use crate::features::docker;
+use crate::features::docker::image::get_image_list;
+use crate::features::grpc::display::execute::{display_create_execute, display_start_execute};
 use crate::features::grpc::SENDER;
 
 pub async fn display(data: ExecReply) {
@@ -16,6 +23,12 @@ pub async fn display(data: ExecReply) {
         display_stop(data).await;
     } else if data.r#type.starts_with("/container/remove") {
         display_remove(data).await;
+    } else if data.r#type.starts_with("/image/list") {
+        image_list(data).await;
+    } else if data.r#type.starts_with("/execute/create") {
+        display_create_execute(data).await;
+    } else if data.r#type.starts_with("/execute/start") {
+        display_start_execute(data).await;
     }
 }
 

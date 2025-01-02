@@ -1,7 +1,7 @@
 use log::{error, info};
 use serde::Deserialize;
 use serde_json::{json, Value};
-use crate::features::docker::{create_container, remove_container, start_container, stop_container};
+use crate::features::docker::container::{create_container, remove_container, start_container, stop_container};
 use crate::features::grpc::display::send;
 use crate::features::grpc::gen::docker::{ExecReply, ExecRequest};
 use crate::features::grpc::SENDER;
@@ -36,7 +36,7 @@ pub async fn display_start(data: ExecReply) {
 
 pub async fn display_stop(data: ExecReply) {
     let start: Container = serde_json::from_str(data.status.as_str()).unwrap();
-    info!("start => {:?}", start.name);
+    info!("stop => {:?}", start.name);
     match stop_container(start.name.unwrap()).await {
         Ok(_) => {
             let req = ExecRequest::ok(data.id, "/container/stop", None);
@@ -48,7 +48,7 @@ pub async fn display_stop(data: ExecReply) {
 
 pub async fn display_remove(data: ExecReply) {
     let start: Container = serde_json::from_str(data.status.as_str()).unwrap();
-    info!("start => {:?}", start.name);
+    info!("remove => {:?}", start.name);
     match remove_container(start.name.unwrap()).await {
         Ok(_) => {
             let req = ExecRequest::ok(data.id, "/container/remove", None);
