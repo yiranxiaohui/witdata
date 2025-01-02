@@ -5,34 +5,44 @@ const router = createRouter({
 	routes: [
 		{
 			path: '/',
-			name: 'home',
+			name: 'Home',
 			component: () => import("@/views/home/index.vue"),
 			children: [
 				{
 					path: '/user',
-					name: 'user',
+					name: 'User',
 					component: () => import('@/views/user/index.vue')
 				},
 				{
 					path: '/perm',
-					name: 'perm',
+					name: 'Perm',
 					component: () => import('@/views/perm/index.vue')
 				},
 				{
 					path: '/role',
-					name: 'role',
+					name: 'Role',
 					component: () => import('@/views/role/index.vue')
 				},
 				{
 					path: '/docker',
-					name: 'docker',
+					name: 'Docker',
 					component: () => import('@/views/docker/index.vue')
+				},
+				{
+					"path": '/docker/container',
+					"name": 'DockerContainer',
+					component: () => import('@/views/docker/container/index.vue')
+				},
+				{
+					path: '/onlinecode',
+					name: 'OnlineCode',
+					component: () => import('@/views/onlinecode/index.vue')
 				}
 			]
 		},
 		{
 			path: '/login',
-			name: 'login',
+			name: 'Login',
 			component: () => import('@/views/login/index.vue'),
 		},
 

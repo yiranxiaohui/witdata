@@ -18,6 +18,7 @@ public enum Status {
     SELECTSUCCESS(200, "查询成功！"),
     ARTICLEEDITSUCCESS(200, "文章修改成功！"),
     SUCCESS(200, "获取成功！"),
+    EDITSUCCESS(200, "修改成功！"),
     UPDATESUCCESS(200, "修改成功！"),
     UPDATEERROR(200, "修改失败！"),
     SAVESUCCESS(200, "保存成功"),

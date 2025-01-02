@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { editUserInfo } from '@/api/user';
 import type { UserInfo } from '@/api/user/type';
 import { ref, type ModelRef } from 'vue';
 
 const userInfo = defineModel("userInfo") as ModelRef<UserInfo>;
 const drawer = defineModel("drawer") as ModelRef<Boolean>;
 
+const submit = () => {
+    editUserInfo(userInfo.value);
+    drawer.value = false;
+};
 
 </script>
 
@@ -37,6 +42,9 @@ const drawer = defineModel("drawer") as ModelRef<Boolean>;
                     <el-radio :value="1" size="large">正常</el-radio>
                     <el-radio :value="0" size="large">停用</el-radio>
                 </el-radio-group>
+            </div>
+            <div class="row">
+                <el-button type="primary" @click="submit">提交</el-button>
             </div>
         </el-drawer>
     </div>

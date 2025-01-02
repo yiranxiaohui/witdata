@@ -55,11 +55,10 @@ npm -g install yarn
 
 进入witdata-admin、witdata-ui，即可运行后台管理端和前端
 
-#### 使用说明
+#### 开发说明
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+1. 前端开发
+前端使用图标，默认使用SVG格式，存至components/icons里面
 
 #### 参与贡献
 

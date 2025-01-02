@@ -37,7 +37,7 @@ public class DockerServiceImpl implements DockerService {
                 .build();
         ExecReply build = ExecReply.newBuilder()
                 .setId(id)
-                .setType("create")
+                .setType("/container/create")
                 .setStatus(JSON.toJSONString(createContainer))
                 .build();
         ExecRequest recv = DockerImpl.waitRecv(build);
@@ -67,7 +67,7 @@ public class DockerServiceImpl implements DockerService {
                 .build();
         ExecReply reply = ExecReply.newBuilder()
                 .setId(id)
-                .setType("start")
+                .setType("/container/start")
                 .setStatus(JSON.toJSONString(startContainer))
                 .build();
         ExecRequest recv = DockerImpl.waitRecv(reply);
@@ -91,7 +91,7 @@ public class DockerServiceImpl implements DockerService {
                 .build();
         ExecReply reply = ExecReply.newBuilder()
                 .setId(id)
-                .setType("remove")
+                .setType("/container/remove")
                 .setStatus(JSON.toJSONString(startContainer))
                 .build();
         ExecRequest recv = DockerImpl.waitRecv(reply);
@@ -109,7 +109,7 @@ public class DockerServiceImpl implements DockerService {
                 .build();
         ExecReply reply = ExecReply.newBuilder()
                 .setId(id)
-                .setType("stop")
+                .setType("/container/stop")
                 .setStatus(JSON.toJSONString(startContainer))
                 .build();
         ExecRequest recv = DockerImpl.waitRecv(reply);

@@ -4,10 +4,12 @@ import type { User, UserInfo } from '@/api/user/type';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { onMounted, ref } from 'vue';
 import YUserInfoEdit from './components/YUserInfoEdit.vue';
+import YPasswordEdit from './components/YPasswordEdit.vue';
 
 const tableData = ref([] as UserInfo[]);
 const drawer = ref(false);
 const item = ref({} as UserInfo);
+const dialogVisible = ref(false);
 
 onMounted(() => {
     getUserInfoList().then((res) => {
@@ -36,6 +38,11 @@ const openEdit = (userInfo: UserInfo) => {
     drawer.value = true;
 }
 
+const resetPassword = (userInfo: UserInfo) => {
+    item.value = userInfo;
+    dialogVisible.value = true;
+}
+
 </script>
 
 <template>
@@ -56,10 +63,12 @@ const openEdit = (userInfo: UserInfo) => {
                 <template #default="scope">
                     <el-button link type="primary" size="small" @click="openDelete(scope.row.id)">删除</el-button>
                     <el-button link type="primary" size="small" @click="openEdit(scope.row)">修改</el-button>
+                    <el-button link type="primary" size="small" @click="resetPassword(scope.row)">重置密码</el-button>
                 </template>
             </el-table-column>
         </el-table>
         <YUserInfoEdit v-model:userInfo="item" v-model:drawer="drawer"></YUserInfoEdit>
+        <YPasswordEdit v-model:dialog-visible="dialogVisible" :id="item.id"></YPasswordEdit>
     </div>
 </template>
 

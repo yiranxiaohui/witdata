@@ -24,6 +24,8 @@ public interface UserMapper {
 
     TUser toTUser(RegisterRequest registerRequest);
 
+    TUser toTUser(UserDto userDto);
+
     TUserRole toTUserRole(UserRoleDto userRoleDto);
 
     UserVo toUserVo(TUser tUser);

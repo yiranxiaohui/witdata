@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import Docker from './icons/docker/Docker.vue';
+import Home from './icons/Home.vue';
+import User from './icons/User.vue';
+import Perm from './icons/Perm.vue';
+import Role from './icons/Role.vue';
+import Container from './icons/docker/Container.vue';
 
 const isCollapse = defineModel("isCollapse");
 
@@ -24,26 +29,32 @@ const handleClose = () => {
             @open="handleOpen"
             @close="handleClose"
         >
-            <el-menu-item index="/">
-                <el-icon><House /></el-icon>
+            <el-menu-item index="/" class="item">
+                <el-icon><Home /></el-icon>
                 <span>首页</span>
             </el-menu-item>
-            <el-menu-item index="user">
+            <el-menu-item index="user" class="item">
                 <el-icon><User /></el-icon>
                 <span>用户管理</span>
             </el-menu-item>
-            <el-menu-item index="perm">
-                <el-icon><View /></el-icon>
+            <el-menu-item index="perm" class="item">
+                <el-icon><Perm /></el-icon>
                 <span>权限管理</span>
             </el-menu-item>
-            <el-menu-item index="role">
-                <el-icon><Place /></el-icon>
+            <el-menu-item index="role" class="item">
+                <el-icon><Role /></el-icon>
                 <span>角色管理</span>
             </el-menu-item>
-            <el-menu-item index="docker">
-                <el-icon><TakeawayBox /></el-icon>
-                <span>Docker管理</span>
-            </el-menu-item>
+            <el-sub-menu index="1" class="item">
+                <template #title>
+                    <el-icon><Docker /></el-icon>
+                    <span>Docker管理</span>
+                </template>
+                <el-menu-item index="docker">
+                    <el-icon><Container /></el-icon>
+                    <span>容器管理</span>
+                </el-menu-item>
+            </el-sub-menu>
         </el-menu>
     </div>
 </template>
@@ -51,13 +62,15 @@ const handleClose = () => {
 <style lang="scss" scoped>
 .container {
     display: flex;
-    height: 100%;
     width: 100%;
     .el-menu-vertical {
         width: 100%;
         display: flex;
         flex-direction: column;
         align-items: start;
+        .item {
+            width: 100%;
+        }
     }
 }
 

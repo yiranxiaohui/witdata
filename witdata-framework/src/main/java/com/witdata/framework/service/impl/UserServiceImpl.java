@@ -9,6 +9,7 @@ import com.witdata.common.domain.dto.UserDto;
 import com.witdata.common.domain.entity.TUserFollow;
 import com.witdata.common.domain.vo.UserVo;
 import com.witdata.common.exception.GlobalException;
+import com.witdata.common.util.PasswordUtils;
 import com.witdata.framework.mapper.UserMapper;
 import com.witdata.framework.service.UserService;
 import com.witdata.framework.utils.IdUtls;
@@ -87,5 +88,19 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public void deleteUserByUserId(Long userId) {
         userBaseService.removeById(userId);
+    }
+
+    @Override
+    public void editUserPasswordByUserId(UserDto userDto) {
+        TUser tUser = UserMapper.INSTANCE.toTUser(userDto);
+        String encodePassword = PasswordUtils.encode(userDto.getPassword());
+        tUser.setPassword(encodePassword);
+        userBaseService.updateById(tUser);
+    }
+
+    @Override
+    public void editUserInfoByUserId(UserDto userDto) {
+        TUser tUser = UserMapper.INSTANCE.toTUser(userDto);
+        userBaseService.updateById(tUser);
     }
 }

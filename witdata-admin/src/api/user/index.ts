@@ -42,3 +42,14 @@ export const deleteUser = (userId: string) => {
         }
     })
 }
+
+export const editUserInfo = (userInfo: UserInfo) => {
+    return request.put("/user/info/edit", userInfo)
+}
+
+export const editPassword = (userId: string, password: string) => {
+    return request.put("/user/password/edit", {
+        "id": userId,
+        "password": password
+    })
+}

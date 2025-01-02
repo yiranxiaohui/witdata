@@ -39,7 +39,7 @@ const isCollapse = ref(false);
     width: 100%;
     display: flex;
     .aside {
-        width: 150px;
+        width: 200px;
         height: 100%;
     }
     .body {

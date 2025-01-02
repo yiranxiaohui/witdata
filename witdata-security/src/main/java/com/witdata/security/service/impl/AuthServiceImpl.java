@@ -13,12 +13,12 @@ import com.witdata.common.domain.req.RegisterRequest;
 import com.witdata.common.domain.res.LoginResponse;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.util.CaptchaUtils;
+import com.witdata.common.util.PasswordUtils;
 import com.witdata.common.util.SnowflakeUtils;
 import com.witdata.framework.mapper.UserMapper;
 import com.witdata.framework.service.ImageService;
 import com.witdata.security.domain.LoginUser;
 import com.witdata.security.service.AuthService;
-import com.witdata.security.utils.PasswordUtil;
 import com.witdata.security.utils.TokenUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -62,7 +62,7 @@ public class AuthServiceImpl implements AuthService {
         if(exists) throw new GlobalException(Status.USERALREADYFOUND);
         Long userId = snowflakeUtils.nextId();
         String avatar = imageService.uploadAvatar(userId, registerRequest.user.getAvatar());
-        String encodePassword = PasswordUtil.encode(registerRequest.user.getPassword());
+        String encodePassword = PasswordUtils.encode(registerRequest.user.getPassword());
         // 设置加密后的密码
         registerRequest.user.setPassword(encodePassword);
         // 转换为TUser

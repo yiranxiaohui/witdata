@@ -22,4 +22,8 @@ public interface UserService {
     List<UserDto> getUserInfoList();
 
     void deleteUserByUserId(Long userId);
+
+    void editUserPasswordByUserId(UserDto userDto);
+
+    void editUserInfoByUserId(UserDto userDto);
 }

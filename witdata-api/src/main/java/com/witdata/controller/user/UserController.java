@@ -54,4 +54,16 @@ public class UserController {
         return Result.ok(Status.DELETESUCCESS);
     }
 
+    @PutMapping("/password/edit")
+    public Result<String> editUserPassword(@RequestBody UserDto userDto) {
+        userService.editUserPasswordByUserId(userDto);
+        return Result.ok(Status.EDITSUCCESS);
+    }
+
+    @PutMapping("/info/edit")
+    public Result<String> editUserInfo(@RequestBody UserDto userDto) {
+        userService.editUserInfoByUserId(userDto);
+        return Result.ok(Status.EDITSUCCESS);
+    }
+
 }
