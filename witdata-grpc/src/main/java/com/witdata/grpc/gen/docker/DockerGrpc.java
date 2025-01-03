@@ -46,29 +46,29 @@ public final class DockerGrpc {
     return getExecMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<com.witdata.grpc.gen.docker.HealthCheckRequest,
-      com.witdata.grpc.gen.docker.HealthCheckResponse> getCheckMethod;
+  private static volatile io.grpc.MethodDescriptor<HealthCheckRequest,
+      HealthCheckResponse> getCheckMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
       fullMethodName = SERVICE_NAME + '/' + "Check",
-      requestType = com.witdata.grpc.gen.docker.HealthCheckRequest.class,
-      responseType = com.witdata.grpc.gen.docker.HealthCheckResponse.class,
-      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<com.witdata.grpc.gen.docker.HealthCheckRequest,
-      com.witdata.grpc.gen.docker.HealthCheckResponse> getCheckMethod() {
-    io.grpc.MethodDescriptor<com.witdata.grpc.gen.docker.HealthCheckRequest, com.witdata.grpc.gen.docker.HealthCheckResponse> getCheckMethod;
+      requestType = HealthCheckRequest.class,
+      responseType = HealthCheckResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
+  public static io.grpc.MethodDescriptor<HealthCheckRequest,
+      HealthCheckResponse> getCheckMethod() {
+    io.grpc.MethodDescriptor<HealthCheckRequest, HealthCheckResponse> getCheckMethod;
     if ((getCheckMethod = DockerGrpc.getCheckMethod) == null) {
       synchronized (DockerGrpc.class) {
         if ((getCheckMethod = DockerGrpc.getCheckMethod) == null) {
           DockerGrpc.getCheckMethod = getCheckMethod =
-              io.grpc.MethodDescriptor.<com.witdata.grpc.gen.docker.HealthCheckRequest, com.witdata.grpc.gen.docker.HealthCheckResponse>newBuilder()
-              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              io.grpc.MethodDescriptor.<HealthCheckRequest, HealthCheckResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "Check"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  com.witdata.grpc.gen.docker.HealthCheckRequest.getDefaultInstance()))
+                  HealthCheckRequest.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  com.witdata.grpc.gen.docker.HealthCheckResponse.getDefaultInstance()))
+                  HealthCheckResponse.getDefaultInstance()))
               .setSchemaDescriptor(new DockerMethodDescriptorSupplier("Check"))
               .build();
         }
@@ -134,8 +134,8 @@ public final class DockerGrpc {
 
     /**
      */
-    default void check(com.witdata.grpc.gen.docker.HealthCheckRequest request,
-        io.grpc.stub.StreamObserver<com.witdata.grpc.gen.docker.HealthCheckResponse> responseObserver) {
+    default void check(HealthCheckRequest request,
+                       io.grpc.stub.StreamObserver<HealthCheckResponse> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCheckMethod(), responseObserver);
     }
   }
@@ -177,9 +177,9 @@ public final class DockerGrpc {
 
     /**
      */
-    public void check(com.witdata.grpc.gen.docker.HealthCheckRequest request,
-        io.grpc.stub.StreamObserver<com.witdata.grpc.gen.docker.HealthCheckResponse> responseObserver) {
-      io.grpc.stub.ClientCalls.asyncUnaryCall(
+    public void check(HealthCheckRequest request,
+                      io.grpc.stub.StreamObserver<HealthCheckResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncServerStreamingCall(
           getChannel().newCall(getCheckMethod(), getCallOptions()), request, responseObserver);
     }
   }
@@ -202,8 +202,9 @@ public final class DockerGrpc {
 
     /**
      */
-    public com.witdata.grpc.gen.docker.HealthCheckResponse check(com.witdata.grpc.gen.docker.HealthCheckRequest request) {
-      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+    public java.util.Iterator<HealthCheckResponse> check(
+        HealthCheckRequest request) {
+      return io.grpc.stub.ClientCalls.blockingServerStreamingCall(
           getChannel(), getCheckMethod(), getCallOptions(), request);
     }
   }
@@ -222,14 +223,6 @@ public final class DockerGrpc {
     protected DockerFutureStub build(
         io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
       return new DockerFutureStub(channel, callOptions);
-    }
-
-    /**
-     */
-    public com.google.common.util.concurrent.ListenableFuture<com.witdata.grpc.gen.docker.HealthCheckResponse> check(
-        com.witdata.grpc.gen.docker.HealthCheckRequest request) {
-      return io.grpc.stub.ClientCalls.futureUnaryCall(
-          getChannel().newCall(getCheckMethod(), getCallOptions()), request);
     }
   }
 
@@ -254,8 +247,8 @@ public final class DockerGrpc {
     public void invoke(Req request, io.grpc.stub.StreamObserver<Resp> responseObserver) {
       switch (methodId) {
         case METHODID_CHECK:
-          serviceImpl.check((com.witdata.grpc.gen.docker.HealthCheckRequest) request,
-              (io.grpc.stub.StreamObserver<com.witdata.grpc.gen.docker.HealthCheckResponse>) responseObserver);
+          serviceImpl.check((HealthCheckRequest) request,
+              (io.grpc.stub.StreamObserver<HealthCheckResponse>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -287,10 +280,10 @@ public final class DockerGrpc {
                 service, METHODID_EXEC)))
         .addMethod(
           getCheckMethod(),
-          io.grpc.stub.ServerCalls.asyncUnaryCall(
+          io.grpc.stub.ServerCalls.asyncServerStreamingCall(
             new MethodHandlers<
-              com.witdata.grpc.gen.docker.HealthCheckRequest,
-              com.witdata.grpc.gen.docker.HealthCheckResponse>(
+              HealthCheckRequest,
+              HealthCheckResponse>(
                 service, METHODID_CHECK)))
         .build();
   }

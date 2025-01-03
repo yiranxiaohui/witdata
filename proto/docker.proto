@@ -9,7 +9,7 @@ package docker;
 
 service Docker {
   rpc Exec (stream ExecRequest) returns (stream ExecReply);
-  rpc Check(HealthCheckRequest) returns (HealthCheckResponse);
+  rpc Check(HealthCheckRequest) returns (stream HealthCheckResponse);
 }
 
 message ExecRequest {

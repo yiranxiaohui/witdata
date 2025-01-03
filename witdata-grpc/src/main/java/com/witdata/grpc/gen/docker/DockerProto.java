@@ -63,12 +63,12 @@ public final class DockerProto {
       "eckResponse\0229\n\006status\030\001 \001(\0162).docker.Hea" +
       "lthCheckResponse.ServingStatus\"O\n\rServin" +
       "gStatus\022\013\n\007UNKNOWN\020\000\022\013\n\007SERVING\020\001\022\017\n\013NOT" +
-      "_SERVING\020\002\022\023\n\017SERVICE_UNKNOWN\020\0032~\n\006Docke" +
-      "r\0222\n\004Exec\022\023.docker.ExecRequest\032\021.docker." +
-      "ExecReply(\0010\001\022@\n\005Check\022\032.docker.HealthCh" +
-      "eckRequest\032\033.docker.HealthCheckResponseB" +
-      "2\n\033com.witdata.grpc.gen.dockerB\013DockerPr" +
-      "otoP\001\242\002\003HLWb\006proto3"
+      "_SERVING\020\002\022\023\n\017SERVICE_UNKNOWN\020\0032\200\001\n\006Dock" +
+      "er\0222\n\004Exec\022\023.docker.ExecRequest\032\021.docker" +
+      ".ExecReply(\0010\001\022B\n\005Check\022\032.docker.HealthC" +
+      "heckRequest\032\033.docker.HealthCheckResponse" +
+      "0\001B2\n\033com.witdata.grpc.gen.dockerB\013Docke" +
+      "rProtoP\001\242\002\003HLWb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,

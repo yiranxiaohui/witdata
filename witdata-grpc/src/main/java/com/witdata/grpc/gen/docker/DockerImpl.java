@@ -43,11 +43,18 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
 
     @Override
     public void check(HealthCheckRequest request, StreamObserver<HealthCheckResponse> responseObserver) {
-        HealthCheckResponse checkResponse = HealthCheckResponse.newBuilder()
-                .setStatusValue(1)
-                .build();
-        responseObserver.onNext(checkResponse);
-        responseObserver.onCompleted();
+        new Thread(() -> {
+            HealthCheckResponse checkResponse = HealthCheckResponse.newBuilder()
+                    .setStatusValue(1)
+                    .build();
+            responseObserver.onNext(checkResponse);
+            responseObserver.onCompleted();
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }).start();
     }
 
     public static ExecRequest waitRecv(ExecReply reply) {
