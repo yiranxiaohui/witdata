@@ -48,7 +48,6 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
                     .setStatusValue(1)
                     .build();
             responseObserver.onNext(checkResponse);
-            responseObserver.onCompleted();
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
