@@ -3,14 +3,16 @@
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ExecRequest {
     #[prost(int64, tag = "1")]
-    pub id: i64,
+    pub instance_id: i64,
     #[prost(int64, tag = "2")]
+    pub id: i64,
+    #[prost(int64, tag = "3")]
     pub code: i64,
-    #[prost(string, tag = "3")]
-    pub msg: ::prost::alloc::string::String,
     #[prost(string, tag = "4")]
-    pub r#type: ::prost::alloc::string::String,
+    pub msg: ::prost::alloc::string::String,
     #[prost(string, tag = "5")]
+    pub r#type: ::prost::alloc::string::String,
+    #[prost(string, tag = "6")]
     pub status: ::prost::alloc::string::String,
 }
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -30,13 +32,15 @@ pub struct ExecReply {
 #[derive(serde::Serialize, serde::Deserialize)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HealthCheckRequest {
-    #[prost(string, tag = "1")]
-    pub service: ::prost::alloc::string::String,
+    #[prost(int64, tag = "1")]
+    pub instance_id: i64,
+    #[prost(string, tag = "2")]
+    pub status: ::prost::alloc::string::String,
 }
 #[derive(serde::Serialize, serde::Deserialize)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct HealthCheckResponse {
-    #[prost(enumeration = "health_check_response::ServingStatus", tag = "1")]
+    #[prost(enumeration = "health_check_response::ServingStatus", tag = "2")]
     pub status: i32,
 }
 /// Nested message and enum types in `HealthCheckResponse`.
@@ -199,9 +203,11 @@ pub mod docker_client {
         }
         pub async fn check(
             &mut self,
-            request: impl tonic::IntoRequest<super::HealthCheckRequest>,
+            request: impl tonic::IntoStreamingRequest<
+                Message = super::HealthCheckRequest,
+            >,
         ) -> std::result::Result<
-            tonic::Response<super::HealthCheckResponse>,
+            tonic::Response<tonic::codec::Streaming<super::HealthCheckResponse>>,
             tonic::Status,
         > {
             self.inner
@@ -214,9 +220,9 @@ pub mod docker_client {
                 })?;
             let codec = tonic::codec::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static("/docker.Docker/Check");
-            let mut req = request.into_request();
+            let mut req = request.into_streaming_request();
             req.extensions_mut().insert(GrpcMethod::new("docker.Docker", "Check"));
-            self.inner.unary(req, path, codec).await
+            self.inner.streaming(req, path, codec).await
         }
     }
 }
@@ -243,13 +249,16 @@ pub mod docker_server {
             &self,
             request: tonic::Request<tonic::Streaming<super::ExecRequest>>,
         ) -> std::result::Result<tonic::Response<Self::ExecStream>, tonic::Status>;
+        /// Server streaming response type for the Check method.
+        type CheckStream: tonic::codegen::tokio_stream::Stream<
+                Item = std::result::Result<super::HealthCheckResponse, tonic::Status>,
+            >
+            + std::marker::Send
+            + 'static;
         async fn check(
             &self,
-            request: tonic::Request<super::HealthCheckRequest>,
-        ) -> std::result::Result<
-            tonic::Response<super::HealthCheckResponse>,
-            tonic::Status,
-        >;
+            request: tonic::Request<tonic::Streaming<super::HealthCheckRequest>>,
+        ) -> std::result::Result<tonic::Response<Self::CheckStream>, tonic::Status>;
     }
     #[derive(Debug)]
     pub struct DockerServer<T> {
@@ -376,16 +385,19 @@ pub mod docker_server {
                     struct CheckSvc<T: Docker>(pub Arc<T>);
                     impl<
                         T: Docker,
-                    > tonic::server::UnaryService<super::HealthCheckRequest>
+                    > tonic::server::StreamingService<super::HealthCheckRequest>
                     for CheckSvc<T> {
                         type Response = super::HealthCheckResponse;
+                        type ResponseStream = T::CheckStream;
                         type Future = BoxFuture<
-                            tonic::Response<Self::Response>,
+                            tonic::Response<Self::ResponseStream>,
                             tonic::Status,
                         >;
                         fn call(
                             &mut self,
-                            request: tonic::Request<super::HealthCheckRequest>,
+                            request: tonic::Request<
+                                tonic::Streaming<super::HealthCheckRequest>,
+                            >,
                         ) -> Self::Future {
                             let inner = Arc::clone(&self.0);
                             let fut = async move {
@@ -411,7 +423,7 @@ pub mod docker_server {
                                 max_decoding_message_size,
                                 max_encoding_message_size,
                             );
-                        let res = grpc.unary(method, req).await;
+                        let res = grpc.streaming(method, req).await;
                         Ok(res)
                     };
                     Box::pin(fut)

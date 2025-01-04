@@ -19,4 +19,5 @@ password = "witdata"
 database = "witdata"
 
 [grpc]
+instance_id = 123
 url = "http://localhost:12890"

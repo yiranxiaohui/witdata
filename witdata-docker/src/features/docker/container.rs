@@ -1,5 +1,5 @@
-use bollard::container::{Config, CreateContainerOptions, RemoveContainerOptions, StartContainerOptions, StopContainerOptions};
-use bollard::models::ContainerCreateResponse;
+use bollard::container::{Config, CreateContainerOptions, ListContainersOptions, RemoveContainerOptions, StartContainerOptions, StopContainerOptions};
+use bollard::models::{ContainerCreateResponse, ContainerSummary};
 use log::{error, info};
 use crate::features::docker::get_docker;
 
@@ -45,9 +45,10 @@ pub async fn start_container(name: String) -> Result<(), String> {
     Err(String::new())
 }
 
-pub async fn stop_container(name: String) -> Result<(), String> {
+pub async fn stop_container(id: String) -> Result<(), String> {
+    println!("id => {:?}", id);
     if let Ok(docker) = get_docker() {
-        return match docker.stop_container(name.as_str(), None::<StopContainerOptions>).await {
+        return match docker.stop_container(id.as_str(), None::<StopContainerOptions>).await {
             Err(err) => {
                 error!("停止容器失败！");
                 error!("error = {:?}", err);
@@ -73,6 +74,28 @@ pub async fn remove_container(name: String) -> Result<(), String> {
             Ok(_) => {
                 info!("删除容器{}成功！", name);
                 Ok(())
+            }
+        };
+    }
+    Err(String::new())
+}
+
+pub async fn get_container_list() -> Result<Vec<ContainerSummary>, String> {
+    if let Ok(docker) = get_docker() {
+        let options: ListContainersOptions<String> = ListContainersOptions {
+            all: true,
+            limit: None,
+            size: false,
+            ..Default::default()
+        };
+        return match docker.list_containers(Some(options)).await {
+            Err(err) => {
+                error!("获取容器失败！");
+                error!("error = {:?}", err);
+                Err(String::new())
+            }
+            Ok(res) => {
+                Ok(res)
             }
         };
     }

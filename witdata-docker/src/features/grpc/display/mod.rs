@@ -3,16 +3,11 @@ mod image;
 mod sql;
 mod execute;
 
-use log::error;
-use crate::features::grpc::display::container::{display_create, display_remove, display_start, display_stop};
-use crate::features::grpc::gen::docker::{ExecReply, ExecRequest};
-use serde::Deserialize;
-use serde_json::json;
-use crate::features::grpc::display::image::image_list;
-use crate::features::docker;
-use crate::features::docker::image::get_image_list;
+use crate::features::grpc::display::container::{display_container_list, display_create, display_remove, display_start, display_stop};
 use crate::features::grpc::display::execute::{display_create_execute, display_start_execute};
-use crate::features::grpc::SENDER;
+use crate::features::grpc::display::image::image_list;
+use crate::features::grpc::gen::docker::ExecReply;
+use serde::Deserialize;
 
 pub async fn display(data: ExecReply) {
     if data.r#type.starts_with("/container/create") {
@@ -29,18 +24,7 @@ pub async fn display(data: ExecReply) {
         display_create_execute(data).await;
     } else if data.r#type.starts_with("/execute/start") {
         display_start_execute(data).await;
-    }
-}
-
-pub async fn send(data: ExecRequest) {
-    if let Some(tx) = SENDER.get() {
-        let sender = tx.lock().await;
-        match sender.send(data).await {
-            Ok(_) => {}
-            Err(err) => {
-                error!("发送消息失败！");
-                error!("err => {:?}", err);
-            }
-        }
+    } else if data.r#type.starts_with("/container/list") {
+        display_container_list(data).await;
     }
 }

@@ -1,8 +1,8 @@
 use crate::features::docker::image::get_image_list;
-use crate::features::grpc::display::send;
 use crate::features::grpc::gen::docker::{ExecReply, ExecRequest};
 use serde::Deserialize;
 use serde_json::json;
+use crate::features::grpc::status::Status;
 
 #[derive(Deserialize)]
 struct Image {
@@ -12,10 +12,10 @@ struct Image {
 pub async fn image_list(data: ExecReply) {
     match get_image_list().await {
         Ok(res) => {
-            let req = ExecRequest::ok(data.id, "/image/list", Some(json!({
+            let req = ExecRequest::ok(data.id, "/image/list", json!({
                 "value": res
-            })));
-            send(req).await;
+            }).to_string()).await.unwrap();
+            Status::send(req).await;
         }
         Err(err) => {
 
