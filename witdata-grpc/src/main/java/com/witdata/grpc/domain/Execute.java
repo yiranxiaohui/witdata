@@ -1,4 +1,4 @@
-package com.witdata.framework.domain.dto.docker;
+package com.witdata.grpc.domain;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

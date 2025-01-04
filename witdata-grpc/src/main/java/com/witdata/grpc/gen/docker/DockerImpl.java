@@ -1,32 +1,45 @@
 package com.witdata.grpc.gen.docker;
 
+import com.alibaba.fastjson2.JSON;
+import com.witdata.common.exception.GlobalException;
+import com.witdata.grpc.domain.ClientInfo;
+import com.witdata.grpc.domain.GrpcSession;
+import com.witdata.grpc.domain.Status;
 import io.grpc.stub.StreamObserver;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
 import org.springframework.util.ObjectUtils;
-import org.springframework.util.StringUtils;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Slf4j
+@Component
 public class DockerImpl extends DockerGrpc.DockerImplBase{
-
-    public static StreamObserver<ExecReply> sender;
-    public static Map<Long, ExecRequest> dataMap = new ConcurrentHashMap<>();
+    public static Map<Long, GrpcSession> grpcSessionMap = new ConcurrentHashMap<>();
 
     @Override
     public StreamObserver<ExecRequest> exec(StreamObserver<ExecReply> responseObserver) {
+        responseObserver.onNext(ExecReply.newBuilder().build());
         return new StreamObserver<>() {
             @Override
             public void onNext(ExecRequest execRequest) {
-                sender = responseObserver;
-                String type = execRequest.getType();
-                log.info(execRequest.getType());
-                if (!StringUtils.hasLength(type)) {
-                    log.error("Grpc请求类型为空！");
-                    return;
+                log.info("execRequest = {}", execRequest);
+                Long id = execRequest.getId();
+                if (ObjectUtils.isEmpty(id)) return;
+                GrpcSession grpcSession = grpcSessionMap.get(execRequest.getInstanceId());
+                if (!ObjectUtils.isEmpty(grpcSession)) {
+                    if (execRequest.getType().startsWith("hello")) {
+                        grpcSession.setSender(responseObserver);
+                    }else {
+                        String data = execRequest.getStatus();
+                        Status status = grpcSession.getData().get(id);
+                        synchronized (status) {
+                            status.setData(data);
+                            status.notify();
+                        }
+                    }
                 }
-                dataMap.put(execRequest.getId(), execRequest);
             }
 
             @Override
@@ -36,45 +49,74 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
 
             @Override
             public void onCompleted() {
-
             }
         };
     }
 
     @Override
-    public void check(HealthCheckRequest request, StreamObserver<HealthCheckResponse> responseObserver) {
+    public StreamObserver<HealthCheckRequest> check(StreamObserver<HealthCheckResponse> responseObserver) {
+        final GrpcSession[] GrpcSession = new GrpcSession[1];
         new Thread(() -> {
-            HealthCheckResponse checkResponse = HealthCheckResponse.newBuilder()
-                    .setStatusValue(1)
-                    .build();
-            responseObserver.onNext(checkResponse);
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+            while (true) {
+                HealthCheckResponse checkResponse = HealthCheckResponse.newBuilder()
+                        .setStatusValue(1)
+                        .build();
+                try {
+                    responseObserver.onNext(checkResponse);
+                    Thread.sleep(5000);
+                } catch (Exception ignored) {
+                    grpcSessionMap.remove(GrpcSession[0].getInstanceId());
+                    break;
+                }
             }
         }).start();
+        return new StreamObserver<>() {
+            @Override
+            public void onNext(HealthCheckRequest healthCheckRequest) {
+                long instanceId = healthCheckRequest.getInstanceId();
+                GrpcSession tmp = grpcSessionMap.get(instanceId);
+                if (ObjectUtils.isEmpty(tmp)) {
+                    log.info("ID = {} 的Docker进行连接", instanceId);
+                    tmp = new GrpcSession(instanceId);
+                    GrpcSession[0] = tmp;
+                    grpcSessionMap.put(instanceId, tmp);
+                }
+                String status = healthCheckRequest.getStatus();
+                ClientInfo clientInfo = JSON.parseObject(status, ClientInfo.class);
+                tmp.setClientInfo(clientInfo);
+            }
+
+            @Override
+            public void onError(Throwable throwable) {
+
+            }
+
+            @Override
+            public void onCompleted() {
+            }
+        };
     }
 
+
     public static ExecRequest waitRecv(ExecReply reply) {
-        if (!ObjectUtils.isEmpty(DockerImpl.sender)) {
-            DockerImpl.sender.onNext(reply);
-        }
-        int i = 0;
-        while (i <= 50) {
-            ExecRequest execRequest = dataMap.get(reply.getId());
-            if (ObjectUtils.isEmpty(execRequest)) {
-                try {
-                    Thread.sleep(100);
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-                i++;
-                continue;
-            }
-            dataMap.remove(execRequest.getId());
-            return execRequest;
-        }
+//        if (!ObjectUtils.isEmpty(DockerImpl.sender)) {
+//            DockerImpl.sender.onNext(reply);
+//        }
+//        int i = 0;
+//        while (i <= 50) {
+//            ExecRequest execRequest = dataMap.get(reply.getId());
+//            if (ObjectUtils.isEmpty(execRequest)) {
+//                try {
+//                    Thread.sleep(100);
+//                } catch (InterruptedException e) {
+//                    throw new RuntimeException(e);
+//                }
+//                i++;
+//                continue;
+//            }
+//            dataMap.remove(execRequest.getId());
+//            return execRequest;
+//        }
         return null;
     }
 }

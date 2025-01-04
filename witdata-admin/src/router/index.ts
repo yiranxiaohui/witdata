@@ -34,6 +34,11 @@ const router = createRouter({
 					component: () => import('@/views/docker/container/index.vue')
 				},
 				{
+					"path": '/docker/instance',
+					"name": 'DockerInstance',
+					component: () => import('@/views/docker/instance/index.vue')
+				},
+				{
 					path: '/onlinecode',
 					name: 'OnlineCode',
 					component: () => import('@/views/onlinecode/index.vue')

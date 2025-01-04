@@ -2,68 +2,71 @@ package com.witdata.common.util;
 
 import cn.hutool.core.date.SystemClock;
 import cn.hutool.core.lang.Assert;
+import cn.hutool.core.lang.Pair;
+import cn.hutool.core.lang.id.IdConstants;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
 
 import java.io.Serial;
 import java.io.Serializable;
 
-@Component
 public class SnowflakeUtils implements Serializable {
-    // 序列化版本号
     @Serial
     private static final long serialVersionUID = 1L;
-    // 默认的开始时间戳
-    public static long DEFAULT_TWEPOCH = 1701490209054L;
-    // 默认的time offset
+    public static long DEFAULT_TWEPOCH = 1288834974657L;
     public static long DEFAULT_TIME_OFFSET = 2000L;
-    // worker id的位数
     private static final long WORKER_ID_BITS = 5L;
-    // worker id的最大值
-    private static final long MAX_WORKER_ID = 31L;
-    // data center id的位数
+    public static final long MAX_WORKER_ID = 31L;
     private static final long DATA_CENTER_ID_BITS = 5L;
-    // data center id的最大值
-    private static final long MAX_DATA_CENTER_ID = 31L;
-    // sequence的位数
+    public static final long MAX_DATA_CENTER_ID = 31L;
     private static final long SEQUENCE_BITS = 12L;
-    // worker id的偏移量
     private static final long WORKER_ID_SHIFT = 12L;
-    // data center id的偏移量
     private static final long DATA_CENTER_ID_SHIFT = 17L;
-    // 时间戳的左移量
     private static final long TIMESTAMP_LEFT_SHIFT = 22L;
-    // sequence的掩码
     private static final long SEQUENCE_MASK = 4095L;
-    // 初始化epoch时间
-    @Value("${safety.snowflake.epoch}")
-    private long twepoch;
-    // 初始化worker id
-    @Value("${safety.snowflake.workerId}")
-    private long workerId;
-    // 初始化data center id
-    @Value("${safety.snowflake.dataCenterId}")
-    private long dataCenterId;
-    // 是否使用系统时间
+    private final long twepoch;
+    private final long workerId;
+    private final long dataCenterId;
     private final boolean useSystemClock;
-    // 时间偏移量
     private final long timeOffset;
-    // 随机序列限制
     private final long randomSequenceLimit;
-    // 序列
     private long sequence;
-    // 上一次时间戳
     private long lastTimestamp;
 
     public SnowflakeUtils() {
-        this(false, DEFAULT_TIME_OFFSET, 0L);
+        this(IdConstants.DEFAULT_WORKER_ID);
     }
 
-    public SnowflakeUtils(boolean isUseSystemClock, long timeOffset, long randomSequenceLimit) {
+    public SnowflakeUtils(long workerId) {
+        this(workerId, IdConstants.DEFAULT_DATACENTER_ID);
+    }
+
+    public SnowflakeUtils(long workerId, long dataCenterId) {
+        this(workerId, dataCenterId, false);
+    }
+
+    public SnowflakeUtils(Long epochDate, long workerId, long dataCenterId) {
+        this(epochDate, workerId, dataCenterId, false);
+    }
+
+    public SnowflakeUtils(long workerId, long dataCenterId, boolean isUseSystemClock) {
+        this(null, workerId, dataCenterId, isUseSystemClock);
+    }
+
+    public SnowflakeUtils(Long epochDate, long workerId, long dataCenterId, boolean isUseSystemClock) {
+        this(epochDate, workerId, dataCenterId, isUseSystemClock, DEFAULT_TIME_OFFSET);
+    }
+
+    public SnowflakeUtils(Long epochDate, long workerId, long dataCenterId, boolean isUseSystemClock, long timeOffset) {
+        this(epochDate, workerId, dataCenterId, isUseSystemClock, timeOffset, 0L);
+    }
+
+    public SnowflakeUtils(Long epochDate, long workerId, long dataCenterId, boolean isUseSystemClock, long timeOffset, long randomSequenceLimit) {
         this.sequence = 0L;
         this.lastTimestamp = -1L;
+        this.twepoch = null != epochDate ? epochDate : DEFAULT_TWEPOCH;
+        this.workerId = Assert.checkBetween(workerId, 0L, 31L);
+        this.dataCenterId = Assert.checkBetween(dataCenterId, 0L, 31L);
         this.useSystemClock = isUseSystemClock;
         this.timeOffset = timeOffset;
         this.randomSequenceLimit = Assert.checkBetween(randomSequenceLimit, 0L, 4095L);
@@ -81,11 +84,29 @@ public class SnowflakeUtils implements Serializable {
         return (id >> 22 & 2199023255551L) + this.twepoch;
     }
 
+    public Pair<Long, Long> getIdScopeByTimestamp(long timestampStart, long timestampEnd) {
+        return this.getIdScopeByTimestamp(timestampStart, timestampEnd, true);
+    }
+
+    public Pair<Long, Long> getIdScopeByTimestamp(long timestampStart, long timestampEnd, boolean ignoreCenterAndWorker) {
+        long startTimeMinId = timestampStart - this.twepoch << 22;
+        long endTimeMinId = timestampEnd - this.twepoch << 22;
+        long startId;
+        if (ignoreCenterAndWorker) {
+            startId = endTimeMinId | 4194303L;
+            return Pair.of(startTimeMinId, startId);
+        } else {
+            startId = startTimeMinId | this.dataCenterId << 17 | this.workerId << 12;
+            long endId = endTimeMinId | this.dataCenterId << 17 | this.workerId << 12 | 4095L;
+            return Pair.of(startId, endId);
+        }
+    }
+
     public synchronized long nextId() {
         long timestamp = this.genTime();
         if (timestamp < this.lastTimestamp) {
             if (this.lastTimestamp - timestamp >= this.timeOffset) {
-                throw new IllegalStateException(StrUtil.format("Clock moved backwards. Refusing to generate id for {}ms", this.lastTimestamp - timestamp));
+                throw new IllegalStateException(StrUtil.format("Clock moved backwards. Refusing to generate id for {}ms", new Object[]{this.lastTimestamp - timestamp}));
             }
 
             timestamp = this.lastTimestamp;
@@ -106,11 +127,6 @@ public class SnowflakeUtils implements Serializable {
 
         this.lastTimestamp = timestamp;
         return timestamp - this.twepoch << 22 | this.dataCenterId << 17 | this.workerId << 12 | this.sequence;
-    }
-
-    public static long createId(){
-        SnowflakeUtils snowflakeUtils = new SnowflakeUtils();
-        return snowflakeUtils.nextId();
     }
 
     public String nextIdStr() {

@@ -10,48 +10,54 @@ public interface ExecRequestOrBuilder extends
     com.google.protobuf.MessageOrBuilder {
 
   /**
-   * <code>int64 id = 1;</code>
+   * <code>int64 instanceId = 1;</code>
+   * @return The instanceId.
+   */
+  long getInstanceId();
+
+  /**
+   * <code>int64 id = 2;</code>
    * @return The id.
    */
   long getId();
 
   /**
-   * <code>int64 code = 2;</code>
+   * <code>int64 code = 3;</code>
    * @return The code.
    */
   long getCode();
 
   /**
-   * <code>string msg = 3;</code>
+   * <code>string msg = 4;</code>
    * @return The msg.
    */
   String getMsg();
   /**
-   * <code>string msg = 3;</code>
+   * <code>string msg = 4;</code>
    * @return The bytes for msg.
    */
   com.google.protobuf.ByteString
       getMsgBytes();
 
   /**
-   * <code>string type = 4;</code>
+   * <code>string type = 5;</code>
    * @return The type.
    */
   String getType();
   /**
-   * <code>string type = 4;</code>
+   * <code>string type = 5;</code>
    * @return The bytes for type.
    */
   com.google.protobuf.ByteString
       getTypeBytes();
 
   /**
-   * <code>string status = 5;</code>
+   * <code>string status = 6;</code>
    * @return The status.
    */
   String getStatus();
   /**
-   * <code>string status = 5;</code>
+   * <code>string status = 6;</code>
    * @return The bytes for status.
    */
   com.google.protobuf.ByteString

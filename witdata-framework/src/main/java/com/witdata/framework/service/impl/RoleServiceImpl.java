@@ -14,7 +14,7 @@ import com.witdata.common.exception.GlobalException;
 import com.witdata.common.util.SnowflakeUtils;
 import com.witdata.framework.mapper.RoleMapper;
 import com.witdata.framework.service.RoleService;
-import com.witdata.framework.utils.IdUtls;
+import com.witdata.common.util.IdUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
@@ -34,7 +34,7 @@ public class RoleServiceImpl implements RoleService {
     private final UserRoleBaseService userRoleBaseService;
     private final RolePermBaseService rolePermBaseService;
     private final SnowflakeUtils snowflakeUtils;
-    private final IdUtls idUtls;
+    private final IdUtils idUtils;
 
     @Override
     public List<String> getRoleCodeListByUserId(Long userId) {
@@ -73,7 +73,7 @@ public class RoleServiceImpl implements RoleService {
         TRole tRole = RoleMapper.INSTANCE.toTRole(roleDto);
         tRole.setId(id);
         tRole.setCreateTime(LocalDateTime.now());
-        tRole.setCreateBy(idUtls.getUserIdByRequest());
+        tRole.setCreateBy(idUtils.getUserIdByRequest());
         boolean save = roleBaseService.save(tRole);
         if (!save) throw new GlobalException(Status.ROLESAVEERROR);
     }

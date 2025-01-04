@@ -178,17 +178,17 @@ private static final long serialVersionUID = 0L;
     // @@protoc_insertion_point(enum_scope:docker.HealthCheckResponse.ServingStatus)
   }
 
-  public static final int STATUS_FIELD_NUMBER = 1;
+  public static final int STATUS_FIELD_NUMBER = 2;
   private int status_ = 0;
   /**
-   * <code>.docker.HealthCheckResponse.ServingStatus status = 1;</code>
+   * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
    * @return The enum numeric value on the wire for status.
    */
   @Override public int getStatusValue() {
     return status_;
   }
   /**
-   * <code>.docker.HealthCheckResponse.ServingStatus status = 1;</code>
+   * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
    * @return The status.
    */
   @Override public ServingStatus getStatus() {
@@ -211,7 +211,7 @@ private static final long serialVersionUID = 0L;
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
     if (status_ != ServingStatus.UNKNOWN.getNumber()) {
-      output.writeEnum(1, status_);
+      output.writeEnum(2, status_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -224,7 +224,7 @@ private static final long serialVersionUID = 0L;
     size = 0;
     if (status_ != ServingStatus.UNKNOWN.getNumber()) {
       size += com.google.protobuf.CodedOutputStream
-        .computeEnumSize(1, status_);
+        .computeEnumSize(2, status_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -466,11 +466,11 @@ private static final long serialVersionUID = 0L;
             case 0:
               done = true;
               break;
-            case 8: {
+            case 16: {
               status_ = input.readEnum();
               bitField0_ |= 0x00000001;
               break;
-            } // case 8
+            } // case 16
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -490,14 +490,14 @@ private static final long serialVersionUID = 0L;
 
     private int status_ = 0;
     /**
-     * <code>.docker.HealthCheckResponse.ServingStatus status = 1;</code>
+     * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
      * @return The enum numeric value on the wire for status.
      */
     @Override public int getStatusValue() {
       return status_;
     }
     /**
-     * <code>.docker.HealthCheckResponse.ServingStatus status = 1;</code>
+     * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
      * @param value The enum numeric value on the wire for status to set.
      * @return This builder for chaining.
      */
@@ -508,7 +508,7 @@ private static final long serialVersionUID = 0L;
       return this;
     }
     /**
-     * <code>.docker.HealthCheckResponse.ServingStatus status = 1;</code>
+     * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
      * @return The status.
      */
     @Override
@@ -517,7 +517,7 @@ private static final long serialVersionUID = 0L;
       return result == null ? ServingStatus.UNRECOGNIZED : result;
     }
     /**
-     * <code>.docker.HealthCheckResponse.ServingStatus status = 1;</code>
+     * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
      * @param value The status to set.
      * @return This builder for chaining.
      */
@@ -531,7 +531,7 @@ private static final long serialVersionUID = 0L;
       return this;
     }
     /**
-     * <code>.docker.HealthCheckResponse.ServingStatus status = 1;</code>
+     * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
      * @return This builder for chaining.
      */
     public Builder clearStatus() {

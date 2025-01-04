@@ -27,7 +27,7 @@ private static final long serialVersionUID = 0L;
     super(builder);
   }
   private HealthCheckRequest() {
-    service_ = "";
+    status_ = "";
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor
@@ -43,39 +43,50 @@ private static final long serialVersionUID = 0L;
             HealthCheckRequest.class, Builder.class);
   }
 
-  public static final int SERVICE_FIELD_NUMBER = 1;
-  @SuppressWarnings("serial")
-  private volatile Object service_ = "";
+  public static final int INSTANCEID_FIELD_NUMBER = 1;
+  private long instanceId_ = 0L;
   /**
-   * <code>string service = 1;</code>
-   * @return The service.
+   * <code>int64 instanceId = 1;</code>
+   * @return The instanceId.
    */
   @Override
-  public String getService() {
-    Object ref = service_;
+  public long getInstanceId() {
+    return instanceId_;
+  }
+
+  public static final int STATUS_FIELD_NUMBER = 2;
+  @SuppressWarnings("serial")
+  private volatile Object status_ = "";
+  /**
+   * <code>string status = 2;</code>
+   * @return The status.
+   */
+  @Override
+  public String getStatus() {
+    Object ref = status_;
     if (ref instanceof String) {
       return (String) ref;
     } else {
       com.google.protobuf.ByteString bs = 
           (com.google.protobuf.ByteString) ref;
       String s = bs.toStringUtf8();
-      service_ = s;
+      status_ = s;
       return s;
     }
   }
   /**
-   * <code>string service = 1;</code>
-   * @return The bytes for service.
+   * <code>string status = 2;</code>
+   * @return The bytes for status.
    */
   @Override
   public com.google.protobuf.ByteString
-      getServiceBytes() {
-    Object ref = service_;
+      getStatusBytes() {
+    Object ref = status_;
     if (ref instanceof String) {
       com.google.protobuf.ByteString b = 
           com.google.protobuf.ByteString.copyFromUtf8(
               (String) ref);
-      service_ = b;
+      status_ = b;
       return b;
     } else {
       return (com.google.protobuf.ByteString) ref;
@@ -96,8 +107,11 @@ private static final long serialVersionUID = 0L;
   @Override
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(service_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 1, service_);
+    if (instanceId_ != 0L) {
+      output.writeInt64(1, instanceId_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(status_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 2, status_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -108,8 +122,12 @@ private static final long serialVersionUID = 0L;
     if (size != -1) return size;
 
     size = 0;
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(service_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(1, service_);
+    if (instanceId_ != 0L) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeInt64Size(1, instanceId_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(status_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(2, status_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -126,8 +144,10 @@ private static final long serialVersionUID = 0L;
     }
     HealthCheckRequest other = (HealthCheckRequest) obj;
 
-    if (!getService()
-        .equals(other.getService())) return false;
+    if (getInstanceId()
+        != other.getInstanceId()) return false;
+    if (!getStatus()
+        .equals(other.getStatus())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -139,8 +159,11 @@ private static final long serialVersionUID = 0L;
     }
     int hash = 41;
     hash = (19 * hash) + getDescriptor().hashCode();
-    hash = (37 * hash) + SERVICE_FIELD_NUMBER;
-    hash = (53 * hash) + getService().hashCode();
+    hash = (37 * hash) + INSTANCEID_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+        getInstanceId());
+    hash = (37 * hash) + STATUS_FIELD_NUMBER;
+    hash = (53 * hash) + getStatus().hashCode();
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -272,7 +295,8 @@ private static final long serialVersionUID = 0L;
     public Builder clear() {
       super.clear();
       bitField0_ = 0;
-      service_ = "";
+      instanceId_ = 0L;
+      status_ = "";
       return this;
     }
 
@@ -307,7 +331,10 @@ private static final long serialVersionUID = 0L;
     private void buildPartial0(HealthCheckRequest result) {
       int from_bitField0_ = bitField0_;
       if (((from_bitField0_ & 0x00000001) != 0)) {
-        result.service_ = service_;
+        result.instanceId_ = instanceId_;
+      }
+      if (((from_bitField0_ & 0x00000002) != 0)) {
+        result.status_ = status_;
       }
     }
 
@@ -323,9 +350,12 @@ private static final long serialVersionUID = 0L;
 
     public Builder mergeFrom(HealthCheckRequest other) {
       if (other == HealthCheckRequest.getDefaultInstance()) return this;
-      if (!other.getService().isEmpty()) {
-        service_ = other.service_;
-        bitField0_ |= 0x00000001;
+      if (other.getInstanceId() != 0L) {
+        setInstanceId(other.getInstanceId());
+      }
+      if (!other.getStatus().isEmpty()) {
+        status_ = other.status_;
+        bitField0_ |= 0x00000002;
         onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
@@ -354,11 +384,16 @@ private static final long serialVersionUID = 0L;
             case 0:
               done = true;
               break;
-            case 10: {
-              service_ = input.readStringRequireUtf8();
+            case 8: {
+              instanceId_ = input.readInt64();
               bitField0_ |= 0x00000001;
               break;
-            } // case 10
+            } // case 8
+            case 18: {
+              status_ = input.readStringRequireUtf8();
+              bitField0_ |= 0x00000002;
+              break;
+            } // case 18
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -376,74 +411,106 @@ private static final long serialVersionUID = 0L;
     }
     private int bitField0_;
 
-    private Object service_ = "";
+    private long instanceId_ ;
     /**
-     * <code>string service = 1;</code>
-     * @return The service.
+     * <code>int64 instanceId = 1;</code>
+     * @return The instanceId.
      */
-    public String getService() {
-      Object ref = service_;
+    @Override
+    public long getInstanceId() {
+      return instanceId_;
+    }
+    /**
+     * <code>int64 instanceId = 1;</code>
+     * @param value The instanceId to set.
+     * @return This builder for chaining.
+     */
+    public Builder setInstanceId(long value) {
+
+      instanceId_ = value;
+      bitField0_ |= 0x00000001;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>int64 instanceId = 1;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearInstanceId() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      instanceId_ = 0L;
+      onChanged();
+      return this;
+    }
+
+    private Object status_ = "";
+    /**
+     * <code>string status = 2;</code>
+     * @return The status.
+     */
+    public String getStatus() {
+      Object ref = status_;
       if (!(ref instanceof String)) {
         com.google.protobuf.ByteString bs =
             (com.google.protobuf.ByteString) ref;
         String s = bs.toStringUtf8();
-        service_ = s;
+        status_ = s;
         return s;
       } else {
         return (String) ref;
       }
     }
     /**
-     * <code>string service = 1;</code>
-     * @return The bytes for service.
+     * <code>string status = 2;</code>
+     * @return The bytes for status.
      */
     public com.google.protobuf.ByteString
-        getServiceBytes() {
-      Object ref = service_;
+        getStatusBytes() {
+      Object ref = status_;
       if (ref instanceof String) {
         com.google.protobuf.ByteString b = 
             com.google.protobuf.ByteString.copyFromUtf8(
                 (String) ref);
-        service_ = b;
+        status_ = b;
         return b;
       } else {
         return (com.google.protobuf.ByteString) ref;
       }
     }
     /**
-     * <code>string service = 1;</code>
-     * @param value The service to set.
+     * <code>string status = 2;</code>
+     * @param value The status to set.
      * @return This builder for chaining.
      */
-    public Builder setService(
+    public Builder setStatus(
         String value) {
       if (value == null) { throw new NullPointerException(); }
-      service_ = value;
-      bitField0_ |= 0x00000001;
+      status_ = value;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
     /**
-     * <code>string service = 1;</code>
+     * <code>string status = 2;</code>
      * @return This builder for chaining.
      */
-    public Builder clearService() {
-      service_ = getDefaultInstance().getService();
-      bitField0_ = (bitField0_ & ~0x00000001);
+    public Builder clearStatus() {
+      status_ = getDefaultInstance().getStatus();
+      bitField0_ = (bitField0_ & ~0x00000002);
       onChanged();
       return this;
     }
     /**
-     * <code>string service = 1;</code>
-     * @param value The bytes for service to set.
+     * <code>string status = 2;</code>
+     * @param value The bytes for status to set.
      * @return This builder for chaining.
      */
-    public Builder setServiceBytes(
+    public Builder setStatusBytes(
         com.google.protobuf.ByteString value) {
       if (value == null) { throw new NullPointerException(); }
       checkByteStringIsUtf8(value);
-      service_ = value;
-      bitField0_ |= 0x00000001;
+      status_ = value;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }

@@ -13,7 +13,7 @@ import com.witdata.framework.mapper.SessionMapper;
 import com.witdata.framework.service.MessageService;
 import com.witdata.framework.service.SessionService;
 import com.witdata.framework.service.UserService;
-import com.witdata.framework.utils.IdUtls;
+import com.witdata.common.util.IdUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
@@ -30,7 +30,7 @@ public class SessionServiceImpl implements SessionService {
     private final UserSessionBaseService userSessionBaseService;
     private MessageService messageService;
     private final UserService userService;
-    private final IdUtls idUtls;
+    private final IdUtils idUtils;
 
     @Override
     public SessionDto createSession(SessionDto sessionDto) {
@@ -39,9 +39,9 @@ public class SessionServiceImpl implements SessionService {
                 .eq("sender_id", sessionDto.getSenderId())
                 .eq("receiver_id", sessionDto.getReceiverId()));
         if (exists) throw new GlobalException(Status.SESSIONISEXISTS);
-        Long sessionId = idUtls.createId();
+        Long sessionId = idUtils.createId();
         tUserSession.setSessionId(sessionId);
-        tUserSession.setId(idUtls.createId());
+        tUserSession.setId(idUtils.createId());
         boolean save = userSessionBaseService.save(tUserSession);
         if (!save) throw new GlobalException(Status.CREATESESSIONERROR);
         sessionDto.setSessionId(sessionId);
@@ -89,7 +89,7 @@ public class SessionServiceImpl implements SessionService {
     @Override
     public List<SessionResponse> getSessionList() {
         List<SessionResponse> sessionResponseList = new ArrayList<>();
-        Long userId = idUtls.getUserIdByRequest();
+        Long userId = idUtils.getUserIdByRequest();
         List<SessionDto> sessionDtoList = getSessionListByUserId(userId);
         if (CollectionUtils.isEmpty(sessionDtoList)) return List.of();
         sessionDtoList.forEach(sessionDto -> {

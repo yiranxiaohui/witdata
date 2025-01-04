@@ -54,21 +54,22 @@ public final class DockerProto {
       descriptor;
   static {
     String[] descriptorData = {
-      "\n\014docker.proto\022\006docker\"R\n\013ExecRequest\022\n\n" +
-      "\002id\030\001 \001(\003\022\014\n\004code\030\002 \001(\003\022\013\n\003msg\030\003 \001(\t\022\014\n\004" +
-      "type\030\004 \001(\t\022\016\n\006status\030\005 \001(\t\"P\n\tExecReply\022" +
-      "\n\n\002id\030\001 \001(\003\022\014\n\004code\030\002 \001(\003\022\013\n\003msg\030\003 \001(\t\022\014" +
-      "\n\004type\030\004 \001(\t\022\016\n\006status\030\005 \001(\t\"%\n\022HealthCh" +
-      "eckRequest\022\017\n\007service\030\001 \001(\t\"\241\001\n\023HealthCh" +
-      "eckResponse\0229\n\006status\030\001 \001(\0162).docker.Hea" +
-      "lthCheckResponse.ServingStatus\"O\n\rServin" +
-      "gStatus\022\013\n\007UNKNOWN\020\000\022\013\n\007SERVING\020\001\022\017\n\013NOT" +
-      "_SERVING\020\002\022\023\n\017SERVICE_UNKNOWN\020\0032\200\001\n\006Dock" +
-      "er\0222\n\004Exec\022\023.docker.ExecRequest\032\021.docker" +
-      ".ExecReply(\0010\001\022B\n\005Check\022\032.docker.HealthC" +
-      "heckRequest\032\033.docker.HealthCheckResponse" +
-      "0\001B2\n\033com.witdata.grpc.gen.dockerB\013Docke" +
-      "rProtoP\001\242\002\003HLWb\006proto3"
+      "\n\014docker.proto\022\006docker\"f\n\013ExecRequest\022\022\n" +
+      "\ninstanceId\030\001 \001(\003\022\n\n\002id\030\002 \001(\003\022\014\n\004code\030\003 " +
+      "\001(\003\022\013\n\003msg\030\004 \001(\t\022\014\n\004type\030\005 \001(\t\022\016\n\006status" +
+      "\030\006 \001(\t\"P\n\tExecReply\022\n\n\002id\030\001 \001(\003\022\014\n\004code\030" +
+      "\002 \001(\003\022\013\n\003msg\030\003 \001(\t\022\014\n\004type\030\004 \001(\t\022\016\n\006stat" +
+      "us\030\005 \001(\t\"8\n\022HealthCheckRequest\022\022\n\ninstan" +
+      "ceId\030\001 \001(\003\022\016\n\006status\030\002 \001(\t\"\241\001\n\023HealthChe" +
+      "ckResponse\0229\n\006status\030\002 \001(\0162).docker.Heal" +
+      "thCheckResponse.ServingStatus\"O\n\rServing" +
+      "Status\022\013\n\007UNKNOWN\020\000\022\013\n\007SERVING\020\001\022\017\n\013NOT_" +
+      "SERVING\020\002\022\023\n\017SERVICE_UNKNOWN\020\0032\202\001\n\006Docke" +
+      "r\0222\n\004Exec\022\023.docker.ExecRequest\032\021.docker." +
+      "ExecReply(\0010\001\022D\n\005Check\022\032.docker.HealthCh" +
+      "eckRequest\032\033.docker.HealthCheckResponse(" +
+      "\0010\001B2\n\033com.witdata.grpc.gen.dockerB\013Dock" +
+      "erProtoP\001\242\002\003HLWb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -79,7 +80,7 @@ public final class DockerProto {
     internal_static_docker_ExecRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_docker_ExecRequest_descriptor,
-        new String[] { "Id", "Code", "Msg", "Type", "Status", });
+        new String[] { "InstanceId", "Id", "Code", "Msg", "Type", "Status", });
     internal_static_docker_ExecReply_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_docker_ExecReply_fieldAccessorTable = new
@@ -91,7 +92,7 @@ public final class DockerProto {
     internal_static_docker_HealthCheckRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_docker_HealthCheckRequest_descriptor,
-        new String[] { "Service", });
+        new String[] { "InstanceId", "Status", });
     internal_static_docker_HealthCheckResponse_descriptor =
       getDescriptor().getMessageTypes().get(3);
     internal_static_docker_HealthCheckResponse_fieldAccessorTable = new

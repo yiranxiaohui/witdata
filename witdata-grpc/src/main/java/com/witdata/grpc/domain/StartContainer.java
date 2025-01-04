@@ -1,4 +1,4 @@
-package com.witdata.framework.domain.dto.docker;
+package com.witdata.grpc.domain;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -7,7 +7,7 @@ import lombok.Data;
 @Data
 @Builder
 @AllArgsConstructor
-public class CreateContainer {
-    private String image;
+public class StartContainer {
+    private String id;
     private String name;
 }

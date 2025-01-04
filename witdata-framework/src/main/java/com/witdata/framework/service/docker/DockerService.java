@@ -1,22 +1,24 @@
 package com.witdata.framework.service.docker;
 
-import com.witdata.common.domain.dto.UserContainerDto;
+import com.witdata.framework.domain.dto.docker.InstanceContainerDto;
+import com.witdata.grpc.domain.Container;
 
 import java.util.List;
 
 public interface DockerService {
 
-    void createContainer(Long id, String image, String name);
+    Container createContainer(Long instanceId, String image, String name);
 
-    void startContainer(Long id, Long containerId);
+    void startContainer(InstanceContainerDto instanceContainerDto);
 
-    List<UserContainerDto> getContainerList(Long id);
+    List<Container> getContainerList(Long instanceId);
 
-    void removeContainer(Long id, Long containerId);
+    void removeContainer(InstanceContainerDto instanceContainerDto);
 
-    void stopContainer(Long id, Long containerId);
+    void stopContainer(InstanceContainerDto instanceContainerDto);
 
-    void create_execute(Long id, String containerName);
+    void create_execute(Long instanceId, String containerName);
 
-    void start_execute(Long id, String containerName, String command);
+    void start_execute(Long instanceId, String containerName, String command);
+
 }

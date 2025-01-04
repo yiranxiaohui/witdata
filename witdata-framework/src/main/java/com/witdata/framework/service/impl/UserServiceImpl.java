@@ -12,7 +12,7 @@ import com.witdata.common.exception.GlobalException;
 import com.witdata.common.util.PasswordUtils;
 import com.witdata.framework.mapper.UserMapper;
 import com.witdata.framework.service.UserService;
-import com.witdata.framework.utils.IdUtls;
+import com.witdata.common.util.IdUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,7 +26,7 @@ import java.util.List;
 public class UserServiceImpl implements UserService {
     private final UserBaseService userBaseService;
     private final UserFollowBaseService userFollowBaseService;
-    private final IdUtls idUtls;
+    private final IdUtils idUtils;
 
     @Override
     public UserDto getUserDtoByUsername(String username) {
@@ -56,7 +56,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserVo> searchUserList(String keyword) {
-        Long userId = idUtls.getUserIdByRequest();
+        Long userId = idUtils.getUserIdByRequest();
         QueryWrapper queryWrapper = new QueryWrapper().notIn("id", userId);
         if (StringUtils.hasText(keyword)) {
             queryWrapper.like("nickname", keyword);
@@ -68,11 +68,11 @@ public class UserServiceImpl implements UserService {
     @Override
     public void follow(Long followeeId) {
         if (ObjectUtils.isEmpty(followeeId)) throw new GlobalException(Status.PARAMERROR);
-        Long userId = idUtls.getUserIdByRequest();
+        Long userId = idUtils.getUserIdByRequest();
         if (followeeId.equals(userId)) throw new GlobalException(Status.USERFOLLOWEMYRROR);
         if (userFollowBaseService.exists(new QueryWrapper().eq("followee_id", followeeId))) throw new GlobalException(Status.USERFOLLOWISEXIST);
         TUserFollow tUserFollow = TUserFollow.builder()
-                .id(idUtls.createId())
+                .id(idUtils.createId())
                 .userId(userId).followeeId(followeeId).build();
         boolean save = userFollowBaseService.save(tUserFollow);
         if (!save) throw new GlobalException(Status.USERFOLLOWERROR);

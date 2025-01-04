@@ -13,11 +13,12 @@ service Docker {
 }
 
 message ExecRequest {
-  int64 id = 1;
-  int64 code = 2;
-  string msg = 3;
-  string type = 4;
-  string status = 5;
+  int64 instanceId = 1;
+  int64 id = 2;
+  int64 code = 3;
+  string msg = 4;
+  string type = 5;
+  string status = 6;
 }
 
 message ExecReply {
@@ -29,7 +30,8 @@ message ExecReply {
 }
 
 message HealthCheckRequest {
-  string service = 1;
+  int64 instanceId = 1;
+  string status = 2;
 }
 
 message HealthCheckResponse {
@@ -39,5 +41,5 @@ message HealthCheckResponse {
     NOT_SERVING = 2;
     SERVICE_UNKNOWN = 3;
   }
-  ServingStatus status = 1;
+  ServingStatus status = 2;
 }

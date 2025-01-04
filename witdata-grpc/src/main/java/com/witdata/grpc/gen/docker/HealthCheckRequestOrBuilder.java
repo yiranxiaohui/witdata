@@ -10,14 +10,20 @@ public interface HealthCheckRequestOrBuilder extends
     com.google.protobuf.MessageOrBuilder {
 
   /**
-   * <code>string service = 1;</code>
-   * @return The service.
+   * <code>int64 instanceId = 1;</code>
+   * @return The instanceId.
    */
-  String getService();
+  long getInstanceId();
+
   /**
-   * <code>string service = 1;</code>
-   * @return The bytes for service.
+   * <code>string status = 2;</code>
+   * @return The status.
+   */
+  String getStatus();
+  /**
+   * <code>string status = 2;</code>
+   * @return The bytes for status.
    */
   com.google.protobuf.ByteString
-      getServiceBytes();
+      getStatusBytes();
 }

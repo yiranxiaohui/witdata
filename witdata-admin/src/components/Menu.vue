@@ -5,6 +5,7 @@ import User from './icons/User.vue';
 import Perm from './icons/Perm.vue';
 import Role from './icons/Role.vue';
 import Container from './icons/docker/Container.vue';
+import Instance from './icons/docker/Instance.vue';
 
 const isCollapse = defineModel("isCollapse");
 
@@ -33,15 +34,15 @@ const handleClose = () => {
                 <el-icon><Home /></el-icon>
                 <span>首页</span>
             </el-menu-item>
-            <el-menu-item index="user" class="item">
+            <el-menu-item index="/user" class="item">
                 <el-icon><User /></el-icon>
                 <span>用户管理</span>
             </el-menu-item>
-            <el-menu-item index="perm" class="item">
+            <el-menu-item index="/perm" class="item">
                 <el-icon><Perm /></el-icon>
                 <span>权限管理</span>
             </el-menu-item>
-            <el-menu-item index="role" class="item">
+            <el-menu-item index="/role" class="item">
                 <el-icon><Role /></el-icon>
                 <span>角色管理</span>
             </el-menu-item>
@@ -50,7 +51,11 @@ const handleClose = () => {
                     <el-icon><Docker /></el-icon>
                     <span>Docker管理</span>
                 </template>
-                <el-menu-item index="docker">
+                <el-menu-item index="/docker/instance">
+                    <el-icon><Instance /></el-icon>
+                    <span>实例管理</span>
+                </el-menu-item>
+                <el-menu-item index="/docker/container">
                     <el-icon><Container /></el-icon>
                     <span>容器管理</span>
                 </el-menu-item>

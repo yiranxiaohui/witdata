@@ -7,12 +7,19 @@ export type UserContainer = {
     created: string,
     updated: string
 }
-export type UserContainerVO = {
+
+export type Container = {
     id: string,
-    name: string,
-    userId: string,
-    status: string,
-    delFlag: boolean,
-    created: string,
-    updated: string
+    names: string[],
+    image: string,
+    created: number,
+    state: string,
+    status: string
+}
+
+export type Instance = {
+    id: string,
+    ip: string,
+    updated: string,
+    status: number
 }

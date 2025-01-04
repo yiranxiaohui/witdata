@@ -1,13 +1,13 @@
 package com.witdata.framework.service.sql.impl;
 
+import com.witdata.grpc.domain.Container;
 import com.witdata.framework.service.docker.DockerService;
 import com.witdata.framework.service.sql.SqlService;
-import com.witdata.framework.utils.IdUtls;
+import com.witdata.common.util.IdUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
@@ -17,26 +17,21 @@ import java.util.UUID;
 public class SqlServiceImpl implements SqlService {
     @Value("${docker.mysqlImage}")
     private String mysqlImage;
-    private final IdUtls idUtls;
     private final DockerService dockerService;
 
     @Override
-    public void createSqlContainer() {
+    public void createSqlContainer(Long instanceId) {
         String name = UUID.randomUUID().toString().replace("-", "");
-        Long id = idUtls.createId();
-        log.info("mysqlImage = {}", mysqlImage);
-        dockerService.createContainer(id, mysqlImage, name);
-        dockerService.startContainer(id, id);
-        dockerService.create_execute(id, name);
-        System.out.println("create");
-        dockerService.start_execute(id, name, "ls");
-        dockerService.start_execute(id, name, "ls");
+        Container container = dockerService.createContainer(instanceId, mysqlImage, name);
+//        dockerService.startContainer(instanceId, name);
+//        dockerService.create_execute(instanceId, name);
+//        dockerService.start_execute(instanceId, name, "ls");
     }
 
     @Override
     public void startSqlContainer(Long containerId) {
-        Long id = idUtls.createId();
-        dockerService.startContainer(id, containerId);
+        Long id = IdUtils.createId();
+//        dockerService.startContainer(id, containerId);
     }
 
     @Override

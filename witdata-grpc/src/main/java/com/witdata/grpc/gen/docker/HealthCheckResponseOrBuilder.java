@@ -10,12 +10,12 @@ public interface HealthCheckResponseOrBuilder extends
     com.google.protobuf.MessageOrBuilder {
 
   /**
-   * <code>.docker.HealthCheckResponse.ServingStatus status = 1;</code>
+   * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
    * @return The enum numeric value on the wire for status.
    */
   int getStatusValue();
   /**
-   * <code>.docker.HealthCheckResponse.ServingStatus status = 1;</code>
+   * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
    * @return The status.
    */
   HealthCheckResponse.ServingStatus getStatus();

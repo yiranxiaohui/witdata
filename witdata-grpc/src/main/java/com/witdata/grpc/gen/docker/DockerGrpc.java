@@ -53,7 +53,7 @@ public final class DockerGrpc {
       fullMethodName = SERVICE_NAME + '/' + "Check",
       requestType = HealthCheckRequest.class,
       responseType = HealthCheckResponse.class,
-      methodType = io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
+      methodType = io.grpc.MethodDescriptor.MethodType.BIDI_STREAMING)
   public static io.grpc.MethodDescriptor<HealthCheckRequest,
       HealthCheckResponse> getCheckMethod() {
     io.grpc.MethodDescriptor<HealthCheckRequest, HealthCheckResponse> getCheckMethod;
@@ -62,7 +62,7 @@ public final class DockerGrpc {
         if ((getCheckMethod = DockerGrpc.getCheckMethod) == null) {
           DockerGrpc.getCheckMethod = getCheckMethod =
               io.grpc.MethodDescriptor.<HealthCheckRequest, HealthCheckResponse>newBuilder()
-              .setType(io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
+              .setType(io.grpc.MethodDescriptor.MethodType.BIDI_STREAMING)
               .setFullMethodName(generateFullMethodName(SERVICE_NAME, "Check"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
@@ -134,9 +134,9 @@ public final class DockerGrpc {
 
     /**
      */
-    default void check(HealthCheckRequest request,
-                       io.grpc.stub.StreamObserver<HealthCheckResponse> responseObserver) {
-      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCheckMethod(), responseObserver);
+    default io.grpc.stub.StreamObserver<HealthCheckRequest> check(
+        io.grpc.stub.StreamObserver<HealthCheckResponse> responseObserver) {
+      return io.grpc.stub.ServerCalls.asyncUnimplementedStreamingCall(getCheckMethod(), responseObserver);
     }
   }
 
@@ -177,10 +177,10 @@ public final class DockerGrpc {
 
     /**
      */
-    public void check(HealthCheckRequest request,
-                      io.grpc.stub.StreamObserver<HealthCheckResponse> responseObserver) {
-      io.grpc.stub.ClientCalls.asyncServerStreamingCall(
-          getChannel().newCall(getCheckMethod(), getCallOptions()), request, responseObserver);
+    public io.grpc.stub.StreamObserver<HealthCheckRequest> check(
+        io.grpc.stub.StreamObserver<HealthCheckResponse> responseObserver) {
+      return io.grpc.stub.ClientCalls.asyncBidiStreamingCall(
+          getChannel().newCall(getCheckMethod(), getCallOptions()), responseObserver);
     }
   }
 
@@ -198,14 +198,6 @@ public final class DockerGrpc {
     protected DockerBlockingStub build(
         io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
       return new DockerBlockingStub(channel, callOptions);
-    }
-
-    /**
-     */
-    public java.util.Iterator<HealthCheckResponse> check(
-        HealthCheckRequest request) {
-      return io.grpc.stub.ClientCalls.blockingServerStreamingCall(
-          getChannel(), getCheckMethod(), getCallOptions(), request);
     }
   }
 
@@ -226,8 +218,8 @@ public final class DockerGrpc {
     }
   }
 
-  private static final int METHODID_CHECK = 0;
-  private static final int METHODID_EXEC = 1;
+  private static final int METHODID_EXEC = 0;
+  private static final int METHODID_CHECK = 1;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -246,10 +238,6 @@ public final class DockerGrpc {
     @SuppressWarnings("unchecked")
     public void invoke(Req request, io.grpc.stub.StreamObserver<Resp> responseObserver) {
       switch (methodId) {
-        case METHODID_CHECK:
-          serviceImpl.check((HealthCheckRequest) request,
-              (io.grpc.stub.StreamObserver<HealthCheckResponse>) responseObserver);
-          break;
         default:
           throw new AssertionError();
       }
@@ -263,6 +251,9 @@ public final class DockerGrpc {
         case METHODID_EXEC:
           return (io.grpc.stub.StreamObserver<Req>) serviceImpl.exec(
               (io.grpc.stub.StreamObserver<ExecReply>) responseObserver);
+        case METHODID_CHECK:
+          return (io.grpc.stub.StreamObserver<Req>) serviceImpl.check(
+              (io.grpc.stub.StreamObserver<HealthCheckResponse>) responseObserver);
         default:
           throw new AssertionError();
       }
@@ -280,7 +271,7 @@ public final class DockerGrpc {
                 service, METHODID_EXEC)))
         .addMethod(
           getCheckMethod(),
-          io.grpc.stub.ServerCalls.asyncServerStreamingCall(
+          io.grpc.stub.ServerCalls.asyncBidiStreamingCall(
             new MethodHandlers<
               HealthCheckRequest,
               HealthCheckResponse>(
