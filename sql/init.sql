@@ -107,3 +107,11 @@ create table t_user_docker (
     created datetime comment '创建时间',
     updated datetime comment '更新时间'
 ) engine = InnoDB charset = utf8mb4 comment '用户Docker表';
+
+drop table if exists t_docker_execute;
+create table t_docker_execute (
+    id varchar(255) primary key comment '终端ID',
+    instance_id bigint comment '实例ID',
+    container_id varchar(255) comment '容器ID',
+    created datetime comment '创建时间'
+) engine = InnoDB charset = utf8mb4 comment 'Docker终端表';

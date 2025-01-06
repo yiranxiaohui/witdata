@@ -1,6 +1,7 @@
 package com.witdata.grpc.docker;
 
 import com.alibaba.fastjson2.JSON;
+import com.witdata.common.exception.GlobalException;
 import com.witdata.grpc.domain.GrpcSession;
 import com.witdata.grpc.domain.Status;
 import com.witdata.grpc.gen.docker.DockerImpl;
@@ -61,7 +62,7 @@ public class GrpcInstanceService {
                     grpcSession.getData().remove(id);
                     return msg;
                 } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
+                    throw new GlobalException(com.witdata.common.domain.Status.SERVERERROR);
                 }
             }
         }

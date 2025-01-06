@@ -16,9 +16,4 @@ public interface DockerService {
     void removeContainer(InstanceContainerDto instanceContainerDto);
 
     void stopContainer(InstanceContainerDto instanceContainerDto);
-
-    void create_execute(Long instanceId, String containerName);
-
-    void start_execute(Long instanceId, String containerName, String command);
-
 }

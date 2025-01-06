@@ -20,7 +20,7 @@ public class ContainerController {
     @PostMapping("/start")
     public Result<String> startContainer(@RequestBody InstanceContainerDto instanceContainerDto) {
         dockerService.startContainer(instanceContainerDto);
-        return Result.ok();
+        return Result.ok(Status.DOCKERCONTAINERIDERROR);
     }
 
     @PostMapping("/remove")
@@ -32,7 +32,7 @@ public class ContainerController {
     @PostMapping("/stop")
     public Result<String> stopContainer(@RequestBody InstanceContainerDto instanceContainerDto) {
         dockerService.stopContainer(instanceContainerDto);
-        return Result.ok(Status.STOPDOCKER);
+        return Result.ok(Status.STOPDOCKERSUCCESS);
     }
 
     @GetMapping("/list")

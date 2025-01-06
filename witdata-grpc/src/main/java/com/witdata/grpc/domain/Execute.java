@@ -11,8 +11,8 @@ import lombok.NoArgsConstructor;
 @Builder
 public class Execute {
 
-    private String name;
+    private String id;
 
-    private String command;
+    private String data;
 
 }

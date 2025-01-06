@@ -17,7 +17,7 @@ public class MqttUtils {
             try {
                 System.out.println("topic = " + topic);
                 System.out.println("message = " + message);
-                mqttClient.publish(topic, message.getBytes(), 0, false);
+                mqttClient.publish(topic, message.getBytes(), 1, false);
             } catch (MqttException e) {
                 throw new GlobalException(Status.SENDMESSAGEERROR);
             }

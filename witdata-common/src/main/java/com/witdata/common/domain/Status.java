@@ -18,7 +18,10 @@ public enum Status {
     SELECTSUCCESS(200, "查询成功！"),
     ARTICLEEDITSUCCESS(200, "文章修改成功！"),
     SUCCESS(200, "获取成功！"),
+    CREATESUCCESS(200, "创建成功！"),
+    STARTSUCCESS(200, "启动成功！"),
     EDITSUCCESS(200, "修改成功！"),
+    SENDCOMMANDSUCCESS(2000, "发送成功！"),
     UPDATESUCCESS(200, "修改成功！"),
     UPDATEERROR(200, "修改失败！"),
     SAVESUCCESS(200, "保存成功"),
@@ -82,7 +85,9 @@ public enum Status {
     SAVECONTAINERERROR(6071, "保存容器失败！"),
     DOCKERCONTAINERIDERROR(6072, "Docker容器ID不正确！"),
     STARTCONTAINER(6073, "启动容器失败！"),
-    STOPDOCKER(200, "停止容器成功！");
+    STARTDOCKERSUCCESS(200, "启动容器成功！"),
+    STOPDOCKERSUCCESS(200, "停止容器成功！"),
+    SERVERERROR(500, "服务器异常");
 
 
     private final Integer code;

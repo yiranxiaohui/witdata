@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
  * 用户Docker表 实体类。
  *
  * @author admin
- * @since 2024-12-30
+ * @since 2025-01-06
  */
 @Data
 @Builder

@@ -2,6 +2,7 @@ package com.witdata.grpc.gen.docker;
 
 import com.alibaba.fastjson2.JSON;
 import com.witdata.common.exception.GlobalException;
+import com.witdata.grpc.docker.RecvService;
 import com.witdata.grpc.domain.ClientInfo;
 import com.witdata.grpc.domain.GrpcSession;
 import com.witdata.grpc.domain.Status;
@@ -31,7 +32,10 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
                 if (!ObjectUtils.isEmpty(grpcSession)) {
                     if (execRequest.getType().startsWith("hello")) {
                         grpcSession.setSender(responseObserver);
-                    }else {
+                    } else if (execRequest.getType().startsWith("/execute/recv")) {
+                        String data = execRequest.getStatus();
+                        RecvService.send(data);
+                    } else {
                         String data = execRequest.getStatus();
                         Status status = grpcSession.getData().get(id);
                         synchronized (status) {

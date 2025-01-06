@@ -32,3 +32,33 @@ export const stopContainer = (instanceId: string, containerId: string) => {
 export const getInstanceList = () => {
     return request.get("/docker/instance/list");
 }
+
+export const getImageList = (instanceId: string) => {
+    return request.get("/docker/image/list", {
+        params: {
+            'instanceId': instanceId
+        }
+    });
+}
+
+export const createExecute = (instanceId: string, containerId: string) => {
+    return request.post("/docker/execute/create", {
+        "instanceId": instanceId,
+        "containerId": containerId
+    })
+}
+
+export const startExecute = (instanceId: string, executeId: string) => {
+    return request.post("/docker/execute/start", {
+        "instanceId": instanceId,
+        "executeId": executeId
+    })
+}
+
+export const sendCommand = (instanceId: string, executeId: string, command: string) => {
+    return request.post("/docker/execute/send", {
+        "instanceId": instanceId,
+        "executeId": executeId,
+        "command": command
+    })
+}

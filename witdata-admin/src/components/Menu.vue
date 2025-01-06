@@ -6,6 +6,7 @@ import Perm from './icons/Perm.vue';
 import Role from './icons/Role.vue';
 import Container from './icons/docker/Container.vue';
 import Instance from './icons/docker/Instance.vue';
+import Image from './icons/docker/Image.vue';
 
 const isCollapse = defineModel("isCollapse");
 
@@ -58,6 +59,10 @@ const handleClose = () => {
                 <el-menu-item index="/docker/container">
                     <el-icon><Container /></el-icon>
                     <span>容器管理</span>
+                </el-menu-item>
+                <el-menu-item index="/docker/image">
+                    <el-icon><Image /></el-icon>
+                    <span>镜像管理</span>
                 </el-menu-item>
             </el-sub-menu>
         </el-menu>

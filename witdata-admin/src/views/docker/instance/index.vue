@@ -17,8 +17,9 @@ onMounted(() => {
 <template>
     <div>
         <el-table :data="instanceList" style="width: 100%" stripe border>
-            <el-table-column prop="id" label="容器ID" />
-            <el-table-column prop="status" label="容器状态" >
+            <el-table-column prop="id" label="实例ID" />
+            <el-table-column prop="ip" label="实例IP" />
+            <el-table-column prop="status" label="实例状态" >
                 <template #default="scope">
                     <div style="display: flex; align-items: center">
                         <el-tag v-if="scope.row.status === 1" type="success">运行</el-tag>
