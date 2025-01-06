@@ -7,7 +7,7 @@ use crate::features::grpc::gen::docker::{ExecReply, ExecRequest};
 use crate::features::grpc::status::Status;
 
 #[derive(Deserialize, Debug)]
-struct Container {
+pub struct Container {
     pub id: Option<String>,
     pub image: Option<String>,
     pub name: Option<String>,

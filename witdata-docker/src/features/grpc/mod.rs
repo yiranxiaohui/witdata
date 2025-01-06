@@ -17,11 +17,11 @@ use crate::features::grpc::gen::docker::docker_client::DockerClient;
 use crate::features::grpc::gen::docker::ExecRequest;
 use crate::features::grpc::status::Status;
 
-mod gen;
+pub mod gen;
 mod display;
 mod check;
 mod exec;
-mod status;
+pub mod status;
 
 // pub static CLIENT: OnceLock<DockerClient<Channel>> = OnceLock::new();
 

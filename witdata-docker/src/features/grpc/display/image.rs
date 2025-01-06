@@ -12,9 +12,7 @@ struct Image {
 pub async fn image_list(data: ExecReply) {
     match get_image_list().await {
         Ok(res) => {
-            let req = ExecRequest::ok(data.id, "/image/list", json!({
-                "value": res
-            }).to_string()).await.unwrap();
+            let req = ExecRequest::ok(data.id, "/image/list", json!(res).to_string()).await.unwrap();
             Status::send(req).await;
         }
         Err(err) => {

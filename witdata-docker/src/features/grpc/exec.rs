@@ -26,6 +26,21 @@ impl ExecRequest {
         error!("获取实例ID失败！");
         Err(String::new())
     }
+
+    pub async fn fail(id: i64, r#type: &str, status: String) -> Result<ExecRequest, String> {
+        if let Ok(instance_id) = Status::get_instance_id().await {
+            return Ok(ExecRequest {
+                instance_id,
+                id,
+                code: 500,
+                msg: "".to_string(),
+                r#type: r#type.to_string(),
+                status,
+            });
+        };
+        error!("获取实例ID失败！");
+        Err(String::new())
+    }
 }
 
 pub async fn init(mut client: DockerClient<Channel>) {
