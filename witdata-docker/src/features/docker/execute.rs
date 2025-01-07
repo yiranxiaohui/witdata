@@ -121,12 +121,7 @@ pub async fn recv_data(execute_id: String, output: Arc<Mutex<Pin<Box<dyn Stream<
                     }
                     LogOutput::StdOut { message } => {
                         let message = String::from_utf8(message.to_vec()).unwrap();
-                        // let req = ExecRequest::ok(1, "/execute/recv", json!({
-                        //     "id": execute_id,
-                        //     "data": message
-                        // }).to_string()).await.unwrap();
                         info!("stdout = {}", message);
-                        // Status::send(req).await;
                     }
                     LogOutput::StdIn { message } => {
                         let message = String::from_utf8(message.to_vec()).unwrap();

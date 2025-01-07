@@ -1,4 +1,4 @@
-use bollard::image::ListImagesOptions;
+use bollard::image::{CreateImageOptions, ListImagesOptions};
 use bollard::models::ImageSummary;
 use log::error;
 use crate::features::docker::get_docker;
@@ -17,4 +17,14 @@ pub async fn get_image_list() -> Result<Vec<ImageSummary>, String> {
         };
     }
     Err(String::new())
+}
+
+pub async fn pull_image(image_name: String) {
+    if let Ok(docker) = get_docker() {
+        let options = Some(CreateImageOptions {
+            from_image: image_name.as_str(),
+            ..Default::default()
+        });
+        let _ = docker.create_image(options, None, None);
+    }
 }
