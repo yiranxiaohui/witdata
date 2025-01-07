@@ -16,9 +16,7 @@ pub struct Container {
 pub async fn display_create(data: ExecReply) {
     let create: Container = serde_json::from_str(data.status.as_str()).unwrap();
     let res = create_container(create.image.unwrap(), create.name.unwrap()).await.unwrap();
-    let req = ExecRequest::ok(data.id, "/container/create", json!({
-        "id": res.id
-    }).to_string()).await.unwrap();
+    let req = ExecRequest::ok(data.id, "/container/create", json!(res).to_string()).await.unwrap();
     Status::send(req).await;
 }
 
