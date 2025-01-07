@@ -1,5 +1,7 @@
 import { createMemoryHistory, createRouter } from "vue-router";
 import IndexView from "@/views/index.vue"
+import { useAuthStore } from "@/store/auth";
+import { after } from "node:test";
 
 const routes = [
     {
@@ -31,11 +33,17 @@ const routes = [
     },
     {
         path: '/login',
-        component: () => import('@/views/my/login/index.vue')
+        component: () => import('@/views/my/login/index.vue'),
+        beforeRouteLeave: (to: any, from: any, next: any) => {
+            next("/home");
+        }
     },
     {
         path: '/register',
-        component: () => import('@/views/my/register/index.vue')
+        component: () => import('@/views/my/register/index.vue'),
+        beforeRouteLeave: (to: any, from: any, next: any) => {
+            next("/home");
+        }
     },
     {
         path: '/message/search',
@@ -61,10 +69,28 @@ const routes = [
         name: 'UserInstanceList',
         path: '/user/instance/list',
         component: () => import('@/views/home/online/code/list/index.vue')
-    }
-]
+    },
+
+];
 
 export const router = createRouter({
     history: createMemoryHistory(),
     routes: routes,
-})
+});
+
+// 路由守卫
+router.beforeEach((to, from, next) => {
+    if (to.path === '/login' || to.path === '/register') {
+        // 登录或注册页面，直接放行
+        next();
+    } else {
+        // 其他页面，检查用户是否已登录
+        if (!useAuthStore().getIsLogin) {
+            // 用户未登录，重定向到登录页面
+            next('/login');
+        } else {
+            // 用户已登录，继续路由导航
+            next();
+        }
+    }
+});

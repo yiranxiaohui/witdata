@@ -31,27 +31,4 @@ app.use(Search);
 app.use(List);
 app.use(Cell);
 
-// 全局路由守卫
-router.beforeEach((to: any, from: any, next: any) => {
-    // 从pinia获取用户的登录状态
-    const userInfo = useAuthStore();
-    if (userInfo.getIsLogin) {
-        if (to.path === '/login') {
-            next({
-                path: '/home'
-            })
-        } else {
-            next()
-        }
-    } else {
-        if (to.path === '/login') {
-            next()
-        } else {
-            next({
-                path: '/login'
-            })
-        }
-    }
-})
-
 app.mount("#app");

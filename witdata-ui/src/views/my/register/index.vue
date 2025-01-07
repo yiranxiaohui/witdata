@@ -2,7 +2,7 @@
 import { doGetCaptcha, doRegister } from '@/api/auth';
 import { Captcha, Register } from '@/api/auth/type';
 import YHeader from '@/components/YHeader.vue';
-import { router } from '@/router';
+import { useAuthStore } from '@/store/auth';
 import { onMounted, ref } from 'vue';
 
 const upload = ref([])
@@ -14,7 +14,8 @@ const register = ref({
 
 const onSubmit = () => {
     doRegister(register.value).then((res) => {
-        router.push("/my/login");
+        const authStore = useAuthStore();
+        authStore.goLogin();
     })
 }
 

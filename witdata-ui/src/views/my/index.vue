@@ -7,6 +7,7 @@ import { onMounted } from 'vue';
 const onLogout = () => {
     const authStore = useAuthStore();
     authStore.logout();
+    authStore.goLogin();
 }
 
 onMounted(() => {

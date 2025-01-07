@@ -13,7 +13,7 @@ export const useAuthStore = defineStore('auth', () => {
     const token = ref({} as Token)
     const getToken = computed(() => `${token.value.prefix} ${token.value.content}`)
     const getIsLogin = computed(() => isLogin.value)
-    function login(username : string, password : string) {
+    function login(username: string, password: string) {
         doLogin({
             username, password, rememberMe: false,
             captcha: {
