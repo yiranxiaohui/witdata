@@ -21,8 +21,8 @@ public class SqlServiceImpl implements SqlService {
 
     @Override
     public void createSqlContainer(Long instanceId) {
-        String name = UUID.randomUUID().toString().replace("-", "");
-        Container container = dockerService.createContainer(instanceId, mysqlImage, name);
+//        String name = UUID.randomUUID().toString().replace("-", "");
+//        Container container = dockerService.createContainer(instanceId, mysqlImage, name);
 //        dockerService.startContainer(instanceId, name);
 //        dockerService.create_execute(instanceId, name);
 //        dockerService.start_execute(instanceId, name, "ls");

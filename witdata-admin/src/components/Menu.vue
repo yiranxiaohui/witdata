@@ -65,6 +65,10 @@ const handleClose = () => {
                     <span>镜像管理</span>
                 </el-menu-item>
             </el-sub-menu>
+            <el-menu-item index="/online/code" class="item">
+                <el-icon><Role /></el-icon>
+                <span>在线编程</span>
+            </el-menu-item>
         </el-menu>
     </div>
 </template>

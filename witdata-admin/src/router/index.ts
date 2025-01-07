@@ -42,6 +42,11 @@ const router = createRouter({
 					"path": '/docker/image',
 					"name": 'DockerImage',
 					component: () => import('@/views/docker/image/index.vue')
+				},
+				{
+					"path": '/online/code',
+					"name": 'OnlineCode',
+					component: () => import('@/views/online/code/index.vue')
 				}
 			]
 		},
@@ -49,11 +54,6 @@ const router = createRouter({
 			path: '/login',
 			name: 'Login',
 			component: () => import('@/views/login/index.vue'),
-		},
-		{
-			path: '/onlinecode',
-			name: 'OnlineCode',
-			component: () => import('@/views/onlinecode/index.vue')
 		}
 	],
 })

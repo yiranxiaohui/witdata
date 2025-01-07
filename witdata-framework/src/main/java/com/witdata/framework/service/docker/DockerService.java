@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface DockerService {
 
-    Container createContainer(Long instanceId, String image, String name);
+    Container createContainer(Long instanceId, String image, String containerName);
 
     void startContainer(InstanceContainerDto instanceContainerDto);
 

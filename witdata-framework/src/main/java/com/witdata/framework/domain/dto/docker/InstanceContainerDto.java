@@ -18,8 +18,4 @@ public class InstanceContainerDto {
     private Long instanceId;
 
     private String containerId;
-
-    private String executeId;
-
-    private String command;
 }

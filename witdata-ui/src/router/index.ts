@@ -51,9 +51,16 @@ const routes = [
         path: '/message/chat',
         component: () => import('@/views/message/chat/index.vue'),
         props: true
-        // props: route => ({
-        //     receiverId: route.query.receiverId
-        // })
+    },
+    {
+        name: 'OnlineCode',
+        path: '/online/code',
+        component: () => import('@/views/home/online/code/index.vue')
+    },
+    {
+        name: 'UserInstanceList',
+        path: '/user/instance/list',
+        component: () => import('@/views/home/online/code/list/index.vue')
     }
 ]
 
