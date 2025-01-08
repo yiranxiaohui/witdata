@@ -57,6 +57,16 @@ impl Status {
         }
     }
 
+    pub async fn set_instance_id(instance_id: i64) {
+        match STATUS.get() {
+            None => {}
+            Some(status) => {
+                let mut status = status.lock().await;
+                status.instance_id = instance_id;
+            }
+        }
+    }
+
     pub async fn set_sender(tx: Sender<ExecRequest>){
         match STATUS.get() {
             None => {

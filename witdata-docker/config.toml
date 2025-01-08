@@ -7,9 +7,7 @@ host = "web.yunnet.top"
 port = 12883
 username = "docker"
 password = "docker"
-topics = [
-    "/sql/send"
-]
+topics = ["/sql/send"]
 
 [mysql]
 host = "web.yunnet.top"
@@ -19,5 +17,5 @@ password = "witdata"
 database = "witdata"
 
 [grpc]
-instance_id = 123
+instance_id = 146092003871035392
 url = "http://localhost:12890"

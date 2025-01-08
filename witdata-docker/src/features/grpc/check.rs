@@ -16,6 +16,7 @@ use crate::features;
 use crate::features::grpc;
 use crate::features::grpc::gen::docker::docker_client::DockerClient;
 use crate::features::grpc::gen::docker::{HealthCheckRequest, HealthCheckResponse, ServingStatus};
+use crate::features::grpc::status;
 use crate::features::grpc::status::Status;
 
 impl HealthCheckRequest {
@@ -52,6 +53,7 @@ pub async fn init(mut client: DockerClient<Channel>) -> Result<String, String> {
             while let Some(Ok(item)) = stream.next().await {
                 if let ServingStatus::Init = item.status() {
                     edit_instance_id(item.instance_id);
+                    Status::set_instance_id(item.instance_id).await;
                     break;
                 }
                 match tx.send(HealthCheckRequest::ok().await?).await {

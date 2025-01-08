@@ -3,6 +3,7 @@ mod grpc;
 
 use std::fs;
 use std::sync::{Arc, LazyLock};
+use log::info;
 use serde::{Deserialize, Serialize};
 use tokio::sync::Mutex;
 use crate::config::grpc::Grpc;

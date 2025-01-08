@@ -23,8 +23,6 @@ mod check;
 mod exec;
 pub mod status;
 
-// pub static CLIENT: OnceLock<DockerClient<Channel>> = OnceLock::new();
-
 pub async fn get_client() -> DockerClient<Channel> {
     loop {
         let grpc = config::init().get_grpc();
@@ -56,12 +54,3 @@ pub async fn init() {
         }
     }
 }
-
-// pub async fn set_client(client: DockerClient<Channel>) {
-//     match CLIENT.set(client.clone()) {
-//         Ok(_) => {}
-//         Err(err) => {
-//             sleep(Duration::from_secs(5)).await;
-//         }
-//     }
-// }
