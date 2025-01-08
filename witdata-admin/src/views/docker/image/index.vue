@@ -8,8 +8,7 @@ const instanceList = ref([] as Instance[])
 const imageList = ref([] as Image[])
 const activeIndex = ref(0)
 const handleClick = (tab: TabsPaneContext, event: Event) => {
-  console.log(tab, event)
-  activeIndex.value
+  init();
 }
 const init = async () => {
     const res = await getInstanceList();

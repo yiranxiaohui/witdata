@@ -29,9 +29,12 @@ const init = () => {
     loading.value = true;
 }
 
-const toCode = () => {
+const toCode = (containerId: string) => {
     router.push({
-        path: '/online/code'
+        name: 'OnlineCode',
+        query: {
+            'containerId': containerId,
+        }
     })
 }
 
@@ -47,7 +50,7 @@ const toCode = () => {
             finished-text="没有更多了"
             @load="onLoad"
         >
-            <van-cell v-for="item in dataList" :key="item.instanceId" :title="item.instanceId" @click="toCode" />
+            <van-cell v-for="item in dataList" :key="item.instanceId" :title="item.instanceId" @click="toCode(item.containerId)" />
         </van-list>
         <van-button type="primary" @click="show = true">创建新实例</van-button>
     </div>

@@ -32,8 +32,7 @@ public class DockerServiceImpl implements DockerService {
                 .name(containerName)
                 .build();
         String data = grpcInstanceService.send(instanceId, IdUtils.createId(),"/container/create", createContainer);
-        Container container = JSON.parseObject(data, Container.class);
-        return container;
+        return JSON.parseObject(data, Container.class);
     }
 
     @Override

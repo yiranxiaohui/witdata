@@ -1,7 +1,7 @@
 import { doLogin, doLogout } from "@/api/auth";
 import { LoginResult, Token } from "@/api/auth/type";
 import { router } from "@/router";
-import { getStore, Store } from "@tauri-apps/plugin-store";
+import { Store } from "@tauri-apps/plugin-store";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import { useUserStore } from "./user";
@@ -44,6 +44,8 @@ export const useAuthStore = defineStore('auth', () => {
             if (get != null && typeof get == 'object') {
                 token.value = get as Token;
                 isLogin.value = true
+            } else {
+                goLogin();
             }
         }
         if (isLogin.value) {
