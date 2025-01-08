@@ -2,17 +2,18 @@ mod mysql;
 mod grpc;
 
 use std::fs;
-use std::sync::LazyLock;
-use serde::Deserialize;
+use std::sync::{Arc, LazyLock};
+use serde::{Deserialize, Serialize};
+use tokio::sync::Mutex;
 use crate::config::grpc::Grpc;
 use crate::config::mysql::Mysql;
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize, Debug, Serialize)]
 pub struct Axum {
     pub port: i32
 }
 
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Deserialize, Debug, Clone, Serialize)]
 pub struct Mqtt {
     pub name: String,
     pub host: String,
@@ -22,7 +23,7 @@ pub struct Mqtt {
     pub topics: Vec<String>
 }
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize, Debug, Serialize)]
 pub struct Config {
     pub axum: Axum,
     mqtt: Mqtt,
@@ -51,5 +52,14 @@ pub fn init() -> Config {
     config
 }
 
+pub fn edit_instance_id(instance_id: i64) {
+    let mut config = init();
+    config.grpc.instance_id = Some(instance_id);
+    let toml = toml::to_string(&config).expect("转换TOML失败！");
+    fs::write("config.toml", toml).expect("刷新配置文件失败！");
+}
 
-pub static CONFIG: LazyLock<Config> = LazyLock::new(init);
+
+pub static CONFIG: LazyLock<Arc<Mutex<Config>>> = LazyLock::new(|| {
+    Arc::new(Mutex::new(init()))
+});

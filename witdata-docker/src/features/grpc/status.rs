@@ -4,7 +4,7 @@ use log::{error, info};
 use tokio::sync::{Mutex, MutexGuard};
 use tokio::sync::mpsc::error::SendError;
 use tokio::sync::mpsc::Sender;
-use crate::config::CONFIG;
+use crate::config;
 use crate::features::grpc::gen::docker::{ExecReply, ExecRequest};
 
 pub static STATUS: OnceLock<Arc<Mutex<Status>>> = OnceLock::new();
@@ -18,8 +18,8 @@ pub struct Status {
 
 impl Status {
     pub async fn init() {
-        let grpc = CONFIG.get_grpc();
-        match STATUS.set(Arc::new(Mutex::new(Status { instance_id: grpc.instance_id, sender: None }))) {
+        let grpc = config::init().get_grpc();
+        match STATUS.set(Arc::new(Mutex::new(Status { instance_id: grpc.instance_id.unwrap(), sender: None }))) {
             Ok(ok) => {}
             Err(err) => {
                 error!("error => {:?}", err);

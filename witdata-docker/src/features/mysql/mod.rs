@@ -7,7 +7,7 @@ use log::{error, info};
 use sqlx::mysql::{MySqlConnectOptions, MySqlPoolOptions};
 use sqlx::MySqlPool;
 use tokio::sync::Mutex;
-use crate::config::CONFIG;
+use crate::config;
 
 pub static MYSQL_POOL: OnceLock<Arc<Mutex<MySqlPool>>> = OnceLock::new();
 
@@ -19,7 +19,7 @@ pub async fn init() {
 }
 
 pub async fn get_mysql_pool() -> Result<MySqlPool, String> {
-    let mysql = CONFIG.get_mysql();
+    let mysql = config::init().get_mysql();
     let options = MySqlConnectOptions::new()
         .host(mysql.host.as_str())
         .port(mysql.port)

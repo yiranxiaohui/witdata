@@ -11,7 +11,7 @@ use tokio::time::sleep;
 use tokio_stream::wrappers::ReceiverStream;
 use tonic::transport::{Channel, Error};
 use tonic::{IntoRequest, IntoStreamingRequest, Request, Streaming};
-use crate::config::CONFIG;
+use crate::config;
 use crate::features::grpc::display::display;
 use crate::features::grpc::gen::docker::docker_client::DockerClient;
 use crate::features::grpc::gen::docker::ExecRequest;
@@ -27,7 +27,7 @@ pub mod status;
 
 pub async fn get_client() -> DockerClient<Channel> {
     loop {
-        let grpc = CONFIG.get_grpc();
+        let grpc = config::init().get_grpc();
         match DockerClient::connect(grpc.url).await {
             Ok(client) => {
                 info!("Grpc初始化成功！");
