@@ -1,5 +1,7 @@
+use std::fs::OpenOptions;
 use chrono::Utc;
 use log::{Level, LevelFilter, Metadata, Record};
+use std::io::Write;
 
 struct SimpleLogger;
 
@@ -27,6 +29,12 @@ impl log::Log for SimpleLogger {
                 record.args()
             );
             println!("{}", out);
+            let mut file = OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open("output.log")
+                .expect("不能打开output.log文件");
+            writeln!(file, "{}", out).expect("写入文件失败！");
         }
     }
 

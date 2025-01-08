@@ -15,7 +15,6 @@ use bollard::errors::Error;
 use bollard::models::ContainerCreateResponse;
 use log::{error, info};
 use tokio::io::AsyncWriteExt;
-use uuid::uuid;
 use crate::features::docker::exec::DockerExec;
 
 fn get_docker() -> Result<Docker, String> {
