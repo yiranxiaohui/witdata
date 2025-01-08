@@ -1,3 +1,4 @@
+import { title } from 'process'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
@@ -7,46 +8,55 @@ const router = createRouter({
 			path: '/',
 			name: 'Home',
 			component: () => import("@/views/home/index.vue"),
+			meta: { title: '首页' },
 			children: [
 				{
 					path: '/user',
 					name: 'User',
-					component: () => import('@/views/user/index.vue')
+					component: () => import('@/views/user/index.vue'),
+					meta: { title: '用户管理' }
 				},
 				{
 					path: '/perm',
 					name: 'Perm',
-					component: () => import('@/views/perm/index.vue')
+					component: () => import('@/views/perm/index.vue'),
+					meta: { title: '权限管理' }
 				},
 				{
 					path: '/role',
 					name: 'Role',
-					component: () => import('@/views/role/index.vue')
+					component: () => import('@/views/role/index.vue'),
+					meta: { title: '角色管理' }
 				},
 				{
 					path: '/docker',
 					name: 'Docker',
-					component: () => import('@/views/docker/index.vue')
+					component: () => import('@/views/docker/index.vue'),
+					meta: { title: 'Docker管理' }
 				},
 				{
 					"path": '/docker/container',
 					"name": 'DockerContainer',
-					component: () => import('@/views/docker/container/index.vue')
+					component: () => import('@/views/docker/container/index.vue'),
+					meta: { title: '容器管理' }
 				},
 				{
 					"path": '/docker/instance',
 					"name": 'DockerInstance',
-					component: () => import('@/views/docker/instance/index.vue')
+					component: () => import('@/views/docker/instance/index.vue'),
+					meta: { title: '实例管理' }
 				},
 				{
 					"path": '/docker/image',
 					"name": 'DockerImage',
-					component: () => import('@/views/docker/image/index.vue')
+					component: () => import('@/views/docker/image/index.vue'),
+					meta: { title: '镜像管理' }
 				},
 				{
 					"path": '/online/code',
 					"name": 'OnlineCode',
-					component: () => import('@/views/online/code/index.vue')
+					component: () => import('@/views/online/code/index.vue'),
+					meta: { title: '在线编程' }
 				}
 			]
 		},

@@ -1,9 +1,26 @@
 <script setup lang="ts">
 import Menu from '@/components/Menu.vue';
-
-import { ref } from 'vue';
+import { useRoute } from 'vue-router'
+import { onMounted, ref, watch } from 'vue';
 
 const isCollapse = ref(false);
+
+
+const route = useRoute()
+const pathList = ref()
+ 
+const getCurrentPath = () => {
+    pathList.value = route.matched.filter(item => item.meta && item.meta.title);
+}
+ 
+onMounted(() => {
+    getCurrentPath();
+})
+ 
+watch(route, (to, from) => {
+    pathList.value = to.matched.filter(item => item.meta && item.meta.title);
+}, { immediate: true });
+
 </script>
 
 <template>
@@ -17,13 +34,8 @@ const isCollapse = ref(false);
                     <el-icon v-if="isCollapse" size="40"><Expand /></el-icon>
                     <el-icon v-else size="40"><Fold /></el-icon>
                 </div>
-                <el-breadcrumb class="breadcrumb" separator="/">
-                    <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-                    <el-breadcrumb-item>
-                    <a href="/">promotion management</a>
-                    </el-breadcrumb-item>
-                    <el-breadcrumb-item>promotion list</el-breadcrumb-item>
-                    <el-breadcrumb-item>promotion detail</el-breadcrumb-item>
+                <el-breadcrumb separator=">" class="breadcrumb">
+                    <el-breadcrumb-item :to="item.path" v-for="item in pathList" :key="item.id">{{ item.meta.title }}</el-breadcrumb-item>
                 </el-breadcrumb>
             </div>
             <div class="main">
