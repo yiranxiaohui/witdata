@@ -1,11 +1,13 @@
 package com.witdata.framework.service.docker;
 
-import com.witdata.framework.domain.docker.DockerImage;
+import com.witdata.common.domain.docker.Image;
+import com.witdata.common.domain.docker.InstanceImage;
 
 import java.util.List;
 
 public interface DockerImageService {
 
+    List<Image> getImageList(Long instanceId);
 
-    List<DockerImage> getImageList(Long instanceId);
+    void removeImage(InstanceImage instanceImage);
 }

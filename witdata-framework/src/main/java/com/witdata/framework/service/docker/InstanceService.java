@@ -1,11 +1,11 @@
 package com.witdata.framework.service.docker;
 
-import com.witdata.grpc.domain.ClientInfo;
+import com.witdata.grpc.domain.InstanceDto;
 
 import java.util.List;
 
 public interface InstanceService {
-    List<ClientInfo> getInstanceList();
+    List<InstanceDto> getInstanceList();
 
-    void send();
+    InstanceDto registerInstance(InstanceDto instanceDto);
 }

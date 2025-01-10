@@ -41,6 +41,13 @@ export const getImageList = (instanceId: string) => {
     });
 }
 
+export const removeImage = (instanceId: string, imageId: string) => {
+    return request.post("/docker/image/remove", {
+        'instanceId': instanceId,
+        'imageId': imageId
+    })
+}
+
 export const createExecute = (instanceId: string, containerId: string) => {
     return request.post("/docker/execute/create", {
         "instanceId": instanceId,

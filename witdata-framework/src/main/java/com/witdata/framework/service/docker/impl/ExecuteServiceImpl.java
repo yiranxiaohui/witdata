@@ -8,7 +8,7 @@ import com.witdata.common.util.IdUtils;
 import com.witdata.framework.domain.dto.docker.ExecuteDto;
 import com.witdata.framework.domain.dto.docker.InstanceContainerDto;
 import com.witdata.framework.service.docker.ExecuteService;
-import com.witdata.grpc.docker.GrpcInstanceService;
+import com.witdata.grpc.service.GrpcInstanceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;

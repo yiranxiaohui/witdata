@@ -43,152 +43,28 @@ private static final long serialVersionUID = 0L;
             HealthCheckResponse.class, Builder.class);
   }
 
+  public static final int INSTANCEID_FIELD_NUMBER = 1;
+  private long instanceId_ = 0L;
   /**
-   * Protobuf enum {@code docker.HealthCheckResponse.ServingStatus}
+   * <code>int64 instanceId = 1;</code>
+   * @return The instanceId.
    */
-  public enum ServingStatus
-      implements com.google.protobuf.ProtocolMessageEnum {
-    /**
-     * <code>UNKNOWN = 0;</code>
-     */
-    UNKNOWN(0),
-    /**
-     * <code>SERVING = 1;</code>
-     */
-    SERVING(1),
-    /**
-     * <code>NOT_SERVING = 2;</code>
-     */
-    NOT_SERVING(2),
-    /**
-     * <code>SERVICE_UNKNOWN = 3;</code>
-     */
-    SERVICE_UNKNOWN(3),
-    UNRECOGNIZED(-1),
-    ;
-
-    static {
-      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
-        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
-        /* major= */ 4,
-        /* minor= */ 29,
-        /* patch= */ 2,
-        /* suffix= */ "",
-        ServingStatus.class.getName());
-    }
-    /**
-     * <code>UNKNOWN = 0;</code>
-     */
-    public static final int UNKNOWN_VALUE = 0;
-    /**
-     * <code>SERVING = 1;</code>
-     */
-    public static final int SERVING_VALUE = 1;
-    /**
-     * <code>NOT_SERVING = 2;</code>
-     */
-    public static final int NOT_SERVING_VALUE = 2;
-    /**
-     * <code>SERVICE_UNKNOWN = 3;</code>
-     */
-    public static final int SERVICE_UNKNOWN_VALUE = 3;
-
-
-    public final int getNumber() {
-      if (this == UNRECOGNIZED) {
-        throw new IllegalArgumentException(
-            "Can't get the number of an unknown enum value.");
-      }
-      return value;
-    }
-
-    /**
-     * @param value The numeric wire value of the corresponding enum entry.
-     * @return The enum associated with the given numeric wire value.
-     * @deprecated Use {@link #forNumber(int)} instead.
-     */
-    @Deprecated
-    public static ServingStatus valueOf(int value) {
-      return forNumber(value);
-    }
-
-    /**
-     * @param value The numeric wire value of the corresponding enum entry.
-     * @return The enum associated with the given numeric wire value.
-     */
-    public static ServingStatus forNumber(int value) {
-      switch (value) {
-        case 0: return UNKNOWN;
-        case 1: return SERVING;
-        case 2: return NOT_SERVING;
-        case 3: return SERVICE_UNKNOWN;
-        default: return null;
-      }
-    }
-
-    public static com.google.protobuf.Internal.EnumLiteMap<ServingStatus>
-        internalGetValueMap() {
-      return internalValueMap;
-    }
-    private static final com.google.protobuf.Internal.EnumLiteMap<
-        ServingStatus> internalValueMap =
-          new com.google.protobuf.Internal.EnumLiteMap<ServingStatus>() {
-            public ServingStatus findValueByNumber(int number) {
-              return ServingStatus.forNumber(number);
-            }
-          };
-
-    public final com.google.protobuf.Descriptors.EnumValueDescriptor
-        getValueDescriptor() {
-      if (this == UNRECOGNIZED) {
-        throw new IllegalStateException(
-            "Can't get the descriptor of an unrecognized enum value.");
-      }
-      return getDescriptor().getValues().get(ordinal());
-    }
-    public final com.google.protobuf.Descriptors.EnumDescriptor
-        getDescriptorForType() {
-      return getDescriptor();
-    }
-    public static final com.google.protobuf.Descriptors.EnumDescriptor
-        getDescriptor() {
-      return HealthCheckResponse.getDescriptor().getEnumTypes().get(0);
-    }
-
-    private static final ServingStatus[] VALUES = values();
-
-    public static ServingStatus valueOf(
-        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
-      if (desc.getType() != getDescriptor()) {
-        throw new IllegalArgumentException(
-          "EnumValueDescriptor is not for this type.");
-      }
-      if (desc.getIndex() == -1) {
-        return UNRECOGNIZED;
-      }
-      return VALUES[desc.getIndex()];
-    }
-
-    private final int value;
-
-    private ServingStatus(int value) {
-      this.value = value;
-    }
-
-    // @@protoc_insertion_point(enum_scope:docker.HealthCheckResponse.ServingStatus)
+  @Override
+  public long getInstanceId() {
+    return instanceId_;
   }
 
   public static final int STATUS_FIELD_NUMBER = 2;
   private int status_ = 0;
   /**
-   * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
+   * <code>.docker.ServingStatus status = 2;</code>
    * @return The enum numeric value on the wire for status.
    */
   @Override public int getStatusValue() {
     return status_;
   }
   /**
-   * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
+   * <code>.docker.ServingStatus status = 2;</code>
    * @return The status.
    */
   @Override public ServingStatus getStatus() {
@@ -210,7 +86,10 @@ private static final long serialVersionUID = 0L;
   @Override
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
-    if (status_ != ServingStatus.UNKNOWN.getNumber()) {
+    if (instanceId_ != 0L) {
+      output.writeInt64(1, instanceId_);
+    }
+    if (status_ != ServingStatus.INIT.getNumber()) {
       output.writeEnum(2, status_);
     }
     getUnknownFields().writeTo(output);
@@ -222,7 +101,11 @@ private static final long serialVersionUID = 0L;
     if (size != -1) return size;
 
     size = 0;
-    if (status_ != ServingStatus.UNKNOWN.getNumber()) {
+    if (instanceId_ != 0L) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeInt64Size(1, instanceId_);
+    }
+    if (status_ != ServingStatus.INIT.getNumber()) {
       size += com.google.protobuf.CodedOutputStream
         .computeEnumSize(2, status_);
     }
@@ -241,6 +124,8 @@ private static final long serialVersionUID = 0L;
     }
     HealthCheckResponse other = (HealthCheckResponse) obj;
 
+    if (getInstanceId()
+        != other.getInstanceId()) return false;
     if (status_ != other.status_) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
@@ -253,6 +138,9 @@ private static final long serialVersionUID = 0L;
     }
     int hash = 41;
     hash = (19 * hash) + getDescriptor().hashCode();
+    hash = (37 * hash) + INSTANCEID_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+        getInstanceId());
     hash = (37 * hash) + STATUS_FIELD_NUMBER;
     hash = (53 * hash) + status_;
     hash = (29 * hash) + getUnknownFields().hashCode();
@@ -386,6 +274,7 @@ private static final long serialVersionUID = 0L;
     public Builder clear() {
       super.clear();
       bitField0_ = 0;
+      instanceId_ = 0L;
       status_ = 0;
       return this;
     }
@@ -421,6 +310,9 @@ private static final long serialVersionUID = 0L;
     private void buildPartial0(HealthCheckResponse result) {
       int from_bitField0_ = bitField0_;
       if (((from_bitField0_ & 0x00000001) != 0)) {
+        result.instanceId_ = instanceId_;
+      }
+      if (((from_bitField0_ & 0x00000002) != 0)) {
         result.status_ = status_;
       }
     }
@@ -437,6 +329,9 @@ private static final long serialVersionUID = 0L;
 
     public Builder mergeFrom(HealthCheckResponse other) {
       if (other == HealthCheckResponse.getDefaultInstance()) return this;
+      if (other.getInstanceId() != 0L) {
+        setInstanceId(other.getInstanceId());
+      }
       if (other.status_ != 0) {
         setStatusValue(other.getStatusValue());
       }
@@ -466,9 +361,14 @@ private static final long serialVersionUID = 0L;
             case 0:
               done = true;
               break;
+            case 8: {
+              instanceId_ = input.readInt64();
+              bitField0_ |= 0x00000001;
+              break;
+            } // case 8
             case 16: {
               status_ = input.readEnum();
-              bitField0_ |= 0x00000001;
+              bitField0_ |= 0x00000002;
               break;
             } // case 16
             default: {
@@ -488,27 +388,59 @@ private static final long serialVersionUID = 0L;
     }
     private int bitField0_;
 
+    private long instanceId_ ;
+    /**
+     * <code>int64 instanceId = 1;</code>
+     * @return The instanceId.
+     */
+    @Override
+    public long getInstanceId() {
+      return instanceId_;
+    }
+    /**
+     * <code>int64 instanceId = 1;</code>
+     * @param value The instanceId to set.
+     * @return This builder for chaining.
+     */
+    public Builder setInstanceId(long value) {
+
+      instanceId_ = value;
+      bitField0_ |= 0x00000001;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>int64 instanceId = 1;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearInstanceId() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      instanceId_ = 0L;
+      onChanged();
+      return this;
+    }
+
     private int status_ = 0;
     /**
-     * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
+     * <code>.docker.ServingStatus status = 2;</code>
      * @return The enum numeric value on the wire for status.
      */
     @Override public int getStatusValue() {
       return status_;
     }
     /**
-     * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
+     * <code>.docker.ServingStatus status = 2;</code>
      * @param value The enum numeric value on the wire for status to set.
      * @return This builder for chaining.
      */
     public Builder setStatusValue(int value) {
       status_ = value;
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
     /**
-     * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
+     * <code>.docker.ServingStatus status = 2;</code>
      * @return The status.
      */
     @Override
@@ -517,7 +449,7 @@ private static final long serialVersionUID = 0L;
       return result == null ? ServingStatus.UNRECOGNIZED : result;
     }
     /**
-     * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
+     * <code>.docker.ServingStatus status = 2;</code>
      * @param value The status to set.
      * @return This builder for chaining.
      */
@@ -525,17 +457,17 @@ private static final long serialVersionUID = 0L;
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       status_ = value.getNumber();
       onChanged();
       return this;
     }
     /**
-     * <code>.docker.HealthCheckResponse.ServingStatus status = 2;</code>
+     * <code>.docker.ServingStatus status = 2;</code>
      * @return This builder for chaining.
      */
     public Builder clearStatus() {
-      bitField0_ = (bitField0_ & ~0x00000001);
+      bitField0_ = (bitField0_ & ~0x00000002);
       status_ = 0;
       onChanged();
       return this;

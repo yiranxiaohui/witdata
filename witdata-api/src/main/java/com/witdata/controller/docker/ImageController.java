@@ -2,13 +2,12 @@ package com.witdata.controller.docker;
 
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
+import com.witdata.common.domain.docker.Image;
+import com.witdata.common.domain.docker.InstanceImage;
 import com.witdata.framework.domain.docker.DockerImage;
 import com.witdata.framework.service.docker.DockerImageService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -19,9 +18,15 @@ public class ImageController {
     private final DockerImageService dockerImageService;
 
     @GetMapping("/list")
-    public Result<List<DockerImage>> getImageList(@RequestParam("instanceId")  Long instanceId) {
-        List<DockerImage> imageList = dockerImageService.getImageList(instanceId);
+    public Result<List<Image>> getImageList(@RequestParam("instanceId")  Long instanceId) {
+        List<Image> imageList = dockerImageService.getImageList(instanceId);
         return Result.ok(Status.SUCCESS, imageList);
+    }
+
+    @PostMapping("/remove")
+    public Result<String> removeImage(@RequestBody InstanceImage instanceImage) {
+        dockerImageService.removeImage(instanceImage);
+        return Result.ok(Status.REMOVESUCCESS);
     }
 
 }

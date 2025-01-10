@@ -2,10 +2,12 @@ package com.witdata.grpc.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import lombok.Builder;
 import lombok.Data;
 
 @Data
-public class ClientInfo {
+@Builder
+public class InstanceDto {
     @JsonSerialize(using = ToStringSerializer.class)
     private Long id;
     private String ip;

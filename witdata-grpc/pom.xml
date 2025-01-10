@@ -37,7 +37,10 @@
             <groupId>com.witdata</groupId>
             <artifactId>witdata-common</artifactId>
         </dependency>
-
+        <dependency>
+            <groupId>com.witdata</groupId>
+            <artifactId>witdata-rabbit</artifactId>
+        </dependency>
         <dependency>
             <groupId>io.grpc</groupId>
             <artifactId>grpc-services</artifactId>

@@ -23,6 +23,11 @@ spring:
       username: default
       password: my20030428.
       port: 12379
+  rabbitmq:
+    host: web.yunnet.top
+    port: 12671
+    username: rabbitmq
+    password: rabbitmq
 server:
   port: 12888
 mybatis-flex:

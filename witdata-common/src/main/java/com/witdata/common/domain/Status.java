@@ -25,6 +25,7 @@ public enum Status {
     UPDATESUCCESS(200, "修改成功！"),
     UPDATEERROR(200, "修改失败！"),
     SAVESUCCESS(200, "保存成功"),
+    REMOVESUCCESS(200, "删除成功！"),
     DELETESUCCESS(200, "删除成功"),
     DELETEERROR(3000, "删除失败"),
     USERNOTFOUND(420, "用户不存在"),

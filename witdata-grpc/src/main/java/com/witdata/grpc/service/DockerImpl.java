@@ -1,12 +1,12 @@
-package com.witdata.grpc.gen.docker;
+package com.witdata.grpc.service;
 
 import com.alibaba.fastjson2.JSON;
-import com.witdata.common.exception.GlobalException;
-import com.witdata.grpc.docker.RecvService;
-import com.witdata.grpc.domain.ClientInfo;
 import com.witdata.grpc.domain.GrpcSession;
+import com.witdata.grpc.domain.InstanceDto;
 import com.witdata.grpc.domain.Status;
+import com.witdata.grpc.gen.docker.*;
 import io.grpc.stub.StreamObserver;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.util.ObjectUtils;
@@ -16,8 +16,10 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Slf4j
 @Component
-public class DockerImpl extends DockerGrpc.DockerImplBase{
+@RequiredArgsConstructor
+public class DockerImpl extends DockerGrpc.DockerImplBase {
     public static Map<Long, GrpcSession> grpcSessionMap = new ConcurrentHashMap<>();
+    private final GrpcInstanceService grpcInstanceService;
 
     @Override
     public StreamObserver<ExecRequest> exec(StreamObserver<ExecReply> responseObserver) {
@@ -59,17 +61,15 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
 
     @Override
     public StreamObserver<HealthCheckRequest> check(StreamObserver<HealthCheckResponse> responseObserver) {
-        final GrpcSession[] GrpcSession = new GrpcSession[1];
         new Thread(() -> {
             while (true) {
                 HealthCheckResponse checkResponse = HealthCheckResponse.newBuilder()
-                        .setStatusValue(1)
+                        .setStatusValue(2)
                         .build();
                 try {
                     responseObserver.onNext(checkResponse);
                     Thread.sleep(5000);
                 } catch (Exception ignored) {
-                    grpcSessionMap.remove(GrpcSession[0].getInstanceId());
                     break;
                 }
             }
@@ -77,17 +77,24 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
         return new StreamObserver<>() {
             @Override
             public void onNext(HealthCheckRequest healthCheckRequest) {
+                if (healthCheckRequest.getInstanceId() == 0) {
+                    Long instanceId = grpcInstanceService.create(healthCheckRequest.getStatus());
+                    responseObserver.onNext(HealthCheckResponse.newBuilder()
+                            .setInstanceId(instanceId)
+                            .setStatusValue(0)
+                            .build());
+                    return;
+                }
                 long instanceId = healthCheckRequest.getInstanceId();
                 GrpcSession tmp = grpcSessionMap.get(instanceId);
                 if (ObjectUtils.isEmpty(tmp)) {
-                    log.info("ID = {} 的Docker进行连接", instanceId);
+                    log.info("ID = {} 的Docker实例进行连接", instanceId);
                     tmp = new GrpcSession(instanceId);
-                    GrpcSession[0] = tmp;
                     grpcSessionMap.put(instanceId, tmp);
                 }
                 String status = healthCheckRequest.getStatus();
-                ClientInfo clientInfo = JSON.parseObject(status, ClientInfo.class);
-                tmp.setClientInfo(clientInfo);
+                InstanceDto instanceDto = JSON.parseObject(status, InstanceDto.class);
+                tmp.setInstanceDto(instanceDto);
             }
 
             @Override
@@ -99,28 +106,5 @@ public class DockerImpl extends DockerGrpc.DockerImplBase{
             public void onCompleted() {
             }
         };
-    }
-
-
-    public static ExecRequest waitRecv(ExecReply reply) {
-//        if (!ObjectUtils.isEmpty(DockerImpl.sender)) {
-//            DockerImpl.sender.onNext(reply);
-//        }
-//        int i = 0;
-//        while (i <= 50) {
-//            ExecRequest execRequest = dataMap.get(reply.getId());
-//            if (ObjectUtils.isEmpty(execRequest)) {
-//                try {
-//                    Thread.sleep(100);
-//                } catch (InterruptedException e) {
-//                    throw new RuntimeException(e);
-//                }
-//                i++;
-//                continue;
-//            }
-//            dataMap.remove(execRequest.getId());
-//            return execRequest;
-//        }
-        return null;
     }
 }

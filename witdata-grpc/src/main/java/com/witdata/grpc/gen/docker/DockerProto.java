@@ -60,16 +60,16 @@ public final class DockerProto {
       "\030\006 \001(\t\"P\n\tExecReply\022\n\n\002id\030\001 \001(\003\022\014\n\004code\030" +
       "\002 \001(\003\022\013\n\003msg\030\003 \001(\t\022\014\n\004type\030\004 \001(\t\022\016\n\006stat" +
       "us\030\005 \001(\t\"8\n\022HealthCheckRequest\022\022\n\ninstan" +
-      "ceId\030\001 \001(\003\022\016\n\006status\030\002 \001(\t\"\241\001\n\023HealthChe" +
-      "ckResponse\0229\n\006status\030\002 \001(\0162).docker.Heal" +
-      "thCheckResponse.ServingStatus\"O\n\rServing" +
-      "Status\022\013\n\007UNKNOWN\020\000\022\013\n\007SERVING\020\001\022\017\n\013NOT_" +
-      "SERVING\020\002\022\023\n\017SERVICE_UNKNOWN\020\0032\202\001\n\006Docke" +
-      "r\0222\n\004Exec\022\023.docker.ExecRequest\032\021.docker." +
-      "ExecReply(\0010\001\022D\n\005Check\022\032.docker.HealthCh" +
-      "eckRequest\032\033.docker.HealthCheckResponse(" +
-      "\0010\001B2\n\033com.witdata.grpc.gen.dockerB\013Dock" +
-      "erProtoP\001\242\002\003HLWb\006proto3"
+      "ceId\030\001 \001(\003\022\016\n\006status\030\002 \001(\t\"P\n\023HealthChec" +
+      "kResponse\022\022\n\ninstanceId\030\001 \001(\003\022%\n\006status\030" +
+      "\002 \001(\0162\025.docker.ServingStatus*Y\n\rServingS" +
+      "tatus\022\010\n\004INIT\020\000\022\013\n\007UNKNOWN\020\001\022\013\n\007SERVING\020" +
+      "\002\022\017\n\013NOT_SERVING\020\003\022\023\n\017SERVICE_UNKNOWN\020\0042" +
+      "\202\001\n\006Docker\0222\n\004Exec\022\023.docker.ExecRequest\032" +
+      "\021.docker.ExecReply(\0010\001\022D\n\005Check\022\032.docker" +
+      ".HealthCheckRequest\032\033.docker.HealthCheck" +
+      "Response(\0010\001B2\n\033com.witdata.grpc.gen.doc" +
+      "kerB\013DockerProtoP\001\242\002\003HLWb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -98,7 +98,7 @@ public final class DockerProto {
     internal_static_docker_HealthCheckResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_docker_HealthCheckResponse_descriptor,
-        new String[] { "Status", });
+        new String[] { "InstanceId", "Status", });
     descriptor.resolveAllFeaturesImmutable();
   }
 

@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
  * Docker终端表 实体类。
  *
  * @author admin
- * @since 2025-01-07
+ * @since 2025-01-10
  */
 @Data
 @Builder

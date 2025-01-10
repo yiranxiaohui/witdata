@@ -6,6 +6,9 @@ import { onMounted, ref } from 'vue';
 
 const instanceList = ref([] as Instance[])
 
+// const dialogVisible = ref(false);
+// const instanceName = ref('')
+
 onMounted(() => {
     getInstanceList().then((res) => {
         instanceList.value = res.data as Instance[];
@@ -16,6 +19,7 @@ onMounted(() => {
 
 <template>
     <div>
+        <!-- <el-button type="primary" @Click="dialogVisible = true">注册实例</el-button> -->
         <el-table :data="instanceList" style="width: 100%" stripe border>
             <el-table-column prop="id" label="实例ID" />
             <el-table-column prop="ip" label="实例IP" />
@@ -30,6 +34,20 @@ onMounted(() => {
             </el-table-column>
             <el-table-column prop="updated" label="更新时间" />
         </el-table>
+        <!-- <el-dialog v-model="dialogVisible" title="注册实例" width="500">
+            <div>
+                实例名：
+                <el-input v-model="instanceName" style="width: 240px" placeholder="Please input" />
+            </div>
+            <template #footer>
+                <div class="dialog-footer">
+                    <el-button @click="dialogVisible = false">Cancel</el-button>
+                    <el-button type="primary" @click="dialogVisible = false">
+                    Confirm
+                    </el-button>
+                </div>
+            </template>
+        </el-dialog> -->
     </div>
 </template>
 

@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TUserSession;
  * 用户会话表 映射层。
  *
  * @author admin
- * @since 2025-01-07
+ * @since 2025-01-10
  */
 public interface UserSessionBaseMapper extends BaseMapper<TUserSession> {
 

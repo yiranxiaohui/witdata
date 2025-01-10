@@ -1,6 +1,6 @@
 package com.witdata.grpc;
 
-import com.witdata.grpc.gen.docker.DockerImpl;
+import com.witdata.grpc.service.DockerImpl;
 import io.grpc.Grpc;
 import io.grpc.InsecureServerCredentials;
 import io.grpc.Server;

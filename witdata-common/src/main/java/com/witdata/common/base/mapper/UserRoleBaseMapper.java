@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TUserRole;
  * 用户角色表 映射层。
  *
  * @author admin
- * @since 2025-01-07
+ * @since 2025-01-10
  */
 public interface UserRoleBaseMapper extends BaseMapper<TUserRole> {
 

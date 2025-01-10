@@ -1,13 +1,13 @@
 package com.witdata.framework.service.docker;
 
 import com.witdata.framework.domain.dto.docker.InstanceContainerDto;
-import com.witdata.grpc.domain.Container;
+import com.witdata.common.domain.docker.Container;
 
 import java.util.List;
 
 public interface DockerService {
 
-    Container createContainer(Long instanceId, String image, String containerName);
+    Container createContainer(InstanceContainerDto instanceContainerDto);
 
     void startContainer(InstanceContainerDto instanceContainerDto);
 

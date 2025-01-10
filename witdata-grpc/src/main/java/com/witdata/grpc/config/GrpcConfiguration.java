@@ -1,7 +1,7 @@
 package com.witdata.grpc.config;
 
 import com.witdata.grpc.GrpcServer;
-import com.witdata.grpc.gen.docker.DockerImpl;
+import com.witdata.grpc.service.DockerImpl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;

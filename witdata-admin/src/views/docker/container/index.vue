@@ -77,7 +77,7 @@ const openExecute = (container: Container) => {
         </el-tabs>
         <el-table :data="containerList" style="width: 100%" stripe border>
             <el-table-column prop="id" label="容器ID" />
-            <el-table-column prop="names" label="容器名" />
+            <el-table-column prop="name" label="容器名" />
             <el-table-column prop="image" label="镜像名" />
             <el-table-column prop="state" label="状态" >
                 <template #default="scope">

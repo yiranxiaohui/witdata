@@ -24,6 +24,13 @@ const refresh = () => {
         imageList.value = res.data as Image[];
     })
 }
+
+const openRemove = (image: Image) => {
+    const instanceId = instanceList.value[activeIndex.value].id;
+    // removeImage(instanceId, container.id).then((res) => {
+    //     refresh();
+    // });
+}
 </script>
 
 <template>
@@ -33,8 +40,17 @@ const refresh = () => {
         </el-tabs>
         <el-table :data="imageList" style="width: 100%" stripe border>
             <el-table-column prop="id" label="镜像ID" />
-            <el-table-column prop="repoTags" label="镜像TAG" />
+            <el-table-column prop="tag" label="镜像TAG" />
             <el-table-column prop="created" label="创建时间" />
+            <el-table-column fixed="right" label="操作" min-width="100">
+                <template #default="scope: {row: Image}">
+                    <!-- <el-button link type="primary" @click="openStart(scope.row)"
+                        v-if="scope.row.state !== 'running'">运行</el-button>
+                    <el-button link type="primary" @click="openStop(scope.row)"
+                        v-if="scope.row.state === 'running'">停止</el-button> -->
+                    <el-button link type="primary" @click="openRemove(scope.row)">删除</el-button>
+                </template>
+            </el-table-column>
         </el-table>
     </div>
 </template>

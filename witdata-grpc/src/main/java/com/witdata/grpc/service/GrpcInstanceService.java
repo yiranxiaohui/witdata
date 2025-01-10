@@ -1,20 +1,40 @@
-package com.witdata.grpc.docker;
+package com.witdata.grpc.service;
 
 import com.alibaba.fastjson2.JSON;
+import com.witdata.common.base.service.InstanceBaseService;
+import com.witdata.common.domain.entity.TInstance;
 import com.witdata.common.exception.GlobalException;
+import com.witdata.common.util.IdUtils;
 import com.witdata.grpc.domain.GrpcSession;
+import com.witdata.grpc.domain.InstanceDto;
 import com.witdata.grpc.domain.Status;
-import com.witdata.grpc.gen.docker.DockerImpl;
 import com.witdata.grpc.gen.docker.ExecReply;
 import io.grpc.stub.StreamObserver;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class GrpcInstanceService {
+    private final InstanceBaseService instanceBaseService;
+
+    public Long create(String data) {
+        InstanceDto instanceDto = JSON.parseObject(data, InstanceDto.class);
+        TInstance tInstance = TInstance.builder()
+                .id(IdUtils.createId())
+                .ip(instanceDto.getIp())
+                .updated(LocalDateTime.now())
+                .created(LocalDateTime.now())
+                .build();
+        instanceBaseService.save(tInstance);
+        return tInstance.getId();
+    }
+
     public List<GrpcSession> getGrpcInstanceList() {
         List<GrpcSession> list = new ArrayList<>();
         if (!ObjectUtils.isEmpty(DockerImpl.grpcSessionMap)) {

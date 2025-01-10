@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TUser;
  * 用户表 服务层。
  *
  * @author admin
- * @since 2025-01-07
+ * @since 2025-01-10
  */
 public interface UserBaseService extends IService<TUser> {
 

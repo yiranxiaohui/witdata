@@ -10,7 +10,7 @@ import java.util.Map;
 @Data
 public class GrpcSession {
     private Long instanceId;
-    private ClientInfo clientInfo;
+    private InstanceDto instanceDto;
     private StreamObserver<ExecReply> sender;
     private Map<Long, Status> data = new HashMap<>();
 

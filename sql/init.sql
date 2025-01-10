@@ -115,3 +115,13 @@ create table t_docker_execute (
     container_id varchar(255) comment '容器ID',
     created datetime comment '创建时间'
 ) engine = InnoDB charset = utf8mb4 comment 'Docker终端表';
+
+drop table if exists t_instance;
+create table t_instance (
+    id bigint primary key comment '实例ID',
+    name varchar(255) comment '实例名字',
+    ip varchar(255) comment 'IP',
+    status int1 comment '状态',
+    created datetime comment '创建时间',
+    updated datetime comment '更新时间'
+) engine = InnoDB charset = utf8mb4 comment '实例表';

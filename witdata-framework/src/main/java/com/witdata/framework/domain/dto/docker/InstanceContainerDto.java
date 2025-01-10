@@ -18,4 +18,8 @@ public class InstanceContainerDto {
     private Long instanceId;
 
     private String containerId;
+
+    private String image;
+
+    private String name;
 }
