@@ -2,6 +2,7 @@ pub mod exec;
 pub mod image;
 pub mod container;
 pub mod execute;
+pub mod model;
 
 use std::future::Future;
 use bollard::container::{Config, CreateContainerOptions, RemoveContainerOptions, StartContainerOptions, StopContainerOptions};

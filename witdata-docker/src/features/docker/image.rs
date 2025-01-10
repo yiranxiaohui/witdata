@@ -1,5 +1,8 @@
-use bollard::image::{CreateImageOptions, ListImagesOptions};
-use bollard::models::ImageSummary;
+use std::future::Future;
+use bollard::auth::DockerCredentials;
+use bollard::errors::Error;
+use bollard::image::{CreateImageOptions, ListImagesOptions, RemoveImageOptions};
+use bollard::models::{ImageDeleteResponseItem, ImageSummary};
 use log::error;
 use crate::features::docker::get_docker;
 
@@ -16,6 +19,22 @@ pub async fn get_image_list() -> Result<Vec<ImageSummary>, String> {
             }
         };
     }
+    Err(String::new())
+}
+
+pub async fn remove_image(id: String) -> Result<(), String> {
+    if let Ok(docker) = get_docker() {
+        return match docker.remove_image(id.as_str(), None::<RemoveImageOptions>, None::<DockerCredentials>).await {
+            Ok(_res) => {
+                Ok(())
+            }
+            Err(err) => {
+                error!("删除镜像失败！");
+                error!("error => {}", err);
+                Err(String::new())
+            }
+        }
+    };
     Err(String::new())
 }
 

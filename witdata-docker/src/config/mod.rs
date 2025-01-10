@@ -1,13 +1,14 @@
 mod mysql;
 mod grpc;
+mod rabbitmq;
 
 use std::fs;
 use std::sync::{Arc, LazyLock};
-use log::info;
 use serde::{Deserialize, Serialize};
 use tokio::sync::Mutex;
 use crate::config::grpc::Grpc;
 use crate::config::mysql::Mysql;
+use crate::config::rabbitmq::RabbitMQ;
 
 #[derive(Deserialize, Debug, Serialize)]
 pub struct Axum {
@@ -26,10 +27,12 @@ pub struct Mqtt {
 
 #[derive(Deserialize, Debug, Serialize)]
 pub struct Config {
+    pub instance_id: i64,
     pub axum: Axum,
     mqtt: Mqtt,
     mysql: Mysql,
-    grpc: Grpc
+    grpc: Grpc,
+    rabbitmq: RabbitMQ
 }
 
 impl Config {
@@ -43,6 +46,10 @@ impl Config {
 
     pub fn get_grpc(&self) -> Grpc {
         self.grpc.clone()
+    }
+
+    pub fn get_rabbitmq(&self) -> RabbitMQ {
+        self.rabbitmq.clone()
     }
 }
 

@@ -1,15 +1,16 @@
-use tokio::signal;
+use std::sync::{LazyLock, OnceLock};
+use tokio::runtime::Runtime;
+use tokio::{runtime, signal};
 
 mod router;
 mod config;
 mod features;
 mod model;
 
-#[tokio::main(flavor = "multi_thread", worker_threads = 10)]
-async fn main() {
-    features::init().await;
-    // 等待 Ctrl+C 信号
-    println!("Press Ctrl+C to stop.");
-    signal::ctrl_c().await.expect("Failed to listen for Ctrl+C");
-    println!("Received Ctrl+C, stopping the main thread.");
+pub static RUNTIME:LazyLock<Runtime> = LazyLock::new(|| {
+    Runtime::new().unwrap()
+});
+
+fn main() {
+    RUNTIME.block_on(features::init());
 }

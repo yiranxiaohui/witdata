@@ -1,3 +1,5 @@
+instance_id = 146092003871035392
+
 [axum]
 port = 15050
 
@@ -19,3 +21,6 @@ database = "witdata"
 [grpc]
 instance_id = 146092003871035392
 url = "http://localhost:12890"
+
+[rabbitmq]
+addr = "amqp://rabbitmq:rabbitmq@web.yunnet.top:12671/%2f"
