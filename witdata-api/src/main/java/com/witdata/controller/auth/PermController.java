@@ -3,7 +3,7 @@ package com.witdata.controller.auth;
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.PermDto;
-import com.witdata.framework.service.PermService;
+import com.witdata.common.service.PermService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

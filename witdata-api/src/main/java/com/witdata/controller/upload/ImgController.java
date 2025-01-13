@@ -1,7 +1,7 @@
 package com.witdata.controller.upload;
 
 import com.witdata.common.domain.Result;
-import com.witdata.framework.service.ImageService;
+import com.witdata.common.service.ImageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;

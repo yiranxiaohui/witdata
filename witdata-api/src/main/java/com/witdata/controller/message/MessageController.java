@@ -1,17 +1,14 @@
 package com.witdata.controller.message;
 
-import com.jfinal.template.stat.ast.Stat;
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.MessageDto;
 import com.witdata.common.exception.GlobalException;
-import com.witdata.framework.domain.dto.MessageListDto;
-import com.witdata.framework.service.MessageService;
+import com.witdata.common.domain.dto.MessageListDto;
+import com.witdata.common.service.MessageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor

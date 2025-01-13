@@ -5,7 +5,7 @@ import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.UserDto;
 import com.witdata.common.domain.vo.UserVo;
 import com.witdata.common.exception.GlobalException;
-import com.witdata.framework.service.UserService;
+import com.witdata.common.service.UserService;
 import com.witdata.common.util.IdUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.util.ObjectUtils;

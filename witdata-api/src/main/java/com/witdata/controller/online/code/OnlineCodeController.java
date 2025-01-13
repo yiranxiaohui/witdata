@@ -2,8 +2,8 @@ package com.witdata.controller.online.code;
 
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
-import com.witdata.framework.domain.dto.UserInstanceDto;
-import com.witdata.framework.service.OnlineCodeService;
+import com.witdata.common.domain.dto.UserInstanceDto;
+import com.witdata.common.service.OnlineCodeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

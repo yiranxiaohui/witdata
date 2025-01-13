@@ -1,7 +1,7 @@
 package com.witdata.framework.service.docker;
 
-import com.witdata.framework.domain.dto.docker.ExecuteDto;
-import com.witdata.framework.domain.dto.docker.InstanceContainerDto;
+import com.witdata.common.domain.dto.ExecuteDto;
+import com.witdata.common.domain.dto.InstanceContainerDto;
 
 public interface ExecuteService {
     String createExecute(InstanceContainerDto instanceContainerDto);

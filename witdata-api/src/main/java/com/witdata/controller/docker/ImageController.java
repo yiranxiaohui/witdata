@@ -4,7 +4,6 @@ import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.docker.Image;
 import com.witdata.common.domain.docker.InstanceImage;
-import com.witdata.framework.domain.docker.DockerImage;
 import com.witdata.framework.service.docker.DockerImageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;

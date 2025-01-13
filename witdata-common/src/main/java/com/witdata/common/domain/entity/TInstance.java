@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
  * 实例表 实体类。
  *
  * @author admin
- * @since 2025-01-10
+ * @since 2025-01-13
  */
 @Data
 @Builder
@@ -45,7 +45,7 @@ public class TInstance implements Serializable {
     /**
      * 状态
      */
-    private Integer status;
+    private String status;
 
     /**
      * 创建时间

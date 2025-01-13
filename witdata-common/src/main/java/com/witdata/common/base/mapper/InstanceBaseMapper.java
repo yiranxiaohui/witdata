@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TInstance;
  * 实例表 映射层。
  *
  * @author admin
- * @since 2025-01-10
+ * @since 2025-01-13
  */
 public interface InstanceBaseMapper extends BaseMapper<TInstance> {
 

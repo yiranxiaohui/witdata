@@ -2,7 +2,7 @@ package com.witdata.controller.user;
 
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
-import com.witdata.framework.service.UserService;
+import com.witdata.common.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

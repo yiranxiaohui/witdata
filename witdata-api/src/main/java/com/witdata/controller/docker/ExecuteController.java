@@ -2,8 +2,8 @@ package com.witdata.controller.docker;
 
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
-import com.witdata.framework.domain.dto.docker.ExecuteDto;
-import com.witdata.framework.domain.dto.docker.InstanceContainerDto;
+import com.witdata.common.domain.dto.ExecuteDto;
+import com.witdata.common.domain.dto.InstanceContainerDto;
 import com.witdata.framework.service.docker.ExecuteService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;

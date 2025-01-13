@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getImageList, getInstanceList } from '@/api/docker';
+import { getImageList, getInstanceList, removeImage } from '@/api/docker';
 import type {Image, Instance} from '@/api/docker/type';
 import type { TabsPaneContext } from 'element-plus';
 import { onMounted, ref } from 'vue';
@@ -27,9 +27,9 @@ const refresh = () => {
 
 const openRemove = (image: Image) => {
     const instanceId = instanceList.value[activeIndex.value].id;
-    // removeImage(instanceId, container.id).then((res) => {
-    //     refresh();
-    // });
+    removeImage(instanceId, image.id).then((res) => {
+        refresh();
+    });
 }
 </script>
 
