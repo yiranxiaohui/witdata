@@ -17,8 +17,10 @@ pub enum Handle {
     RemoveContainer,
     GetImageList,
     RemoveImage,
+    PullImage,
     RegisterInstance,
     CheckInstance,
+    GetConfig,
     Other
 }
 
@@ -53,3 +55,4 @@ impl FromStr for Handle {
         }
     }
 }
+

@@ -4,6 +4,7 @@ mod rabbitmq;
 
 use std::fs;
 use std::sync::{Arc, LazyLock};
+use log::info;
 use serde::{Deserialize, Serialize};
 use tokio::sync::Mutex;
 use crate::config::grpc::Grpc;
@@ -27,25 +28,15 @@ pub struct Mqtt {
 
 #[derive(Deserialize, Debug, Serialize)]
 pub struct Config {
-    pub instance_id: i64,
+    pub instance_id: Option<i64>,
     pub axum: Axum,
     mqtt: Mqtt,
-    mysql: Mysql,
-    grpc: Grpc,
     rabbitmq: RabbitMQ
 }
 
 impl Config {
     pub fn get_mqtt(&self) -> Mqtt {
         self.mqtt.clone()
-    }
-
-    pub fn get_mysql(&self) -> Mysql {
-        self.mysql.clone()
-    }
-
-    pub fn get_grpc(&self) -> Grpc {
-        self.grpc.clone()
     }
 
     pub fn get_rabbitmq(&self) -> RabbitMQ {
@@ -60,9 +51,11 @@ pub fn init() -> Config {
     config
 }
 
+
 pub fn edit_instance_id(instance_id: i64) {
     let mut config = init();
-    config.grpc.instance_id = Some(instance_id);
+    config.instance_id = Some(instance_id);
+    info!("instance_id => {}", instance_id);
     let toml = toml::to_string(&config).expect("转换TOML失败！");
     fs::write("config.toml", toml).expect("刷新配置文件失败！");
 }

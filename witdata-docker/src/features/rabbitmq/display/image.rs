@@ -1,6 +1,5 @@
-use crate::features::docker::container::stop_container;
-use crate::features::docker::image::{get_image_list, remove_image};
-use crate::features::docker::model::{Container, Image};
+use crate::features::docker::image::{get_image_list, pull_image, remove_image};
+use crate::features::docker::model::Image;
 use crate::features::rabbitmq::model::{Handle, HandleStatus};
 use crate::features::rabbitmq::producer::instance::send;
 
@@ -28,6 +27,19 @@ pub async fn display_remove_image(handle_status: HandleStatus) {
                     send("/server/recv", handle_status).await;
                 }
                 Err(_) => {}
+            }
+        }
+    }
+}
+
+pub async fn display_pull_image(handle_status: HandleStatus) {
+    if let Some(data) = handle_status.data {
+        if let Ok(data) = serde_json::from_str::<Image>(data.as_str()) {
+            match pull_image(data.tag.unwrap()) {
+                _ => {
+                    let handle_status= HandleStatus::new(handle_status.id, Handle::PullImage);
+                    send("/server/recv", handle_status).await;
+                }
             }
         }
     }

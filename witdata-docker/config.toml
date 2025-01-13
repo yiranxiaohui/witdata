@@ -1,4 +1,4 @@
-instance_id = 146092003871035392
+instance_id = 147833575880921088
 
 [axum]
 port = 15050
@@ -10,17 +10,6 @@ port = 12883
 username = "docker"
 password = "docker"
 topics = ["/sql/send"]
-
-[mysql]
-host = "web.yunnet.top"
-port = 12306
-username = "witdata"
-password = "witdata"
-database = "witdata"
-
-[grpc]
-instance_id = 146092003871035392
-url = "http://localhost:12890"
 
 [rabbitmq]
 addr = "amqp://rabbitmq:rabbitmq@web.yunnet.top:12671/%2f"

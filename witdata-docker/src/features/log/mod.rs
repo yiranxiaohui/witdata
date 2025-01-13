@@ -1,5 +1,5 @@
 use std::fs::OpenOptions;
-use chrono::Utc;
+use chrono::{Local, Utc};
 use log::{Level, LevelFilter, Metadata, Record};
 use std::io::Write;
 
@@ -9,7 +9,7 @@ static LOGGER: SimpleLogger = SimpleLogger;
 
 pub fn init() {
     let res = log::set_logger(&LOGGER)
-        .map(|()| log::set_max_level(LevelFilter::Trace));
+        .map(|()| log::set_max_level(LevelFilter::Debug));
     if let Err(e) = res {
         panic!("初始化日志失败！===> {}", e);
     }
@@ -23,7 +23,7 @@ impl log::Log for SimpleLogger {
         if self.enabled(record.metadata()) {
             let out = format!(
                 "[{:?} {} {}] {}",
-                Utc::now(),
+                Local::now(),
                 record.level(),
                 record.target(),
                 record.args()

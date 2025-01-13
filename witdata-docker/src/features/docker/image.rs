@@ -2,8 +2,10 @@ use std::future::Future;
 use bollard::auth::DockerCredentials;
 use bollard::errors::Error;
 use bollard::image::{CreateImageOptions, ListImagesOptions, RemoveImageOptions};
-use bollard::models::{ImageDeleteResponseItem, ImageSummary};
+use bollard::models::{CreateImageInfo, ImageDeleteResponseItem, ImageSummary};
+use futures::StreamExt;
 use log::error;
+use tokio_stream::Stream;
 use crate::features::docker::get_docker;
 
 pub async fn get_image_list() -> Result<Vec<ImageSummary>, String> {
@@ -44,6 +46,14 @@ pub async fn pull_image(image_name: String) {
             from_image: image_name.as_str(),
             ..Default::default()
         });
-        let _ = docker.create_image(options, None, None);
+        let mut stream = docker.create_image(options, None, None);
+        match stream.next().await {
+            None => {}
+            Some(res) => {
+                if let Ok(res) = res {
+                    println!("res => {:?}", res);
+                }
+            }
+        }
     }
 }

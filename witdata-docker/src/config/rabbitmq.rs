@@ -8,10 +8,10 @@ pub struct RabbitMQ {
 }
 
 impl RabbitMQ {
-    pub async fn get_connect(&self) -> Connection{
+    pub async fn get_connect(&self) -> Connection {
         let conn = Connection::connect(self.addr.as_str(), ConnectionProperties::default())
             .await.expect("连接RabbitMQ失败！");
         info!("Connected to RabbitMQ!");
-        return conn;
+        conn
     }
 }
