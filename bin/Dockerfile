@@ -9,7 +9,7 @@ COPY ../../witdata /opt/
 
 RUN mvn clean package -DskipTests
 
-RUN #chmod +x /opt/witdata/witdata.jar
+#RUN chmod +x /opt/witdata/witdata.jar
 
 CMD ["java", "-jar", "bin/witdata.jar"]
 

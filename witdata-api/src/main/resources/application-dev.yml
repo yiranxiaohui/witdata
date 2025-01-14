@@ -80,3 +80,10 @@ docker:
   mysqlImage: registry.cn-hangzhou.aliyuncs.com/witdata/mysql:8.4.3
 grpc:
   port: 12890
+springdoc:
+  api-docs:
+    enabled: true
+    version: openapi_3_1
+  swagger-ui:
+    path: /swagger-ui.html
+  packages-to-scan: com.witdata.controller

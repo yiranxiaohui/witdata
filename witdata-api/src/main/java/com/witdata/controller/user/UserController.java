@@ -7,6 +7,9 @@ import com.witdata.common.domain.vo.UserVo;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.service.UserService;
 import com.witdata.common.util.IdUtils;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
@@ -16,12 +19,15 @@ import java.util.List;
 @RequiredArgsConstructor
 @RequestMapping("/user")
 @RestController
+@Tag(name = "用户接口")
+@SecurityRequirement(name = "bearerAuth")
 public class UserController {
 
     private final UserService userService;
     private final IdUtils idUtils;
 
     @GetMapping("/info")
+    @Operation(summary = "获取用户信息", description = "根据用户ID获取用户信息")
     public Result<UserDto> getUserInfo(@RequestParam(value = "userId", required = false) Long userId) {
         if(ObjectUtils.isEmpty(userId)) userId = idUtils.getUserIdByRequest();
         UserDto userDto = userService.getUserInfoById(userId);
