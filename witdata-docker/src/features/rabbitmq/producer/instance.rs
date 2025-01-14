@@ -1,37 +1,45 @@
 use crate::features::rabbitmq::model::{Handle, HandleStatus};
 use crate::features::rabbitmq::{consumer, create_queue, RABBITMQ_CONN};
-use lapin::{BasicProperties, Channel, Connection};
-use std::sync::{Arc, OnceLock};
+use crate::model::instance::Instance;
+use lapin::{BasicProperties, Channel};
+use std::sync::{Arc, LazyLock, OnceLock};
 use lapin::options::{BasicConsumeOptions, BasicPublishOptions};
 use lapin::types::FieldTable;
-use log::{error, info};
-use tokio::sync::Mutex;
+use log::{debug, error, info};
+use tokio::sync::{Mutex, Notify};
 use crate::config;
 
 pub static INSTANCE_CHANNEL: OnceLock<Arc<Mutex<InstanceChannel>>> = OnceLock::new();
+pub static INSTANCE_NOTIFY: LazyLock<Arc<Notify>> = LazyLock::new(|| {
+    Arc::new(Notify::new())
+});
 #[derive(Debug)]
-struct InstanceChannel {
+pub struct InstanceChannel {
     pub channel: Channel
 }
 
 pub async fn init() {
-    if let Ok(channel) = create_channel().await {
-        match INSTANCE_CHANNEL.get() {
-            None => {
-                INSTANCE_CHANNEL.set(Arc::new(Mutex::new(InstanceChannel {channel}))).expect("设置HEALTH_CHANNEL失败！");
-            }
-            Some(instance_channel) => {
-                let mut lock = instance_channel.lock().await;
-                lock.channel = channel;
-            }
+    loop {
+        if let Ok(channel) = create_channel().await {
+            set_channel(channel).await;
+            subscribe().await;
+            check_instance_id().await;
+            info!("InstanceChannel初始化成功！");
+            on_error().await;
+            INSTANCE_NOTIFY.notified().await;
         }
-        subscribe().await;
-        info!("InstanceChannel初始化成功！");
-        match on_error().await {
-            Ok(_) => {}
-            Err(err) => {
+    }
+}
 
-            }
+pub async fn set_channel(channel: Channel) {
+    match INSTANCE_CHANNEL.get() {
+        None => {
+            INSTANCE_CHANNEL.set(Arc::new(Mutex::new(InstanceChannel { channel }))).expect("设置HEALTH_CHANNEL失败！");
+        }
+        Some(instance_channel) => {
+            let mut lock = instance_channel.lock().await;
+            lock.channel.close(200, "结束！").await.expect("关闭失败！");
+            lock.channel = channel;
         }
     }
 }
@@ -52,17 +60,14 @@ pub async fn create_channel() -> Result<Channel, String>{
     Err(String::new())
 }
 
-pub async fn on_error() -> Result<(), String>{
-    let mut is_stop = false;
+pub async fn on_error(){
     if let Some(channel) = INSTANCE_CHANNEL.get() {
         let channel = &channel.lock().await.channel;
         channel.on_error(move |err| {
             info!("error => {}", err);
-            is_stop = true;
+            INSTANCE_NOTIFY.notify_one();
         });
     }
-    while !&is_stop {}
-    Err(String::new())
 }
 
 pub async fn send(queue_name: &str, handle_status: HandleStatus) {
@@ -76,7 +81,7 @@ pub async fn send(queue_name: &str, handle_status: HandleStatus) {
                                         BasicProperties::default()
             ).await {
                 Ok(_) => {
-                    info!("发送ID = {}的消息成功！", handle_status.id);
+                    debug!("发送ID = {}的消息成功！", handle_status.id);
                 }
                 Err(err) => {
                     error!("发送ID = {}的消息失败！", handle_status.id);
@@ -91,18 +96,39 @@ pub async fn subscribe() {
     if let Some(channel) = INSTANCE_CHANNEL.get() {
         let config = config::init();
         let instance_id = config.instance_id;
-        if let Some(instance_id) = instance_id {
-            let channel = &channel.lock().await.channel;
-            let queue_name = format!("/instance/{}", instance_id);
-            create_queue(&channel, queue_name.clone()).await.expect("创建队列失败！");
-            let consumer = channel.basic_consume(
-                queue_name.clone().as_str(),
-                "",
-                BasicConsumeOptions::default(),
-                FieldTable::default()
-            ).await.expect("创建消费者失败！");
-            info!("订阅{}成功！", queue_name);
-            consumer.set_delegate(consumer::InstanceConsumer);
+        let instance_id = match instance_id {
+            Some(res) => res,
+            None => 0,
+        };
+        let channel = &channel.lock().await.channel;
+        let queue_name = format!("/instance/{}", instance_id);
+        create_queue(&channel, queue_name.clone()).await.expect("创建队列失败！");
+        let consumer = channel.basic_consume(
+            queue_name.clone().as_str(),
+            "",
+            BasicConsumeOptions::default(),
+            FieldTable::default()
+        ).await.expect("创建消费者失败！");
+        info!("订阅{}成功！", queue_name);
+        consumer.set_delegate(consumer::InstanceConsumer);
+    }
+}
+
+pub async fn check_instance_id() -> bool {
+    let config = config::init();
+    let instance_id = config.instance_id;
+    match instance_id {
+        None => {
+            get_instance_id().await;
+            false
+        }
+        Some(_instance_id) => {
+            true
         }
     }
+}
+
+pub async fn get_instance_id(){
+    let handle_status = HandleStatus::new(0, Handle::RegisterInstance).set_data(Instance::new());
+    send( "/server/recv", handle_status).await;
 }

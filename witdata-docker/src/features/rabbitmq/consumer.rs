@@ -4,6 +4,7 @@ use crate::RUNTIME;
 use lapin::message::DeliveryResult;
 use lapin::options::BasicAckOptions;
 use lapin::ConsumerDelegate;
+use log::{debug, info};
 use std::future::Future;
 use std::pin::Pin;
 
@@ -15,8 +16,9 @@ impl ConsumerDelegate for InstanceConsumer {
             if let Ok(Some(delivery)) = delivery {
                 // 处理消息
                 if let Ok(data) = String::from_utf8(delivery.data.clone()) {
+                    debug!("{}", data);
                     if let Ok(handle_status) = serde_json::from_str::<HandleStatus>(data.as_str()) {
-                        println!("Received message: {:?}", handle_status);
+                        info!("Received message: {:?}", handle_status);
                         // 手动确认消息
                         if let Err(e) = delivery.ack(BasicAckOptions::default()).await {
                             eprintln!("Failed to ack message: {:?}", e);

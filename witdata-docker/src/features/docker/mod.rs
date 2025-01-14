@@ -4,19 +4,8 @@ pub mod container;
 pub mod execute;
 pub mod model;
 
-use std::future::Future;
-use bollard::container::{Config, CreateContainerOptions, RemoveContainerOptions, StartContainerOptions, StopContainerOptions};
-use bollard::exec::{CreateExecOptions, StartExecOptions, StartExecResults};
 use bollard::Docker;
-use futures::StreamExt;
-use std::io;
-use std::io::Write;
-use std::time::Duration;
-use bollard::errors::Error;
-use bollard::models::ContainerCreateResponse;
-use log::{error, info};
-use tokio::io::AsyncWriteExt;
-use crate::features::docker::exec::DockerExec;
+use log::{error};
 
 fn get_docker() -> Result<Docker, String> {
     match Docker::connect_with_local_defaults() {
@@ -31,7 +20,7 @@ fn get_docker() -> Result<Docker, String> {
     }
 }
 
-pub async fn ping() {
+pub async fn _ping() {
     if let Ok(docker) = get_docker() {
         let message = docker.ping().await.unwrap();
         println!("{}", message);
@@ -40,7 +29,7 @@ pub async fn ping() {
 
 
 
-pub async fn exec(command: String) {
+pub async fn exec(_command: String) {
     // if let Ok(dockerExec) = DockerExec::new("".to_string()).await {
     //     dockerExec.run(command).await.expect("TODO: panic message");
     // }

@@ -1,11 +1,8 @@
-use std::future::Future;
 use bollard::auth::DockerCredentials;
-use bollard::errors::Error;
 use bollard::image::{CreateImageOptions, ListImagesOptions, RemoveImageOptions};
-use bollard::models::{CreateImageInfo, ImageDeleteResponseItem, ImageSummary};
+use bollard::models::ImageSummary;
 use futures::StreamExt;
 use log::error;
-use tokio_stream::Stream;
 use crate::features::docker::get_docker;
 
 pub async fn get_image_list() -> Result<Vec<ImageSummary>, String> {

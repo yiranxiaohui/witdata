@@ -11,13 +11,8 @@ pub async fn display_get_container_list(handle_status: HandleStatus) {
             res.iter().for_each(|i| {
                 data.push(Container::build(i.clone()));
             });
-            let json = serde_json::to_string(&data).unwrap();
-            let res = HandleStatus {
-                id: handle_status.id,
-                handle: Handle::GetContainerList,
-                data: Some(json),
-            };
-            send("/server/recv", res).await;
+            let handle_status= HandleStatus::new(handle_status.id, Handle::CreateContainer).set_data(data);
+            send("/server/recv", handle_status).await;
         }
         Err(_) => {}
     };
@@ -29,13 +24,8 @@ pub async fn display_create_container(handle_status: HandleStatus) {
             match create_container(data.image.unwrap(), data.name.unwrap()).await {
                 Ok(res) => {
                     let json = serde_json::to_string(&res).unwrap();
-                    let res = HandleStatus {
-                        id: handle_status.id,
-                        handle: Handle::CreateContainer,
-                        data: Some(json),
-                    };
-                    info!("发送 => {:?}", res);
-                    send("/server/recv", res).await;
+                    let handle_status= HandleStatus::new(handle_status.id, Handle::CreateContainer).set_data(res);
+                    send("/server/recv", handle_status).await;
                 }
                 Err(_) => {}
             };

@@ -1,6 +1,5 @@
-use std::sync::{LazyLock, OnceLock};
+use std::sync::LazyLock;
 use tokio::runtime::Runtime;
-use tokio::{runtime, signal};
 
 mod router;
 mod config;

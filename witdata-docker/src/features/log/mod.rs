@@ -1,6 +1,6 @@
-use std::fs::OpenOptions;
-use chrono::{Local, Utc};
+use chrono::Local;
 use log::{Level, LevelFilter, Metadata, Record};
+use std::fs::OpenOptions;
 use std::io::Write;
 
 struct SimpleLogger;
@@ -22,8 +22,8 @@ impl log::Log for SimpleLogger {
     fn log(&self, record: &Record) {
         if self.enabled(record.metadata()) {
             let out = format!(
-                "[{:?} {} {}] {}",
-                Local::now(),
+                "[{} {} {}] {}",
+                Local::now().format("%Y-%m-%d %H:%M:%S"),
                 record.level(),
                 record.target(),
                 record.args()

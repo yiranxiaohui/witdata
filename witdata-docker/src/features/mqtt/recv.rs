@@ -3,7 +3,7 @@ use rumqttc::v5::{Connection, Event, Incoming};
 use crate::model::Sql;
 
 pub fn recv(mut connection: Connection) {
-    for (i, notification) in connection.iter().enumerate() {
+    for (_i, notification) in connection.iter().enumerate() {
         if let Ok(event) = notification {
             if let Event::Incoming(input) = event {
                 if let Incoming::Publish(publish) = input {

@@ -9,8 +9,9 @@ pub struct Instance {
 }
 
 #[derive(Serialize, Deserialize)]
-enum Status {
-    Normal
+pub enum Status {
+    Normal,
+    Online
 }
 
 impl Instance {
@@ -20,5 +21,13 @@ impl Instance {
             ip: local_ip().unwrap().to_string(),
             status: Status::Normal,
         }
+    }
+
+    pub fn set_id(&mut self, id: i64) {
+        self.id = id;
+    }
+
+    pub fn set_status(&mut self, status: Status) {
+        self.status = status;
     }
 }

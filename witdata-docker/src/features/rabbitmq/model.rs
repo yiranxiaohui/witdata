@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Deserialize, Debug, Serialize)]
 pub struct HandleStatus {
     pub id: i64,
+    pub status: Option<Status>,
     pub handle: Handle,
     pub data: Option<String>,
 }
@@ -21,13 +22,23 @@ pub enum Handle {
     RegisterInstance,
     CheckInstance,
     GetConfig,
-    Other
+    Other,
+    Heartbeat,
+}
+
+#[derive(Debug, Deserialize, Serialize)]
+pub enum Status {
+    Waiting,
+    Success,
+    Fail,
+    Unknown,
 }
 
 impl HandleStatus {
     pub fn new(id: i64, handle: Handle) -> Self {
         HandleStatus {
             id,
+            status: Some(Status::Success),
             handle,
             data: None
         }
@@ -38,6 +49,10 @@ impl HandleStatus {
             self.data = Some(data);
         }
         self
+    }
+
+    pub fn set_status(mut self, status: Status) {
+        self.status = Some(status);
     }
 }
 

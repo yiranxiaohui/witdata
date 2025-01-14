@@ -1,6 +1,6 @@
 #!/bin/bash
-cd bin || exit
+bash bin/build.sh
 
-bash build.sh
+cd bin || exit
 
 docker build -t web.yunnet.top:12500/witdata-docker .

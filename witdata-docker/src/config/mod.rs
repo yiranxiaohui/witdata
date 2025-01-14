@@ -3,12 +3,8 @@ mod grpc;
 mod rabbitmq;
 
 use std::fs;
-use std::sync::{Arc, LazyLock};
 use log::info;
 use serde::{Deserialize, Serialize};
-use tokio::sync::Mutex;
-use crate::config::grpc::Grpc;
-use crate::config::mysql::Mysql;
 use crate::config::rabbitmq::RabbitMQ;
 
 #[derive(Deserialize, Debug, Serialize)]
@@ -35,9 +31,6 @@ pub struct Config {
 }
 
 impl Config {
-    pub fn get_mqtt(&self) -> Mqtt {
-        self.mqtt.clone()
-    }
 
     pub fn get_rabbitmq(&self) -> RabbitMQ {
         self.rabbitmq.clone()
@@ -59,8 +52,3 @@ pub fn edit_instance_id(instance_id: i64) {
     let toml = toml::to_string(&config).expect("转换TOML失败！");
     fs::write("config.toml", toml).expect("刷新配置文件失败！");
 }
-
-
-pub static CONFIG: LazyLock<Arc<Mutex<Config>>> = LazyLock::new(|| {
-    Arc::new(Mutex::new(init()))
-});

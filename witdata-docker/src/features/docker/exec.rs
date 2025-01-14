@@ -1,13 +1,7 @@
-use std::cell::OnceCell;
 use std::collections::HashMap;
-use std::error::Error;
-use std::iter::Map;
-use std::ops::Deref;
-use std::pin::Pin;
 use std::sync::{Arc, LazyLock};
-use bollard::container::LogOutput;
 use bollard::exec::{CreateExecOptions, CreateExecResults, StartExecOptions, StartExecResults};
-use futures::{AsyncWrite, Stream, StreamExt, TryStreamExt};
+use futures::StreamExt;
 use log::{error, info};
 use tokio::sync::Mutex;
 use tokio::io::AsyncWriteExt;
@@ -73,7 +67,7 @@ impl DockerExec {
                     info!("exec_id = {}", exec.exec_results.id);
                     if let Ok(results) = docker.start_exec(exec.exec_results.id.as_str(), start_config).await {
                         let (mut output, mut input) = match results {
-                            StartExecResults::Attached { mut output, input } => (output, input),
+                            StartExecResults::Attached { output, input } => (output, input),
                             StartExecResults::Detached => {
                                 error!("启动Docker Exec终端失败！");
                                 return Err(String::new());
