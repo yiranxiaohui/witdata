@@ -12,6 +12,7 @@ const term = ref({} as Term)
 const executeId = ref('')
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
+    containerList.value = [];
     init();
 }
 

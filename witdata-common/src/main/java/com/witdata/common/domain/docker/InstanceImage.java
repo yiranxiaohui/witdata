@@ -1,16 +1,19 @@
 package com.witdata.common.domain.docker;
 
-import lombok.Builder;
-import lombok.Data;
-import lombok.ToString;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import lombok.*;
 
 @Data
 @ToString
 @Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class InstanceImage {
 
-    private final Long instanceId;
+    @JsonSerialize(using = ToStringSerializer.class)
+    private Long instanceId;
 
-    private final String imageId;
+    private String imageId;
 
 }

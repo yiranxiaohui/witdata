@@ -17,10 +17,6 @@
             <artifactId>witdata-common</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.witdata</groupId>
-            <artifactId>witdata-grpc</artifactId>
-        </dependency>
-        <dependency>
             <groupId>com.mybatis-flex</groupId>
             <artifactId>mybatis-flex-codegen</artifactId>
         </dependency>
@@ -28,15 +24,7 @@
             <groupId>com.witdata</groupId>
             <artifactId>witdata-rabbit</artifactId>
         </dependency>
-        <dependency>
-            <groupId>org.mapstruct</groupId>
-            <artifactId>mapstruct</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.mapstruct</groupId>
-            <artifactId>mapstruct-processor</artifactId>
-            <scope>provided</scope>
-        </dependency>
+
     </dependencies>
 
 </project>

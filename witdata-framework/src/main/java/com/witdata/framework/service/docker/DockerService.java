@@ -1,6 +1,6 @@
 package com.witdata.framework.service.docker;
 
-import com.witdata.framework.domain.dto.docker.InstanceContainerDto;
+import com.witdata.common.domain.dto.InstanceContainerDto;
 import com.witdata.common.domain.docker.Container;
 
 import java.util.List;

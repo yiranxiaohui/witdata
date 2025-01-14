@@ -4,7 +4,7 @@ import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.RoleDto;
 import com.witdata.common.domain.dto.RolePermDto;
-import com.witdata.framework.service.RoleService;
+import com.witdata.common.service.RoleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

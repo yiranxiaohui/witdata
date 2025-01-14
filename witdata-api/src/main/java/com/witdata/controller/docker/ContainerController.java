@@ -2,7 +2,7 @@ package com.witdata.controller.docker;
 
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
-import com.witdata.framework.domain.dto.docker.InstanceContainerDto;
+import com.witdata.common.domain.dto.InstanceContainerDto;
 import com.witdata.common.domain.docker.Container;
 import com.witdata.framework.service.docker.DockerService;
 import lombok.RequiredArgsConstructor;

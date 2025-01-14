@@ -1,7 +1,7 @@
 package com.witdata.framework.service.docker.impl;
 
 import com.alibaba.fastjson2.JSON;
-import com.witdata.framework.domain.dto.docker.InstanceContainerDto;
+import com.witdata.common.domain.dto.InstanceContainerDto;
 import com.witdata.common.domain.docker.Container;
 import com.witdata.framework.service.docker.DockerService;
 import com.witdata.rabbit.domain.Handle;

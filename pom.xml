@@ -14,7 +14,6 @@
         <module>witdata-common</module>
         <module>witdata-framework</module>
         <module>witdata-security</module>
-        <module>witdata-grpc</module>
         <module>witdata-rabbit</module>
     </modules>
 

@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TUserInstance;
  * 用户实例表 映射层。
  *
  * @author admin
- * @since 2025-01-10
+ * @since 2025-01-13
  */
 public interface UserInstanceBaseMapper extends BaseMapper<TUserInstance> {
 
