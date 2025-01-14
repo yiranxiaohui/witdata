@@ -74,9 +74,9 @@ const openExecute = (container: Container) => {
 <template>
     <div class="content">
         <el-tabs v-model="activeIndex" class="demo-tabs" @tab-click="handleClick">
-            <el-tab-pane v-for="(item, index) in instanceList" :label="item.id" :name="index"></el-tab-pane>
+            <el-tab-pane v-for="(item, index) in instanceList" :label="item.name" :name="index"></el-tab-pane>
         </el-tabs>
-        <el-table :data="containerList" style="width: 100%" stripe border>
+        <el-table class="table" :data="containerList" style="width: 100%" stripe border>
             <el-table-column prop="id" label="容器ID" />
             <el-table-column prop="name" label="容器名" />
             <el-table-column prop="image" label="镜像名" />
@@ -106,4 +106,12 @@ const openExecute = (container: Container) => {
     </div>
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.content {
+    height: 100%;
+    .table {
+        height: 80%;
+        overflow-y: scroll;
+    }
+}
+</style>

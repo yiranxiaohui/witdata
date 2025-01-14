@@ -36,9 +36,9 @@ const openRemove = (image: Image) => {
 <template>
     <div class="content">
         <el-tabs v-model="activeIndex" class="demo-tabs" @tab-click="handleClick">
-            <el-tab-pane v-for="(item, index) in instanceList" :label="123" :name="index"></el-tab-pane>
+            <el-tab-pane v-for="(item, index) in instanceList" :label="item.name" :name="index"></el-tab-pane>
         </el-tabs>
-        <el-table :data="imageList" style="width: 100%" stripe border>
+        <el-table class="table" :data="imageList" style="width: 100%" stripe border>
             <el-table-column prop="id" label="镜像ID" />
             <el-table-column prop="tag" label="镜像TAG" />
             <el-table-column prop="created" label="创建时间" />
@@ -56,5 +56,11 @@ const openRemove = (image: Image) => {
 </template>
 
 <style lang="scss" scoped>
-
+.content {
+    height: 100%;
+    .table {
+        height: 80%;
+        overflow-y: scroll;
+    }
+}
 </style>

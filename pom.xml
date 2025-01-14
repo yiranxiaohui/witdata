@@ -15,6 +15,7 @@
         <module>witdata-framework</module>
         <module>witdata-security</module>
         <module>witdata-rabbit</module>
+        <module>witdata-quartz</module>
     </modules>
 
     <properties>
@@ -71,6 +72,11 @@
             <dependency>
                 <groupId>com.witdata</groupId>
                 <artifactId>witdata-rabbit</artifactId>
+                <version>${witdata.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.witdata</groupId>
+                <artifactId>witdata-quartz</artifactId>
                 <version>${witdata.version}</version>
             </dependency>
             <dependency>

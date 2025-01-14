@@ -22,6 +22,7 @@ onMounted(() => {
         <!-- <el-button type="primary" @Click="dialogVisible = true">注册实例</el-button> -->
         <el-table :data="instanceList" style="width: 100%" stripe border>
             <el-table-column prop="id" label="实例ID" />
+            <el-table-column prop="name" label="实例Name" />
             <el-table-column prop="ip" label="实例IP" />
             <el-table-column prop="status" label="实例状态" >
                 <template #default="scope">
@@ -32,6 +33,7 @@ onMounted(() => {
                     </div>
                 </template>
             </el-table-column>
+            <el-table-column prop="created" label="创建时间" />
             <el-table-column prop="updated" label="更新时间" />
         </el-table>
         <!-- <el-dialog v-model="dialogVisible" title="注册实例" width="500">

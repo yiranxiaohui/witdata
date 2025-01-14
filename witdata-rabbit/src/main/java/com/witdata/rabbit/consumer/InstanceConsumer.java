@@ -26,10 +26,13 @@ public class InstanceConsumer implements MessageListener {
             HandleStatus handleStatus = JSON.parseObject(message.getBody(), HandleStatus.class);
             if (handleStatus.getHandle() == Handle.RegisterInstance) {
                 instanceDisplay.registerInstance(handleStatus.getData());
+            } else if (handleStatus.getHandle() == Handle.Heartbeat) {
+                instanceDisplay.heartbeat(handleStatus.getData());
             } else {
                 HandleStatus lock = instanceProducer.getHandleStatusMap().get(handleStatus.getId());
                 if (!ObjectUtils.isEmpty(lock)) {
                     synchronized (lock) {
+                        lock.setStatus(handleStatus.getStatus());
                         lock.setData(handleStatus.getData());
                         lock.notify();
                     }

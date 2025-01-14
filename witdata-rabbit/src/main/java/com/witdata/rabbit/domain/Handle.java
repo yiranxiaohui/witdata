@@ -13,6 +13,7 @@ public enum Handle {
     CreateImage,
     RegisterInstance,
     Other,
-    RemoveImage;
+    RemoveImage,
+    Heartbeat
 }
 

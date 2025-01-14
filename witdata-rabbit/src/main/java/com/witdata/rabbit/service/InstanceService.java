@@ -9,4 +9,6 @@ public interface InstanceService {
     List<InstanceDto> getInstanceList();
 
     InstanceDto registerInstance(InstanceDto instanceDto);
+
+    void updateInstance(InstanceDto instanceDto);
 }

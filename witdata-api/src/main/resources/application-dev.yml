@@ -1,3 +1,5 @@
+server:
+  port: 12888
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -28,8 +30,8 @@ spring:
     port: 12671
     username: rabbitmq
     password: rabbitmq
-server:
-  port: 12888
+  quartz:
+    job-store-type: memory
 mybatis-flex:
   global-config:
     logic-delete-column: deleted

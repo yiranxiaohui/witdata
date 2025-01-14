@@ -19,6 +19,7 @@ export type Container = {
 
 export type Instance = {
     id: string,
+    name: string,
     ip: string,
     updated: string,
     status: number

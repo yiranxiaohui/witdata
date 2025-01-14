@@ -9,6 +9,7 @@ import com.witdata.rabbit.domain.HandleStatus;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
 
@@ -22,21 +23,30 @@ public class InstanceProducer {
     private final RabbitTemplate rabbitTemplate;
     private final Map<Long, HandleStatus> handleStatusMap;
 
-    public <T> String send(Long instanceId, Handle handle,T data) {
+    public <T> String send(Long instanceId, Handle handle, T data) throws GlobalException {
         String queue = "/instance/" + instanceId;
         Long id = IdUtils.createId();
         HandleStatus handleStatus = HandleStatus.builder()
                 .id(id)
+                .status(HandleStatus.Status.Waiting)
                 .handle(handle)
                 .data(JSON.toJSONString(data))
                 .build();
         handleStatusMap.put(id, handleStatus);
+        MessageProperties properties = new MessageProperties();
+        properties.setExpiration("300000");
         rabbitTemplate.convertAndSend(queue, JSON.toJSONString(handleStatus));
+        log.trace("发送到队列{}成功！", queue);
+        handleStatus.setData(null);
         synchronized (handleStatus) {
             try {
-                handleStatus.wait();
+                handleStatus.wait(30000);
+                if (handleStatus.getStatus() == HandleStatus.Status.Waiting) {
+                    throw new GlobalException(Status.SERVERERROR);
+                }
+                handleStatusMap.remove(id);
                 return handleStatus.getData();
-            } catch (InterruptedException e) {
+            } catch (Exception e) {
                 throw new GlobalException(Status.SERVERERROR);
             }
         }
@@ -44,7 +54,6 @@ public class InstanceProducer {
 
     public <T> void syncSend(Long instanceId, Handle handle,T data) {
         String jsonString = JSON.toJSONString(data);
-        System.out.println("jsonString = " + jsonString);
         HandleStatus handleStatus = HandleStatus.builder()
                 .id(IdUtils.createId())
                 .handle(handle)

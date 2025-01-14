@@ -12,7 +12,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
+import org.springframework.util.StringUtils;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -32,11 +34,23 @@ public class InstanceServiceImpl implements InstanceService {
     public InstanceDto registerInstance(InstanceDto instanceDto) {
         if (!ObjectUtils.isEmpty(instanceDto)) {
             TInstance tInstance = InstanceMapper.INSTANCE.toTInstance(instanceDto);
+            tInstance.setName(StringUtils.hasText(instanceDto.getName()) ? instanceDto.getName() : "未命名");
             tInstance.setId(IdUtils.createId());
             tInstance.setStatus(instanceDto.getStatus().name());
+            tInstance.setCreated(LocalDateTime.now());
+            tInstance.setUpdated(LocalDateTime.now());
             instanceBaseService.save(tInstance);
             return InstanceMapper.INSTANCE.toInstanceDto(tInstance);
         }
         return null;
+    }
+
+    @Override
+    public void updateInstance(InstanceDto instanceDto) {
+        if (!ObjectUtils.isEmpty(instanceDto)) {
+            TInstance tInstance = InstanceMapper.INSTANCE.toTInstance(instanceDto);
+            tInstance.setUpdated(LocalDateTime.now());
+            instanceBaseService.updateById(tInstance);
+        }
     }
 }
