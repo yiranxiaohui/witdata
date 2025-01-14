@@ -1,4 +1,5 @@
 import request from "@/utils/request";
+import type { Instance } from "./type";
 
 export const getContainerList = (instanceId: string) => {
     return request.get("/docker/container/list", {
@@ -67,5 +68,18 @@ export const sendCommand = (instanceId: string, executeId: string, command: stri
         "instanceId": instanceId,
         "executeId": executeId,
         "command": command
+    })
+}
+
+export const editInstance = (instance: Instance) => {
+    return request.post("/docker/instance/edit", {
+        "id": instance.id,
+        "name": instance.name
+    })
+}
+
+export const removeInstance = (instanceId: string) => {
+    return request.post("/docker/instance/remove", {
+        "id": instanceId
     })
 }

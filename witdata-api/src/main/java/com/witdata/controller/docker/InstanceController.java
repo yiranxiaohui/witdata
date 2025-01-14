@@ -5,9 +5,7 @@ import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.InstanceDto;
 import com.witdata.rabbit.service.InstanceService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,6 +19,18 @@ public class InstanceController {
     public Result<List<InstanceDto>> getDockerList() {
         List<InstanceDto> instanceList = instanceService.getInstanceList();
         return Result.ok(Status.SUCCESS, instanceList);
+    }
+
+    @PostMapping("/edit")
+    public Result<String> editInstance(@RequestBody InstanceDto instanceDto) {
+        instanceService.updateInstance(instanceDto);
+        return Result.ok(Status.EDITSUCCESS);
+    }
+
+    @PostMapping("/remove")
+    public Result<String> removeInstance(@RequestBody InstanceDto instanceDto) {
+        instanceService.deleteInstance(instanceDto.getId());
+        return Result.ok(Status.REMOVESUCCESS);
     }
 
 }

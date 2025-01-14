@@ -32,10 +32,16 @@ public class InstanceHeartbeatJob implements Job {
                 new Thread(() -> {
                     try {
                         String data = instanceProducer.send(instanceDto.getId(), Handle.Heartbeat, null);
-                        instanceService.updateInstance(JSON.parseObject(data, InstanceDto.class));
+                        InstanceDto item = JSON.parseObject(data, InstanceDto.class);
+                        item.setStatus(InstanceDto.Status.Online);
+                        instanceService.updateInstance(item);
                     } catch (GlobalException e) {
-                        instanceDto.setStatus(InstanceDto.Status.Offline);
-                        instanceService.updateInstance(instanceDto);
+                        instanceService.updateInstance(
+                                InstanceDto.builder()
+                                        .id(instanceDto.getId())
+                                        .status(InstanceDto.Status.Offline)
+                                        .build()
+                        );
                     }
                 }).start();
             });

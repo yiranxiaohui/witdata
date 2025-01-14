@@ -1,8 +1,10 @@
 package com.witdata.rabbit.service.impl;
 
 import com.witdata.common.base.service.InstanceBaseService;
+import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.InstanceDto;
 import com.witdata.common.domain.entity.TInstance;
+import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.InstanceMapper;
 import com.witdata.common.util.IdUtils;
 import com.witdata.rabbit.service.InstanceService;
@@ -51,6 +53,20 @@ public class InstanceServiceImpl implements InstanceService {
             TInstance tInstance = InstanceMapper.INSTANCE.toTInstance(instanceDto);
             tInstance.setUpdated(LocalDateTime.now());
             instanceBaseService.updateById(tInstance);
+        }
+    }
+
+    @Override
+    public InstanceDto getInstanceById(Long instanceId) {
+        TInstance tInstance = instanceBaseService.getById(instanceId);
+        return InstanceMapper.INSTANCE.toInstanceDto(tInstance);
+    }
+
+    @Override
+    public void deleteInstance(Long id) {
+        boolean removed = instanceBaseService.removeById(id);
+        if (!removed) {
+            throw new GlobalException(Status.REMOVEERROR);
         }
     }
 }

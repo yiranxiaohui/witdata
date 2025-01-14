@@ -12,18 +12,23 @@ const item = ref({} as UserInfo);
 const dialogVisible = ref(false);
 
 onMounted(() => {
+    refresh();
+})
+
+const refresh = () => {
     getUserInfoList().then((res) => {
         tableData.value = res as UserInfo[];
     })
-})
+}
 
 const openDelete = (userId: string) => {
     ElMessageBox.confirm('你确认要继续删除该用户吗？','确认删除',{
         confirmButtonText: '继续',
         cancelButtonText: '取消',
         type: 'warning',
-    }).then(() => {
-        deleteUser(userId);
+    }).then(async () => {
+        await deleteUser(userId);
+        refresh();
     })
     .catch(() => {
         ElMessage({

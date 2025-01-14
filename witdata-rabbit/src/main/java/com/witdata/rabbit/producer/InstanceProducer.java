@@ -9,6 +9,7 @@ import com.witdata.rabbit.domain.HandleStatus;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
@@ -35,7 +36,8 @@ public class InstanceProducer {
         handleStatusMap.put(id, handleStatus);
         MessageProperties properties = new MessageProperties();
         properties.setExpiration("300000");
-        rabbitTemplate.convertAndSend(queue, JSON.toJSONString(handleStatus));
+        Message message = new Message(JSON.toJSONString(handleStatus).getBytes(), properties);
+        rabbitTemplate.send(queue, message);
         log.trace("发送到队列{}成功！", queue);
         handleStatus.setData(null);
         synchronized (handleStatus) {

@@ -11,4 +11,8 @@ public interface InstanceService {
     InstanceDto registerInstance(InstanceDto instanceDto);
 
     void updateInstance(InstanceDto instanceDto);
+
+    InstanceDto getInstanceById(Long instanceId);
+
+    void deleteInstance(Long id);
 }
