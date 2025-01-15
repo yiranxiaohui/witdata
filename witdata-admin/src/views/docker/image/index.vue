@@ -13,13 +13,13 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
 const init = async () => {
     const res = await getInstanceList();
     instanceList.value = res.data as Instance[];
-    refresh();
+    refresh(activeIndex.value);
 }
 onMounted(() => {
     init();
 })
-const refresh = () => {
-    const instanceId = instanceList.value[activeIndex.value].id;
+const refresh = (index: number) => {
+    const instanceId = instanceList.value[index].id;
     getImageList(instanceId).then((res) => {
         imageList.value = res.data as Image[];
     })
@@ -28,7 +28,7 @@ const refresh = () => {
 const openRemove = (image: Image) => {
     const instanceId = instanceList.value[activeIndex.value].id;
     removeImage(instanceId, image.id).then((res) => {
-        refresh();
+        refresh(activeIndex.value);
     });
 }
 </script>

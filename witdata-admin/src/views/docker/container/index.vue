@@ -13,7 +13,10 @@ const executeId = ref('')
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
     containerList.value = [];
-    init();
+    if (tab.index != undefined) {
+        const index = Number.parseInt(tab.index);
+        refresh(index);
+    }
 }
 
 onMounted(() => {
@@ -23,12 +26,12 @@ onMounted(() => {
 const init = async () => {
     const res = await getInstanceList();
     instanceList.value = res.data as Instance[];
-    refresh();
+    refresh(activeIndex.value);
 }
 
-const refresh = () => {
+const refresh = (index: number) => {
     if (instanceList.value.length != 0) {
-        const instanceId = instanceList.value[activeIndex.value].id;
+        const instanceId = instanceList.value[index].id;
         getContainerList(instanceId).then((res) => {
             containerList.value = res.data as Container[];
         })
@@ -38,7 +41,7 @@ const refresh = () => {
 const openStart = (container: Container) => {
     const instanceId = instanceList.value[activeIndex.value].id;
     startContainer(instanceId, container.id).then((res) => {
-        refresh();
+        refresh(activeIndex.value);
     })
 }
 
@@ -52,7 +55,7 @@ const openStop = (container: Container) => {
 const openRemove = (container: Container) => {
     const instanceId = instanceList.value[activeIndex.value].id;
     removeContainer(instanceId, container.id).then((res) => {
-        refresh();
+        refresh(activeIndex.value);
     });
 }
 
@@ -74,7 +77,7 @@ const openExecute = (container: Container) => {
 <template>
     <div class="content">
         <el-tabs v-model="activeIndex" class="demo-tabs" @tab-click="handleClick">
-            <el-tab-pane v-for="(item, index) in instanceList" :label="item.name" :name="index"></el-tab-pane>
+            <el-tab-pane v-for="(item, index) in instanceList" :label="item.name" :name="item.id"></el-tab-pane>
         </el-tabs>
         <el-table class="table" :data="containerList" style="width: 100%" stripe border>
             <el-table-column prop="id" label="容器ID" />
