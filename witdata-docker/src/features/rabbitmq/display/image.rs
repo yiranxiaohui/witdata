@@ -19,7 +19,7 @@ pub async fn display_get_image_list(handle_status: HandleStatus) {
 }
 
 pub async fn display_remove_image(handle_status: HandleStatus) {
-    if let Some(data) = handle_status.data {
+    if let Some(data) = handle_status.data.get(0) {
         if let Ok(data)= serde_json::from_str::<Image>(data.as_str()) {
             match remove_image(data.id.unwrap()).await {
                 Ok(_) => {
@@ -33,14 +33,11 @@ pub async fn display_remove_image(handle_status: HandleStatus) {
 }
 
 pub async fn display_pull_image(handle_status: HandleStatus) {
-    if let Some(data) = handle_status.data {
+    if let Some(data) = handle_status.data.get(0) {
         if let Ok(data) = serde_json::from_str::<Image>(data.as_str()) {
-            match pull_image(data.tag.unwrap()) {
-                _ => {
-                    let handle_status= HandleStatus::new(handle_status.id, Handle::PullImage);
-                    send("/server/recv", handle_status).await;
-                }
-            }
+            pull_image(data.tag.unwrap()).await;
+            let handle_status= HandleStatus::new(handle_status.id, Handle::PullImage);
+            send("/server/recv", handle_status).await;
         }
     }
 }

@@ -1,7 +1,7 @@
 mod consumer;
-mod model;
+pub mod model;
 mod display;
-mod producer;
+pub mod producer;
 
 use std::sync::{Arc, LazyLock, OnceLock};
 use std::time::Duration;
@@ -15,8 +15,8 @@ use crate::config;
 use crate::features::rabbitmq::producer::instance;
 
 pub static RABBITMQ_CONN: OnceLock<Arc<Mutex<RabbitConnection>>> = OnceLock::new();
-pub static RABBITMQ_NOTIFY: LazyLock<Arc<Notify>> = LazyLock::new(|| {
-    Arc::new(Notify::new())
+pub static RABBITMQ_NOTIFY: LazyLock<Notify> = LazyLock::new(|| {
+    Notify::new()
 });
 #[derive(Debug)]
 pub struct RabbitConnection {
@@ -30,7 +30,6 @@ pub async fn init() {
         instance::init().await;
         info!("重新连接中！");
         RABBITMQ_NOTIFY.notified().await;
-        sleep(Duration::from_secs(30)).await;
     }
 }
 
@@ -74,6 +73,7 @@ pub async fn on_error() {
         conn.on_error(|e| {
             error!("error => {}", e);
             RABBITMQ_NOTIFY.notify_one();
+            info!("通知成功！");
         });
     }
 }

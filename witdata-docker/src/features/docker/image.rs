@@ -39,16 +39,19 @@ pub async fn remove_image(id: String) -> Result<(), String> {
 
 pub async fn pull_image(image_name: String) {
     if let Ok(docker) = get_docker() {
+        println!("image_name = {}", image_name);
         let options = Some(CreateImageOptions {
             from_image: image_name.as_str(),
             ..Default::default()
         });
         let mut stream = docker.create_image(options, None, None);
-        match stream.next().await {
-            None => {}
-            Some(res) => {
-                if let Ok(res) = res {
-                    println!("res => {:?}", res);
+        loop {
+            match stream.next().await {
+                None => {}
+                Some(res) => {
+                    if let Ok(res) = res {
+                        println!("res => {:?}", res);
+                    }
                 }
             }
         }

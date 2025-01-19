@@ -1,7 +1,9 @@
 mod container;
 mod image;
 mod instance;
+mod execute;
 
+use execute::{display_create_execute, display_run_execute, display_start_execute};
 use instance::display_heartbeat;
 
 use crate::features::rabbitmq::display::container::{display_create_container, display_get_container_list, display_remove_container, display_start_container, display_stop_container};
@@ -41,6 +43,15 @@ pub async fn display(data: HandleStatus) {
         }
         Handle::Heartbeat => {
             display_heartbeat(data).await;
+        }
+        Handle::CreateExecute => {
+            display_create_execute(data).await;
+        }
+        Handle::StartExecute => {
+            display_start_execute(data).await;
+        }
+        Handle::RunCommand => {
+            display_run_execute(data).await;
         }
         _ => {}
     }

@@ -1,4 +1,3 @@
-pub mod exec;
 pub mod image;
 pub mod container;
 pub mod execute;

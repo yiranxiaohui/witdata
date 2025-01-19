@@ -10,8 +10,8 @@ use tokio::sync::{Mutex, Notify};
 use crate::config;
 
 pub static INSTANCE_CHANNEL: OnceLock<Arc<Mutex<InstanceChannel>>> = OnceLock::new();
-pub static INSTANCE_NOTIFY: LazyLock<Arc<Notify>> = LazyLock::new(|| {
-    Arc::new(Notify::new())
+pub static INSTANCE_NOTIFY: LazyLock<Notify> = LazyLock::new(|| {
+    Notify::new()
 });
 #[derive(Debug)]
 pub struct InstanceChannel {
@@ -66,6 +66,7 @@ pub async fn on_error(){
         channel.on_error(move |err| {
             info!("error => {}", err);
             INSTANCE_NOTIFY.notify_one();
+            info!("通知成功！");
         });
     }
 }

@@ -6,7 +6,7 @@ pub struct HandleStatus {
     pub id: i64,
     pub status: Option<Status>,
     pub handle: Handle,
-    pub data: Option<String>,
+    pub data: Vec<String>,
 }
 
 #[derive(Debug, Deserialize, Serialize)]
@@ -24,6 +24,9 @@ pub enum Handle {
     GetConfig,
     Other,
     Heartbeat,
+    CreateExecute,
+    StartExecute,
+    RunCommand,
 }
 
 #[derive(Debug, Deserialize, Serialize)]
@@ -40,13 +43,13 @@ impl HandleStatus {
             id,
             status: Some(Status::Success),
             handle,
-            data: None
+            data: Vec::new()
         }
     }
 
     pub fn set_data <T: Serialize>(mut self, data: T) -> HandleStatus {
         if let Ok(data) = serde_json::to_string(&data) {
-            self.data = Some(data);
+            self.data.push(data);
         }
         self
     }
