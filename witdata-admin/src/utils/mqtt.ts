@@ -9,7 +9,6 @@ export const getMqttClient = () : mqtt.MqttClient => {
     })
     client.on('reconnect', () => {
         console.log('正在进行重连！');
-        client.reconnect();
     })
     return client;
 }

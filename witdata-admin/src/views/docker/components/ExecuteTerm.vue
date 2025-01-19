@@ -22,10 +22,6 @@ onMounted(() => {
 
 
 onUnmounted(() => {
-    if (mqttClient.value) {
-        const topic = "/execute/message/" + term.value.executeId;
-        mqttClient.value.removeAllListeners();
-    }
     window.removeEventListener('resize', () => {
         fitAddon.value.fit();
     });
@@ -43,7 +39,7 @@ const initClient = () => {
     client.subscribe(topic);
     console.log("开始监听：",topic)
     client.on('message', (topic, message) => {
-        console.log('收到消息', topic, message.toLocaleString());
+        // console.log('收到消息', topic, message.toLocaleString());
         terminal.value.write(message.toString());
     })
     return client;

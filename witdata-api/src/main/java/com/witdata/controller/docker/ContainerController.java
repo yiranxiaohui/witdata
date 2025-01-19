@@ -19,7 +19,6 @@ public class ContainerController {
     @PostMapping("/create")
     public Result<Container> createContainer(@RequestBody InstanceContainerDto instanceContainerDto) {
         Container container = dockerService.createContainer(instanceContainerDto);
-        System.out.println("container = " + container);
         return Result.ok(Status.CREATESUCCESS, container);
     }
 

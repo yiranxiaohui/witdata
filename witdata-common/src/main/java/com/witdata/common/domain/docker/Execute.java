@@ -13,6 +13,8 @@ public class Execute {
 
     private String id;
 
-    private String data;
+    private String command;
+
+    private String output;
 
 }

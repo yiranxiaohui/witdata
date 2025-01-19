@@ -36,6 +36,7 @@ instance.interceptors.response.use(
             const authStore = useAuthStore();
             authStore.goLogin();
         }
+        ElMessage.error(msg)
         return Promise.reject(new Error(msg || "Error"));
     },
     (error) => {
@@ -60,5 +61,9 @@ export type Result = {
     msg: string;
     data: any;
 };
+
+const showMessage = [
+
+]
 
 export default instance;

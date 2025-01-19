@@ -83,3 +83,10 @@ export const removeInstance = (instanceId: string) => {
         "id": instanceId
     })
 }
+
+export const pullImage = (instanceId: string, imageName: string) => {
+    return request.post("/docker/image/pull", {
+        "instanceId": instanceId,
+        "tag": imageName
+    })
+}

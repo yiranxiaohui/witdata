@@ -10,4 +10,6 @@ public interface DockerImageService {
     List<Image> getImageList(Long instanceId);
 
     void removeImage(InstanceImage instanceImage);
+
+    void pullImage(InstanceImage instanceImage);
 }

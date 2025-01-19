@@ -1,15 +1,20 @@
 package com.witdata.framework.service.docker.impl;
 
 import com.alibaba.fastjson2.JSON;
+import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.InstanceContainerDto;
 import com.witdata.common.domain.docker.Container;
+import com.witdata.common.domain.dto.InstanceDto;
+import com.witdata.common.exception.GlobalException;
 import com.witdata.framework.service.docker.DockerService;
 import com.witdata.rabbit.domain.Handle;
 import com.witdata.rabbit.producer.InstanceProducer;
+import com.witdata.rabbit.service.InstanceService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
 
 import java.util.List;
@@ -19,6 +24,7 @@ import java.util.UUID;
 @Slf4j
 @RequiredArgsConstructor
 public class DockerServiceImpl implements DockerService {
+    private final InstanceService instanceService;
     private final InstanceProducer instanceProducer;
 
     public Container createContainer(InstanceContainerDto instanceContainerDto) {
@@ -40,6 +46,9 @@ public class DockerServiceImpl implements DockerService {
 
     @Override
     public List<Container> getContainerList(Long instanceId) {
+        InstanceDto instanceDto = instanceService.getInstanceById(instanceId);
+        if (ObjectUtils.isEmpty(instanceDto)) throw new GlobalException(Status.INSTANCEISNOTEXISTS);
+        if (instanceDto.getStatus().equals(InstanceDto.Status.Offline)) throw new GlobalException(Status.INSTANCEOFFLINE);
         String data = instanceProducer.send(instanceId, Handle.GetContainerList, Container.builder()
                 .build());
         return JSON.parseArray(data, Container.class);

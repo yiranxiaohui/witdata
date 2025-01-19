@@ -16,4 +16,6 @@ public class InstanceImage {
 
     private String imageId;
 
+    private String tag;
+
 }

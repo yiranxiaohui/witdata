@@ -11,9 +11,11 @@ public enum Handle {
     RemoveContainer,
     GetImageList,
     CreateImage,
+    RemoveImage,
+    PullImage,
+    CreateExecute,
     RegisterInstance,
     Other,
-    RemoveImage,
-    Heartbeat
+    StartExecute, RunCommand, Heartbeat
 }
 

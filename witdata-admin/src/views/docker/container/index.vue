@@ -77,7 +77,7 @@ const openExecute = (container: Container) => {
 <template>
     <div class="content">
         <el-tabs v-model="activeIndex" class="demo-tabs" @tab-click="handleClick">
-            <el-tab-pane v-for="(item, index) in instanceList" :label="item.name" :name="item.id"></el-tab-pane>
+            <el-tab-pane v-for="(item, index) in instanceList" :label="item.name" :name="index"></el-tab-pane>
         </el-tabs>
         <el-table class="table" :data="containerList" style="width: 100%" stripe border>
             <el-table-column prop="id" label="容器ID" />

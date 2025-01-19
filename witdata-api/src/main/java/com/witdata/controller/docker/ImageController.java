@@ -28,4 +28,10 @@ public class ImageController {
         return Result.ok(Status.REMOVESUCCESS);
     }
 
+    @PostMapping("/pull")
+    public Result<String> pullImage(@RequestBody InstanceImage instanceImage) {
+        dockerImageService.pullImage(instanceImage);
+        return Result.ok(Status.SUCCESS);
+    }
+
 }

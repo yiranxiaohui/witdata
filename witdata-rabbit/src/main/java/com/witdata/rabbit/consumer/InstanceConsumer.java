@@ -1,6 +1,7 @@
 package com.witdata.rabbit.consumer;
 
 import com.alibaba.fastjson2.JSON;
+import com.witdata.rabbit.display.ExecuteDisplay;
 import com.witdata.rabbit.display.InstanceDisplay;
 import com.witdata.rabbit.service.InstanceService;
 import com.witdata.rabbit.domain.Handle;
@@ -19,14 +20,17 @@ import org.springframework.util.ObjectUtils;
 public class InstanceConsumer implements MessageListener {
     private final InstanceProducer instanceProducer;
     private final InstanceDisplay instanceDisplay;
+    private final ExecuteDisplay executeDisplay;
 
     @Override
     public void onMessage(Message message) {
         new Thread(() -> {
             HandleStatus handleStatus = JSON.parseObject(message.getBody(), HandleStatus.class);
             if (handleStatus.getHandle() == Handle.RegisterInstance) {
-                instanceDisplay.registerInstance(handleStatus.getData());
-            } else {
+                instanceDisplay.registerInstance(handleStatus.getData().peek());
+            } else if (handleStatus.getHandle() == Handle.RunCommand) {
+                executeDisplay.sendExecuteResponse(handleStatus.getData().peek());
+            }else {
                 HandleStatus lock = instanceProducer.getHandleStatusMap().get(handleStatus.getId());
                 if (!ObjectUtils.isEmpty(lock)) {
                     synchronized (lock) {
