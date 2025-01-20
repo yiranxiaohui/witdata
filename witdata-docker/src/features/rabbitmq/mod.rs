@@ -60,7 +60,12 @@ pub async fn set_conn() {
         Err(err) => {
             let connection = rabbitmq.get_connect().await;
             let mut lock = err.lock().await;
-            lock.connection.close(200, "结束！").await.expect("出现错误！");
+            match lock.connection.close(200, "结束！").await {
+                Ok(_) => {}
+                Err(err) => {
+                    error!("error => {}", err);
+                }
+            }
             lock.connection = connection;
         }
     }

@@ -38,7 +38,12 @@ pub async fn set_channel(channel: Channel) {
         }
         Some(instance_channel) => {
             let mut lock = instance_channel.lock().await;
-            lock.channel.close(200, "结束！").await.expect("关闭失败！");
+            match lock.channel.close(200, "结束！").await {
+                Ok(_ok) => {}
+                Err(err) => {
+                    error!("error => {}", err);
+                }
+            }
             lock.channel = channel;
         }
     }
