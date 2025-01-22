@@ -3,6 +3,7 @@ package com.witdata.common.config;
 import io.minio.MinioClient;
 import jakarta.annotation.PostConstruct;
 import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,6 +11,7 @@ import org.springframework.util.StringUtils;
 
 @Data
 @Configuration
+@Slf4j
 @ConfigurationProperties(prefix = "minio")
 public class MinioConfiguration {
 
@@ -48,10 +50,12 @@ public class MinioConfiguration {
 
     @Bean
     public MinioClient minioClient() {
-        return MinioClient.builder()
+        MinioClient minioClient = MinioClient.builder()
                 .endpoint(endpoint)
                 .credentials(accessKey, secretKey)
                 .build();
+        log.info("MinioClient initialized");
+        return minioClient;
     }
 
 }

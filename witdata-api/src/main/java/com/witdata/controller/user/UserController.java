@@ -13,6 +13,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -69,6 +70,11 @@ public class UserController {
     public Result<String> editUserInfo(@RequestBody UserDto userDto) {
         userService.editUserInfoByUserId(userDto);
         return Result.ok(Status.EDITSUCCESS);
+    }
+
+    @PostMapping("/avatar/upload")
+    public Result<String> uploadAvatar(@RequestParam("file") MultipartFile file) {
+        return Result.ok(Status.UPLOADSUCCESS);
     }
 
 }

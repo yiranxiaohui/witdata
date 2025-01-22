@@ -17,11 +17,7 @@ public class ImageServiceImpl implements ImageService {
     @Override
     public String uploadAvatar(Long userId, String avatar) {
         String url = "/avatar/" + userId;
-        ObjectWriteResponse objectWriteResponse = minioUtils.uploadImage("witdata", avatar, url);
-        if (ObjectUtils.isEmpty(objectWriteResponse)) {
-            return null;
-        }
-        return minioUtils.getMinioConfiguration().getUrl();
+        return minioUtils.uploadImage("witdata", avatar, url);
     }
 
     @Override

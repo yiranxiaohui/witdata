@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
+import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -36,7 +37,6 @@ public class MinioUtils {
     /**
      * 启动SpringBoot容器的时候初始化Bucket
      * 如果没有Bucket则创建
-     *
      * @param bucketName
      */
     @SneakyThrows(Exception.class)
@@ -274,13 +274,16 @@ public class MinioUtils {
      * @param imageName
      * @return
      */
-    public ObjectWriteResponse uploadImage(String bucketName, String imageBase64, String imageName) {
+    public String uploadImage(String bucketName, String imageBase64, String imageName) {
         if (StringUtils.hasText(imageBase64)) {
             String base64 = imageBase64.substring(imageBase64.indexOf(",") + 1);
             InputStream in = base64ToInputStream(base64);
             String newName = imageName + ".jpg";
-            return uploadFile(bucketName, newName, in);
-
+            ObjectWriteResponse objectWriteResponse = uploadFile(bucketName, newName, in);
+            if (ObjectUtils.isEmpty(objectWriteResponse)) {
+                return null;
+            }
+            return getMinioConfiguration().getUrl() + newName;
         }
         return null;
     }

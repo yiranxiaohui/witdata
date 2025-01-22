@@ -12,19 +12,15 @@ const register = ref({
     captcha: {}
 } as Register)
 
-const onSubmit = () => {
-    doRegister(register.value).then((res) => {
-        const authStore = useAuthStore();
-        authStore.goLogin();
-    })
+const onSubmit = async () => {
+    await doRegister(register.value);
+    const authStore = useAuthStore();
+    authStore.goLogin();
 }
 
 const uploadAvatar = (file: object, detail: object) => {
     const upload = file as Upload;
-    console.log("上传成功！");
-    console.log(file);
     register.value.user.avatar = upload.content;
-    console.log(upload.content);
 }
 
 const getCaptcha = () => {
@@ -76,7 +72,7 @@ type Upload = {
                         name="用户名"
                         label="用户名"
                         placeholder="用户名"
-                        :rules="[{ required: true, message: '请输入正确的用户名', pattern: new RegExp('^[a-zA-Z0-9]{4, 10}$') }]"
+                        :rules="[{ required: true, message: '请输入正确的用户名', pattern: new RegExp('^[a-zA-Z0-9]{4,10}$') }]"
                     />
                     <van-field
                         v-model="register.user.password"

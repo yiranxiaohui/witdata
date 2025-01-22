@@ -27,3 +27,7 @@ export const searchUserList = (keyword: string) => {
 export const followUser = (followeeId: string) => {
     return request.post("/user/follow?followeeId="+followeeId)
 }
+
+export const uploadAvatar = () => {
+    
+}
