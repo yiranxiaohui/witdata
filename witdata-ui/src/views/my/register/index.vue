@@ -76,7 +76,7 @@ type Upload = {
                         name="用户名"
                         label="用户名"
                         placeholder="用户名"
-                        :rules="[{ required: true, message: '请填写用户名' }]"
+                        :rules="[{ required: true, message: '请输入正确的用户名', pattern: new RegExp('^[a-zA-Z0-9]{4, 10}$') }]"
                     />
                     <van-field
                         v-model="register.user.password"
@@ -84,7 +84,7 @@ type Upload = {
                         name="密码"
                         label="密码"
                         placeholder="密码"
-                        :rules="[{ required: true, message: '请填写密码' }]"
+                        :rules="[{ required: true, message: '请输入正确的密码' }]"
                     />
                     <van-field
                         v-model="register.user.phone"

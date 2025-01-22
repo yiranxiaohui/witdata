@@ -26,6 +26,8 @@ onMounted(() => {
         getSession(session.value).then((res) => {
             session.value = res.data as Session;
             refresh();
+        }).catch((e) => {
+            console.log('e =>', e);
         })
     }
 })

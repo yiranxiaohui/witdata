@@ -53,13 +53,12 @@ public class SessionServiceImpl implements SessionService {
         TUserSession tUserSession = userSessionBaseService.getOne(new QueryWrapper()
                 .eq("sender_id", senderId)
                 .eq("receiver_id", receiverId));
-        if (ObjectUtils.isEmpty(tUserSession)) {
-            TUserSession tUserSession1 = userSessionBaseService.getOne(new QueryWrapper()
+        if (!ObjectUtils.isEmpty(tUserSession)) return SessionMapper.INSTANCE.toSessionDto(tUserSession);
+        tUserSession = userSessionBaseService.getOne(new QueryWrapper()
                 .eq("sender_id", receiverId)
                 .eq("receiver_id", senderId));
-            return SessionMapper.INSTANCE.toSessionDto(tUserSession1);
-        }
-        return SessionMapper.INSTANCE.toSessionDto(tUserSession);
+        if (!ObjectUtils.isEmpty(tUserSession)) return SessionMapper.INSTANCE.toSessionDto(tUserSession);
+        throw new GlobalException(Status.SESSIONNOTFOUND);
     }
 
     @Override

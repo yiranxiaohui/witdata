@@ -32,9 +32,12 @@ instance.interceptors.response.use(
         } else if (code == 4500) {
             const authStore = useAuthStore();
             authStore.goLogin();
+        } else if (noDisplay.find((i) => i == code) === code) {
+            return Promise.reject(msg);
+        } else {
+            showToast(msg);
+            return Promise.reject(new Error(msg || "Error"));
         }
-        showToast(msg);
-        return Promise.reject(new Error(msg || "Error"));
     },
     (error) => {
         console.log(error);
@@ -59,5 +62,9 @@ export type Result = {
     msg: string;
     data: any;
 };
+
+const noDisplay = [
+    6032
+]
 
 export default instance;

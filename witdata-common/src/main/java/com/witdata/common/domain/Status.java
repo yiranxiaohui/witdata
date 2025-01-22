@@ -69,6 +69,7 @@ public enum Status {
     USERFOLLOWEMYRROR(6011, "您不能关注自己！"),
     CREATESESSIONERROR(6030, "创建会话失败！"),
     SESSIONISEXISTS(6031, "会话存在，无法创建！"),
+    SESSIONNOTFOUND(6032, "会话不存在！"),
     CREATESESSIONSUCCESS(200, "创建会话成功！"),
     SENDMESSAGESUCCESS(200, "发送消息成功！"),
     SENDMESSAGEERROR(6032, "发送消息失败！"),
