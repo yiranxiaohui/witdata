@@ -19,16 +19,12 @@ pub struct InstanceChannel {
 }
 
 pub async fn init() {
-    loop {
-        if let Ok(channel) = create_channel().await {
-            set_channel(channel).await;
-            subscribe().await;
-            check_instance_id().await;
-            info!("InstanceChannel初始化成功！");
-            on_error().await;
-            INSTANCE_NOTIFY.notified().await;
-        }
-    }
+    let channel = create_channel().await;
+    set_channel(channel).await;
+    subscribe().await;
+    check_instance_id().await;
+    info!("InstanceChannel初始化成功！");
+    on_error().await;
 }
 
 pub async fn set_channel(channel: Channel) {
@@ -49,20 +45,21 @@ pub async fn set_channel(channel: Channel) {
     }
 }
 
-pub async fn create_channel() -> Result<Channel, String>{
-    if let Some(conn) = RABBITMQ_CONN.get() {
-        let conn = &conn.lock().await.connection;
-        match conn.create_channel().await {
-            Ok(channel) => {
-                return Ok(channel);
-            }
-            Err(err) => {
-                error!("为Instance创建Channel失败!");
-                error!("error => {}", err);
-            }
-        };
+pub async fn create_channel() -> Channel {
+    loop {
+        if let Some(conn) = RABBITMQ_CONN.get() {
+            let conn = &conn.lock().await.connection;
+            match conn.create_channel().await {
+                Ok(channel) => {
+                    return channel;
+                }
+                Err(err) => {
+                    error!("为Instance创建Channel失败!");
+                    error!("error => {}", err);
+                }
+            };
+        }
     }
-    Err(String::new())
 }
 
 pub async fn on_error(){

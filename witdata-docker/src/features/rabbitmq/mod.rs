@@ -3,7 +3,8 @@ pub mod model;
 mod display;
 pub mod producer;
 
-use std::sync::{Arc, LazyLock, OnceLock};
+use std::sync::{Arc, LazyLock, OnceLock, };
+use std::thread::spawn;
 use std::time::Duration;
 use lapin::{Channel, Connection};
 use lapin::options::QueueDeclareOptions;
@@ -11,12 +12,12 @@ use lapin::types::FieldTable;
 use log::{debug, error, info};
 use tokio::sync::{Mutex, Notify};
 use tokio::time::sleep;
-use crate::config;
+use crate::{config, RUNTIME};
 use crate::features::rabbitmq::producer::instance;
 
 pub static RABBITMQ_CONN: OnceLock<Arc<Mutex<RabbitConnection>>> = OnceLock::new();
-pub static RABBITMQ_NOTIFY: LazyLock<Notify> = LazyLock::new(|| {
-    Notify::new()
+pub static RABBITMQ_NOTIFY: LazyLock<Arc<Notify>> = LazyLock::new(|| {
+   Arc::new(Notify::new())
 });
 #[derive(Debug)]
 pub struct RabbitConnection {
@@ -28,8 +29,8 @@ pub async fn init() {
         set_conn().await;
         on_error().await;
         instance::init().await;
-        info!("重新连接中！");
         RABBITMQ_NOTIFY.notified().await;
+        info!("重新连接中！");
     }
 }
 
@@ -55,11 +56,9 @@ pub async fn set_conn() {
     let rabbitmq = config.get_rabbitmq();
     let connection = rabbitmq.get_connect().await;
     info!("正在设置Rabbit全局连接！");
-    match RABBITMQ_CONN.set(Arc::new(Mutex::new(RabbitConnection {connection}))) {
-        Ok(_) => {}
-        Err(err) => {
-            let connection = rabbitmq.get_connect().await;
-            let mut lock = err.lock().await;
+    match RABBITMQ_CONN.get() {
+        Some(ok) => {
+            let mut lock = ok.lock().await;
             match lock.connection.close(200, "结束！").await {
                 Ok(_) => {}
                 Err(err) => {
@@ -67,6 +66,9 @@ pub async fn set_conn() {
                 }
             }
             lock.connection = connection;
+        }
+        None => {
+            RABBITMQ_CONN.set(Arc::new(Mutex::new(RabbitConnection { connection }))).expect("设置失败！");
         }
     }
     info!("设置Rabbit全局连接成功！");
@@ -81,4 +83,18 @@ pub async fn on_error() {
             info!("通知成功！");
         });
     }
+}
+
+#[tokio::test]
+pub async fn test() {
+    spawn(move || {
+        let mut i = 0;
+        while i <= 10 {
+            println!("i => {}", i);
+            i += 1;
+        }
+        RABBITMQ_NOTIFY.notify_one();
+    });
+    RABBITMQ_NOTIFY.notified().await;
+    RABBITMQ_NOTIFY.notified().await;
 }
