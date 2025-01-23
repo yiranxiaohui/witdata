@@ -4,6 +4,7 @@ import { router } from '@/router';
 import { useAuthStore } from '@/store/auth';
 import { useUserStore } from '@/store/user';
 import { onMounted, ref } from 'vue';
+import Set from '@/components/icons/Set.vue';
 
 const user = ref({} as User)
 
@@ -23,16 +24,29 @@ const goLogin = () => {
     router.push("/login");
 }
 
+const goUserIndex = () => {
+    router.push(`/user/index/${user.value.id}`);
+}
+
+const goSet = () => {
+    router.push("/setting")
+}
+
 </script>
 
 <template>
-    <div class="container">
-        <div class="content" v-if="check()">
-            <div class="avatar">
-                <VanImage :src="user.avatar" width="80" height="80" :round="true"></VanImage>
+    <div class="container-head">
+        <div class="content" v-if="check()" @click="goUserIndex">
+            <div class="icon">
+                <Set @click="goSet"></Set>
             </div>
-            <div class="text">
-                <p>{{ user.nickname }}</p>
+            <div class="info">
+                <div class="avatar">
+                    <VanImage :src="user.avatar" width="80" height="80" :round="true"></VanImage>
+                </div>
+                <div class="text">
+                    <p>{{ user.nickname }}</p>
+                </div>
             </div>
         </div>
         <div class="content" v-else @click="goLogin">
@@ -47,29 +61,40 @@ const goLogin = () => {
 </template>
 
 <style lang="scss" scoped>
-.container {
-    flex-basis: 120px;
+.container-head {
     display: flex;
     align-items: center;
     justify-content: center;
     .content {
-        width: 100%;
-        height: 100%;
         display: flex;
-        flex-direction: row;
-        align-items: center;
+        flex-direction: column;
+        width: 100%;
         background-image: url('http://web.yunnet.top:12900/witdata/background/my.jpg');
         background-position: center center;
         background-repeat: no-repeat;
         background-size: cover; /* 让背景图基于容器大小伸缩 */
-        .avatar {
-            padding-left: 10%;
+        .icon {
+            height: 16%;
+            display: flex;
+            justify-content: right;
+            padding-right: 4%;
+            padding-top: 4%;
         }
-        .text {
-            padding-left: 10%;
-            color: white;
+        .info {
+            width: 100%;
+            height: 74%;
+            padding-bottom: 2%;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            .avatar {
+                padding-left: 10%;
+            }
+            .text {
+                padding-left: 10%;
+                color: white;
+            }
         }
     }
-
 }
 </style>

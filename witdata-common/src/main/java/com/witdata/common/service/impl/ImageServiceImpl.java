@@ -27,6 +27,5 @@ public class ImageServiceImpl implements ImageService {
             fileName =  name;
         }
         ObjectWriteResponse objectWriteResponse = minioUtils.uploadFile(image, url, fileName);
-        System.out.println("objectWriteResponse = " + objectWriteResponse);
     }
 }

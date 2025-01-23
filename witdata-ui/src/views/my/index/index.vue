@@ -4,6 +4,7 @@ import { User } from '@/api/user/type';
 import YHeader from '@/components/YHeader.vue';
 import YIcon from '@/components/YIcon.vue';
 import { router } from '@/router';
+import { useUserStore } from '@/store/user';
 import { onMounted, ref } from 'vue';
 
 const props = defineProps({
@@ -11,14 +12,26 @@ const props = defineProps({
 })
 
 const userInfo = ref({} as User);
+const show = ref(true)
 
 onMounted(() => {
     if (props.id != undefined) {
+        check(props.id);
         getUserInfoById(props.id).then((res) => {
             userInfo.value = res.data as User;
         });
     }
 })
+
+const check = (id: string) => {
+    const userStore = useUserStore();
+    let userId = userStore.getId;
+    if (id === userId) {
+        show.value = false;
+    } else {
+        show.value = true;
+    }
+}
 
 const toChat = () => {
     router.push({
@@ -27,6 +40,12 @@ const toChat = () => {
             receiverId: userInfo.value.id
         }
     });
+}
+
+const toInfo = () => {
+    router.push({
+        path: `/user/info/${userInfo.value.id}`
+    })
 }
 
 </script>
@@ -44,9 +63,12 @@ const toChat = () => {
                         <YIcon class="icon" name="xingbie-nan" v-else></YIcon>
                     </div>
                 </div>
-                <div class="right">
+                <div class="right" v-if="show">
                     <van-button @click="toChat" type="primary" style="margin-right: 5%;">私信</van-button>
                     <van-button type="primary">关注</van-button>
+                </div>
+                <div class="right" v-else>
+                    <van-button @click="toInfo" class="button" size="small" text="编辑资料"></van-button>
                 </div>
             </div>
         </div>
@@ -56,17 +78,21 @@ const toChat = () => {
 <style lang="scss" scoped>
 .container {
     .content {
-        width: 90%;
+        height: 93%;
+        margin-top: 3%;
         display: flex;
         flex-direction: column;
+        align-items: center;
         .info {
+            width: 90%;
+            height: 15%;
+            background-color: white;
             display: flex;
             flex-direction: row;
-            justify-content: center;
             align-items: center;
-            width: 100%;
+            border-radius: 15px;
             .left {
-                flex-grow: 1;
+                width: 40%;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
@@ -80,10 +106,14 @@ const toChat = () => {
                 }
             }
             .right {
-                flex-grow: 1;
+                width: 52%;
                 display: flex;
                 flex-direction: row;
-                justify-content: center;
+                justify-content: right;
+                padding: 4%;
+                .button {
+                    border-radius: 15px;
+                }
             }
         }
     }

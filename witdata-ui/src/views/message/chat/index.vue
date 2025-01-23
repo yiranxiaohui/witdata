@@ -91,7 +91,7 @@ listen<Message>('/chat/message', async (event) => {
         <div class="content">
             <div class="chat">
                 <div class="list">
-                    <div class="item" v-for="(item, index) in messageList.list">
+                    <div class="item" v-for="(item, _index) in messageList.list">
                         <div class="left" v-if="userId !== item.senderId">
                             <div>
                                 <van-image :src="messageList.receiver.avatar" round width="40" height="40"/>

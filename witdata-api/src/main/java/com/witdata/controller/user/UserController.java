@@ -76,5 +76,4 @@ public class UserController {
     public Result<String> uploadAvatar(@RequestParam("file") MultipartFile file) {
         return Result.ok(Status.UPLOADSUCCESS);
     }
-
 }

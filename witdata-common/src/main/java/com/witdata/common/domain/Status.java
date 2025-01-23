@@ -20,7 +20,7 @@ public enum Status {
     SUCCESS(200, "获取成功！"),
     CREATESUCCESS(200, "创建成功！"),
     STARTSUCCESS(200, "启动成功！"),
-    EDITSUCCESS(200, "修改成功！"),
+    EDITSUCCESS(2000, "修改成功！"),
     SENDCOMMANDSUCCESS(2000, "发送成功！"),
     UPDATESUCCESS(200, "修改成功！"),
     UPDATEERROR(200, "修改失败！"),

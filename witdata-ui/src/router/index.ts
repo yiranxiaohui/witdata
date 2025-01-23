@@ -1,4 +1,4 @@
-import { createMemoryHistory, createRouter } from "vue-router";
+import { createMemoryHistory, createRouter, RouteRecordRaw } from "vue-router";
 import IndexView from "@/views/index.vue"
 
 const routes = [
@@ -68,8 +68,25 @@ const routes = [
         path: '/user/instance/list',
         component: () => import('@/views/home/online/code/list/index.vue')
     },
-
-];
+    {
+        name: 'UserInfo',
+        path: '/user/info/:id',
+        component: () => import('@/views/my/info/index.vue'),
+        props: true,
+    },
+    {
+        name: 'Nickname',
+        path: '/user/info/nickname',
+        component: () => import('@/views/my/info/nickname/index.vue'),
+        props: true,
+    },
+    {
+        name: 'Setting',
+        path: '/setting',
+        component: () => import('@/views/my/info/nickname/index.vue'),
+        props: true,
+    }
+] as Readonly<RouteRecordRaw[]>;
 
 export const router = createRouter({
     history: createMemoryHistory(),

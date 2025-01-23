@@ -8,3 +8,15 @@ export type User = {
     password: string,
     phone: string
 }
+
+export type UserInfo = {
+    id: string,
+    sex: string,
+    avatar: string,
+    nickname: string,
+    username: string,
+    password: string,
+    phone: string,
+    email: string,
+    status: number
+}
