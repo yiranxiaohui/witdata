@@ -36,11 +36,11 @@ const goSet = () => {
 
 <template>
     <div class="container-head">
-        <div class="content" v-if="check()" @click="goUserIndex">
+        <div class="content" v-if="check()">
             <div class="icon">
                 <Set @click="goSet"></Set>
             </div>
-            <div class="info">
+            <div class="info" @click="goUserIndex">
                 <div class="avatar">
                     <VanImage :src="user.avatar" width="80" height="80" :round="true"></VanImage>
                 </div>

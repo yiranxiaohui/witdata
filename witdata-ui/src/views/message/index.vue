@@ -28,8 +28,8 @@ const toChat = (receiverId: string) => {
     <div class="container">
         <YHeader class="border"></YHeader>
         <van-list class="content">
-            <div v-for="item in list" class="list">
-                <div class="row border" @click="toChat(item.receiver.id)">
+            <div v-for="(item, index) in list" class="list">
+                <div class="row" @click="toChat(item.receiver.id)">
                     <van-image round width="60" height="60"
                         :src="item.receiver.avatar"
                     />
@@ -41,6 +41,7 @@ const toChat = (receiverId: string) => {
                         <p class="text">{{ item.latestMessage.content }}</p>
                     </div>
                 </div>
+                <div class="border" v-if="index != list.length - 1"></div>
             </div>
         </van-list>
     </div>
@@ -51,8 +52,12 @@ const toChat = (receiverId: string) => {
     border-bottom: 1px rgba(22, 21, 21, 0.171) solid;
 }
 .container {
-    background-color: white;
+    align-items: center;
     .content {
+        width: 95%;
+        background-color: white;
+        border-radius: 15px;
+        margin-top: 3%;
         .row {
             padding: 1%;
             display: flex;

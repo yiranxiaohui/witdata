@@ -1,14 +1,7 @@
 <script setup lang="ts">
-import { useAuthStore } from '@/store/auth';
 import YInfo from './components/YInfo.vue';
 import YIcon from '@/components/YIcon.vue';
 import { onMounted } from 'vue';
-
-const onLogout = () => {
-    const authStore = useAuthStore();
-    authStore.logout();
-    authStore.goLogin();
-}
 
 onMounted(() => {
 })
@@ -23,9 +16,6 @@ onMounted(() => {
             <YIcon class="icon" name="pinglun" :size="50" text="评论"></YIcon>
             <YIcon class="icon" name="shoucangjia" :size="50" text="收藏"></YIcon>
             <YIcon class="icon" name="zanguo" :size="50" text="赞过"></YIcon>
-        </div>
-        <div>
-            <VanButton @click="onLogout" type="primary">退出登录</VanButton>
         </div>
     </div>
 </template>
