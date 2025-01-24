@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TRole;
  * 角色表 映射层。
  *
  * @author admin
- * @since 2025-01-13
+ * @since 2025-01-23
  */
 public interface RoleBaseMapper extends BaseMapper<TRole> {
 

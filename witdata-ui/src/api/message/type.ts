@@ -15,7 +15,7 @@ export type Message = {
 }
 
 export type Session = {
-    sessionId: string,
+    id: string,
     senderId: string,
     receiverId: string
 }

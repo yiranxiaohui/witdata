@@ -1,6 +1,7 @@
 package com.witdata.common.mapper;
 
 import com.witdata.common.domain.dto.SessionDto;
+import com.witdata.common.domain.entity.TSession;
 import com.witdata.common.domain.entity.TUserSession;
 import com.witdata.common.domain.req.SessionRequest;
 import com.witdata.common.domain.res.SessionResponse;
@@ -18,9 +19,13 @@ public interface SessionMapper {
 
     TUserSession toTUserSessionBySessionDto(SessionDto sessionDto);
 
+    TSession toTSessionBySessionDto(SessionDto sessionDto);
+
     SessionDto toSessionDto(TUserSession tUserSession);
 
-    List<SessionDto> toSessionDtoList(List<TUserSession> tUserSessionList);
+    SessionDto toSessionDto(TSession tSession);
+
+    List<SessionDto> toSessionDtoList(List<TSession> tSessionList);
 
     List<SessionResponse> toSessionResponseList(List<TUserSession> tUserSessionList);
 

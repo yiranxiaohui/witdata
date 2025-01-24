@@ -61,7 +61,11 @@ npm -g install yarn
 ```bash
 docker pull web.yunnet.top:12500/witdata-docker:latest
 
-docker run -v /var/run/docker.sock:/var/run/docker.sock --network host -d web.yunnet.top:12500/witdata-docker:latest
+docker run \
+  -v /proc:/proc \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  --network host -d \
+  web.yunnet.top:12500/witdata-docker:latest
 ```
 
 #### 开发说明

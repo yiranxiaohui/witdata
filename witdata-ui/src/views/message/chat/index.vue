@@ -21,8 +21,8 @@ onMounted(() => {
     session.value.senderId = userId.value;
     const route = useRoute();
     session.value.receiverId = route.query.receiverId as string;
-    session.value.sessionId = route.query.sessionId as string;
-    if (session.value.sessionId == undefined) {
+    session.value.id = route.query.sessionId as string;
+    if (session.value.id == undefined) {
         getSession(session.value).then((res) => {
             session.value = res.data as Session;
             refresh();
@@ -33,8 +33,8 @@ onMounted(() => {
 })
 
 const refresh = () => {
-    if (session.value?.sessionId != undefined) {
-        getMessageList(session.value.sessionId)
+    if (session.value?.id != undefined) {
+        getMessageList(session.value.id)
             .then((res) => {
                 const {receiver, sender, list} = res.data as MessageList;
                 if (userId.value === sender.id) {
@@ -55,12 +55,12 @@ const clear = (event: MouseEvent) => {
 }
 
 const send = async () => {
-    if (session.value.sessionId === undefined && session.value.receiverId !== undefined) {
+    if (session.value.id === undefined && session.value.receiverId !== undefined) {
         const res = await createSession(session.value);
         session.value = res.data as Session;
         console.log(res);
     }
-    await sendMessage(session.value.sessionId, userId.value, msg.value);
+    await sendMessage(session.value.id, userId.value, msg.value);
     await refresh();
     msg.value = '';
 }

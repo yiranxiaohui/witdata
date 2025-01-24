@@ -16,6 +16,10 @@ public class IdUtils {
     private static SnowflakeUtils snowflakeUtils;
 
     public Long getUserIdByRequest() {
+        return getUserIdByRequest(request);
+    }
+
+    public static Long getUserIdByRequest(HttpServletRequest request) {
         Long userId = (Long) request.getAttribute("userId");
         if (ObjectUtils.isEmpty(userId)) {
             log.error("userId = {}", userId);

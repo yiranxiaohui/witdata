@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 public class SessionDto {
 
     @JsonSerialize(using = ToStringSerializer.class)
-    private Long sessionId;
+    private Long id;
 
     @JsonSerialize(using = ToStringSerializer.class)
     private Long senderId;
