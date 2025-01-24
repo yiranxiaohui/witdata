@@ -39,6 +39,7 @@ const toChat = (receiverId: string) => {
                             <p style="margin: 0%;">{{ item.latestMessage.sendTime }}</p>
                         </div>
                         <p class="text">{{ item.latestMessage.content }}</p>
+                        <div class="badge" v-if="item.unreadCounts > 0">{{ item.unreadCounts }}</div>
                     </div>
                 </div>
                 <div class="border" v-if="index != list.length - 1"></div>
@@ -65,6 +66,7 @@ const toChat = (receiverId: string) => {
             padding-right: 3%;
             .right {
                 display: flex;
+                position: relative;
                 flex-direction: column;
                 width: 80%;
                 padding: 3%;
@@ -77,6 +79,18 @@ const toChat = (receiverId: string) => {
                     margin: 0%; 
                     font-size: 14px; 
                     color: rgba(125, 127, 129, 0.527);
+                }
+                .badge {
+                    background-color: #ff4d4f;
+                    color: white;
+                    border-radius: 50%;
+                    width: 20px;
+                    height: 20px;
+                    text-align: center;
+                    line-height: 20px;
+                    position: absolute;
+                    right: 5%;
+                    bottom: 20%;
                 }
             }
         }

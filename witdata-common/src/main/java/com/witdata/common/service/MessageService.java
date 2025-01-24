@@ -9,4 +9,8 @@ public interface MessageService {
     void sendMessage(MessageDto message);
 
     MessageDto getLatestMessage(Long sessionId);
+
+    Long getUnreadCounts(Long sessionId,Long senderId);
+
+    void readMessage(Long sessionId, Long senderId);
 }

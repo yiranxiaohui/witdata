@@ -18,4 +18,5 @@ public class SessionResponse {
     @JsonSerialize(using = ToStringSerializer.class)
     private Long sessionId;
 
+    private Long unreadCounts;
 }

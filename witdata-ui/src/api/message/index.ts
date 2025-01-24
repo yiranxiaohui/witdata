@@ -33,3 +33,12 @@ export const getSession = (session: Session) => {
 export const getSessionList = () => {
     return request.get("/message/session/list")
 }
+
+export const readMessage = (sessionId: string, senderId: string,) => {
+    return request.get("/message/read", {
+        params: {
+            'sessionId': sessionId,
+            'senderId': senderId
+        }
+    })
+}

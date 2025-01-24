@@ -53,4 +53,8 @@ public class TSessionMessage implements Serializable {
      */
     private LocalDateTime sendTime;
 
+    /**
+     * 阅读状态
+     */
+    private boolean readState;
 }

@@ -33,5 +33,9 @@ public class MessageController {
         messageService.sendMessage(message);
         return Result.ok(Status.SUCCESS);
     }
-
+    @GetMapping("/read")
+    public Result<Status> readMessage(@RequestParam("sessionId") Long sessionId,@RequestParam("senderId") Long senderId) {
+        messageService.readMessage(sessionId,senderId);
+        return Result.ok(Status.EDITSUCCESS);
+    }
 }

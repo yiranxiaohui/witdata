@@ -101,12 +101,14 @@ public class SessionServiceImpl implements SessionService {
                     .sessionId(sessionDto.getId())
                     .latestMessage(latestMessage)
                     .build();
+            UserVo receiver = userService.getUserVoById(sessionDto.getReceiverId());
+            UserVo sender = userService.getUserVoById(sessionDto.getSenderId());
             if (sessionDto.getSenderId().equals(userId)) {
-                UserVo receiver = userService.getUserVoById(sessionDto.getReceiverId());
                 sessionResponse.setReceiver(receiver);
+                sessionResponse.setUnreadCounts(messageService.getUnreadCounts(sessionDto.getId(),sender.getId()));
             } else {
-                UserVo sender = userService.getUserVoById(sessionDto.getSenderId());
                 sessionResponse.setReceiver(sender);
+                sessionResponse.setUnreadCounts(messageService.getUnreadCounts(sessionDto.getId(),receiver.getId()));
             }
             sessionResponseList.add(sessionResponse);
         });

@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { createSession, getMessageList, getSession, sendMessage } from '@/api/message';
+import { createSession, getMessageList, getSession, readMessage, sendMessage } from '@/api/message';
 import { Message, MessageList, Session } from '@/api/message/type';
 import YHeader from '@/components/YHeader.vue';
 import YIcon from '@/components/YIcon.vue';
 import { useUserStore } from '@/store/user';
 import { listen } from '@tauri-apps/api/event';
 import { isPermissionGranted, requestPermission, sendNotification } from '@tauri-apps/plugin-notification';
-import { onMounted, ref } from 'vue';
+import { read } from 'fs';
+import { onMounted, ref, nextTick} from 'vue';
 import { useRoute } from 'vue-router';
 
 const messageList = ref({} as MessageList);
@@ -14,6 +15,8 @@ const userId = ref('');
 const msg = ref('');
 const isSend = ref(false);
 const session = ref({} as Session)
+const chatContent = ref(null) //装会话的容器
+const isScrolling = ref(false) //用于判断用户是否在滚动
 
 onMounted(() => {
     const userStore = useUserStore();
@@ -46,7 +49,12 @@ const refresh = () => {
                 }
                 messageList.value.list = list;
             })
+        readMessage(session.value.id, userId.value);
     }
+    setTimeout(() => {
+      isScrolling.value = false
+      scrollToBottom()
+    }, 200)
 }
 const clear = (event: MouseEvent) => {
     console.log(event)
@@ -68,6 +76,11 @@ const send = async () => {
 listen<Message>('/chat/message', async (event) => {
     console.log("msg = ", event.payload);
     messageList.value.list.push(event.payload);
+    readMessage(session.value.id, userId.value);
+    setTimeout(() => {
+      isScrolling.value = false
+      scrollToBottom()
+    }, 200)
     // 你有发送通知的权限吗？
     let permissionGranted = await isPermissionGranted();
 
@@ -83,13 +96,36 @@ listen<Message>('/chat/message', async (event) => {
     }
 })
 
+
+const scrollToBottom= ()=> {
+  nextTick(() => {
+    //注意要使用nexttick以免获取不到dom
+    if (!isScrolling.value) {
+      chatContent.value.scrollTop = chatContent.value.scrollHeight - chatContent.value.offsetHeight
+    }
+  })
+}
+const handleScroll= ()=> {
+  const scrollContainer = chatContent.value
+  const scrollTop = scrollContainer.scrollTop
+  const scrollHeight = scrollContainer.scrollHeight
+  const offsetHeight = scrollContainer.offsetHeight
+  if (scrollTop + offsetHeight < scrollHeight) {
+    // 用户开始滚动并在最底部之上，取消保持在最底部的效果
+    isScrolling.value = true
+  } else {
+    // 用户停止滚动并滚动到最底部，开启保持到最底部的效果
+    isScrolling.value = false
+  }
+}
+
 </script>
 
 <template>
     <div class="container">
         <YHeader></YHeader>
         <div class="content">
-            <div class="chat">
+            <div class="chat" ref="chatContent" @scroll="isScrolling = true">
                 <div class="list">
                     <div class="item" v-for="(item, _index) in messageList.list">
                         <div class="left" v-if="userId !== item.senderId">

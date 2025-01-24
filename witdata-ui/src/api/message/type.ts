@@ -23,5 +23,6 @@ export type Session = {
 export type SessionInfo = {
     sessionId: string,
     receiver: User,
-    latestMessage: Message
+    latestMessage: Message,
+    unreadCounts: number
 }

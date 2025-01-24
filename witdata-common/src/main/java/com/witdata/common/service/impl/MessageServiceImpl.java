@@ -2,6 +2,7 @@ package com.witdata.common.service.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.mybatisflex.core.query.QueryWrapper;
+import com.mybatisflex.core.util.UpdateEntity;
 import com.witdata.common.base.service.SessionMessageBaseService;
 import com.witdata.common.domain.dto.MessageDto;
 import com.witdata.common.domain.dto.SessionDto;
@@ -58,7 +59,19 @@ public class MessageServiceImpl implements MessageService {
 
     @Override
     public MessageDto getLatestMessage(Long sessionId) {
-        TSessionMessage tSessionMessage = sessionMessageBaseService.getOne(new QueryWrapper().eq("session_id", sessionId).orderBy("send_time"));
+        TSessionMessage tSessionMessage = sessionMessageBaseService.getOne(new QueryWrapper().eq("session_id", sessionId).orderBy("send_time", false));
         return MessageMapper.INSTANCE.toMessageDto(tSessionMessage);
+    }
+
+    @Override
+    public Long getUnreadCounts(Long sessionId, Long senderId) {
+        return sessionMessageBaseService.count(new QueryWrapper().eq("session_id",sessionId).ne("sender_id",senderId).eq("read_state",false));
+    }
+
+    @Override
+    public void readMessage(Long sessionId, Long senderId) {
+        TSessionMessage tSessionMessage = UpdateEntity.of(TSessionMessage.class);
+        tSessionMessage.setReadState(true);
+        sessionMessageBaseService.update(tSessionMessage,new QueryWrapper().eq("session_id",sessionId).ne("sender_id",senderId));
     }
 }
