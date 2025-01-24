@@ -59,13 +59,13 @@ npm -g install yarn
 
 需要进入安装有Docker的服务器运行以下命令
 ```bash
-docker pull web.yunnet.top:12500/witdata-docker:latest
+docker pull web.yunnet.top:12500/docksense:latest
 
 docker run \
   -v /proc:/proc \
   -v /var/run/docker.sock:/var/run/docker.sock \
   --network host -d \
-  web.yunnet.top:12500/witdata-docker:latest
+  web.yunnet.top:12500/docksense:latest
 ```
 
 #### 开发说明
