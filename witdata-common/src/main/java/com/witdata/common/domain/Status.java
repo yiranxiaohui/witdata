@@ -92,6 +92,7 @@ public enum Status {
     STARTCONTAINER(6080, "启动容器失败！"),
     STARTDOCKERSUCCESS(200, "启动容器成功！"),
     STOPDOCKERSUCCESS(200, "停止容器成功！"),
+    INSTANCEEDITSUCCESS(200, "实例修改成功！"),
     SERVERERROR(500, "服务器异常");
 
 

@@ -16,7 +16,9 @@ const submitForm = (formEl: FormInstance | undefined) => {
     if (!formEl) return;
     formEl.validate((valid) => {
         if (valid) {
-            editInstance(instance.value);
+            editInstance(instance.value).then(() => {
+                show.value = false;
+            })
         } else {
             console.log('error submit!')
         }

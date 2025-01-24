@@ -24,7 +24,7 @@ public class InstanceController {
     @PostMapping("/edit")
     public Result<String> editInstance(@RequestBody InstanceDto instanceDto) {
         instanceService.updateInstance(instanceDto);
-        return Result.ok(Status.EDITSUCCESS);
+        return Result.ok(Status.INSTANCEEDITSUCCESS);
     }
 
     @PostMapping("/remove")

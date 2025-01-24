@@ -68,6 +68,13 @@ public class InstanceProducer {
         }
         String queue = "/instance/" + instanceId;
         log.info("发送消息到队列{}成功！",queue);
-        rabbitTemplate.convertAndSend(queue, JSON.toJSONString(handleStatus));
+        MessageProperties properties = new MessageProperties();
+        properties.setExpiration("300000");
+        Message message = new Message(JSON.toJSONString(handleStatus).getBytes(), properties);
+        rabbitTemplate.send(queue, message);
+    }
+
+    public void getExpirationTime() {
+
     }
 }
