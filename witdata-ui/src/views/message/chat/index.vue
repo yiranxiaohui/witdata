@@ -99,7 +99,7 @@ listen<Message>('/chat/message', async (event) => {
                             <div class="left-right">
                                 <div class="info">
                                     <p style="margin: 0%; font-size: 14px; margin-right: 3%; margin-left: 3%;">{{ messageList.receiver.nickname }}</p>
-                                    <p style="margin: 0%; font-size: 14px;">{{ item.sendTime }}</p>
+                                    <p style="margin: 0%; font-size: 12px;">{{ item.sendTime }}</p>
                                 </div>
                                 <div class="content-text">
                                     <p class="text">{{ item.content }}</p>
@@ -109,7 +109,7 @@ listen<Message>('/chat/message', async (event) => {
                         <div class="right" v-else-if="userId === item.senderId">
                             <div class="right-left">
                                 <div class="info">
-                                    <p style="margin: 0%; font-size: 14px;">{{ item.sendTime }}</p>
+                                    <p style="margin: 0%; font-size: 12px;">{{ item.sendTime }}</p>
                                     <p style="margin: 0%; font-size: 14px; margin-right: 3%; margin-left: 3%;">{{ messageList.sender.nickname }}</p>
                                 </div>
                                 <div class="content-text">

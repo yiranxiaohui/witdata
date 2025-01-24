@@ -1,7 +1,10 @@
 package com.witdata.common.config;
 
+import com.witdata.common.features.mqtt.MyMqttCallback;
+import com.witdata.common.util.IdUtils;
 import com.witdata.common.util.MqttUtils;
 import lombok.Data;
+import org.eclipse.paho.mqttv5.client.MqttCallback;
 import org.eclipse.paho.mqttv5.client.MqttClient;
 import org.eclipse.paho.mqttv5.client.MqttConnectionOptions;
 import org.eclipse.paho.mqttv5.common.MqttException;
@@ -25,11 +28,12 @@ public class MqttConfiguration {
     @Bean
     public MqttClient mqttClient() {
         try {
-            MqttClient mqttClient = new MqttClient(broker, clientId);
+            MqttClient mqttClient = new MqttClient(broker, clientId + IdUtils.createId());
             MqttConnectionOptions mqttConnectionOptions = new MqttConnectionOptions();
             mqttConnectionOptions.setUserName(username);
             mqttConnectionOptions.setPassword(password.getBytes());
             mqttClient.connect(mqttConnectionOptions);
+            mqttClient.setCallback(new MyMqttCallback());
             MqttUtils.setMqttClient(mqttClient);
             return mqttClient;
         } catch (MqttException e) {
