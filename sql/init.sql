@@ -87,7 +87,7 @@ create table t_session_message (
     sender_id bigint comment '发送人ID',
     content text comment '消息内容',
     send_time datetime comment '发送时间',
-    read_state byte(1) not null default 0 comment '阅读状态：0未读，1已读'
+    read_state boolean not null default false comment '阅读状态：0未读，1已读'
 ) engine = InnoDB charset = utf8mb4 comment '会话消息表';
 
 drop table if exists t_session;

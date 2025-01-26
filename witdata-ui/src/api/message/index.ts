@@ -1,5 +1,5 @@
 import request from "@/utils/request";
-import { Message, Session } from "./type";
+import { Session } from "./type";
 
 export const getMessageList = (sessionId: string) => {
     return request.get("/message/list", {

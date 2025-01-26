@@ -21,6 +21,7 @@ public enum Status {
     CREATESUCCESS(200, "创建成功！"),
     STARTSUCCESS(200, "启动成功！"),
     EDITSUCCESS(2000, "修改成功！"),
+    READSUCCESS(200, "阅读成功！"),
     SENDCOMMANDSUCCESS(2000, "发送成功！"),
     UPDATESUCCESS(200, "修改成功！"),
     UPDATEERROR(200, "修改失败！"),
@@ -93,7 +94,8 @@ public enum Status {
     STARTDOCKERSUCCESS(200, "启动容器成功！"),
     STOPDOCKERSUCCESS(200, "停止容器成功！"),
     INSTANCEEDITSUCCESS(200, "实例修改成功！"),
-    SERVERERROR(500, "服务器异常");
+    SERVERERROR(500, "服务器异常"),
+    READERROR(500, "阅读失败！");
 
 
     private final Integer code;

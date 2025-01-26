@@ -12,7 +12,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div>
+    <div class="container">
         <YHeader></YHeader>
         <ExecuteTerm v-if="false"></ExecuteTerm>
     </div>

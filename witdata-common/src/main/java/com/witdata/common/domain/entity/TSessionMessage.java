@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
  * 会话消息表 实体类。
  *
  * @author admin
- * @since 2025-01-23
+ * @since 2025-01-26
  */
 @Data
 @Builder
@@ -54,7 +54,8 @@ public class TSessionMessage implements Serializable {
     private LocalDateTime sendTime;
 
     /**
-     * 阅读状态
+     * 阅读状态：0未读，1已读
      */
-    private boolean readState;
+    private Boolean readState;
+
 }

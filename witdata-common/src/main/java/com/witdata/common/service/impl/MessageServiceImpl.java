@@ -4,10 +4,12 @@ import com.alibaba.fastjson2.JSON;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.core.util.UpdateEntity;
 import com.witdata.common.base.service.SessionMessageBaseService;
+import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.MessageDto;
 import com.witdata.common.domain.dto.SessionDto;
 import com.witdata.common.domain.entity.TSessionMessage;
 import com.witdata.common.domain.vo.UserVo;
+import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.MessageMapper;
 import com.witdata.common.util.MqttUtils;
 import com.witdata.common.domain.dto.MessageListDto;
@@ -65,13 +67,23 @@ public class MessageServiceImpl implements MessageService {
 
     @Override
     public Long getUnreadCounts(Long sessionId, Long senderId) {
-        return sessionMessageBaseService.count(new QueryWrapper().eq("session_id",sessionId).ne("sender_id",senderId).eq("read_state",false));
+        return sessionMessageBaseService.count(
+                new QueryWrapper().eq("session_id", sessionId)
+                        .eq("sender_id",senderId)
+                        .eq("read_state",false)
+        );
     }
 
     @Override
     public void readMessage(Long sessionId, Long senderId) {
-        TSessionMessage tSessionMessage = UpdateEntity.of(TSessionMessage.class);
+        TSessionMessage tSessionMessage = TSessionMessage.builder()
+                .readState(true)
+                .build();
         tSessionMessage.setReadState(true);
-        sessionMessageBaseService.update(tSessionMessage,new QueryWrapper().eq("session_id",sessionId).ne("sender_id",senderId));
+        boolean updated = sessionMessageBaseService.update(tSessionMessage,
+                new QueryWrapper().eq("session_id", sessionId)
+                        .eq("sender_id", senderId)
+        );
+        if (!updated) throw new GlobalException(Status.READERROR);
     }
 }
