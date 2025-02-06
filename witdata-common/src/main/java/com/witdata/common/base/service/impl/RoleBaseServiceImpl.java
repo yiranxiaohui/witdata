@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 角色表 服务层实现。
  *
  * @author admin
- * @since 2025-02-03
+ * @since 2025-02-06
  */
 @Service
 public class RoleBaseServiceImpl extends ServiceImpl<RoleBaseMapper, TRole> implements RoleBaseService {

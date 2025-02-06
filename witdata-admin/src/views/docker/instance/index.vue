@@ -37,12 +37,19 @@ const openRemove = (item: Instance) => {
             <el-table-column prop="id" label="实例ID" />
             <el-table-column prop="name" label="实例Name" />
             <el-table-column prop="ip" label="实例IP" />
-            <el-table-column prop="status" label="实例状态" >
+            <el-table-column label="实例状态" >
                 <template #default="scope">
                     <div style="display: flex; align-items: center">
                         <el-tag v-if="scope.row.status === 'Online'" type="success">在线</el-tag>
                         <el-tag v-else-if="scope.row.status === 'Offline'" type="info">离线</el-tag>
                         <el-tag v-else-if="scope.row.status === 'Normal'" type="warning">创建</el-tag>
+                    </div>
+                </template>
+            </el-table-column>
+            <el-table-column label="内存使用情况" >
+                <template #default="scope">
+                    <div>
+                        <el-progress :percentage="scope.row.memoryUsage" striped-flow :stroke-width="15" striped />
                     </div>
                 </template>
             </el-table-column>

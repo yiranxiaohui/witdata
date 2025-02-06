@@ -33,6 +33,8 @@ public class InstanceHeartbeatJob implements Job {
                     try {
                         String data = instanceProducer.send(instanceDto.getId(), Handle.Heartbeat, null);
                         InstanceDto item = JSON.parseObject(data, InstanceDto.class);
+                        long memoryUsage = item.getUsedMemory() * 100 / item.getTotalMemory();
+                        item.setMemoryUsage((int) memoryUsage);
                         item.setStatus(InstanceDto.Status.Online);
                         instanceService.updateInstance(item);
                     } catch (GlobalException e) {

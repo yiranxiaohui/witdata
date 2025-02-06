@@ -6,9 +6,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.ToString;
 
-import java.util.LinkedList;
-import java.util.Queue;
-
 @Data
 @Builder
 @ToString
@@ -17,20 +14,13 @@ public class HandleStatus {
     private Long id;
     private Status status;
     private Handle handle;
-    private Queue<String> data;
+    private String data;
 
     public enum Status {
         Waiting,
         Success,
         Fail,
         Unknown,
-    }
-
-    public void pushData(String data) {
-        if (this.data == null) {
-            this.data = new LinkedList<>();
-        }
-        this.data.add(data);
     }
 
     public static void main(String[] args) {

@@ -123,6 +123,9 @@ create table t_instance (
     name varchar(255) comment '实例名字',
     ip varchar(255) comment 'IP',
     status varchar(255) comment '状态',
+    total_memory bigint comment '总内存',
+    used_memory bigint comment '已用内存',
+    memoryUsage int comment '内存占用率',
     created datetime comment '创建时间',
     updated datetime comment '更新时间'
 ) engine = InnoDB charset = utf8mb4 comment '实例表';

@@ -13,6 +13,7 @@ import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
+import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
@@ -31,10 +32,9 @@ public class InstanceProducer {
                 .id(id)
                 .status(HandleStatus.Status.Waiting)
                 .handle(handle)
-                .data(new LinkedList<>())
                 .build();
-        if (data != null) {
-            handleStatus.pushData(JSON.toJSONString(data));
+        if (!ObjectUtils.isEmpty(data)) {
+            handleStatus.setData(JSON.toJSONString(data));
         }
         handleStatusMap.put(id, handleStatus);
         MessageProperties properties = new MessageProperties();
@@ -50,7 +50,7 @@ public class InstanceProducer {
                     throw new GlobalException(Status.SERVERERROR);
                 }
                 handleStatusMap.remove(id);
-                return handleStatus.getData().peek();
+                return handleStatus.getData();
             } catch (Exception e) {
                 throw new GlobalException(Status.SERVERERROR);
             }
@@ -61,11 +61,8 @@ public class InstanceProducer {
         HandleStatus handleStatus = HandleStatus.builder()
                 .id(IdUtils.createId())
                 .handle(handle)
-                .data(new LinkedList<>())
+                .data(JSON.toJSONString(data))
                 .build();
-        if (data != null) {
-            handleStatus.pushData(JSON.toJSONString(data));
-        }
         String queue = "/instance/" + instanceId;
         log.info("发送消息到队列{}成功！",queue);
         MessageProperties properties = new MessageProperties();

@@ -21,6 +21,9 @@ export type Instance = {
     id: string,
     name: string,
     ip: string,
+    total_memory: string,
+    used_memory: string,
+    memoryUsage: number,
     updated: string,
     status: number
 }

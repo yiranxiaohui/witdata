@@ -1,5 +1,6 @@
 package com.witdata.common.domain.dto;
 
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
@@ -23,6 +24,13 @@ public class InstanceDto implements Serializable{
     private String name;
     private String ip;
     private Status status;
+    @JSONField(name = "total_memory")
+    @JsonSerialize(using = ToStringSerializer.class)
+    private Long totalMemory;
+    @JsonSerialize(using = ToStringSerializer.class)
+    @JSONField(name = "used_memory")
+    private Long usedMemory;
+    private Integer memoryUsage;
     private LocalDateTime created;
     private LocalDateTime updated;
 

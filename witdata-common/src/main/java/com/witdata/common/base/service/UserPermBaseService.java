@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TUserPerm;
  * 用户权限表 服务层。
  *
  * @author admin
- * @since 2025-02-03
+ * @since 2025-02-06
  */
 public interface UserPermBaseService extends IService<TUserPerm> {
 

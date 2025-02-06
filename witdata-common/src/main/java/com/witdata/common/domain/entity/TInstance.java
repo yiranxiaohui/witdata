@@ -1,5 +1,6 @@
 package com.witdata.common.domain.entity;
 
+import com.mybatisflex.annotation.Column;
 import com.mybatisflex.annotation.Id;
 import com.mybatisflex.annotation.Table;
 import java.io.Serializable;
@@ -15,7 +16,7 @@ import lombok.NoArgsConstructor;
  * 实例表 实体类。
  *
  * @author admin
- * @since 2025-02-03
+ * @since 2025-02-06
  */
 @Data
 @Builder
@@ -46,6 +47,22 @@ public class TInstance implements Serializable {
      * 状态
      */
     private String status;
+
+    /**
+     * 总内存
+     */
+    private Long totalMemory;
+
+    /**
+     * 已用内存
+     */
+    private Long usedMemory;
+
+    /**
+     * 内存占用率
+     */
+    @Column("memoryUsage")
+    private Integer memoryUsage;
 
     /**
      * 创建时间
