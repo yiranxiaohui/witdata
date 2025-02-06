@@ -41,6 +41,7 @@ public class InstanceServiceImpl implements InstanceService {
             tInstance.setStatus(instanceDto.getStatus().name());
             tInstance.setCreated(LocalDateTime.now());
             tInstance.setUpdated(LocalDateTime.now());
+            tInstance.setMemoryUsage((int) (tInstance.getUsedMemory() * 100 / tInstance.getTotalMemory()));
             instanceBaseService.save(tInstance);
             return InstanceMapper.INSTANCE.toInstanceDto(tInstance);
         }
