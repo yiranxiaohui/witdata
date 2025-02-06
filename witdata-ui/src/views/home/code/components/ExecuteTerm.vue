@@ -24,14 +24,37 @@ onUnmounted(() => {
 
 const send = (command: string) => {
     if (term.value.instanceId != undefined && term.value.executeId != undefined) {
-        sendCommand(term.value.instanceId, term.value.executeId, command).then((res) => {})
+        sendCommand(term.value.instanceId, term.value.executeId, command);
     }
 }
 
 const initTerm = () => {
-    terminal.value = new Terminal()
+    terminal.value = new Terminal({
+        theme: {
+            foreground: '#D4D4D4', // 文本颜色
+            background: '#1E1E1E', // 背景颜色
+            cursor: '#569CD6', // 光标颜色
+            black: '#000000',
+            red: '#D16969',
+            green: '#608B4E',
+            yellow: '#DCDCAA',
+            blue: '#569CD6',
+            magenta: '#C586C0',
+            cyan: '#29A6C7',
+            white: '#D4D4D4',
+            brightBlack: 'rgba(255, 255, 255, 0.2)',
+            brightRed: '#D16969',
+            brightGreen: '#608B4E',
+            brightYellow: '#DCDCAA',
+            brightBlue: '#569CD6',
+            brightMagenta: '#C586C0',
+            brightCyan: '#29A6C7',
+            brightWhite: '#D4D4D4',
+        }
+    })
     fitAddon.value = new FitAddon();
     terminal.value.loadAddon(fitAddon.value);
+    terminal.value.writeln('欢迎来到 xterm.js 终端!');
     send(term.value.input);
     terminal.value.onData((input)=>{
         // 处理特殊按键（如回车键）
@@ -66,5 +89,8 @@ const initTerm = () => {
     display: flex;
     height: 100%;
     width: 100%;
+    /* 隐藏滚动条 */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
 }
 </style>

@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import { getUserInstanceList } from '@/api/online/code';
+import { getUserInstanceList } from '@/api/code';
 import { onMounted, ref } from 'vue';
 const userId = '132032039250694144';
 onMounted(() => {
     init();
 })
 const init = () => {
-    getUserInstanceList(userId).then((res) => {
-
-    })
+    getUserInstanceList(userId).then((res) => {})
 }
 const dataList = ref([]);
 

@@ -7,6 +7,8 @@ import Role from './icons/Role.vue';
 import Container from './icons/docker/Container.vue';
 import Instance from './icons/docker/Instance.vue';
 import Image from './icons/docker/Image.vue';
+import Code from './icons/code/Code.vue';
+import Environment from './icons/code/Environment.vue';
 
 const isCollapse = defineModel("isCollapse");
 
@@ -65,10 +67,16 @@ const handleClose = () => {
                     <span>镜像管理</span>
                 </el-menu-item>
             </el-sub-menu>
-            <el-menu-item index="/online/code" class="item">
-                <el-icon><Role /></el-icon>
-                <span>在线编程</span>
-            </el-menu-item>
+            <el-sub-menu index="2" class="item">
+                <template #title>
+                    <el-icon><Code /></el-icon>
+                    <span>在线编程</span>
+                </template>
+                <el-menu-item index="/code/environment">
+                    <el-icon><Environment /></el-icon>
+                    <span>环境管理</span>
+                </el-menu-item>
+            </el-sub-menu>
         </el-menu>
     </div>
 </template>

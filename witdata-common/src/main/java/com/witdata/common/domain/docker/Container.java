@@ -22,5 +22,5 @@ public class Container {
 
     private String state;
 
-    private String status;
+    private ContainerStatus status;
 }

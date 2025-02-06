@@ -18,7 +18,9 @@ public enum Status {
     SELECTSUCCESS(200, "查询成功！"),
     ARTICLEEDITSUCCESS(200, "文章修改成功！"),
     SUCCESS(200, "获取成功！"),
-    CREATESUCCESS(200, "创建成功！"),
+    CREATESUCCESS(2000, "创建成功！"),
+    CREATEERROR(500, "创建失败！"),
+    ISEXISTS(500, "已存在，无法创建！"),
     STARTSUCCESS(200, "启动成功！"),
     EDITSUCCESS(2000, "修改成功！"),
     READSUCCESS(200, "阅读成功！"),
@@ -91,9 +93,10 @@ public enum Status {
     INSTANCEOFFLINE(6073, "实例已离线！"),
     INSTANCEISNOTEXISTS(6074, "实例不存在！"),
     STARTCONTAINER(6080, "启动容器失败！"),
-    STARTDOCKERSUCCESS(200, "启动容器成功！"),
-    STOPDOCKERSUCCESS(200, "停止容器成功！"),
+    STARTDOCKERSUCCESS(2000, "启动容器成功！"),
+    STOPDOCKERSUCCESS(2000, "停止容器成功！"),
     INSTANCEEDITSUCCESS(200, "实例修改成功！"),
+    ENVIRONMENTNOTEXISTS(6090, "环境不存在！"),
     SERVERERROR(500, "服务器异常"),
     READERROR(500, "阅读失败！");
 

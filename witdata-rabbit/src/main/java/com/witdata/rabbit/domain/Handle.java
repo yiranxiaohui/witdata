@@ -8,6 +8,7 @@ public enum Handle {
     CreateContainer,
     StartContainer,
     StopContainer,
+    GetContainerStatus,
     RemoveContainer,
     GetImageList,
     CreateImage,
@@ -16,6 +17,8 @@ public enum Handle {
     CreateExecute,
     RegisterInstance,
     Other,
-    StartExecute, RunCommand, Heartbeat
+    StartExecute,
+    RunCommand,
+    Heartbeat
 }
 

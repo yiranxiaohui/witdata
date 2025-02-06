@@ -53,10 +53,16 @@ const router = createRouter({
 					meta: { title: '镜像管理' }
 				},
 				{
-					"path": '/online/code',
+					"path": '/code',
 					"name": 'OnlineCode',
-					component: () => import('@/views/online/code/index.vue'),
+					component: () => import('@/views/code/index.vue'),
 					meta: { title: '在线编程' }
+				},
+				{
+					path: "/code/environment",
+					name: "OnlineCodeEnvironment",
+					component: () => import('@/views/code/environment/index.vue'),
+					meta: { title: '环境管理' }
 				}
 			]
 		},

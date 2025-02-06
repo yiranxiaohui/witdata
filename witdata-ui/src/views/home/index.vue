@@ -12,9 +12,9 @@ onMounted(() => {
     })
 })
 
-const toOnlineCode = (_event: MouseEvent) => {
+const toUserCode = (_event: MouseEvent) => {
     router.push({
-        path: '/user/instance/list'
+        name: 'UserCodeList'
     })
 }
 
@@ -25,7 +25,7 @@ const toOnlineCode = (_event: MouseEvent) => {
         <div>
             <van-search v-model="value" placeholder="请输入搜索关键词" />
             <van-grid>
-                <van-grid-item text="在线编程" @click="toOnlineCode">
+                <van-grid-item text="在线编程" @click="toUserCode">
                     <template #icon>
                         <OnlineCode></OnlineCode>
                     </template>

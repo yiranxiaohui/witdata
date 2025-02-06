@@ -4,7 +4,7 @@ import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.InstanceContainerDto;
 import com.witdata.common.domain.docker.Container;
-import com.witdata.framework.service.docker.DockerService;
+import com.witdata.framework.service.docker.ContainerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,36 +14,42 @@ import java.util.List;
 @RequestMapping("/docker/container")
 @RequiredArgsConstructor
 public class ContainerController {
-    private final DockerService dockerService;
+    private final ContainerService containerService;
 
     @PostMapping("/create")
-    public Result<Container> createContainer(@RequestBody InstanceContainerDto instanceContainerDto) {
-        Container container = dockerService.createContainer(instanceContainerDto);
-        return Result.ok(Status.CREATESUCCESS, container);
+    public Result<String> createContainer(@RequestBody InstanceContainerDto instanceContainerDto) {
+        String containerId = containerService.createContainer(instanceContainerDto);
+        return Result.ok(Status.CREATESUCCESS, containerId);
     }
 
     @PostMapping("/start")
     public Result<String> startContainer(@RequestBody InstanceContainerDto instanceContainerDto) {
-        dockerService.startContainer(instanceContainerDto);
-        return Result.ok(Status.STARTSUCCESS);
+        containerService.startContainer(instanceContainerDto);
+        return Result.ok(Status.STARTDOCKERSUCCESS);
     }
 
     @PostMapping("/remove")
     public Result<String> removeContainer(@RequestBody InstanceContainerDto instanceContainerDto) {
-        dockerService.removeContainer(instanceContainerDto);
+        containerService.removeContainer(instanceContainerDto);
         return Result.ok(Status.DELETESUCCESS);
     }
 
     @PostMapping("/stop")
     public Result<String> stopContainer(@RequestBody InstanceContainerDto instanceContainerDto) {
-        dockerService.stopContainer(instanceContainerDto);
+        containerService.stopContainer(instanceContainerDto);
         return Result.ok(Status.STOPDOCKERSUCCESS);
     }
 
     @GetMapping("/list")
     public Result<List<Container>> getContainerList(@RequestParam("instanceId") Long instanceId) {
-        List<Container> containerList = dockerService.getContainerList(instanceId);
+        List<Container> containerList = containerService.getContainerList(instanceId);
         return Result.ok(Status.SUCCESS, containerList);
+    }
+
+    @GetMapping("/status")
+    public Result<Container> getContainerStatus(@RequestParam("instanceId") Long instanceId, @RequestParam("containerId") String containerId) {
+        Container container = containerService.getContainerStatus(instanceId, containerId);
+        return Result.ok(Status.SUCCESS, container);
     }
 
 }

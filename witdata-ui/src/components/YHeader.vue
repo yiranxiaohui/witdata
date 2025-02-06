@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { router } from '@/router';
 
+const props = defineProps({
+    name: String
+});
+
 const back = () => {
     router.back();
 }
@@ -11,6 +15,9 @@ const back = () => {
     <div class="container-icon">
         <div class="icon">
             <van-icon @click="back" name="arrow-left" size="32" />
+        </div>
+        <div class="center">
+            <p style="margin: 0%; font-size: 15px;">{{ props.name }}</p>
         </div>
     </div>
 </template>
@@ -29,6 +36,12 @@ const back = () => {
         position: absolute; /* 绝对定位 */
         left: 16px; /* 距离左侧 16px */
         display: flex;
+        align-items: center;
+    }
+    .center {
+        display: flex;
+        width: 100%;
+        justify-content: center;
         align-items: center;
     }
 }

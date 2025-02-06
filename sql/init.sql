@@ -126,3 +126,21 @@ create table t_instance (
     created datetime comment '创建时间',
     updated datetime comment '更新时间'
 ) engine = InnoDB charset = utf8mb4 comment '实例表';
+
+drop table if exists t_environment;
+create table t_environment (
+    id bigint primary key comment '环境ID',
+    name varchar(255) comment '环境名',
+    image_name varchar(255) comment '镜像名',
+    container_env text comment '容器环境'
+) engine = InnoDB charset = utf8mb4 comment '环境表';
+
+drop table if exists t_user_environment;
+create table t_user_environment (
+    id bigint primary key comment 'ID',
+    name varchar(255) comment '环境名',
+    user_id bigint comment '用户ID',
+    instance_id bigint comment '实例ID',
+    environment_id bigint comment '环境ID',
+    container_id varchar(255) comment '容器ID'
+) engine = InnoDB charset = utf8mb4 comment '用户环境表';

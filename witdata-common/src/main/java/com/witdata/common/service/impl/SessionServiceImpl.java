@@ -105,10 +105,10 @@ public class SessionServiceImpl implements SessionService {
             UserVo sender = userService.getUserVoById(sessionDto.getSenderId());
             if (sessionDto.getSenderId().equals(userId)) {
                 sessionResponse.setReceiver(receiver);
-                sessionResponse.setUnreadCounts(messageService.getUnreadCounts(sessionDto.getId(),sender.getId()));
+                sessionResponse.setUnreadCounts(messageService.getUnreadCounts(sessionDto.getId(), sessionDto.getReceiverId()));
             } else {
                 sessionResponse.setReceiver(sender);
-                sessionResponse.setUnreadCounts(messageService.getUnreadCounts(sessionDto.getId(),receiver.getId()));
+                sessionResponse.setUnreadCounts(messageService.getUnreadCounts(sessionDto.getId(), sessionDto.getSenderId()));
             }
             sessionResponseList.add(sessionResponse);
         });

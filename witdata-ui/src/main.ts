@@ -1,10 +1,9 @@
 import { createApp } from "vue";
 import App from "./App.vue";
 import { router } from "./router"
-import { Icon, Tabbar, TabbarItem, Image, Form, Field, CellGroup, Button, Uploader, Toast, Grid, GridItem, Dialog, Popover, Search, List, Cell, Cascader, Badge } from "vant";
+import { Icon, Tabbar, TabbarItem, Image, Form, Field, CellGroup, Button, Uploader, Toast, Grid, GridItem, Dialog, Popover, Search, List, Cell, Cascader, Badge, Picker, Popup } from "vant";
 import { createPinia } from "pinia";
-import { useAuthStore } from '@/store/auth'
-
+import '@vant/touch-emulator';
 import "@xterm/xterm/css/xterm.css"
 import 'vant/lib/index.css';
 
@@ -31,5 +30,8 @@ app.use(Search);
 app.use(List);
 app.use(Cell);
 app.use(Badge);
+app.use(Picker);
+app.use(Popup);
+
 
 app.mount("#app");

@@ -61,12 +61,17 @@ const routes = [
     {
         name: 'OnlineCode',
         path: '/online/code',
-        component: () => import('@/views/home/online/code/index.vue')
+        component: () => import('@/views/home/code/index.vue')
     },
     {
-        name: 'UserInstanceList',
-        path: '/user/instance/list',
-        component: () => import('@/views/home/online/code/list/index.vue')
+        name: 'OnlineCodeCreate',
+        path: '/online/code/create',
+        component: () => import('@/views/home/code/create/index.vue')
+    },
+    {
+        name: 'UserCodeList',
+        path: '/user/code/list',
+        component: () => import('@/views/home/code/list/index.vue')
     },
     {
         name: 'UserInfo',
