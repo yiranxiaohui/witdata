@@ -47,6 +47,10 @@
             <groupId>com.witdata</groupId>
             <artifactId>witdata-quartz</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.witdata</groupId>
+            <artifactId>witdata-rabbit</artifactId>
+        </dependency>
     </dependencies>
 
     <build>
@@ -55,10 +59,7 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-                <configuration>
-                    <mainClass>com.witdata.WitdataApplication</mainClass>
-                    <outputDirectory>../bin/</outputDirectory>
-                </configuration>
+                <version>${springboot.version}</version>
                 <executions>
                     <execution>
                         <goals>

@@ -218,16 +218,6 @@ under the License.
       </repositories>
     </profile>
     -->
-    <profile>
-      <id>jdk-17</id>
-      <activation>   
-        <activeByDefault>true</activeByDefault>
-        <jdk>17</jdk>
-      </activation>
-      <configuration>
-        <jdkHome>D:\Scoop\apps\openjdk17\current</jdkHome>
-      </configuration>
-    </profile>
 
     <profile>
       <repositories>
