@@ -2,6 +2,7 @@ package com.witdata.common.service;
 
 import com.witdata.common.domain.dto.UserDto;
 import com.witdata.common.domain.vo.UserVo;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -26,4 +27,6 @@ public interface UserService {
     void editUserPasswordByUserId(UserDto userDto);
 
     void editUserInfoByUserId(UserDto userDto);
+
+    void uploadAvatar(MultipartFile avatar);
 }

@@ -10,6 +10,7 @@ import com.witdata.common.domain.entity.TUserFollow;
 import com.witdata.common.domain.vo.UserVo;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.UserMapper;
+import com.witdata.common.service.FileService;
 import com.witdata.common.util.PasswordUtils;
 import com.witdata.common.service.UserService;
 import com.witdata.common.util.IdUtils;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -27,6 +29,7 @@ public class UserServiceImpl implements UserService {
     private final UserBaseService userBaseService;
     private final UserFollowBaseService userFollowBaseService;
     private final IdUtils idUtils;
+    private final FileService fileService;
 
     @Override
     public UserDto getUserDtoByUsername(String username) {
@@ -72,7 +75,7 @@ public class UserServiceImpl implements UserService {
         if (followeeId.equals(userId)) throw new GlobalException(Status.USERFOLLOWEMYRROR);
         if (userFollowBaseService.exists(new QueryWrapper().eq("followee_id", followeeId))) throw new GlobalException(Status.USERFOLLOWISEXIST);
         TUserFollow tUserFollow = TUserFollow.builder()
-                .id(idUtils.createId())
+                .id(IdUtils.createId())
                 .userId(userId).followeeId(followeeId).build();
         boolean save = userFollowBaseService.save(tUserFollow);
         if (!save) throw new GlobalException(Status.USERFOLLOWERROR);
@@ -102,5 +105,12 @@ public class UserServiceImpl implements UserService {
     public void editUserInfoByUserId(UserDto userDto) {
         TUser tUser = UserMapper.INSTANCE.toTUser(userDto);
         userBaseService.updateById(tUser);
+    }
+
+    @Override
+    public void uploadAvatar(MultipartFile avatar) {
+        Long userId = idUtils.getUserIdByRequest();
+        String url = fileService.uploadAvatar(avatar, userId);
+        userBaseService.updateById(TUser.builder().id(userId).avatar(url).build());
     }
 }

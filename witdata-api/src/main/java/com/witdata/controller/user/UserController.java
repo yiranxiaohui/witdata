@@ -23,7 +23,6 @@ import java.util.List;
 @Tag(name = "用户接口")
 @SecurityRequirement(name = "bearerAuth")
 public class UserController {
-
     private final UserService userService;
     private final IdUtils idUtils;
 
@@ -74,8 +73,7 @@ public class UserController {
 
     @PostMapping("/avatar/upload")
     public Result<String> uploadAvatar(@RequestParam("avatar") MultipartFile avatar) {
-        System.out.println("avatar = " + avatar.getSize());
-        System.out.println("avatar.getContentType() = " + avatar.getContentType());
+        userService.uploadAvatar(avatar);
         return Result.ok(Status.UPLOADSUCCESS);
     }
 }
