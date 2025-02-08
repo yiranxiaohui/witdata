@@ -6,6 +6,7 @@ import Girl from '@/components/icons/Girl.vue';
 import YHeader from '@/components/YHeader.vue';
 import { router } from '@/router';
 import { onMounted, ref } from 'vue';
+import Avatar from './components/Avatar.vue';
 
 const props = defineProps({
     id: String
@@ -35,9 +36,7 @@ const toEditNickname = () => {
     <div class="container">
         <YHeader></YHeader>
         <div class="content">
-            <div class="avatar">
-                <van-image :src="userInfo.avatar" round width="100" height="100"/>
-            </div>
+            <Avatar v-model="userInfo.avatar"></Avatar>
             <div class="info">
                 <div class="row" @click="toEditNickname">
                     <p class="left">昵称</p>
@@ -88,13 +87,6 @@ const toEditNickname = () => {
         height: 93%;
         display: flex;
         flex-direction: column;
-        .avatar {
-            height: 15%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: white;
-        }
         .info {
             display: flex;
             flex-direction: column;

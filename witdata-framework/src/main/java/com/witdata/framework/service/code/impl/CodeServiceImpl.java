@@ -59,6 +59,7 @@ public class CodeServiceImpl implements CodeService {
             tUserEnvironmentList.forEach(tUserEnvironment -> {
                 EnvironmentDto environmentDto = environmentService.getEnvironmentById(tUserEnvironment.getEnvironmentId());
                 InstanceDto instanceDto = instanceService.getInstanceById(tUserEnvironment.getInstanceId());
+                if (ObjectUtils.isEmpty(instanceDto)) return;
                 Container containerStatus = containerService.getContainerStatus(instanceDto.getId(), tUserEnvironment.getContainerId());
                 codeDtoList.add(CodeDto.builder()
                                 .id(tUserEnvironment.getId())

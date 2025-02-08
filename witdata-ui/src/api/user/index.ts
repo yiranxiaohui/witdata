@@ -1,5 +1,6 @@
 import request from "@/utils/request";
 import type { UserInfo } from "./type";
+import { AxiosRequestConfig } from "axios";
 
 export const getUserInfo = () => {
     return request.get("/user/info");
@@ -52,4 +53,14 @@ export const editPassword = (userId: string, password: string) => {
         "id": userId,
         "password": password
     })
+}
+
+export const uploadAvatar = (avatar: File) => {
+    return request.post("/user/avatar/upload", {
+        "avatar": avatar
+    },{
+        headers: {
+            "Content-Type": "multipart/form-data"
+        }
+    });
 }

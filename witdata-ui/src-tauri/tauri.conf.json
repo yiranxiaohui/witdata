@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "witdata-ui",
+  "productName": "witdata",
   "version": "0.1.1",
   "identifier": "com.witdata-ui.app",
   "build": {
@@ -22,6 +22,25 @@
     }
   },
   "bundle": {
+    "windows": {
+      "allowDowngrades": true,
+      "certificateThumbprint": null,
+      "digestAlgorithm": null,
+      "nsis": null,
+      "signCommand": null,
+      "timestampUrl": null,
+      "tsp": false,
+      "webviewInstallMode": {
+        "silent": true,
+        "type": "downloadBootstrapper"
+      },
+      "wix": {
+        "language": ["en-US", "zh-CN"]
+      }
+    },
+    "android": {
+      "minSdkVersion": 24
+    },
     "active": true,
     "targets": "all",
     "icon": [

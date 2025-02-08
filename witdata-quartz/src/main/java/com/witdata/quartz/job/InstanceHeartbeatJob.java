@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.quartz.Job;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
@@ -28,24 +29,25 @@ public class InstanceHeartbeatJob implements Job {
     public void execute(JobExecutionContext jobExecutionContext) throws JobExecutionException {
         List<InstanceDto> instanceList = instanceService.getInstanceList();
         if (!CollectionUtils.isEmpty(instanceList)) {
-            instanceList.forEach(instanceDto -> {
-                new Thread(() -> {
-                    try {
-                        String data = instanceProducer.send(instanceDto.getId(), Handle.Heartbeat, null);
-                        InstanceDto item = JSON.parseObject(data, InstanceDto.class);
-                        item.setMemoryUsage((int) (item.getUsedMemory() * 100 / item.getTotalMemory()));
-                        item.setStatus(InstanceDto.Status.Online);
-                        instanceService.updateInstance(item);
-                    } catch (GlobalException e) {
-                        instanceService.updateInstance(
-                                InstanceDto.builder()
-                                        .id(instanceDto.getId())
-                                        .status(InstanceDto.Status.Offline)
-                                        .build()
-                        );
-                    }
-                }).start();
-            });
+            instanceList.forEach(this::checkInstanceHeart);
+        }
+    }
+
+    @Async("instanceHeartbeatTaskExecutor")
+    public void checkInstanceHeart(InstanceDto instanceDto) {
+        try {
+            String data = instanceProducer.send(instanceDto.getId(), Handle.Heartbeat, null);
+            InstanceDto item = JSON.parseObject(data, InstanceDto.class);
+            item.setMemoryUsage((int) (item.getUsedMemory() * 100 / item.getTotalMemory()));
+            item.setStatus(InstanceDto.Status.Online);
+            instanceService.updateInstance(item);
+        } catch (GlobalException e) {
+            instanceService.updateInstance(
+                    InstanceDto.builder()
+                            .id(instanceDto.getId())
+                            .status(InstanceDto.Status.Offline)
+                            .build()
+            );
         }
     }
 }

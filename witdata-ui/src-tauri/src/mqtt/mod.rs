@@ -29,34 +29,16 @@ pub fn publish(client: Client, user_id: String) {
 pub fn subscribe(app: AppHandle, mut connection: Connection) {
     for (i, notification) in connection.iter().enumerate() {
         match notification {
-            Ok(notif) => match notif {
-                rumqttc::v5::Event::Incoming(packet) => match packet {
-                    rumqttc::v5::mqttbytes::v5::Packet::Connect(
-                        _connect,
-                        _last_willl_loginin,
-                        _,
-                    ) => {}
-                    rumqttc::v5::mqttbytes::v5::Packet::ConnAck(_conn_ack) => {}
-                    rumqttc::v5::mqttbytes::v5::Packet::Publish(publish) => {
+            Ok(notif) => {
+                if let rumqttc::v5::Event::Incoming(packet) = notif {
+                    if let rumqttc::v5::mqttbytes::v5::Packet::Publish(publish) = packet {
                         let bytes = publish.payload.to_vec();
                         let payload: Value = serde_json::from_slice(&bytes).unwrap();
                         println!("{i}. Publish = {:?}", payload);
                         let _ = app.emit("/chat/message", payload);
                     }
-                    rumqttc::v5::mqttbytes::v5::Packet::PubAck(pub_ack) => {}
-                    rumqttc::v5::mqttbytes::v5::Packet::PingReq(ping_req) => {}
-                    rumqttc::v5::mqttbytes::v5::Packet::PingResp(ping_resp) => {}
-                    rumqttc::v5::mqttbytes::v5::Packet::Subscribe(subscribe) => {}
-                    rumqttc::v5::mqttbytes::v5::Packet::SubAck(sub_ack) => {}
-                    rumqttc::v5::mqttbytes::v5::Packet::PubRec(pub_rec) => {}
-                    rumqttc::v5::mqttbytes::v5::Packet::PubRel(pub_rel) => {}
-                    rumqttc::v5::mqttbytes::v5::Packet::PubComp(pub_comp) => {}
-                    rumqttc::v5::mqttbytes::v5::Packet::Unsubscribe(unsubscribe) => {}
-                    rumqttc::v5::mqttbytes::v5::Packet::UnsubAck(unsub_ack) => {}
-                    rumqttc::v5::mqttbytes::v5::Packet::Disconnect(disconnect) => {}
-                },
-                rumqttc::v5::Event::Outgoing(outgoing) => {}
-            },
+                }
+            }
             Err(error) => {
                 println!("{i}. Notification = {error:?}");
                 return;

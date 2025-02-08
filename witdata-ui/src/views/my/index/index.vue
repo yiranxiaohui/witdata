@@ -6,6 +6,7 @@ import YIcon from '@/components/YIcon.vue';
 import { router } from '@/router';
 import { useUserStore } from '@/store/user';
 import { onMounted, ref } from 'vue';
+import Avatar from './components/Avatar.vue';
 
 const props = defineProps({
     id: String
@@ -56,7 +57,7 @@ const toInfo = () => {
         <div class="content">
             <div class="info">
                 <div class="left">
-                    <van-image :src="userInfo.avatar" round width="80" height="80"/>
+                    <Avatar v-model="userInfo.avatar"></Avatar>
                     <div class="row">
                         <p class="text">{{ userInfo.nickname }}</p>
                         <YIcon class="icon" name="xingbie-nv" v-if="userInfo.sex == '女'"></YIcon>

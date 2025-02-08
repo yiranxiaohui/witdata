@@ -16,6 +16,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.ObjectUtils;
 
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Component
 @RequiredArgsConstructor
@@ -69,9 +71,5 @@ public class InstanceProducer {
         properties.setExpiration("300000");
         Message message = new Message(JSON.toJSONString(handleStatus).getBytes(), properties);
         rabbitTemplate.send(queue, message);
-    }
-
-    public void getExpirationTime() {
-
     }
 }

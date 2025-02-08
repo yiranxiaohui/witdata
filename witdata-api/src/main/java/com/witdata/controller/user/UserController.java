@@ -73,7 +73,9 @@ public class UserController {
     }
 
     @PostMapping("/avatar/upload")
-    public Result<String> uploadAvatar(@RequestParam("file") MultipartFile file) {
+    public Result<String> uploadAvatar(@RequestParam("avatar") MultipartFile avatar) {
+        System.out.println("avatar = " + avatar.getSize());
+        System.out.println("avatar.getContentType() = " + avatar.getContentType());
         return Result.ok(Status.UPLOADSUCCESS);
     }
 }

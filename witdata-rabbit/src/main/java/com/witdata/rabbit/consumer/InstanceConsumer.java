@@ -14,6 +14,8 @@ import org.springframework.amqp.core.MessageListener;
 import org.springframework.stereotype.Component;
 import org.springframework.util.ObjectUtils;
 
+import java.util.concurrent.CompletableFuture;
+
 @Component
 @Slf4j
 @RequiredArgsConstructor
@@ -21,6 +23,7 @@ public class InstanceConsumer implements MessageListener {
     private final InstanceProducer instanceProducer;
     private final InstanceDisplay instanceDisplay;
     private final ExecuteDisplay executeDisplay;
+
 
     @Override
     public void onMessage(Message message) {
