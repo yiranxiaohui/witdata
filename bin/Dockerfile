@@ -1,18 +1,10 @@
-FROM web.yunnet.top:12500/maven:3.9.9-amazoncorretto-17-debian as build
+FROM web.yunnet.top:12500/openjdk:17
 LABEL authors="root"
 
-RUN mkdir -p "/opt/witdata"
+RUN mkdir "/opt/witdata"
 
 WORKDIR /opt/witdata
 
-COPY ../../witdata /opt/
+COPY ./witdata.jar /opt/witdata
 
-RUN mvn clean package -DskipTests
-
-#RUN chmod +x /opt/witdata/witdata.jar
-
-CMD ["java", "-jar", "bin/witdata.jar"]
-
-#FROM web.yunnet.top:12500/openjdk:17
-#
-#WORKDIR
+CMD ["java", "-jar", "witdata.jar", "--spring.profiles.active=dev"]
