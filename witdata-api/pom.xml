@@ -60,6 +60,9 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${springboot.version}</version>
+                <configuration>
+                    <outputDirectory>../bin</outputDirectory>
+                </configuration>
                 <executions>
                     <execution>
                         <goals>
