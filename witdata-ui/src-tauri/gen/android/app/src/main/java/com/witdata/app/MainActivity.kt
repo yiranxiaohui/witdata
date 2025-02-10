@@ -1,3 +1,3 @@
-package com.witdata_ui.app
+package com.witdata.app
 
 class MainActivity : TauriActivity()

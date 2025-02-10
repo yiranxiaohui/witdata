@@ -20,7 +20,7 @@ public interface UserMapper {
 
     UserMapper INSTANCE = Mappers.getMapper(UserMapper.class);
 
-    UserDto toUserDTO(TUser tUser);
+    UserDto toUserDto(TUser tUser);
 
     List<UserDto> toUserDtoList(List<TUser> tUserList);
 

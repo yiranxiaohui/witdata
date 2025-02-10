@@ -18,6 +18,7 @@ instance.interceptors.request.use(
     },
     (error) => {
         console.log(error);
+        showToast(error);
     }
 )
 
@@ -41,7 +42,6 @@ instance.interceptors.response.use(
     },
     (error) => {
         console.log(error);
-        showToast(error);
         return Promise.reject(error);
     }
 )

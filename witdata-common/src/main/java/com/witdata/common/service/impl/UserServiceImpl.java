@@ -34,14 +34,14 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDto getUserDtoByUsername(String username) {
         TUser tUser = userBaseService.getOne(new QueryWrapper().eq("username", username));
-        return UserMapper.INSTANCE.toUserDTO(tUser);
+        return UserMapper.INSTANCE.toUserDto(tUser);
     }
 
     @Override
     public UserDto getUserInfoById(Long userId) {
         if (ObjectUtils.isEmpty(userId)) throw new GlobalException(Status.USERIDNOTFOUND);
         TUser tUser = userBaseService.getById(userId);
-        return UserMapper.INSTANCE.toUserDTO(tUser);
+        return UserMapper.INSTANCE.toUserDto(tUser);
     }
 
     @Override

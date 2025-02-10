@@ -6,6 +6,19 @@
     "main"
   ],
   "permissions": [
+    {
+      "identifier": "http:default",
+      "allow": [
+        {
+          "url": "http://*"
+        }
+      ],
+      "deny": [
+        {
+          "url": "http://*"
+        }
+      ]
+    },
     "core:default",
     "store:allow-get-store",
     "store:default",
@@ -15,6 +28,7 @@
     "store:allow-save",
     "store:allow-load",
     "log:default",
-    "notification:default"
+    "notification:default",
+    "http:default"
   ]
 }
