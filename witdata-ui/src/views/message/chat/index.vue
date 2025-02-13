@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { createSession, getMessageList, getSession, readMessage, sendMessage } from '@/api/message';
+import { getMessageList, getSession, readMessage } from '@/api/message';
 import { Message, MessageList, Session } from '@/api/message/type';
-import YHeader from './components/Header.vue';
-import YIcon from '@/components/YIcon.vue';
+import Header from './components/Header.vue';
+import Bottom from './components/Bottom.vue';
 import { useUserStore } from '@/store/user';
 import { listen } from '@tauri-apps/api/event';
 import { isPermissionGranted, requestPermission, sendNotification } from '@tauri-apps/plugin-notification';
@@ -11,8 +11,6 @@ import { useRoute } from 'vue-router';
 
 const messageList = ref({} as MessageList);
 const userId = ref('');
-const msg = ref('');
-const isSend = ref(false);
 const session = ref({} as Session)
 const chatContent = ref<HTMLDivElement>() //装会话的容器
 
@@ -52,19 +50,7 @@ const refresh = () => {
         readMessage(session.value.id, session.value.senderId);
     }
 }
-const clear = (_event: MouseEvent) => {
-    msg.value = '';
-}
 
-const send = async () => {
-    if (session.value.id === undefined && session.value.receiverId !== undefined) {
-        const res = await createSession(session.value);
-        session.value = res.data as Session;
-    }
-    await sendMessage(session.value.id, userId.value, msg.value);
-    refresh();
-    msg.value = '';
-}
 
 listen<Message>('/chat/message', async (event) => {
     messageList.value.list.push(event.payload);
@@ -95,54 +81,46 @@ const scrollToBottom= ()=> {
 
 <template>
     <div class="container">
-        <YHeader></YHeader>
+        <Header></Header>
         <div class="content">
-            <div class="chat" ref="chatContent">
-                <div class="list">
-                    <div class="item" v-for="(item, _index) in messageList.list">
-                        <div class="left" v-if="userId !== item.senderId">
-                            <div>
-                                <van-image :src="messageList.receiver.avatar" round width="40" height="40"/>
-                            </div>
-                            <div class="left-right">
-                                <div class="info">
-                                    <p style="margin: 0%; font-size: 14px; margin-right: 3%; margin-left: 3%;">{{ messageList.receiver.nickname }}</p>
-                                    <p style="margin: 0%; font-size: 12px;">{{ item.sendTime }}</p>
+            <div class="chat-height">
+                <div class="chat" ref="chatContent">
+                    <div class="list">
+                        <div class="item" v-for="(item, _index) in messageList.list">
+                            <div class="left" v-if="userId !== item.senderId">
+                                <div>
+                                    <van-image :src="messageList.receiver.avatar" round width="40" height="40"/>
                                 </div>
-                                <div class="content-text">
-                                    <p class="text">{{ item.content }}</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="right" v-else-if="userId === item.senderId">
-                            <div class="right-left">
-                                <div class="info">
-                                    <p style="margin: 0%; font-size: 12px;">{{ item.sendTime }}</p>
-                                    <p style="margin: 0%; font-size: 14px; margin-right: 3%; margin-left: 3%;">{{ messageList.sender.nickname }}</p>
-                                </div>
-                                <div class="content-text">
-                                    <p class="text">{{ item.content }}</p>
+                                <div class="left-right">
+                                    <div class="info">
+                                        <p style="margin: 0%; font-size: 14px; margin-right: 3%; margin-left: 3%;">{{ messageList.receiver.nickname }}</p>
+                                        <p style="margin: 0%; font-size: 12px;">{{ item.sendTime }}</p>
+                                    </div>
+                                    <div class="content-text">
+                                        <p class="text">{{ item.content }}</p>
+                                    </div>
                                 </div>
                             </div>
-                            <div>
-                                <van-image :src="messageList.receiver.avatar" round width="40" height="40"/>
+                            <div class="right" v-else-if="userId === item.senderId">
+                                <div class="right-left">
+                                    <div class="info">
+                                        <p style="margin: 0%; font-size: 12px;">{{ item.sendTime }}</p>
+                                        <p style="margin: 0%; font-size: 14px; margin-right: 3%; margin-left: 3%;">{{ messageList.sender.nickname }}</p>
+                                    </div>
+                                    <div class="content-text">
+                                        <p class="text">{{ item.content }}</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <van-image :src="messageList.receiver.avatar" round width="40" height="40"/>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="bottom">
-                <van-field class="input" v-model="msg" placeholder="请输入你要发送的内容" 
-                    @focus="isSend = true" @blur="isSend = false" :clearable="true" @clear="clear"/>
-                <div class="buttom" v-if="msg.length === 0">
-                    <YIcon name="biaoqing" :size="32"></YIcon>
-                    <YIcon name="tianjia" :size="32"></YIcon>
-                </div>
-                <div class="buttom" v-else>
-                    <van-button style="width: 100%;" type="primary" @click="send">发送</van-button>
-                </div>
-            </div>
         </div>
+        <Bottom v-bind:session="session" v-bind:user-id="userId"></Bottom>
     </div>
 </template>
 
@@ -156,98 +134,83 @@ const scrollToBottom= ()=> {
 .container {
     height: 100%;
     .content {
+        height: calc(100% - 105px);
         display: flex;
-        justify-content: center;
-        height: 95%;
         flex-direction: column;
-        .chat {
-            width: 100%;
-            height: 93%;
+        .chat-height {
             display: flex;
-            overflow-y: scroll;
-            -ms-overflow-style: none; /* 适用于 Internet Explorer 和旧版 Edge */
-            scrollbar-width: none; /* 适用于 Firefox */
-            .list {
+            justify-content: center;
+            height: 100%;
+            .chat {
+                flex-direction: column;
                 width: 100%;
                 display: flex;
-                flex-direction: column;            
-                .item {
+                overflow-y: scroll;
+                -ms-overflow-style: none; /* 适用于 Internet Explorer 和旧版 Edge */
+                scrollbar-width: none; /* 适用于 Firefox */
+                .list {
                     width: 100%;
                     display: flex;
-                    .left {
-                        display: flex;
-                        flex-direction: row;
-                        justify-content: left;
-                        margin: 3%;
+                    flex-direction: column;            
+                    .item {
                         width: 100%;
-                        .left-right {
-                            width: 70%;
+                        display: flex;
+                        .left {
                             display: flex;
-                            flex-direction: column;
-                            justify-content: right;
-                            align-items: right;
-                            .info {
+                            flex-direction: row;
+                            justify-content: left;
+                            margin: 3%;
+                            width: 100%;
+                            .left-right {
+                                width: 70%;
                                 display: flex;
-                                align-items: center;
-                            }
-                            .content-text {
-                                height: 100%;
-                                display: flex;
-                                justify-content: start;
-                                border-radius: 10px;
-                                margin-top: 1%;
-                                margin-left: 2%;
+                                flex-direction: column;
+                                justify-content: right;
+                                align-items: right;
+                                .info {
+                                    display: flex;
+                                    align-items: center;
+                                }
+                                .content-text {
+                                    height: 100%;
+                                    display: flex;
+                                    justify-content: start;
+                                    border-radius: 10px;
+                                    margin-top: 1%;
+                                    margin-left: 2%;
+                                }
                             }
                         }
-                    }
-                    .right {
-                        display: flex;
-                        flex-direction: row;
-                        justify-content: right;
-                        margin: 3%;
-                        width: 100%;
-                        .right-left {
-                            width: 70%;
+                        .right {
                             display: flex;
-                            flex-direction: column;
+                            flex-direction: row;
                             justify-content: right;
-                            align-items: right;
-                            .info {
+                            margin: 3%;
+                            width: 100%;
+                            .right-left {
+                                width: 70%;
                                 display: flex;
+                                flex-direction: column;
                                 justify-content: right;
-                                align-items: center;
-                            }
-                            .content-text {
-                                height: 100%;
-                                display: flex;
-                                justify-content: start;
-                                border-radius: 10px;
-                                margin-top: 1%;
-                                margin-right: 2%;
-                                justify-content: right;
+                                align-items: right;
+                                .info {
+                                    display: flex;
+                                    justify-content: right;
+                                    align-items: center;
+                                }
+                                .content-text {
+                                    height: 100%;
+                                    display: flex;
+                                    justify-content: start;
+                                    border-radius: 10px;
+                                    margin-top: 1%;
+                                    margin-right: 2%;
+                                    justify-content: right;
+                                }
                             }
                         }
                     }
                 }
-            }
-        }
-        .bottom {
-            height: 7%;
-            display: flex;
-            align-items: center;
-            border-top: 1px rgba(97, 94, 94, 0.144) solid;
-            .input {
-                justify-content: center;
-                margin: 3%;
-                border-radius: 15px;
-                width: 70%;
-            }
-            .buttom {
-                width: 22%;
-                border-radius: 15px;
-                display: flex;
-                justify-content: space-around;
-                margin-right: 2%;
             }
         }
     }

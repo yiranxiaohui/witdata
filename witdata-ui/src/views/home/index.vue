@@ -9,7 +9,7 @@ import { onMounted, ref } from 'vue';
 const value = ref('');
 
 onMounted(() => {
-    invoke('greet', {name: 'Rust'}).then((res) => {
+    invoke('greet').then((res) => {
         value.value = res as string;
     })
 })
