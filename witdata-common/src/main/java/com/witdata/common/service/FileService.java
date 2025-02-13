@@ -6,4 +6,5 @@ public interface FileService {
 
     String uploadAvatar(MultipartFile avatar, Long userId);
 
+    String uploadFile(MultipartFile file, String url);
 }

@@ -134,7 +134,7 @@ const scrollToBottom= ()=> {
 .container {
     height: 100%;
     .content {
-        height: calc(100% - 105px);
+        height: calc(100% - 106px);
         display: flex;
         flex-direction: column;
         .chat-height {

@@ -147,3 +147,23 @@ create table t_user_environment (
     environment_id bigint comment '环境ID',
     container_id varchar(255) comment '容器ID'
 ) engine = InnoDB charset = utf8mb4 comment '用户环境表';
+
+drop table if exists t_version;
+create table t_version (
+    id bigint primary key comment '版本ID',
+    name varchar(255) comment '版本名',
+    url varchar(255) comment '版本地址',
+    content text not null comment '更新内容',
+    upload_time datetime comment '上传时间'
+) engine = InnoDB charset = utf8mb4 comment '应用版本表';
+
+drop table if exists t_community;
+create table t_community (
+    id bigint not null primary key comment '社区ID',
+    name varchar(255) not null comment '社区名',
+    url varchar(255) comment '社区图片地址',
+    del_flag boolean default 0 comment '删除标志（0存在、1删除）',
+    create_time datetime comment '创建时间',
+    creator bigint comment '创建者',
+    remark varchar(500) default null comment '备注'
+) engine InnoDB default charset = utf8mb4 comment '社区表';

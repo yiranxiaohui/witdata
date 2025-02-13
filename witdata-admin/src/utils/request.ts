@@ -48,7 +48,7 @@ instance.interceptors.response.use(
     }
 )
 
-function getConfig() {
+export function getConfig() {
     return {
         baseURL: import.meta.env.VITE_BASE_API,
         timeout: 35000,

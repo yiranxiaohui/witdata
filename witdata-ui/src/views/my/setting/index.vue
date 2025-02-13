@@ -7,12 +7,16 @@ import Update from '@/components/icons/Update.vue';
 import Warning from '@/components/icons/Warning.vue';
 import YHeader from '@/components/YHeader.vue';
 import { useAuthStore } from '@/store/auth';
+import UpdateVersion from '@/components/UpdateVersion.vue';
+import { ref } from 'vue';
 
 const onLogout = () => {
     const authStore = useAuthStore();
     authStore.logout();
     authStore.goLogin();
 }
+
+const showCheck = ref(false);
 
 </script>
 
@@ -45,7 +49,7 @@ const onLogout = () => {
                     <p class="center">清除缓存</p>
                     <van-icon class="right" name="arrow" size="20" color="#A6A5AC"/>
                 </div>
-                <div class="row">
+                <div class="row" @click="showCheck = true">
                     <Update class="left"></Update>
                     <p class="center">检查更新</p>
                     <van-icon class="right" name="arrow" size="20" color="#A6A5AC"/>
@@ -60,7 +64,7 @@ const onLogout = () => {
                 <van-button round type="danger">退出登录</van-button>
             </div>
         </div>
-
+        <UpdateVersion v-if="showCheck" v-model="showCheck"></UpdateVersion>
     </div>
 </template>
 

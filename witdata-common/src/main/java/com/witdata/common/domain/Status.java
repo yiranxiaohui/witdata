@@ -14,7 +14,7 @@ public enum Status {
     LOGINSUCCESS(200, "登录成功！"),
     REGISTERSUCCESS(2000, "注册成功！"),
     LOGOUTSUCCESS(200, "注销成功！"),
-    UPLOADSUCCESS(200,"上传成功！"),
+    UPLOADSUCCESS(2000,"上传成功！"),
     SELECTSUCCESS(200, "查询成功！"),
     ARTICLEEDITSUCCESS(200, "文章修改成功！"),
     SUCCESS(200, "获取成功！"),
@@ -98,7 +98,8 @@ public enum Status {
     INSTANCEEDITSUCCESS(200, "实例修改成功！"),
     ENVIRONMENTNOTEXISTS(6090, "环境不存在！"),
     SERVERERROR(500, "服务器异常"),
-    READERROR(500, "阅读失败！");
+    READERROR(500, "阅读失败！"),
+    CHECKVERSIONSUCCESS(2000, "你已经是最新版！");
 
 
     private final Integer code;

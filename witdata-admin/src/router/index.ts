@@ -63,6 +63,11 @@ const router = createRouter({
 					name: "OnlineCodeEnvironment",
 					component: () => import('@/views/code/environment/index.vue'),
 					meta: { title: '环境管理' }
+				},
+				{
+					path: "/system/version",
+					name: "SystemVersion",
+					component: () => import('@/views/system/version/index.vue')
 				}
 			]
 		},

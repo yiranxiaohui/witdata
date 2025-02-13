@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TUser;
  * 用户表 映射层。
  *
  * @author admin
- * @since 2025-02-06
+ * @since 2025-02-13
  */
 public interface UserBaseMapper extends BaseMapper<TUser> {
 

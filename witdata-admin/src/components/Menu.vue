@@ -9,6 +9,8 @@ import Instance from './icons/docker/Instance.vue';
 import Image from './icons/docker/Image.vue';
 import Code from './icons/code/Code.vue';
 import Environment from './icons/code/Environment.vue';
+import System from './icons/system/System.vue';
+import Version from './icons/system/Version.vue';
 
 const isCollapse = defineModel("isCollapse");
 
@@ -75,6 +77,16 @@ const handleClose = () => {
                 <el-menu-item index="/code/environment">
                     <el-icon><Environment /></el-icon>
                     <span>环境管理</span>
+                </el-menu-item>
+            </el-sub-menu>
+            <el-sub-menu index="3" class="item">
+                <template #title>
+                    <el-icon><System /></el-icon>
+                    <span>系统管理</span>
+                </template>
+                <el-menu-item index="/system/version">
+                    <el-icon><Version /></el-icon>
+                    <span>版本管理</span>
                 </el-menu-item>
             </el-sub-menu>
         </el-menu>
