@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import YBottom from '@/components/YBottom.vue';
+import Tabbar from '@/components/Tabbar.vue';
 
 </script>
 
 <template>
     <div class="container">
         <RouterView />
-        <YBottom></YBottom>
+        <Tabbar></Tabbar>
     </div>
 </template>
 

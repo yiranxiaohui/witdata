@@ -4,11 +4,14 @@
     <content url="file://$MODULE_DIR$" dumb="true">
       <excludeFolder url="file://$MODULE_DIR$/Repository" />
       <excludeFolder url="file://$MODULE_DIR$/server" />
+      <excludeFolder url="file://$MODULE_DIR$/server158772069008543744" />
       <excludeFolder url="file://$MODULE_DIR$/witdata-docker/.idea" />
       <excludeFolder url="file://$MODULE_DIR$/witdata-docker/target" />
+      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/dist" />
       <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/.gradle" />
       <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/.idea" />
       <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/app/build" />
+      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/app/src/main/java/com/witdata/app/generated" />
       <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/app/src/main/java/com/witdata_ui/app/generated" />
       <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/buildSrc/.gradle" />
       <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/buildSrc/build" />

@@ -62,9 +62,11 @@
                 <version>${springboot.version}</version>
                 <configuration>
                     <outputDirectory>../bin</outputDirectory>
+                    <skip>false</skip>
                 </configuration>
                 <executions>
                     <execution>
+                        <id>repackage</id>
                         <goals>
                             <goal>repackage</goal>
                         </goals>

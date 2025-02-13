@@ -73,6 +73,13 @@ docker run \
 1. 前端开发
 前端使用图标，默认使用SVG格式，存至components/icons里面
 
+### 部署教程
+1. 后端服务部署（Docker方式）
+```bash
+docker pull web.yunnet.top:12500/witdata:latest
+docker run -d -p 12888:12888 web.yunnet.top:12500/witdata:latest
+```
+
 #### 参与贡献
 
 1.  Fork 本仓库
