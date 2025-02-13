@@ -16,6 +16,8 @@ public interface UserService {
 
     List<UserVo> getUserList();
 
+    List<UserVo> getUserListBySleep();
+
     List<UserVo> searchUserList(String keyword);
 
     void follow(Long followeeId);

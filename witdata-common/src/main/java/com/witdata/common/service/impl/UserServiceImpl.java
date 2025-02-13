@@ -58,6 +58,12 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public List<UserVo> getUserListBySleep() {
+        List<TUser> tUserList = userBaseService.list();
+        return UserMapper.INSTANCE.toUserVoList(tUserList);
+    }
+
+    @Override
     public List<UserVo> searchUserList(String keyword) {
         Long userId = idUtils.getUserIdByRequest();
         QueryWrapper queryWrapper = new QueryWrapper().notIn("id", userId);
