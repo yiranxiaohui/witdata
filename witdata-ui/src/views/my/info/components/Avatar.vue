@@ -2,13 +2,7 @@
 import { uploadAvatar } from '@/api/user';
 import { UploaderFileListItem } from 'vant';
 import { onMounted, ref, Ref } from 'vue';
-type Upload = {
-    content: string,
-    file: File,
-    message: string,
-    objectUrl: string,
-    status: string
-}
+
 const avatar = defineModel() as Ref<string>;
 const file = ref([
     { url: ''}

@@ -162,6 +162,7 @@ create table t_community (
     id bigint not null primary key comment '社区ID',
     name varchar(255) not null comment '社区名',
     url varchar(255) comment '社区图片地址',
+    description text comment '社区介绍',
     del_flag boolean default 0 comment '删除标志（0存在、1删除）',
     create_time datetime comment '创建时间',
     creator bigint comment '创建者',

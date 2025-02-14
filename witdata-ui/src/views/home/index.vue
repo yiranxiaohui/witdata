@@ -5,6 +5,10 @@ import Topic from '@/components/icons/Topic.vue';
 import { router } from '@/router';
 import { invoke } from '@tauri-apps/api/core';
 import { onMounted, ref } from 'vue';
+import Course from './components/Course.vue';
+import Resource from './components/Resource.vue';
+import Class from '@/components/icons/Class.vue';
+import Article from './components/Article.vue';
 
 const value = ref('');
 
@@ -28,7 +32,7 @@ const toUserCode = (_event: MouseEvent) => {
         <div class="swipe">
             <van-swipe class="my-swipe" :autoplay="3000" indicator-color="white">
                 <van-swipe-item>
-                    <van-image :src="'1.jpg'" fit="contain"/>
+                    <van-image :src="'0.png'" fit="contain"/>
                 </van-swipe-item>
             </van-swipe>
         </div>
@@ -48,8 +52,15 @@ const toUserCode = (_event: MouseEvent) => {
                     <Search></Search>
                 </template>
             </van-grid-item>
-            <van-grid-item icon="photo-o" text="资源" />
+            <van-grid-item text="课堂管理">
+                <template #icon>
+                    <Class></Class>
+                </template>
+            </van-grid-item>
         </van-grid>
+        <Course style="padding-bottom: 3%;"></Course>
+        <Resource style="padding-bottom: 3%;"></Resource>
+        <Article></Article>
     </div>
 </template>
 
@@ -66,5 +77,9 @@ const toUserCode = (_event: MouseEvent) => {
         margin: 3%;
         display: flex;
     }
+}
+.course {
+    width: 88%;
+    background-color: white;
 }
 </style>

@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TDockerExecute;
  * Docker终端表 映射层。
  *
  * @author admin
- * @since 2025-02-13
+ * @since 2025-02-14
  */
 public interface DockerExecuteBaseMapper extends BaseMapper<TDockerExecute> {
 

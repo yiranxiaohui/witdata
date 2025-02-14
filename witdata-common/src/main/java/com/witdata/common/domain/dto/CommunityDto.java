@@ -8,4 +8,10 @@ import lombok.*;
 @NoArgsConstructor
 @ToString
 public class CommunityDto {
+
+    private Long id;
+
+    private String name;
+
+    private String url;
 }

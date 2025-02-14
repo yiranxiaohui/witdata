@@ -99,7 +99,8 @@ public enum Status {
     ENVIRONMENTNOTEXISTS(6090, "环境不存在！"),
     SERVERERROR(500, "服务器异常"),
     READERROR(500, "阅读失败！"),
-    CHECKVERSIONSUCCESS(2000, "你已经是最新版！");
+    CHECKVERSIONSUCCESS(2000, "你已经是最新版！"),
+    GetUserIdError(500, "获取用户ID失败");
 
 
     private final Integer code;
