@@ -19,7 +19,7 @@ public class PermController {
     @PostMapping("/add")
     public Result<String> addPerm(@RequestBody PermDto perm) {
         permService.savePerm(perm);
-        return Result.ok(Status.REGISTERSUCCESS);
+        return Result.ok(Status.PERMSAVESUCCESS);
     }
 
     @GetMapping("/list")

@@ -7,6 +7,7 @@ import com.witdata.common.base.service.UserRoleBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.RoleDto;
 import com.witdata.common.domain.dto.RolePermDto;
+import com.witdata.common.domain.dto.RoleUserDto;
 import com.witdata.common.domain.entity.TRole;
 import com.witdata.common.domain.entity.TRolePerm;
 import com.witdata.common.domain.entity.TUserRole;
@@ -15,6 +16,7 @@ import com.witdata.common.mapper.RoleMapper;
 import com.witdata.common.util.SnowflakeUtils;
 import com.witdata.common.service.RoleService;
 import com.witdata.common.util.IdUtils;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
@@ -33,8 +35,8 @@ public class RoleServiceImpl implements RoleService {
     private final RoleBaseService roleBaseService;
     private final UserRoleBaseService userRoleBaseService;
     private final RolePermBaseService rolePermBaseService;
+    private final HttpServletRequest request;
     private final SnowflakeUtils snowflakeUtils;
-    private final IdUtils idUtils;
 
     @Override
     public List<String> getRoleCodeListByUserId(Long userId) {
@@ -73,7 +75,7 @@ public class RoleServiceImpl implements RoleService {
         TRole tRole = RoleMapper.INSTANCE.toTRole(roleDto);
         tRole.setId(id);
         tRole.setCreateTime(LocalDateTime.now());
-        tRole.setCreateBy(idUtils.getUserIdByRequest());
+        tRole.setCreateBy((Long) request.getAttribute("userId"));
         boolean save = roleBaseService.save(tRole);
         if (!save) throw new GlobalException(Status.ROLESAVEERROR);
     }
@@ -82,6 +84,15 @@ public class RoleServiceImpl implements RoleService {
     public List<RoleDto> getRoleList() {
         List<TRole> tRoleList = roleBaseService.list();
         return RoleMapper.INSTANCE.toRoleDtoList(tRoleList);
+    }
+
+    @Override
+    public void addUser(RoleUserDto roleUser) {
+        userRoleBaseService.save(TUserRole.builder()
+                .id(snowflakeUtils.nextId())
+                .roleId(roleBaseService.getOne(new QueryWrapper().eq("name",roleUser.getRoleName())).getId())
+                .userId(roleUser.getUserId())
+                .build());
     }
 
     public List<TRole> getRoleListByUserId(Long userId) {

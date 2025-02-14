@@ -5,11 +5,14 @@ import { ElMessage, ElMessageBox } from 'element-plus';
 import { onMounted, ref } from 'vue';
 import YUserInfoEdit from './components/YUserInfoEdit.vue';
 import YPasswordEdit from './components/YPasswordEdit.vue';
+import type { Role } from '@/api/auth/type';
+import { addOneUserRole, getRoleList } from '@/api/auth';
 
 const tableData = ref([] as UserInfo[]);
 const drawer = ref(false);
 const item = ref({} as UserInfo);
 const dialogVisible = ref(false);
+const roleList = ref([] as Role[]);
 
 onMounted(() => {
     refresh();
@@ -18,7 +21,10 @@ onMounted(() => {
 const refresh = () => {
     getUserInfoList().then((res) => {
         tableData.value = res as UserInfo[];
-    })
+    });
+    getRoleList().then((res) => {
+        roleList.value = res.data as Role[];
+    });
 }
 
 const openDelete = (userId: string) => {
@@ -48,6 +54,16 @@ const resetPassword = (userInfo: UserInfo) => {
     dialogVisible.value = true;
 }
 
+const addUserRole = (userId: string, roleName: string) => {
+    addOneUserRole({roleName, userId}).then((res) => {
+        if (res.code === 5200) {
+            ElMessage.success(res.msg);
+        } else {
+            ElMessage.error("错误码:"+res.code+"\n错误信息: "+res.msg);
+        }
+    });
+}
+
 </script>
 
 <template>
@@ -69,6 +85,19 @@ const resetPassword = (userInfo: UserInfo) => {
                     <el-button link type="primary" size="small" @click="openDelete(scope.row.id)">删除</el-button>
                     <el-button link type="primary" size="small" @click="openEdit(scope.row)">修改</el-button>
                     <el-button link type="primary" size="small" @click="resetPassword(scope.row)">重置密码</el-button>
+                    <!-- TODO:加入已有角色判定逻辑，即用户已有角色后变为修改角色 -->
+                    <el-dropdown size="small" split-button type="primary">
+                        <span class="el-dropdown-link">
+                            添加角色
+                        </span>
+                        <template #dropdown>
+                            <el-dropdown-menu>
+                                <el-dropdown-item v-for="role in roleList">
+                                    <div @click="addUserRole(scope.row.id,role.name)">{{ role.name }}</div>
+                                </el-dropdown-item>
+                            </el-dropdown-menu>
+                        </template>
+                    </el-dropdown>
                 </template>
             </el-table-column>
         </el-table>

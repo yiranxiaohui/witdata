@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { addOnePerm } from '@/api/auth';
 import type { Perm } from '@/api/auth/type';
+import { ElMessage } from 'element-plus';
 import { ref } from 'vue';
 
 
@@ -8,7 +10,15 @@ const onShow = defineModel("onShow");
 const formData = ref({} as Perm);
 
 const onSubmit = () => {
-
+    addOnePerm(formData.value).then((res) => {
+        if (res.code === 5100) {
+            onShow.value = false;
+            ElMessage.success(res.msg);
+        } else {
+            ElMessage.error("错误码:"+res.code+"\n错误信息: "+res.msg);
+        }
+    });
+    onShow.value = false;
 }
 
 </script>
@@ -31,8 +41,8 @@ const onSubmit = () => {
                 </el-form-item>
             </el-form>
             <div class="row">
-                <el-button @click="onShow = false" type="primary">取消</el-button>
                 <el-button @click="onSubmit()" type="primary">提交</el-button>
+                <el-button @click="onShow = false" type="primary">取消</el-button>
             </div>
         </el-dialog>
     </div>
