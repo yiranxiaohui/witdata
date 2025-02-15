@@ -70,30 +70,32 @@ const addUserRole = () => {
 </script>
 
 <template>
-    <div>
-        <el-button plain @click="dialogFormVisible = true" type="primary">
-            用户添加角色
-        </el-button>
-        <el-dialog v-model="dialogFormVisible" title="用户添加角色" width="500">
-            <el-form :model="userRole">
-                <el-form-item label="用户名">
-                    <el-select v-model="userRole.userId" placeholder="请选择用户名">
-                        <el-option v-for="userInfo in tableData" :label="userInfo.nickname" :value="userInfo.id" />
-                    </el-select>
-                </el-form-item>
-                <el-form-item label="角色名">
-                    <el-select v-model="userRole.roleName" placeholder="请选择角色名">
-                        <el-option v-for="role in roleList" :lable="role.name" :value="role.name"/>
-                    </el-select>
-                </el-form-item>
-            </el-form>
-            <template #footer>
-                <div class="dialog-footer">
-                    <el-button type="primary" @click="addUserRole">确认</el-button>
-                    <el-button @click="dialogFormVisible = false">取消</el-button>
-                </div>
-            </template>
-        </el-dialog>
+    <div class="content">
+        <div class="header">
+            <el-button @click="dialogFormVisible = true" type="primary">
+                用户添加角色
+            </el-button>
+            <el-dialog v-model="dialogFormVisible" title="用户添加角色" width="500">
+                <el-form :model="userRole" label-width="auto" style="max-width: 300px">
+                    <el-form-item label="用户名">
+                        <el-select v-model="userRole.userId" placeholder="请选择用户">
+                            <el-option v-for="userInfo in tableData" :label="userInfo.nickname" :value="userInfo.id" />
+                        </el-select>
+                    </el-form-item>
+                    <el-form-item label="角色名">
+                        <el-select v-model="userRole.roleName" placeholder="请选择角色">
+                            <el-option v-for="role in roleList" :lable="role.name" :value="role.name"/>
+                        </el-select>
+                    </el-form-item>
+                </el-form>
+                <template #footer>
+                    <div class="dialog-footer">
+                        <el-button type="primary" @click="addUserRole">确认</el-button>
+                        <el-button @click="dialogFormVisible = false">取消</el-button>
+                    </div>
+                </template>
+            </el-dialog>
+        </div>
         <el-table :data="tableData" style="width: 100%" stripe border>
             <el-table-column prop="nickname" label="昵称" />
             <el-table-column prop="username" label="用户名" />
@@ -120,5 +122,11 @@ const addUserRole = () => {
 </template>
 
 <style lang="scss" scoped>
-
+.content {
+    background-color: white;
+    padding: 1%;
+    .header {
+        padding: 1%;
+    }
+}
 </style>

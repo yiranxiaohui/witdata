@@ -1,5 +1,5 @@
 import request from "@/utils/request"
-import type { Login, Perm, Register, Role, UserRole } from "./type";
+import type { Login, Perm, Register, Role, RolePerm, UserRole } from "./type";
 
 export const doLogin = (data: Login) => {
     return request.post("/auth/login", data);
@@ -35,4 +35,8 @@ export const addOneRole = (role: Role) => {
 
 export const addOneUserRole = (data: UserRole) => {
     return request.post("/auth/role/user/add", data);
+}
+
+export const addOneRolePerm = (data: RolePerm) => {
+    return request.post("/auth/role/perm/add", data);
 }

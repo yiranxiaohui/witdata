@@ -84,6 +84,7 @@ public enum Status {
     ROLESAVEERROR(5201, "角色添加错误！"),
     ROLESAVESUCCESS(5200, "角色添加成功！"),
     ROLEPERMSAVESUCCESS(5200, "角色权限添加成功！"),
+    ROLEPERMALREADYEXISTS(5201,"该角色已有该权限"),
     ROLEALREADYEXISTS(5200, "角色已经存在！"),
     USERROLESAVESUCCESS(5200, "用户角色添加成功！"),
     USERROLEALREADYEXISTS(5201, "该用户已有该角色"),

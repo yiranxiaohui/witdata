@@ -1,6 +1,7 @@
 package com.witdata.common.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
+import com.witdata.common.base.service.PermBaseService;
 import com.witdata.common.base.service.RoleBaseService;
 import com.witdata.common.base.service.RolePermBaseService;
 import com.witdata.common.base.service.UserRoleBaseService;
@@ -35,6 +36,7 @@ public class RoleServiceImpl implements RoleService {
     private final RoleBaseService roleBaseService;
     private final UserRoleBaseService userRoleBaseService;
     private final RolePermBaseService rolePermBaseService;
+    private final PermBaseService permBaseService;
     private final HttpServletRequest request;
     private final SnowflakeUtils snowflakeUtils;
 
@@ -58,10 +60,14 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     public void addPerm(RolePermDto rolePerm) {
+        Long roleId = roleBaseService.getOne(new QueryWrapper().eq("name",rolePerm.getRoleName())).getId();
+        Long permId = permBaseService.getOne(new QueryWrapper().eq("name",rolePerm.getPermName())).getId();
+        boolean exists = rolePermBaseService.exists(new QueryWrapper().eq("role_id",roleId).eq("perm_id",permId));
+        if(exists)throw new GlobalException(Status.ROLEPERMALREADYEXISTS);
         rolePermBaseService.save(TRolePerm.builder()
                 .id(snowflakeUtils.nextId())
-                .roleId(rolePerm.getRoleId())
-                .permId(rolePerm.getPermId())
+                .roleId(roleId)
+                .permId(permId)
                 .build());
     }
 

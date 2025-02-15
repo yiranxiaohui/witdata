@@ -10,8 +10,6 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 public class RolePermDto {
-    @JsonSerialize(using = ToStringSerializer.class)
-    private Long roleId;
-    @JsonSerialize(using = ToStringSerializer.class)
-    private Long permId;
+    private Long roleName;
+    private Long permName;
 }

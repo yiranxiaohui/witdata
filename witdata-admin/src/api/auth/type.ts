@@ -68,3 +68,14 @@ export type UserRole = {
      */
     roleName: string,
 }
+
+export type RolePerm = {
+    /**
+     * 角色名
+     */
+    roleName: string,
+    /**
+     * 权限名
+     */
+    permName: string,
+}
