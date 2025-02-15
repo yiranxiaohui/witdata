@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { createSession, sendMessage } from '@/api/message';
-import { Session } from '@/api/message/type';
+import { createSession, getMessageList, sendMessage } from '@/api/message';
+import { MessageList, Session } from '@/api/message/type';
 import YIcon from '@/components/YIcon.vue';
 import { Ref, ref } from 'vue';
 const userId = defineModel("userId") as Ref<string>;
 const session = defineModel("session") as Ref<Session>;
+const emit = defineEmits(['send']);
 const isSend = ref(false);
 const msg = ref('');
 const clear = (_event: MouseEvent) => {
@@ -17,6 +18,7 @@ const send = async () => {
     }
     await sendMessage(session.value.id, userId.value, msg.value);
     msg.value = '';
+    emit('send');
 }
 </script>
 

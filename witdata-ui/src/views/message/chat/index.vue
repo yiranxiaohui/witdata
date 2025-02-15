@@ -120,7 +120,7 @@ const scrollToBottom= ()=> {
                 </div>
             </div>
         </div>
-        <Bottom v-bind:session="session" v-bind:user-id="userId"></Bottom>
+        <Bottom v-bind:session="session" v-bind:user-id="userId" v-on:send="refresh"></Bottom>
     </div>
 </template>
 

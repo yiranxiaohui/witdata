@@ -19,8 +19,4 @@
       <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/target" />
     </content>
   </component>
-  <component name="NewModuleRootManager" inherit-compiler-output="true">
-    <exclude-output />
-    <orderEntry type="sourceFolder" forTests="false" />
-  </component>
 </module>
