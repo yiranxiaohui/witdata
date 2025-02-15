@@ -57,3 +57,14 @@ export type Role = {
      */
     code: string,
 }
+
+export type UserRole = {
+    /**
+     * 用户ID
+     */
+    userId: number,
+    /**
+     * 角色名
+     */
+    roleName: string,
+}

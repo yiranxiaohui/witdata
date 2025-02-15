@@ -5,7 +5,7 @@ import { ElMessage, ElMessageBox } from 'element-plus';
 import { onMounted, ref } from 'vue';
 import YUserInfoEdit from './components/YUserInfoEdit.vue';
 import YPasswordEdit from './components/YPasswordEdit.vue';
-import type { Role } from '@/api/auth/type';
+import type { Role, UserRole } from '@/api/auth/type';
 import { addOneUserRole, getRoleList } from '@/api/auth';
 
 const tableData = ref([] as UserInfo[]);
@@ -13,6 +13,8 @@ const drawer = ref(false);
 const item = ref({} as UserInfo);
 const dialogVisible = ref(false);
 const roleList = ref([] as Role[]);
+const dialogFormVisible = ref(false);
+const userRole = ref({} as UserRole);
 
 onMounted(() => {
     refresh();
@@ -54,20 +56,44 @@ const resetPassword = (userInfo: UserInfo) => {
     dialogVisible.value = true;
 }
 
-const addUserRole = (userId: string, roleName: string) => {
-    addOneUserRole({roleName, userId}).then((res) => {
+const addUserRole = () => {
+    addOneUserRole(userRole.value).then((res) => {
         if (res.code === 5200) {
             ElMessage.success(res.msg);
         } else {
             ElMessage.error("错误码:"+res.code+"\n错误信息: "+res.msg);
         }
     });
+    dialogFormVisible.value = false;
 }
 
 </script>
 
 <template>
     <div>
+        <el-button plain @click="dialogFormVisible = true" type="primary">
+            用户添加角色
+        </el-button>
+        <el-dialog v-model="dialogFormVisible" title="用户添加角色" width="500">
+            <el-form :model="userRole">
+                <el-form-item label="用户名">
+                    <el-select v-model="userRole.userId" placeholder="请选择用户名">
+                        <el-option v-for="userInfo in tableData" :label="userInfo.nickname" :value="userInfo.id" />
+                    </el-select>
+                </el-form-item>
+                <el-form-item label="角色名">
+                    <el-select v-model="userRole.roleName" placeholder="请选择角色名">
+                        <el-option v-for="role in roleList" :lable="role.name" :value="role.name"/>
+                    </el-select>
+                </el-form-item>
+            </el-form>
+            <template #footer>
+                <div class="dialog-footer">
+                    <el-button type="primary" @click="addUserRole">确认</el-button>
+                    <el-button @click="dialogFormVisible = false">取消</el-button>
+                </div>
+            </template>
+        </el-dialog>
         <el-table :data="tableData" style="width: 100%" stripe border>
             <el-table-column prop="nickname" label="昵称" />
             <el-table-column prop="username" label="用户名" />
@@ -85,19 +111,6 @@ const addUserRole = (userId: string, roleName: string) => {
                     <el-button link type="primary" size="small" @click="openDelete(scope.row.id)">删除</el-button>
                     <el-button link type="primary" size="small" @click="openEdit(scope.row)">修改</el-button>
                     <el-button link type="primary" size="small" @click="resetPassword(scope.row)">重置密码</el-button>
-                    <!-- TODO:加入已有角色判定逻辑，即用户已有角色后变为修改角色 -->
-                    <el-dropdown size="small" split-button type="primary">
-                        <span class="el-dropdown-link">
-                            添加角色
-                        </span>
-                        <template #dropdown>
-                            <el-dropdown-menu>
-                                <el-dropdown-item v-for="role in roleList">
-                                    <div @click="addUserRole(scope.row.id,role.name)">{{ role.name }}</div>
-                                </el-dropdown-item>
-                            </el-dropdown-menu>
-                        </template>
-                    </el-dropdown>
                 </template>
             </el-table-column>
         </el-table>

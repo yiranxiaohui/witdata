@@ -88,9 +88,12 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     public void addUser(RoleUserDto roleUser) {
+        Long roleId = roleBaseService.getOne(new QueryWrapper().eq("name",roleUser.getRoleName())).getId();
+        boolean exists = userRoleBaseService.exists(new QueryWrapper().eq("user_id",roleUser.getUserId()).eq("role_id",roleId));
+        if(exists)throw new GlobalException(Status.USERROLEALREADYEXISTS);
         userRoleBaseService.save(TUserRole.builder()
                 .id(snowflakeUtils.nextId())
-                .roleId(roleBaseService.getOne(new QueryWrapper().eq("name",roleUser.getRoleName())).getId())
+                .roleId(roleId)
                 .userId(roleUser.getUserId())
                 .build());
     }
