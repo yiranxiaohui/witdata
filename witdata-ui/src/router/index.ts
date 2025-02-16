@@ -12,8 +12,8 @@ const routes = [
                 component: () => import('@/views/home/index.vue'),
             },
             {
-                path: '/teacher',
-                component: () => import('@/views/teacher/index.vue'),
+                path: '/assistant',
+                component: () => import('@/views/assistant/index.vue'),
             },
             {
                 path: '/community',
@@ -102,22 +102,3 @@ export const router = createRouter({
     history: createMemoryHistory(),
     routes: routes,
 });
-
-// // 路由守卫
-// router.beforeEach((to, from, next) => {
-//     if (to.path === '/login' || to.path === '/register') {
-//         // 登录或注册页面，直接放行
-//         next();
-//     } else {
-//         // 其他页面，检查用户是否已登录
-//         const authStore = useAuthStore();
-//         console.log(authStore.getIsLogin);
-//         // if (!useAuthStore().getIsLogin) {
-//         //     // 用户未登录，重定向到登录页面
-//         //     next('/login');
-//         // } else {
-//         //     // 用户已登录，继续路由导航
-//         //     next();
-//         // }
-//     }
-// });

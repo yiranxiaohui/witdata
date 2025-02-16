@@ -3,7 +3,7 @@
 </script>
 
 <template>
-    <div>teacher</div>
+    <div>AI助教</div>
 </template>
 
 <style lang="scss" scoped>
