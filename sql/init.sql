@@ -168,3 +168,16 @@ create table t_community (
     creator bigint comment '创建者',
     remark varchar(500) default null comment '备注'
 ) engine InnoDB default charset = utf8mb4 comment '社区表';
+
+
+drop table if exists t_log;
+create table t_log (
+    id bigint primary key comment '日志ID',
+    user_id bigint comment '用户ID',
+    ip varchar(255) comment 'IP',
+    platform varchar(255) comment '平台',
+    type varchar(255) comment '操作类型',
+    content varchar(255) comment '内容',
+    created datetime comment '创建时间'
+) engine InnoDB default charset = utf8mb4 comment '日志表';
+

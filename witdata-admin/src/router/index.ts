@@ -6,10 +6,16 @@ const router = createRouter({
 	routes: [
 		{
 			path: '/',
-			name: 'Home',
-			component: () => import("@/views/home/index.vue"),
-			meta: { title: '首页' },
+			name: 'Index',
+			redirect: '/home',
+			component: () => import("@/views/index.vue"),
 			children: [
+				{
+					path: '/home',
+					name: 'Home',
+					component: () => import('@/views/home/index.vue'),
+					meta: { title: '首页' }
+				},
 				{
 					path: '/user',
 					name: 'User',
@@ -68,6 +74,11 @@ const router = createRouter({
 					path: "/system/version",
 					name: "SystemVersion",
 					component: () => import('@/views/system/version/index.vue')
+				},
+				{
+					path: "/system/notice",
+					name: "SystemNotice",
+					component: () => import('@/views/system/notice/index.vue')
 				}
 			]
 		},

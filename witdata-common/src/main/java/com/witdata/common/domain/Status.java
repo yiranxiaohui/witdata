@@ -24,6 +24,8 @@ public enum Status {
     STARTSUCCESS(200, "启动成功！"),
     EDITSUCCESS(2000, "修改成功！"),
     READSUCCESS(200, "阅读成功！"),
+    LogSaveSuccess(2000, "日志保存成功！"),
+    GetVisitTimestampSuccess(2000, "获取访问次数成功！"),
     SENDCOMMANDSUCCESS(2000, "发送成功！"),
     UPDATESUCCESS(200, "修改成功！"),
     UPDATEERROR(200, "修改失败！"),

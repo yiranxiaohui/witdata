@@ -14,6 +14,8 @@ import Version from './icons/system/Version.vue';
 import Resource from './icons/resource/Resource.vue';
 import Community from './icons/community/Community.vue';
 import Quartz from './icons/quartz/Quartz.vue';
+import Notice from './icons/system/Notice.vue';
+import Log from './icons/log/Log.vue';
 
 const isCollapse = defineModel("isCollapse");
 
@@ -91,6 +93,10 @@ const handleClose = () => {
                     <el-icon><Version /></el-icon>
                     <span>版本管理</span>
                 </el-menu-item>
+                <el-menu-item index="/system/notice">
+                    <el-icon><Notice /></el-icon>
+                    <span>公告管理</span>
+                </el-menu-item>
             </el-sub-menu>
             <el-sub-menu index="4" class="item">
                 <template #title>
@@ -108,6 +114,12 @@ const handleClose = () => {
                 <template #title>
                     <el-icon><Quartz /></el-icon>
                     <span>定时任务</span>
+                </template>
+            </el-sub-menu>
+            <el-sub-menu index="7" class="item">
+                <template #title>
+                    <el-icon><Log /></el-icon>
+                    <span>日志管理</span>
                 </template>
             </el-sub-menu>
         </el-menu>

@@ -1,5 +1,6 @@
-import request from "@/utils/request";
+import request, { type Result } from "@/utils/request";
 import type { UserInfo } from "./type";
+import axios from "axios";
 
 export const getUserInfo = () => {
     return request.get("/user/info");
@@ -52,4 +53,11 @@ export const editPassword = (userId: string, password: string) => {
         "id": userId,
         "password": password
     })
+}
+
+export const getUserIp = async () => {
+    const instance = axios.create();
+    const res = await instance.get("https://api.ipify.org/?format=json") as Result;
+    const data = res.data as {ip: string}
+    return data.ip;
 }
