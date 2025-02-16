@@ -33,7 +33,7 @@ export const searchUserList = (keyword: string) => {
 }
 
 export const followUser = (followeeId: string) => {
-    return request.post("/user/follow?followeeId="+followeeId)
+    return request.post("/user/follow?followeeId=" + followeeId)
 }
 
 export const deleteUser = (userId: string) => {
@@ -58,7 +58,7 @@ export const editPassword = (userId: string, password: string) => {
 export const uploadAvatar = (avatar: File) => {
     return request.post("/user/avatar/upload", {
         "avatar": avatar
-    },{
+    }, {
         headers: {
             "Content-Type": "multipart/form-data"
         }

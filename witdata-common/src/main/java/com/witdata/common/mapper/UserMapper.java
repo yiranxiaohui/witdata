@@ -2,10 +2,7 @@ package com.witdata.common.mapper;
 
 import com.witdata.common.domain.dto.FollowDto;
 import com.witdata.common.domain.dto.UserRoleDto;
-import com.witdata.common.domain.entity.TUser;
-import com.witdata.common.domain.entity.TUserFollow;
-import com.witdata.common.domain.entity.TUserInstance;
-import com.witdata.common.domain.entity.TUserRole;
+import com.witdata.common.domain.entity.*;
 import com.witdata.common.domain.req.RegisterRequest;
 import com.witdata.common.domain.dto.UserDto;
 import com.witdata.common.domain.vo.UserVo;

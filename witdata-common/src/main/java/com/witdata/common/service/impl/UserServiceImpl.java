@@ -1,9 +1,12 @@
 package com.witdata.common.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
+import com.witdata.common.base.service.RoleBaseService;
 import com.witdata.common.base.service.UserBaseService;
 import com.witdata.common.base.service.UserFollowBaseService;
+import com.witdata.common.base.service.UserRoleBaseService;
 import com.witdata.common.domain.Status;
+import com.witdata.common.domain.entity.TRole;
 import com.witdata.common.domain.entity.TUser;
 import com.witdata.common.domain.dto.UserDto;
 import com.witdata.common.domain.entity.TUserFollow;
@@ -21,6 +24,7 @@ import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.Serializable;
 import java.util.List;
 
 @Service
@@ -28,20 +32,36 @@ import java.util.List;
 public class UserServiceImpl implements UserService {
     private final UserBaseService userBaseService;
     private final UserFollowBaseService userFollowBaseService;
+    private final UserRoleBaseService userRoleBaseService;
+    private final RoleBaseService roleBaseService;
     private final IdUtils idUtils;
     private final FileService fileService;
 
     @Override
     public UserDto getUserDtoByUsername(String username) {
         TUser tUser = userBaseService.getOne(new QueryWrapper().eq("username", username));
-        return UserMapper.INSTANCE.toUserDto(tUser);
+        UserDto userDto = UserMapper.INSTANCE.toUserDto(tUser);
+        userDto.setRoleCode("NULL");
+        boolean exists = userRoleBaseService.exists(new QueryWrapper().eq("user_id", tUser.getId()));
+        if (exists){
+            Long roleId = userRoleBaseService.getOne(new QueryWrapper().eq("user_id",tUser.getId())).getRoleId();
+            userDto.setRoleCode(roleBaseService.getById(roleId).getCode()); ;
+        }
+        return userDto;
     }
 
     @Override
     public UserDto getUserInfoById(Long userId) {
         if (ObjectUtils.isEmpty(userId)) throw new GlobalException(Status.USERIDNOTFOUND);
         TUser tUser = userBaseService.getById(userId);
-        return UserMapper.INSTANCE.toUserDto(tUser);
+        UserDto userDto = UserMapper.INSTANCE.toUserDto(tUser);
+        userDto.setRoleCode("NULL");
+        boolean exists = userRoleBaseService.exists(new QueryWrapper().eq("user_id", userId));
+        if (exists){
+            Long roleId = userRoleBaseService.getOne(new QueryWrapper().eq("user_id",userId)).getRoleId();
+            userDto.setRoleCode(roleBaseService.getById(roleId).getCode()); ;
+        }
+        return userDto;
     }
 
     @Override

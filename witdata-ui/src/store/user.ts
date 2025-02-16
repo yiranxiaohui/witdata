@@ -7,6 +7,7 @@ export const useUserStore = defineStore('user', () => {
     const user = ref({} as User);
     const getUser = computed(() => user.value)
     const getId = computed(() => user.value.id)
+    const getRoleCode = computed(() => user.value.roleCode)
     async function doGetUserInfo() {
         if (Object.keys(user.value).length == 0) {
             const res = await getUserInfo();
@@ -16,7 +17,7 @@ export const useUserStore = defineStore('user', () => {
     }
     return {
         user,
-        getUser, getId,
+        getUser, getId, getRoleCode,
         doGetUserInfo
     }
 })

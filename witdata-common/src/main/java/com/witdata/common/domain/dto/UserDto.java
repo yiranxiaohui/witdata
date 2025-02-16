@@ -35,4 +35,6 @@ public class UserDto {
 
     @JSONField(serialize = false)
     private Integer status;
+
+    private String roleCode;
 }

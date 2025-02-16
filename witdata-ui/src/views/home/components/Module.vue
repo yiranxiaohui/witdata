@@ -31,7 +31,7 @@ const toUserCode = (_event: MouseEvent) => {
                         <Search></Search>
                     </template>
                 </van-grid-item>
-                <van-grid-item text="课堂管理">
+                <van-grid-item text="加入课堂">
                     <template #icon>
                         <Class></Class>
                     </template>

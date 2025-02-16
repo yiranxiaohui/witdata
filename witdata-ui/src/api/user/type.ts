@@ -6,7 +6,8 @@ export type User = {
     nickname: string,
     username: string,
     password: string,
-    phone: string
+    phone: string,
+    roleCode: string
 }
 
 export type UserInfo = {
