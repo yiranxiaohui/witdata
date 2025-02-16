@@ -21,6 +21,7 @@
     "@xterm/xterm": "^5.5.0",
     "axios": "^1.7.7",
     "markdown-it": "^14.1.0",
+    "monaco-editor": "^0.52.2",
     "pinia": "^2.2.5",
     "vant": "^4.9.8",
     "vue": "^3.3.4",

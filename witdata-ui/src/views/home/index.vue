@@ -2,7 +2,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { onMounted, ref } from 'vue';
 import Course from './components/Course.vue';
-import Resource from './components/Resource.vue';
 import Article from './components/Article.vue';
 import Module from './components/Module.vue';
 
@@ -22,13 +21,12 @@ onMounted(() => {
         <div class="swipe">
             <van-swipe class="my-swipe" :autoplay="3000" indicator-color="white">
                 <van-swipe-item>
-                    <van-image :src="'0.png'" fit="contain"/>
+                    <van-image :src="'0.jpg'" fit="contain"/>
                 </van-swipe-item>
             </van-swipe>
         </div>
         <Module style="margin-bottom: 3%;"></Module>
         <Course style="padding-bottom: 3%;"></Course>
-        <Resource style="padding-bottom: 3%;"></Resource>
         <Article></Article>
     </div>
 </template>
@@ -38,9 +36,14 @@ onMounted(() => {
     height: 100%;
     display: flex;
     flex-direction: column;
+    overflow-y: scroll;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE 10+ */
     .swipe {
         margin: 3%;
         display: flex;
+        width: 94%;
+        height: 20%;
     }
 }
 .course {

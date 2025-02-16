@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import YHeader from '@/components/YHeader.vue';
-import ExecuteTerm from './components/ExecuteTerm.vue';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { Term } from '@/api/docker/type';
+import Editor from './components/Editor.vue';
 
 const term = ref({} as Term)
 
@@ -21,9 +21,13 @@ onMounted(() => {
 <template>
     <div class="container">
         <YHeader></YHeader>
-        <ExecuteTerm v-if="true" v-model="term"></ExecuteTerm>
+        <Editor></Editor>
     </div>
 </template>
 
 <style lang="scss" scoped>
+.container {
+    width: 100%;
+    height: 100%;
+}
 </style>
