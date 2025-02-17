@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
  * 环境表 实体类。
  *
  * @author admin
- * @since 2025-02-15
+ * @since 2025-02-17
  */
 @Data
 @Builder
@@ -45,5 +45,10 @@ public class TEnvironment implements Serializable {
      * 容器环境
      */
     private String containerEnv;
+
+    /**
+     * 类型
+     */
+    private String type;
 
 }

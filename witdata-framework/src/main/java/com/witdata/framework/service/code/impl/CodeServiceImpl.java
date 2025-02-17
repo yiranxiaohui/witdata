@@ -9,6 +9,7 @@ import com.witdata.common.domain.dto.EnvironmentDto;
 import com.witdata.common.domain.dto.InstanceDto;
 import com.witdata.common.domain.entity.TUserEnvironment;
 import com.witdata.common.exception.GlobalException;
+import com.witdata.common.mapper.EnvironmentMapper;
 import com.witdata.common.util.IdUtils;
 import com.witdata.framework.service.code.CodeService;
 import com.witdata.framework.service.code.EnvironmentService;
@@ -29,6 +30,7 @@ public class CodeServiceImpl implements CodeService {
     private final EnvironmentService environmentService;
     private final InstanceService instanceService;
     private final ContainerService containerService;
+
     @Override
     public void createCodeEnvironment(CodeDto codeDto) {
         InstanceDto instance = codeDto.getInstance();
@@ -72,5 +74,16 @@ public class CodeServiceImpl implements CodeService {
             });
         }
         return codeDtoList;
+    }
+
+    @Override
+    public void runCode() {
+
+    }
+
+    @Override
+    public EnvironmentDto getEnvironmentByCodeId(Long codeId) {
+        TUserEnvironment tUserEnvironment = userEnvironmentBaseService.getById(codeId);
+        return environmentService.getEnvironmentById(tUserEnvironment.getEnvironmentId());
     }
 }

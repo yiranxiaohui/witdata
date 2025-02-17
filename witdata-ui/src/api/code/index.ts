@@ -19,3 +19,18 @@ export const createUserEnvironment = (name: string, user: User, instance: Instan
         "environment": environment
     })
 }
+
+export const runCode = (id: string, content: string) => {
+    return request.post("/code/run", {
+        "id": id,
+        "content": content
+    });
+}
+
+export const getEnvironmentInfoByCodeId = (id: string) => {
+    return request.get("/code/environment/info", {
+        params: {
+            "codeId": id
+        }
+    })
+}

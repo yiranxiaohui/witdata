@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TUserEnvironment;
  * 用户环境表 服务层。
  *
  * @author admin
- * @since 2025-02-15
+ * @since 2025-02-17
  */
 public interface UserEnvironmentBaseService extends IService<TUserEnvironment> {
 

@@ -50,4 +50,5 @@ public class EnvironmentServiceImpl implements EnvironmentService {
         TEnvironment tEnvironment = environmentBaseService.getOne(new QueryWrapper().eq("id", id));
         return EnvironmentMapper.INSTANCE.toEnvironmentDto(tEnvironment);
     }
+
 }

@@ -26,7 +26,7 @@ const back = () => {
 .container-icon {
     display: flex;
     background-color: white;
-    flex-basis: 5%;
+    flex-basis: 50px;
     flex-direction: row;
     align-items: center;
     border-bottom: 1px rgba(0, 0, 0, 0.13) solid;

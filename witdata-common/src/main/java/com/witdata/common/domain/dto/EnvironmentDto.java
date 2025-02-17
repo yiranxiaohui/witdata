@@ -21,6 +21,8 @@ public class EnvironmentDto {
 
     private String name;
 
+    private String type;
+
     private String imageName;
 
     private List<String> containerEnv;

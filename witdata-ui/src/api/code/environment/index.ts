@@ -8,3 +8,11 @@ export const getEnvironmentList = () => {
 export const createEnvironment = (data: Environment) => {
     return request.post("/code/environment/create", data)
 }
+
+export const getEnvironmentInfoById = (id: string) => {
+    return request.get("/code/environment/info", {
+        params: {
+            "id": id
+        }
+    })
+}

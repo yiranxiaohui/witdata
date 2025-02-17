@@ -1,27 +1,30 @@
 <script setup lang="ts">
-import YHeader from '@/components/YHeader.vue';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
-import { Term } from '@/api/docker/type';
 import Editor from './components/Editor.vue';
+import { Environment } from '@/api/code/environment/type';
+import { getEnvironmentInfoByCodeId } from '@/api/code';
 
-const term = ref({} as Term)
+const environment = ref({} as Environment)
+const codeId = ref('');
 
 onMounted(() => {
     const route = useRoute();
     const id = route.query.id;
-    console.log(id);
-    term.value =  {
-        input: '123',
-    } as Term;
+    if (id != null) {
+        getEnvironmentInfoByCodeId(id as string).then((res) => {
+            environment.value = res.data as Environment;
+        })
+    }
 })
 
 </script>
 
 <template>
     <div class="container">
-        <YHeader></YHeader>
-        <Editor></Editor>
+        <Editor class="editor" v-model:codeId="codeId"
+            v-model="environment"
+        />
     </div>
 </template>
 
@@ -29,5 +32,8 @@ onMounted(() => {
 .container {
     width: 100%;
     height: 100%;
+    .editor {
+        height: calc(100%);
+    }
 }
 </style>

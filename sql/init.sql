@@ -134,6 +134,7 @@ drop table if exists t_environment;
 create table t_environment (
     id bigint primary key comment '环境ID',
     name varchar(255) comment '环境名',
+    type varchar(255) comment '环境类型',
     image_name varchar(255) comment '镜像名',
     container_env text comment '容器环境'
 ) engine = InnoDB charset = utf8mb4 comment '环境表';

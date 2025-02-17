@@ -29,4 +29,9 @@ public class CodeController {
         return Result.ok(Status.CREATESUCCESS);
     }
 
+    @PostMapping("/run")
+    public Result<String> runCode(@RequestBody CodeDto codeDto) {
+        codeService.runCode();
+        return Result.ok();
+    }
 }
