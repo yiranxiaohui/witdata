@@ -17,5 +17,4 @@ public class InstanceConfiguration {
         return instanceMessageService;
     }
 
-
 }

@@ -3,6 +3,7 @@ package com.witdata.rabbit.service;
 import com.witdata.rabbit.consumer.InstanceConsumer;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.amqp.core.AcknowledgeMode;
 import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitAdmin;
@@ -22,16 +23,19 @@ public class InstanceMessageService {
     public InstanceMessageService(ConnectionFactory connectionFactory, InstanceConsumer instanceConsumer, RabbitAdmin rabbitAdmin) {
         this.rabbitAdmin = rabbitAdmin;
         this.instanceConsumer = instanceConsumer;
-        container = new SimpleMessageListenerContainer();
+        this.container = new SimpleMessageListenerContainer();
         container.setConnectionFactory(connectionFactory);
         container.setMessageListener(instanceConsumer);
-        container.start();
+        container.setAcknowledgeMode(AcknowledgeMode.MANUAL);
     }
 
     public void addQueue(String queueName) {
         Queue queue = new Queue(queueName);
         rabbitAdmin.declareQueue(queue);
         container.addQueueNames(queueName);
+        if (!container.isRunning()) {
+            container.start();
+        }
         log.info("正在监听{}队列！", queueName);
     }
 

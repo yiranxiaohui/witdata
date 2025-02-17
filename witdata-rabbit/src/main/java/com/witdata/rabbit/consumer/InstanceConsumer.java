@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.core.AcknowledgeMode;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageListener;
+import org.springframework.amqp.rabbit.listener.api.ChannelAwareMessageListener;
 import org.springframework.stereotype.Component;
 import org.springframework.util.ObjectUtils;
 
@@ -22,15 +23,15 @@ import java.util.concurrent.CompletableFuture;
 @Component
 @Slf4j
 @RequiredArgsConstructor
-public class InstanceConsumer implements MessageListener {
+public class InstanceConsumer implements ChannelAwareMessageListener {
     private final InstanceProducer instanceProducer;
     private final InstanceDisplay instanceDisplay;
     private final ExecuteDisplay executeDisplay;
-    private final Channel channel;
 
     @Override
-    public void onMessage(Message message) {
+    public void onMessage(Message message, Channel channel) {
         new Thread(() -> {
+            long deliveryTag = message.getMessageProperties().getDeliveryTag();
             HandleStatus handleStatus = JSON.parseObject(message.getBody(), HandleStatus.class);
             if (handleStatus.getHandle() == Handle.RegisterInstance) {
                 instanceDisplay.registerInstance(handleStatus.getData());
@@ -39,6 +40,11 @@ public class InstanceConsumer implements MessageListener {
             }else {
                 HandleStatus lock = instanceProducer.getHandleStatusMap().get(handleStatus.getId());
                 if (!ObjectUtils.isEmpty(lock)) {
+                    try {
+                        channel.basicAck(deliveryTag, false);
+                    } catch (IOException e) {
+                        log.error("消息ACK处理失败！{}", e.getMessage());
+                    }
                     synchronized (lock) {
                         lock.setStatus(handleStatus.getStatus());
                         lock.setData(handleStatus.getData());
@@ -46,7 +52,7 @@ public class InstanceConsumer implements MessageListener {
                     }
                 } else {
                     try {
-                        channel.basicNack(message.getMessageProperties().getDeliveryTag(), false, true);
+                        channel.basicNack(deliveryTag, false, true);
                     } catch (IOException e) {
                         log.error("消息重新入队失败！{}", e.getMessage());
                     }
@@ -57,6 +63,6 @@ public class InstanceConsumer implements MessageListener {
 
     @Override
     public void containerAckMode(AcknowledgeMode mode) {
-        MessageListener.super.containerAckMode(mode);
+        log.info("containerAckMode：{}", mode);
     }
 }
