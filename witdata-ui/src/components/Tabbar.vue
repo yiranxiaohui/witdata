@@ -42,7 +42,7 @@ onMounted(() => {
                     </div>
                 </template>
             </van-tabbar-item>
-            <van-tabbar-item to="/teacher">
+            <van-tabbar-item to="/assistant">
                 <p class="title">助教</p>
                 <template #icon="" class="icon">
                     <div>

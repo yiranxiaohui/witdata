@@ -35,7 +35,8 @@ const checkRole = () => {
         <div class="row" v-if="showTeacher">
             <YIcon class="icon" name="pinglun" :size="50" text="课堂管理"></YIcon>
             <YIcon class="icon" name="pinglun" :size="50" text="学生管理"></YIcon>
-            <YIcon class="icon" name="pinglun" :size="50" text="问题答疑"></YIcon>
+            <YIcon class="icon" name="pinglun" :size="50" text="教师管理"></YIcon>
+            <YIcon class="icon" name="pinglun" :size="50" text="一键出题"></YIcon>
         </div>
     </div>
 </template>
