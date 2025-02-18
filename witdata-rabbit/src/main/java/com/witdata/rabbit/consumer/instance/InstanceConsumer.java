@@ -1,10 +1,9 @@
-package com.witdata.rabbit.consumer;
+package com.witdata.rabbit.consumer.instance;
 
 import com.alibaba.fastjson2.JSON;
 import com.rabbitmq.client.Channel;
 import com.witdata.rabbit.display.ExecuteDisplay;
 import com.witdata.rabbit.display.InstanceDisplay;
-import com.witdata.rabbit.service.InstanceService;
 import com.witdata.rabbit.domain.Handle;
 import com.witdata.rabbit.domain.HandleStatus;
 import com.witdata.rabbit.producer.InstanceProducer;
@@ -12,13 +11,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.core.AcknowledgeMode;
 import org.springframework.amqp.core.Message;
-import org.springframework.amqp.core.MessageListener;
 import org.springframework.amqp.rabbit.listener.api.ChannelAwareMessageListener;
 import org.springframework.stereotype.Component;
 import org.springframework.util.ObjectUtils;
 
 import java.io.IOException;
-import java.util.concurrent.CompletableFuture;
 
 @Component
 @Slf4j

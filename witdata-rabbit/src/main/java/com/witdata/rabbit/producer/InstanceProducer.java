@@ -12,24 +12,33 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
 @Component
-@RequiredArgsConstructor
 @Data
 @Slf4j
 public class InstanceProducer {
-    private final RabbitTemplate rabbitTemplate;
-    private final Map<Long, HandleStatus> handleStatusMap;
+    private Long serverId;
+    private RabbitTemplate rabbitTemplate;
+    private Map<Long, HandleStatus> handleStatusMap;
+
+    @Autowired
+    public InstanceProducer(RabbitTemplate rabbitTemplate, Map<Long, HandleStatus> handleStatusMap) {
+        this.serverId = IdUtils.createId();
+        this.rabbitTemplate = rabbitTemplate;
+        this.handleStatusMap = handleStatusMap;
+    }
 
     public <T> String send(Long instanceId, Handle handle, T data) throws GlobalException {
         String queueName = "/instance/" + instanceId;
         Long id = IdUtils.createId();
         HandleStatus handleStatus = HandleStatus.builder()
                 .id(id)
+                .serverId(serverId)
                 .status(HandleStatus.Status.Waiting)
                 .handle(handle)
                 .build();
@@ -60,6 +69,7 @@ public class InstanceProducer {
     public <T> void syncSend(Long instanceId, Handle handle,T data) {
         HandleStatus handleStatus = HandleStatus.builder()
                 .id(IdUtils.createId())
+                .serverId(serverId)
                 .handle(handle)
                 .data(JSON.toJSONString(data))
                 .build();
