@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TPerm;
  * 权限表 服务层。
  *
  * @author admin
- * @since 2025-02-17
+ * @since 2025-02-18
  */
 public interface PermBaseService extends IService<TPerm> {
 

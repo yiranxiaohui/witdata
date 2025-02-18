@@ -8,6 +8,7 @@ export const init = async () => {
     await authStore.init();
     const messageStore = useMessageStore();
     await messageStore.init();
+    
 }
 
 export const doCheckUpdate = async () => {

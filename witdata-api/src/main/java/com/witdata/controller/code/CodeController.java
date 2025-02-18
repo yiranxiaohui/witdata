@@ -2,11 +2,13 @@ package com.witdata.controller.code;
 
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
+import com.witdata.common.domain.dto.CodeContentDto;
 import com.witdata.common.domain.dto.CodeDto;
 import com.witdata.common.domain.entity.TUserEnvironment;
 import com.witdata.common.service.sql.SqlService;
 import com.witdata.framework.service.code.CodeService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,8 +32,15 @@ public class CodeController {
     }
 
     @PostMapping("/run")
-    public Result<String> runCode(@RequestBody CodeDto codeDto) {
-        codeService.runCode();
+    public Result<String> runCode(@RequestBody CodeContentDto codeContentDto) {
+        if (ObjectUtils.isEmpty(codeContentDto.getId())) return Result.fail(Status.PARAMERROR);
+        codeService.runCode(codeContentDto);
         return Result.ok();
+    }
+
+    @GetMapping("/info")
+    public Result<CodeDto> getCodeInfo(@RequestParam("codeId") Long codeId) {
+        CodeDto codeDto = codeService.getCodeInfoByCodeId(codeId);
+        return Result.ok(Status.SUCCESS, codeDto);
     }
 }

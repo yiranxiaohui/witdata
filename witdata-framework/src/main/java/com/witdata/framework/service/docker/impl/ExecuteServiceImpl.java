@@ -1,5 +1,6 @@
 package com.witdata.framework.service.docker.impl;
 
+import com.alibaba.fastjson2.JSON;
 import com.witdata.common.base.service.DockerExecuteBaseService;
 import com.witdata.common.domain.docker.Container;
 import com.witdata.common.domain.docker.Execute;
@@ -18,9 +19,12 @@ public class ExecuteServiceImpl implements ExecuteService {
 
     @Override
     public String createExecute(InstanceContainerDto instanceContainerDto) {
-        return instanceProducer.send(instanceContainerDto.getInstanceId(), Handle.CreateExecute, Container.builder()
+        String data = instanceProducer.send(instanceContainerDto.getInstanceId(), Handle.CreateExecute, Container.builder()
                         .id(instanceContainerDto.getContainerId())
                 .build());
+        System.out.println("data = " + data);
+        ExecuteDto executeDto = JSON.parseObject(data, ExecuteDto.class);
+        return executeDto.getExecuteId();
     }
 
     @Override

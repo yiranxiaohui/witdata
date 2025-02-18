@@ -11,13 +11,13 @@ const codeId = ref('');
 onMounted(() => {
     const route = useRoute();
     const id = route.query.id;
-    if (id != null) {
+    if (id != null && !Array.isArray(id)) {
+        codeId.value = id;
         getEnvironmentInfoByCodeId(id as string).then((res) => {
             environment.value = res.data as Environment;
         })
     }
 })
-
 </script>
 
 <template>

@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TCommunity;
  * 社区表 映射层。
  *
  * @author admin
- * @since 2025-02-17
+ * @since 2025-02-18
  */
 public interface CommunityBaseMapper extends BaseMapper<TCommunity> {
 

@@ -139,15 +139,24 @@ create table t_environment (
     container_env text comment '容器环境'
 ) engine = InnoDB charset = utf8mb4 comment '环境表';
 
-drop table if exists t_user_environment;
-create table t_user_environment (
+drop table if exists t_user_code;
+create table t_user_code (
     id bigint primary key comment 'ID',
-    name varchar(255) comment '环境名',
+    name varchar(255) comment '编码环境名',
     user_id bigint comment '用户ID',
     instance_id bigint comment '实例ID',
     environment_id bigint comment '环境ID',
     container_id varchar(255) comment '容器ID'
-) engine = InnoDB charset = utf8mb4 comment '用户环境表';
+) engine = InnoDB charset = utf8mb4 comment '用户编码表';
+
+drop table if exists t_code_content;
+create table t_code_content (
+    id bigint primary key comment 'ID',
+    code_id bigint comment '编码环境ID',
+    content text comment '内容',
+    created datetime comment '创建时间',
+    updated datetime comment '更新时间'
+) engine = InnoDB charset = utf8mb4 comment '编码内容表';
 
 drop table if exists t_version;
 create table t_version (

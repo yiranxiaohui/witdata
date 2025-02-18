@@ -2,23 +2,17 @@
 import { defineComponent, onBeforeMount, onBeforeUnmount, onMounted, onWatcherCleanup, Ref, ref, watch } from 'vue'
 import * as monaco from 'monaco-editor'
 
-const options = defineModel() as Ref<monaco.editor.IStandaloneEditorConstructionOptions>;
-const editor = ref({} as monaco.editor.IStandaloneCodeEditor);
-const codeEditBox = ref();
+// const editor = defineModel("editor") as Ref<monaco.editor.IStandaloneCodeEditor>;
+const codeEditBox = ref<HTMLElement | null>(null);
+// const content = defineModel("content") as Ref<string>;
+const content = defineModel("content") as Ref<string>;
+const options = ref({} as monaco.editor.IStandaloneEditorConstructionOptions);
+let editor = {} as monaco.editor.IStandaloneCodeEditor;
 
 onMounted(() => {
     init();
 })
 
-watch(options, () => {
-    if(options.value.language && options.value.value) {
-        const model = editor.value.getModel();
-        if (model) {
-            monaco.editor.setModelLanguage(model, options.value.language);
-            editor.value.setValue(options.value.value);
-        }
-    }
-})
 const init = () => {
     monaco.languages.typescript.javascriptDefaults.setDiagnosticsOptions({
         noSemanticValidation: true,
@@ -28,6 +22,7 @@ const init = () => {
         target: monaco.languages.typescript.ScriptTarget.ES2020,
         allowNonTsExtensions: true
     })
+    options.value.value = content.value;
     options.value.wordWrap = 'on';
     options.value.theme = 'vs-dark';
     options.value.automaticLayout = true;
@@ -36,7 +31,13 @@ const init = () => {
         showWords: true,
         showKeywords: true
     }
-    editor.value = monaco.editor.create(codeEditBox.value, options.value)
+    if (codeEditBox.value != null) {
+        editor = monaco.editor.create(codeEditBox.value, options.value)
+    }
+    editor.onDidChangeModelContent(() => {
+        const now = editor.getValue();
+        content.value = now;
+    })
 }
 </script>
 

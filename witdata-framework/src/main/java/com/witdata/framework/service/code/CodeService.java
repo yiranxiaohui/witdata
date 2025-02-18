@@ -1,5 +1,6 @@
 package com.witdata.framework.service.code;
 
+import com.witdata.common.domain.dto.CodeContentDto;
 import com.witdata.common.domain.dto.CodeDto;
 import com.witdata.common.domain.dto.EnvironmentDto;
 
@@ -14,7 +15,10 @@ public interface CodeService {
 
     List<CodeDto> getUserCodeList(Long userId);
 
-    void runCode();
+    void runCode(CodeContentDto codeContentDto);
 
     EnvironmentDto getEnvironmentByCodeId(Long codeId);
+
+    CodeDto getCodeInfoByCodeId(Long codeId);
+
 }

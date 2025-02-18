@@ -1,19 +1,18 @@
 package com.witdata.framework.service.code.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.UserEnvironmentBaseService;
+import com.witdata.common.base.service.UserCodeBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.docker.Container;
-import com.witdata.common.domain.dto.CodeDto;
-import com.witdata.common.domain.dto.EnvironmentDto;
-import com.witdata.common.domain.dto.InstanceDto;
-import com.witdata.common.domain.entity.TUserEnvironment;
+import com.witdata.common.domain.dto.*;
+import com.witdata.common.domain.entity.TUserCode;
 import com.witdata.common.exception.GlobalException;
-import com.witdata.common.mapper.EnvironmentMapper;
+import com.witdata.common.mapper.CodeMapper;
 import com.witdata.common.util.IdUtils;
 import com.witdata.framework.service.code.CodeService;
 import com.witdata.framework.service.code.EnvironmentService;
 import com.witdata.framework.service.docker.ContainerService;
+import com.witdata.framework.service.docker.ExecuteService;
 import com.witdata.rabbit.service.InstanceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -26,10 +25,11 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class CodeServiceImpl implements CodeService {
-    private final UserEnvironmentBaseService userEnvironmentBaseService;
+    private final UserCodeBaseService userCodeBaseService;
     private final EnvironmentService environmentService;
     private final InstanceService instanceService;
     private final ContainerService containerService;
+    private final ExecuteService executeService;
 
     @Override
     public void createCodeEnvironment(CodeDto codeDto) {
@@ -38,8 +38,7 @@ public class CodeServiceImpl implements CodeService {
         EnvironmentDto environment = codeDto.getEnvironment();
         if (ObjectUtils.isEmpty(environment)) throw new GlobalException(Status.ENVIRONMENTNOTEXISTS);
         Container container = containerService.createContainer(instance.getId(), environment.getImageName());
-        System.out.println("container = " + container);
-        TUserEnvironment tUserEnvironment = TUserEnvironment.builder()
+        TUserCode tUserCode = TUserCode.builder()
                 .id(IdUtils.createId())
                 .name(codeDto.getName())
                 .userId(codeDto.getUser().getId())
@@ -47,43 +46,67 @@ public class CodeServiceImpl implements CodeService {
                 .environmentId(environment.getId())
                 .containerId(container.getId())
                 .build();
-        userEnvironmentBaseService.save(tUserEnvironment);
+        userCodeBaseService.save(tUserCode);
     }
 
     @Override
     public List<CodeDto> getUserCodeList(Long userId) {
-        List<TUserEnvironment> tUserEnvironmentList =
-                userEnvironmentBaseService.list(
+        List<TUserCode> tUserCodeList =
+                userCodeBaseService.list(
                         new QueryWrapper().eq("user_id", userId)
                 );
         List<CodeDto> codeDtoList = new ArrayList<>();
-        if (!CollectionUtils.isEmpty(tUserEnvironmentList)) {
-            tUserEnvironmentList.forEach(tUserEnvironment -> {
-                EnvironmentDto environmentDto = environmentService.getEnvironmentById(tUserEnvironment.getEnvironmentId());
-                InstanceDto instanceDto = instanceService.getInstanceById(tUserEnvironment.getInstanceId());
+        if (!CollectionUtils.isEmpty(tUserCodeList)) {
+            tUserCodeList.forEach(tUserCode -> {
+                EnvironmentDto environmentDto = environmentService.getEnvironmentById(tUserCode.getEnvironmentId());
+                InstanceDto instanceDto = instanceService.getInstanceById(tUserCode.getInstanceId());
                 if (ObjectUtils.isEmpty(instanceDto)) return;
-                Container containerStatus = containerService.getContainerStatus(instanceDto.getId(), tUserEnvironment.getContainerId());
-                codeDtoList.add(CodeDto.builder()
-                                .id(tUserEnvironment.getId())
-                                .containerId(containerStatus.getId())
-                                .name(tUserEnvironment.getName())
-                                .environment(environmentDto)
-                                .instance(instanceDto)
-                                .status(containerStatus.getStatus())
-                        .build());
+                try {
+                    Container containerStatus = containerService.getContainerStatus(instanceDto.getId(), tUserCode.getContainerId());
+                    codeDtoList.add(CodeDto.builder()
+                            .id(tUserCode.getId())
+                            .containerId(containerStatus.getId())
+                            .name(tUserCode.getName())
+                            .environment(environmentDto)
+                            .instance(instanceDto)
+                            .status(containerStatus.getStatus())
+                            .build());
+                } catch (GlobalException e) {
+                    return;
+                }
             });
         }
         return codeDtoList;
     }
 
     @Override
-    public void runCode() {
-
+    public void runCode(CodeContentDto codeContentDto) {
+        System.out.println("codeContentDto = " + codeContentDto);
+        TUserCode tUserCode = userCodeBaseService.getById(codeContentDto.getId());
+        executeService.startExecute(ExecuteDto.builder()
+                        .instanceId(tUserCode.getInstanceId())
+                        .executeId(codeContentDto.getExecuteId())
+                .build());
+        System.out.println("executeStart");
+        executeService.sendCommand(ExecuteDto.builder()
+                        .instanceId(tUserCode.getInstanceId())
+                        .executeId(codeContentDto.getExecuteId())
+                        .command(codeContentDto.getContent())
+                .build());
     }
 
     @Override
     public EnvironmentDto getEnvironmentByCodeId(Long codeId) {
-        TUserEnvironment tUserEnvironment = userEnvironmentBaseService.getById(codeId);
-        return environmentService.getEnvironmentById(tUserEnvironment.getEnvironmentId());
+        TUserCode tUserCode = userCodeBaseService.getById(codeId);
+        return environmentService.getEnvironmentById(tUserCode.getEnvironmentId());
+    }
+
+    @Override
+    public CodeDto getCodeInfoByCodeId(Long codeId) {
+        TUserCode tUserCode = userCodeBaseService.getById(codeId);
+        CodeDto codeDto = CodeMapper.INSTANCE.toCodeDto(tUserCode);
+        InstanceDto instanceDto = instanceService.getInstanceById(tUserCode.getInstanceId());
+        codeDto.setInstance(instanceDto);
+        return codeDto;
     }
 }

@@ -11,7 +11,13 @@ export const useMessageStore = defineStore('message', () => {
         await invoke('start_mqtt', {userId: userId});
     }
 
+    const publish = async (topic: string) => {
+        await invoke('publish', {
+            "topic": topic
+        });
+    }
+
     return {
-        init
+        init, publish
     }
 })

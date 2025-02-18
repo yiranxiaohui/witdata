@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { invoke } from '@tauri-apps/api/core';
 import { onMounted, ref } from 'vue';
 import Course from './components/Course.vue';
 import Article from './components/Article.vue';
@@ -8,9 +7,9 @@ import Module from './components/Module.vue';
 const value = ref('');
 
 onMounted(() => {
-    invoke('greet').then((res) => {
-        value.value = res as string;
-    })
+    // invoke('greet').then((res) => {
+    //     value.value = res as string;
+    // })
 })
 
 </script>

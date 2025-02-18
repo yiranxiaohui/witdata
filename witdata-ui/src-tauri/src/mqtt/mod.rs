@@ -1,46 +1,70 @@
 use core::str;
-use std::{thread, time::Duration};
-
-use rumqttc::v5::{Client, Connection, MqttOptions};
+use std::{sync::OnceLock, time::Duration};
+use log::error;
+use rumqttc::v5::{AsyncClient, EventLoop, MqttOptions};
 use serde_json::Value;
 use tauri::{AppHandle, Emitter};
+
+use crate::RUNTIME;
+
+struct Handle {
+
+}
 
 #[tauri::command]
 pub fn start_mqtt(app: AppHandle, user_id: &str) {
     init(app, user_id);
 }
 
+#[tauri::command]
+pub async fn publish(topic: String) {
+    match CLIENT.get() {
+        None => {
+            error!("MQTT client is not configured");
+        }
+        Some(client) => {
+            let topic = topic;
+            if let Err(err) = client.subscribe(topic, rumqttc::v5::mqttbytes::QoS::AtMostOnce).await {
+                error!("error => {}", err);
+            }
+        }
+    }
+}
+
+static CLIENT: OnceLock<AsyncClient> = OnceLock::new();
+
 fn init(app: AppHandle, user_id: &str) {
     let mut mqttoptions = MqttOptions::new(user_id, "web.yunnet.top", 12883);
     mqttoptions
         .set_keep_alive(Duration::from_secs(5))
         .set_credentials("test01", "123456");
-    let (client, connection) = Client::new(mqttoptions, 10);
-    let user_id = user_id.to_string();
-    thread::spawn(move || publish(client, user_id));
-    thread::spawn(move || subscribe(app, connection));
+    let (client, event_loop) = AsyncClient::new(mqttoptions, 10);
+    CLIENT.set(client).unwrap();
+    let runtime = &RUNTIME;
+    runtime.spawn(subscribe(app, event_loop));
 }
 
-pub fn publish(client: Client, user_id: String) {
-    let topic = format!("/chat/message/{}", user_id);
-    let _ = client.subscribe(topic, rumqttc::v5::mqttbytes::QoS::AtMostOnce);
-}
-
-pub fn subscribe(app: AppHandle, mut connection: Connection) {
-    for (i, notification) in connection.iter().enumerate() {
+pub async fn subscribe(app: AppHandle, mut event_loop: EventLoop) {
+    loop {
+        let notification = event_loop.poll().await;
         match notification {
-            Ok(notif) => {
-                if let rumqttc::v5::Event::Incoming(packet) = notif {
+            Ok(notification) => {
+                if let rumqttc::v5::Event::Incoming(packet) = notification {
                     if let rumqttc::v5::mqttbytes::v5::Packet::Publish(publish) = packet {
-                        let bytes = publish.payload.to_vec();
-                        let payload: Value = serde_json::from_slice(&bytes).unwrap();
-                        println!("{i}. Publish = {:?}", payload);
-                        let _ = app.emit("/chat/message", payload);
+                        let vec = publish.payload.to_vec();
+                        let payload = String::from_utf8(vec).unwrap();
+                        println!("topic = {:?}. Publish = {:?}", publish.topic, payload);
+                        let topic = String::from_utf8(publish.topic.to_vec()).unwrap();
+                        if topic.starts_with("/execute/message") {
+                            let _ = app.emit("/execute/message", payload);
+                        } else {
+                            let _ = app.emit("/chat/message", payload);
+                        }
                     }
                 }
             }
             Err(error) => {
-                println!("{i}. Notification = {error:?}");
+                println!("Notification->error = {error:?}");
                 return;
             }
         }
