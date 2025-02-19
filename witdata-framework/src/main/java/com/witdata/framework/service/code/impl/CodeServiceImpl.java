@@ -89,6 +89,9 @@ public class CodeServiceImpl implements CodeService {
                         .instanceId(tUserCode.getInstanceId())
                         .executeId(codeContentDto.getExecuteId())
                 .build());
+        EnvironmentDto environmentDto = environmentService.getEnvironmentById(tUserCode.getEnvironmentId());
+        String prefixCommand = environmentDto.getPrefixCommand();
+        codeContentDto.setContent(prefixCommand + '\n' + codeContentDto.getContent());
         executeService.sendCommand(ExecuteDto.builder()
                         .instanceId(tUserCode.getInstanceId())
                         .executeId(codeContentDto.getExecuteId())

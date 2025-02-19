@@ -136,7 +136,8 @@ create table t_environment (
     name varchar(255) comment '环境名',
     type varchar(255) comment '环境类型',
     image_name varchar(255) comment '镜像名',
-    container_env text comment '容器环境'
+    container_env text comment '容器环境',
+    prefix_command text comment '前置命令'
 ) engine = InnoDB charset = utf8mb4 comment '环境表';
 
 drop table if exists t_user_code;

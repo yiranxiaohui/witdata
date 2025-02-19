@@ -4,7 +4,7 @@ import Save from '@/components/icons/code/Save.vue';
 import Set from '@/components/icons/code/Set.vue';
 import Back from '@/components/icons/code/Back.vue';
 import { router } from '@/router';
-import { onMounted, onUnmounted, ref, Ref, watch } from 'vue';
+import { onUnmounted, ref, Ref, watch } from 'vue';
 import { CodeContent } from '@/api/code/type';
 import { saveCodeContent } from '@/api/code';
 const name = defineModel("name")

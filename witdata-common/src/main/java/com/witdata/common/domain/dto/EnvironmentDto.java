@@ -27,4 +27,6 @@ public class EnvironmentDto {
 
     private List<String> containerEnv;
 
+    private String prefixCommand;
+
 }

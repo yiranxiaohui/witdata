@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TRole;
  * 角色表 服务层。
  *
  * @author admin
- * @since 2025-02-18
+ * @since 2025-02-19
  */
 public interface RoleBaseService extends IService<TRole> {
 
