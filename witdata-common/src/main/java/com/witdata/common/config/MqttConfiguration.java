@@ -32,6 +32,7 @@ public class MqttConfiguration {
             MqttConnectionOptions mqttConnectionOptions = new MqttConnectionOptions();
             mqttConnectionOptions.setUserName(username);
             mqttConnectionOptions.setPassword(password.getBytes());
+            mqttConnectionOptions.setCleanStart(true);
             mqttClient.connect(mqttConnectionOptions);
             mqttClient.setCallback(new MyMqttCallback());
             MqttUtils.setMqttClient(mqttClient);
