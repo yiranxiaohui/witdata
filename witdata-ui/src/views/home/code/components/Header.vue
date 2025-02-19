@@ -4,7 +4,13 @@ import Save from '@/components/icons/code/Save.vue';
 import Set from '@/components/icons/code/Set.vue';
 import Back from '@/components/icons/code/Back.vue';
 import { router } from '@/router';
+import { onMounted, onUnmounted, ref, Ref, watch } from 'vue';
+import { CodeContent } from '@/api/code/type';
+import { saveCodeContent } from '@/api/code';
 const name = defineModel("name")
+const codeContent = defineModel("codeContent") as Ref<CodeContent>;
+const codeId = defineModel("codeId") as Ref<string>;
+const timeout = ref({} as NodeJS.Timeout);
 const emit = defineEmits(["run"])
 const back = () => {
     router.back();
@@ -12,6 +18,21 @@ const back = () => {
 const run = () => {
     emit("run");
 }
+const save = () => {
+    codeContent.value.codeId = codeId.value;
+    saveCodeContent(codeContent.value);
+}
+
+watch(() => codeContent.value.content, () => {
+    if (timeout.value) clearTimeout(timeout.value);
+    timeout.value = setTimeout(() => {
+        save();
+    }, 5000);
+})
+
+onUnmounted(() => {
+    clearTimeout(timeout.value);
+})
 </script>
 
 <template>
@@ -20,7 +41,7 @@ const run = () => {
         <p>{{ name }}</p>
         <div class="right">
             <Run class="run" @click="run"></Run>
-            <Save style="margin-left: 10px;"></Save>
+            <Save style="margin-left: 10px;" @click="save"></Save>
             <Set style="margin-left: 10px;"></Set>
         </div>
     </div>

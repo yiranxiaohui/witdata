@@ -1,10 +1,12 @@
 package com.witdata.framework.service.code.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
+import com.witdata.common.base.service.CodeContentBaseService;
 import com.witdata.common.base.service.UserCodeBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.docker.Container;
 import com.witdata.common.domain.dto.*;
+import com.witdata.common.domain.entity.TCodeContent;
 import com.witdata.common.domain.entity.TUserCode;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.CodeMapper;
@@ -19,12 +21,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class CodeServiceImpl implements CodeService {
+    private final CodeContentBaseService codeContentBaseService;
     private final UserCodeBaseService userCodeBaseService;
     private final EnvironmentService environmentService;
     private final InstanceService instanceService;
@@ -71,8 +75,7 @@ public class CodeServiceImpl implements CodeService {
                             .instance(instanceDto)
                             .status(containerStatus.getStatus())
                             .build());
-                } catch (GlobalException e) {
-                    return;
+                } catch (GlobalException ignored) {
                 }
             });
         }
@@ -81,13 +84,11 @@ public class CodeServiceImpl implements CodeService {
 
     @Override
     public void runCode(CodeContentDto codeContentDto) {
-        System.out.println("codeContentDto = " + codeContentDto);
-        TUserCode tUserCode = userCodeBaseService.getById(codeContentDto.getId());
+        TUserCode tUserCode = userCodeBaseService.getById(codeContentDto.getCodeId());
         executeService.startExecute(ExecuteDto.builder()
                         .instanceId(tUserCode.getInstanceId())
                         .executeId(codeContentDto.getExecuteId())
                 .build());
-        System.out.println("executeStart");
         executeService.sendCommand(ExecuteDto.builder()
                         .instanceId(tUserCode.getInstanceId())
                         .executeId(codeContentDto.getExecuteId())
@@ -108,5 +109,29 @@ public class CodeServiceImpl implements CodeService {
         InstanceDto instanceDto = instanceService.getInstanceById(tUserCode.getInstanceId());
         codeDto.setInstance(instanceDto);
         return codeDto;
+    }
+
+    @Override
+    public void saveContent(CodeContentDto codeContentDto) {
+        TCodeContent tCodeContent = codeContentBaseService.getOne(new QueryWrapper().eq("code_id", codeContentDto.getCodeId()));
+        if (ObjectUtils.isEmpty(tCodeContent)) {
+            tCodeContent = TCodeContent.builder()
+                    .id(IdUtils.createId())
+                    .codeId(codeContentDto.getCodeId())
+                    .content(codeContentDto.getContent())
+                    .created(LocalDateTime.now())
+                    .updated(LocalDateTime.now())
+                    .build();
+            codeContentBaseService.save(tCodeContent);
+        } else {
+            tCodeContent.setContent(codeContentDto.getContent());
+            codeContentBaseService.updateById(tCodeContent);
+        }
+    }
+
+    @Override
+    public CodeContentDto getCodeContent(Long codeId) {
+        TCodeContent tCodeContent = codeContentBaseService.getOne(new QueryWrapper().eq("code_id", codeId));
+        return CodeMapper.INSTANCE.toCodeContentDto(tCodeContent);
     }
 }

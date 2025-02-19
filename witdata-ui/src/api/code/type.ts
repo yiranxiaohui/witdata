@@ -17,3 +17,9 @@ export type UserEnvironment = {
     status: string,
     environment: Environment
 }
+
+export type CodeContent = {
+    id: string,
+    codeId: string,
+    content: string
+}

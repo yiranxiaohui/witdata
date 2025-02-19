@@ -3,7 +3,7 @@ import { Environment } from "./environment/type"
 import { Instance } from "../docker/type"
 import { User } from "../user/type"
 import { createExecute } from "../docker"
-import { UserEnvironment } from "./type"
+import { CodeContent, UserEnvironment } from "./type"
 import { useMessageStore } from "@/store/message"
 
 export const getUserEnvironmentList = (userId: string) => {
@@ -23,8 +23,9 @@ export const createUserEnvironment = (name: string, user: User, instance: Instan
     })
 }
 
-export const runCode = async (id: string, content: string) => {
-    const res = await getCodeInfoByCodeId(id);
+export const runCode = async (codeId: string, content: string) => {
+    console.log(codeId, content);
+    const res = await getCodeInfoByCodeId(codeId);
     const code = res.data as UserEnvironment;
     const execute = await createExecute(code.instance.id, code.containerId);
     const executeId = execute.data as string;
@@ -32,7 +33,7 @@ export const runCode = async (id: string, content: string) => {
     messageStore.publish("/execute/message/"+executeId);
     console.log("开始监听：", "/execute/message/"+executeId);
     return request.post("/code/run", {
-        "id": id,
+        "codeId": codeId,
         "executeId": executeId,
         "content": content
     });
@@ -52,4 +53,16 @@ export const getCodeInfoByCodeId = (codeId: string) => {
             "codeId": codeId
         }
     })
+}
+
+export const getCodeContent = (codeId: string) => {
+    return request.get("/code/content", {
+        params: {
+            "codeId": codeId
+        }
+    })
+}
+
+export const saveCodeContent = (codeContent: CodeContent) => {
+    return request.post("/code/content/save", codeContent);
 }

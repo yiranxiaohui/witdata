@@ -4,8 +4,6 @@ import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.CodeContentDto;
 import com.witdata.common.domain.dto.CodeDto;
-import com.witdata.common.domain.entity.TUserEnvironment;
-import com.witdata.common.service.sql.SqlService;
 import com.witdata.framework.service.code.CodeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.util.ObjectUtils;
@@ -33,7 +31,7 @@ public class CodeController {
 
     @PostMapping("/run")
     public Result<String> runCode(@RequestBody CodeContentDto codeContentDto) {
-        if (ObjectUtils.isEmpty(codeContentDto.getId())) return Result.fail(Status.PARAMERROR);
+        if (ObjectUtils.isEmpty(codeContentDto.getCodeId())) return Result.fail(Status.PARAMERROR);
         codeService.runCode(codeContentDto);
         return Result.ok();
     }
@@ -42,5 +40,21 @@ public class CodeController {
     public Result<CodeDto> getCodeInfo(@RequestParam("codeId") Long codeId) {
         CodeDto codeDto = codeService.getCodeInfoByCodeId(codeId);
         return Result.ok(Status.SUCCESS, codeDto);
+    }
+
+    @PostMapping("/content/save")
+    public Result<String> saveCode(@RequestBody CodeContentDto codeContentDto) {
+        codeService.saveContent(codeContentDto);
+        return Result.ok(Status.SAVESUCCESS);
+    }
+
+    @GetMapping("/content")
+    public Result<CodeContentDto> getCodeContent(@RequestParam("codeId") Long codeId) {
+        CodeContentDto codeContent = codeService.getCodeContent(codeId);
+        if (ObjectUtils.isEmpty(codeContent)) {
+            codeContent = new CodeContentDto();
+            codeContent.setContent("");
+        }
+        return Result.ok(Status.SUCCESS, codeContent);
     }
 }
