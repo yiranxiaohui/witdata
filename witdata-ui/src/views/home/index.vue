@@ -1,16 +1,10 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
 import Course from './components/Course.vue';
 import Article from './components/Article.vue';
 import Module from './components/Module.vue';
+import { ref } from 'vue';
 
 const value = ref('');
-
-onMounted(() => {
-    // invoke('greet').then((res) => {
-    //     value.value = res as string;
-    // })
-})
 
 </script>
 

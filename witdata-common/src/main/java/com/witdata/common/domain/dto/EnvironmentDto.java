@@ -29,4 +29,5 @@ public class EnvironmentDto {
 
     private String prefixCommand;
 
+    private String suffixCommand;
 }

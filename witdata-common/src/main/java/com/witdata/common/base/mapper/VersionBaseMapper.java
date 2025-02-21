@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TVersion;
  * 应用版本表 映射层。
  *
  * @author admin
- * @since 2025-02-19
+ * @since 2025-02-21
  */
 public interface VersionBaseMapper extends BaseMapper<TVersion> {
 

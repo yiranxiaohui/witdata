@@ -6,6 +6,7 @@ import { UserEnvironment } from '@/api/code/type';
 import { router } from '@/router';
 import { getUserEnvironmentList } from '@/api/code';
 import { startContainer, stopContainer } from '@/api/docker';
+import { showToast } from 'vant';
 
 const dataList = ref([] as UserEnvironment[])
 const loading = ref(false);
@@ -28,13 +29,17 @@ const init = () => {
     loading.value = true;
 }
 
-const toCode = (id: string) => {
-    router.push({
-        name: 'OnlineCode',
-        query: {
-            'id': id,
-        }
-    })
+const toCode = (item: UserEnvironment) => {
+    if (item.status != 'Running') {
+        showToast("请先启动编程环境！");
+    } else {
+        router.push({
+            name: 'OnlineCode',
+            query: {
+                'id': item.id,
+            }
+        })
+    }
 }
 
 const toCreate = () => {
@@ -69,7 +74,7 @@ const stop = (item: UserEnvironment, event: Event) => {
             @load="onLoad"
         >
             <div v-for="(item, index) in dataList" :key="index">
-                <div class="row" @click="toCode(item.id)">
+                <div class="row" @click="toCode(item)">
                     <div class="column left">
                         <div class="left-row">
                             <p class="text">环境名：</p>

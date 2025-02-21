@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 日志表 服务层实现。
  *
  * @author admin
- * @since 2025-02-19
+ * @since 2025-02-21
  */
 @Service
 public class LogBaseServiceImpl extends ServiceImpl<LogBaseMapper, TLog> implements LogBaseService {

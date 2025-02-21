@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TSessionMessage;
  * 会话消息表 映射层。
  *
  * @author admin
- * @since 2025-02-19
+ * @since 2025-02-21
  */
 public interface SessionMessageBaseMapper extends BaseMapper<TSessionMessage> {
 

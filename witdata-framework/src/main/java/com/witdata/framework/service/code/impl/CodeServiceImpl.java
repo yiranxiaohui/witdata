@@ -20,6 +20,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -90,8 +91,9 @@ public class CodeServiceImpl implements CodeService {
                         .executeId(codeContentDto.getExecuteId())
                 .build());
         EnvironmentDto environmentDto = environmentService.getEnvironmentById(tUserCode.getEnvironmentId());
-        String prefixCommand = environmentDto.getPrefixCommand();
-        codeContentDto.setContent(prefixCommand + '\n' + codeContentDto.getContent());
+        String prefixCommand = StringUtils.hasText(environmentDto.getPrefixCommand()) ? environmentDto.getPrefixCommand() : "";
+        String suffixCommand = StringUtils.hasText(environmentDto.getSuffixCommand()) ? environmentDto.getSuffixCommand() : "";
+        codeContentDto.setContent(prefixCommand + '\n' + codeContentDto.getContent()  + '\n' + suffixCommand);
         executeService.sendCommand(ExecuteDto.builder()
                         .instanceId(tUserCode.getInstanceId())
                         .executeId(codeContentDto.getExecuteId())

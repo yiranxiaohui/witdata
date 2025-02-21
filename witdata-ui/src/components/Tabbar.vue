@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { getSessionList } from '@/api/message';
-import { SessionInfo } from '@/api/message/type';
-import { onMounted, ref } from 'vue';
+import { ref } from 'vue';
 import Index from './icons/tabbar/Index.vue';
 import ActiveIndex from './icons/tabbar/ActiveIndex.vue';
 import Teacher from './icons/tabbar/Teacher.vue';
@@ -14,15 +12,7 @@ import ActiveMessage from './icons/tabbar/ActiveMessage.vue';
 import Message from './icons/tabbar/Message.vue';
 
 const active = ref(0)
-const unreadCounts = ref(0)
 
-onMounted(() => {
-    getSessionList().then((res) => {
-        for(let i of res.data as SessionInfo[]) {
-            unreadCounts.value += i.unreadCounts
-        }
-    });
-})
 </script>
 
 

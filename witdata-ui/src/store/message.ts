@@ -7,8 +7,10 @@ export const useMessageStore = defineStore('message', () => {
     const init = async () => {
         const userStore = useUserStore();
         const userId = userStore.getId;
+        if (userId != undefined) {
+            await invoke('start_mqtt', {userId: userId});
+        }
         console.log("start_mqtt---->");
-        await invoke('start_mqtt', {userId: userId});
     }
 
     const publish = async (topic: string) => {

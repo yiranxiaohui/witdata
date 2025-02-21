@@ -64,6 +64,7 @@ docker pull web.yunnet.top:12500/docksense:latest
 docker run \
   -v /proc:/proc \
   -v /var/run/docker.sock:/var/run/docker.sock \
+  --restart always \
   --network host -d \
   web.yunnet.top:12500/docksense:latest
 ```
@@ -77,7 +78,10 @@ docker run \
 1. 后端服务部署（Docker方式）
 ```bash
 docker pull web.yunnet.top:12500/witdata:latest
-docker run -d -p 12888:12888 web.yunnet.top:12500/witdata:latest
+docker run -d \
+  --restart always \
+  -p \
+  12888:12888 web.yunnet.top:12500/witdata:latest
 ```
 
 #### 参与贡献

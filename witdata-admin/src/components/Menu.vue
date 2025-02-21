@@ -135,6 +135,9 @@ const handleClose = () => {
         display: flex;
         flex-direction: column;
         align-items: start;
+        overflow-y: scroll;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
         .item {
             width: 100%;
         }
