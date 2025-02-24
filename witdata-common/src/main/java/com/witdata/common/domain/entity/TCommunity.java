@@ -48,6 +48,11 @@ public class TCommunity implements Serializable {
     private String description;
 
     /**
+     * 成员称号
+     */
+    private String title;
+
+    /**
      * 删除标志（0存在、1删除）
      */
     private Boolean delFlag;

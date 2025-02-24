@@ -2,14 +2,9 @@ use core::str;
 use std::{sync::OnceLock, time::Duration};
 use log::error;
 use rumqttc::v5::{AsyncClient, EventLoop, MqttOptions};
-use serde_json::Value;
 use tauri::{AppHandle, Emitter};
 
 use crate::RUNTIME;
-
-struct Handle {
-
-}
 
 #[tauri::command]
 pub fn start_mqtt(app: AppHandle, user_id: &str) {

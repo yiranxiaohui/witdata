@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { getEnvironmentList } from '@/api/code/environment';
-import { Environment } from '@/api/code/type';
+import { Environment } from '@/api/code/environment/type';
 import { Numeric } from 'vant/lib/utils';
 import { onMounted, Ref, ref } from 'vue';
 

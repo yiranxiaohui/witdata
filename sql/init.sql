@@ -175,11 +175,20 @@ create table t_community (
     name varchar(255) not null comment '社区名',
     url varchar(255) comment '社区图片地址',
     description text comment '社区介绍',
+    title varchar(255) comment '成员称号',
     del_flag boolean default 0 comment '删除标志（0存在、1删除）',
     create_time datetime comment '创建时间',
     creator bigint comment '创建者',
     remark varchar(500) default null comment '备注'
 ) engine InnoDB default charset = utf8mb4 comment '社区表';
+
+drop table if exists t_community_member;
+create table t_community_member (
+    id bigint primary key comment 'ID',
+    community_id bigint comment '社区ID',
+    user_id bigint comment '用户ID',
+    join_date datetime comment '加入时间'
+) engine InnoDB default charset = utf8mb4 comment '社区成员表';
 
 
 drop table if exists t_log;

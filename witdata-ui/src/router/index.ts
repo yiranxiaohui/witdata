@@ -92,9 +92,14 @@ const routes = [
         props: true,
     },
     {
-        name: 'CreateCommunity',
+        name: 'CommunityCreate',
         path: '/community/create',
         component: () => import('@/views/community/create/index.vue'),
+    },
+    {
+        name: 'CommunityHome',
+        path: '/community/home',
+        component: () => import('@/views/community/home/index.vue')
     }
 ] as Readonly<RouteRecordRaw[]>;
 

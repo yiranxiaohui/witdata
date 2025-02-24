@@ -8,6 +8,14 @@ export const getUserCommunityList = () => {
     return request.get("/community/user/list");
 }
 
+export const getCommunityInfo = (id: string) => {
+    return request.get("/community/info", {
+        params: {
+            "id": id
+        }
+    });
+}
+
 export const uploadCommunityImage = (image: File) => {
     return request.post("/community/image/upload", {
         "image": image
@@ -16,5 +24,35 @@ export const uploadCommunityImage = (image: File) => {
             "Content-Type": "multipart/form-data"
         },
         timeout: 60000
+    })
+}
+
+export const createCommunity = (avatar: File, name: string, description: string, title: string) => {
+    return request.post("/community/create", {
+        "avatar": avatar,
+        "name": name,
+        "description": description,
+        "title": title
+    }, {
+        headers: {
+            "Content-Type": "multipart/form-data"
+        },
+        timeout: 60000
+    });
+}
+
+export const getCommunityMember = (id: string) => {
+    return request.get("/community/member/state", {
+        params: {
+            "id": id
+        }
+    })
+}
+
+export const checkWhetherToJoin = (id: string) => {
+    return request.get("/community/member/check", {
+        params: {
+            "id": id
+        }
     })
 }

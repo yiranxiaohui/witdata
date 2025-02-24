@@ -7,6 +7,7 @@ import SelectEnvironment from './components/SelectEnvironment.vue'
 import { createUserEnvironment } from '@/api/code';
 import { useUserStore } from '@/store/user';
 import { Environment } from '@/api/code/environment/type';
+import { router } from '@/router';
 
 const name = ref('');
 const environment = ref({} as Environment);
@@ -14,7 +15,10 @@ const instance = ref({} as Instance);
 
 const onSubmit = () => {
     const userStore = useUserStore();
-    createUserEnvironment(name.value, userStore.getUser, instance.value, environment.value);
+    createUserEnvironment(name.value, userStore.getUser, instance.value, environment.value)
+        .then(() => {
+            router.back();
+        })
 }
 
 </script>
