@@ -190,7 +190,6 @@ create table t_community_member (
     join_date datetime comment '加入时间'
 ) engine InnoDB default charset = utf8mb4 comment '社区成员表';
 
-
 drop table if exists t_log;
 create table t_log (
     id bigint primary key comment '日志ID',
@@ -202,3 +201,31 @@ create table t_log (
     created datetime comment '创建时间'
 ) engine InnoDB default charset = utf8mb4 comment '日志表';
 
+drop table if exists t_tag;
+create table t_tag (
+    id bigint primary key comment '标签ID',
+    name varchar(255) comment '标签名',
+    type varchar(255) comment '标签类型',
+    created datetime comment '创建时间',
+    updated datetime comment '更新时间'
+) engine InnoDB default charset = utf8mb4 comment '标签表';
+
+drop table if exists t_community_tag;
+create table t_community_tag (
+    id bigint primary key comment 'ID',
+    community_id bigint comment '社区ID',
+    tag_id bigint comment '标签ID',
+    created datetime comment '创建时间',
+    updated datetime comment '更新时间'
+) engine InnoDB default charset = utf8mb4 comment '社区标签表';
+
+drop table if exists t_community_article;
+create table t_community_article (
+    id bigint primary key comment '文章ID',
+    community_id bigint comment '社区ID',
+    tag_id bigint comment '标签ID',
+    content varchar(255) comment '内容',
+    creator bigint comment '创建者',
+    created datetime comment '创建时间',
+    updated datetime comment '更新时间'
+) engine InnoDB default charset = utf8mb4 comment '社区文章表';

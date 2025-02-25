@@ -56,3 +56,10 @@ export const checkWhetherToJoin = (id: string) => {
         }
     })
 }
+
+export const joinCommunity = (communityId: string, userId: string) => {
+    return request.post("/community/member/join", {
+        "communityId": communityId,
+        "userId": userId
+    })
+}

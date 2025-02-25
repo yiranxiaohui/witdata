@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 社区成员表 服务层实现。
  *
  * @author admin
- * @since 2025-02-21
+ * @since 2025-02-24
  */
 @Service
 public class CommunityMemberBaseServiceImpl extends ServiceImpl<CommunityMemberBaseMapper, TCommunityMember> implements CommunityMemberBaseService {

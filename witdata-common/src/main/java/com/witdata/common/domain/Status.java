@@ -104,7 +104,10 @@ public enum Status {
     SERVERERROR(500, "服务器异常"),
     READERROR(500, "阅读失败！"),
     CHECKVERSIONSUCCESS(2000, "你已经是最新版！"),
-    GetUserIdError(500, "获取用户ID失败");
+    GetUserIdError(500, "获取用户ID失败"),
+    JoinSuccess(200, "加入成功！"),
+    JoinError(7011, "加入失败！"),
+    AlreadyJoined(7022, "您已加入，无需重复加入！");
 
 
     private final Integer code;

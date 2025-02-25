@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TUserCode;
  * 用户编码表 服务层。
  *
  * @author admin
- * @since 2025-02-21
+ * @since 2025-02-24
  */
 public interface UserCodeBaseService extends IService<TUserCode> {
 

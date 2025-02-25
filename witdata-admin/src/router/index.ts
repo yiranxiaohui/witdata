@@ -79,6 +79,11 @@ const router = createRouter({
 					path: "/system/notice",
 					name: "SystemNotice",
 					component: () => import('@/views/system/notice/index.vue')
+				},
+				{
+					path: "/system/tag",
+					name: "SystemTag",
+					component: () => import('@/views/system/tag/index.vue')
 				}
 			]
 		},

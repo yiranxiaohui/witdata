@@ -1,9 +1,14 @@
 package com.witdata.common.service.community;
 
-public interface MemberService {
+import com.witdata.common.domain.dto.CommunityMemberDto;
 
+public interface MemberService {
 
     long getState(Long id);
 
     boolean checkWhetherToJoin(Long id);
+
+    void addMember(Long communityId, Long memberId);
+
+    void joinCommunity(CommunityMemberDto communityMemberDto);
 }

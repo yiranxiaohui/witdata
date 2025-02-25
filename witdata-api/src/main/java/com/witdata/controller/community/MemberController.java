@@ -2,12 +2,12 @@ package com.witdata.controller.community;
 
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
+import com.witdata.common.domain.dto.CommunityMemberDto;
+import com.witdata.common.exception.GlobalException;
 import com.witdata.common.service.community.MemberService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.util.ObjectUtils;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/community/member")
@@ -27,4 +27,12 @@ public class MemberController {
         return Result.ok(Status.SUCCESS, checked);
     }
 
+    @PostMapping("/join")
+    public Result<String> joinCommunity(@RequestBody CommunityMemberDto communityMemberDto) {
+        if (ObjectUtils.isEmpty(communityMemberDto.getCommunityId())
+                || ObjectUtils.isEmpty(communityMemberDto.getUserId())
+        ) throw new GlobalException(Status.PARAMERROR);
+        memberService.joinCommunity(communityMemberDto);
+        return Result.ok(Status.JoinSuccess);
+    }
 }

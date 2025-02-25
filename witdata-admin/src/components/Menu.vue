@@ -97,6 +97,10 @@ const handleClose = () => {
                     <el-icon><Notice /></el-icon>
                     <span>公告管理</span>
                 </el-menu-item>
+                <el-menu-item index="/system/tag">
+                    <el-icon><Notice /></el-icon>
+                    <span>标签管理</span>
+                </el-menu-item>
             </el-sub-menu>
             <el-sub-menu index="4" class="item">
                 <template #title>
