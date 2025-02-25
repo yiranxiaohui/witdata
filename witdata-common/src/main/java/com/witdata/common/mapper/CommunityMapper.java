@@ -26,5 +26,6 @@ public interface CommunityMapper {
 
     ArticleDto toArticleDto(TCommunityArticle tCommunityArticle);
 
+    TCommunityArticle toTCommunityArticle(ArticleDto articleDto);
 
 }

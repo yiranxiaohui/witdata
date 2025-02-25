@@ -12,4 +12,6 @@ public interface TagService {
     void addTag(TagDto tagDto);
 
     List<TagDto> getTagListByType(String type);
+
+    TagDto getTagById(Long id);
 }

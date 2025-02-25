@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
  * 社区文章表 实体类。
  *
  * @author admin
- * @since 2025-02-24
+ * @since 2025-02-25
  */
 @Data
 @Builder
@@ -48,9 +48,9 @@ public class TCommunityArticle implements Serializable {
     private String content;
 
     /**
-     * 创建者
+     * 作者
      */
-    private Long creator;
+    private Long authorId;
 
     /**
      * 创建时间

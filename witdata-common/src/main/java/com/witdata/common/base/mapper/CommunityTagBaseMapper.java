@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TCommunityTag;
  * 社区标签表 映射层。
  *
  * @author admin
- * @since 2025-02-24
+ * @since 2025-02-25
  */
 public interface CommunityTagBaseMapper extends BaseMapper<TCommunityTag> {
 

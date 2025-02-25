@@ -105,6 +105,11 @@ const routes = [
         name: 'CommunitySetting',
         path: '/community/setting',
         component: () => import('@/views/community/setting/index.vue')
+    },
+    {
+        name: 'CommunityArticleEdit',
+        path: '/community/article/edit',
+        component: () => import('@/views/community/article/edit/index.vue')
     }
 ] as Readonly<RouteRecordRaw[]>;
 

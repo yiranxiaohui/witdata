@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TUserPerm;
  * 用户权限表 映射层。
  *
  * @author admin
- * @since 2025-02-24
+ * @since 2025-02-25
  */
 public interface UserPermBaseMapper extends BaseMapper<TUserPerm> {
 

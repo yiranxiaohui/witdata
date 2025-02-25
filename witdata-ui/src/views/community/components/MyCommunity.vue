@@ -9,13 +9,11 @@ const communityList = ref([] as Community[]);
 
 onMounted(() => {
     getUserCommunityList().then((res) => {
-        console.log(res);
         communityList.value = res.data;
     })
 })
 
 const toCommunity = (item: Community) => {
-    console.log(item.id);
     router.push({
         name: "CommunityHome",
         query: {

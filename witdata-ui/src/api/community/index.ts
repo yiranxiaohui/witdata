@@ -1,4 +1,5 @@
 import request from "@/utils/request";
+import { Article } from "./type";
 
 export const getCommunityList = () => {
     return request.get("/community/list");
@@ -92,4 +93,8 @@ export const getArticleListByTagId = (communityId: string, tagId: string) => {
             "tagId": tagId
         }
     })
+}
+
+export const publishArticle = (article: Article) => {
+    return request.post("/community/article/publish", article)
 }

@@ -49,4 +49,10 @@ public class TagServiceImpl implements TagService {
         List<TTag> tTagList = tagBaseService.list(queryWrapper);
         return SystemMapper.INSTANCE.toTagDtoList(tTagList);
     }
+
+    @Override
+    public TagDto getTagById(Long id) {
+        TTag tTag = tagBaseService.getById(id);
+        return SystemMapper.INSTANCE.toTagDto(tTag);
+    }
 }

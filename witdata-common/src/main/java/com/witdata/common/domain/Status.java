@@ -111,7 +111,8 @@ public enum Status {
     AlreadyJoined(7022, "您已加入，无需重复加入！"),
     LeaveSuccess(200, "离开成功！"),
     LeaveError(7013, "离开失败！"),
-    DissolveError(7014, "解散失败！");
+    DissolveError(7014, "解散失败！"),
+    PublishSuccess(200, "发布成功！");
 
 
     private final Integer code;

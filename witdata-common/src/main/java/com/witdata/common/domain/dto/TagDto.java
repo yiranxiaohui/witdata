@@ -1,5 +1,7 @@
 package com.witdata.common.domain.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import com.witdata.common.domain.entity.TTag;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -17,6 +19,7 @@ public class TagDto {
     /**
      * 标签ID
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long id;
 
     /**
