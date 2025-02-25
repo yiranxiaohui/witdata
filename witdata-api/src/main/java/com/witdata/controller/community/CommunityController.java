@@ -62,5 +62,10 @@ public class CommunityController {
         return Result.ok(Status.SUCCESS, communityDto);
     }
 
+    @PostMapping("/dissolve")
+    public Result<String> dissolveCommunity(@RequestBody CommunityDto communityDto) {
+        communityService.dissolveCommunity(communityDto);
+        return Result.ok();
+    }
 
 }

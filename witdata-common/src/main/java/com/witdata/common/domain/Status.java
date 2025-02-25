@@ -107,7 +107,11 @@ public enum Status {
     GetUserIdError(500, "获取用户ID失败"),
     JoinSuccess(200, "加入成功！"),
     JoinError(7011, "加入失败！"),
-    AlreadyJoined(7022, "您已加入，无需重复加入！");
+    NotJoin(7012, "你还未加入！"),
+    AlreadyJoined(7022, "您已加入，无需重复加入！"),
+    LeaveSuccess(200, "离开成功！"),
+    LeaveError(7013, "离开失败！"),
+    DissolveError(7014, "解散失败！");
 
 
     private final Integer code;

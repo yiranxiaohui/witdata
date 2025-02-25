@@ -6,4 +6,6 @@ import java.util.List;
 
 public interface ArticleService {
     List<ArticleDto> getArticleList(Long communityId);
+
+    List<ArticleDto> getArticleListByTagId(Long communityId, Long tagId);
 }

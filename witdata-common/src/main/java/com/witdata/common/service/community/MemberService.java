@@ -11,4 +11,6 @@ public interface MemberService {
     void addMember(Long communityId, Long memberId);
 
     void joinCommunity(CommunityMemberDto communityMemberDto);
+
+    void leaveCommunity(CommunityMemberDto communityMemberDto);
 }

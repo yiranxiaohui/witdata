@@ -14,4 +14,6 @@ public interface CommunityService {
     List<CommunityDto> getCommunityListByUserId(Long userId);
 
     void createCommunity(MultipartFile avatar, String name, String description, String title);
+
+    void dissolveCommunity(CommunityDto communityDto);
 }

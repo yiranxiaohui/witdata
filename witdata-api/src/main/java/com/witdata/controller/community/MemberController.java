@@ -35,4 +35,13 @@ public class MemberController {
         memberService.joinCommunity(communityMemberDto);
         return Result.ok(Status.JoinSuccess);
     }
+
+    @PostMapping("/leave")
+    public Result<String> leaveCommunity(@RequestBody CommunityMemberDto communityMemberDto) {
+        if (ObjectUtils.isEmpty(communityMemberDto.getCommunityId())
+                || ObjectUtils.isEmpty(communityMemberDto.getUserId())
+        ) throw new GlobalException(Status.PARAMERROR);
+        memberService.leaveCommunity(communityMemberDto);
+        return Result.ok(Status.LeaveSuccess);
+    }
 }

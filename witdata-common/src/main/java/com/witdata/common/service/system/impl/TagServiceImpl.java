@@ -22,8 +22,14 @@ public class TagServiceImpl implements TagService {
 
     @Override
     public List<TagDto> getTagList() {
-        List<TTag> list = tagBaseService.list();
-        return SystemMapper.INSTANCE.toTagDtoList(list);
+        List<TTag> tTagList = tagBaseService.list();
+        return SystemMapper.INSTANCE.toTagDtoList(tTagList);
+    }
+
+    @Override
+    public List<TagDto> getTagListByIdList(List<Long> idList) {
+        List<TTag> tTagList = tagBaseService.listByIds(idList);
+        return SystemMapper.INSTANCE.toTagDtoList(tTagList);
     }
 
     @Override

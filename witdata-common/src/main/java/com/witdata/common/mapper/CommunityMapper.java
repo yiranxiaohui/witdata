@@ -25,4 +25,6 @@ public interface CommunityMapper {
     List<ArticleDto> toArticleDtoList(List<TCommunityArticle> tCommunityArticleList);
 
     ArticleDto toArticleDto(TCommunityArticle tCommunityArticle);
+
+
 }

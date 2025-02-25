@@ -19,4 +19,10 @@ public class CommunityDto {
     private String title;
 
     private String url;
+
+    /**
+     * 创建者
+     */
+    @JsonSerialize(using = ToStringSerializer.class)
+    private Long creator;
 }

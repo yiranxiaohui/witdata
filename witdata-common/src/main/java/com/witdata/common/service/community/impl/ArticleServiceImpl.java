@@ -26,4 +26,13 @@ public class ArticleServiceImpl implements ArticleService {
         List<TCommunityArticle> tCommunityArticleList = communityArticleBaseService.list(queryWrapper);
         return CommunityMapper.INSTANCE.toArticleDtoList(tCommunityArticleList);
     }
+
+    @Override
+    public List<ArticleDto> getArticleListByTagId(Long communityId, Long tagId) {
+        QueryWrapper queryWrapper = new QueryWrapper();
+        queryWrapper.eq("community_id", communityId);
+        queryWrapper.eq("tag_id", tagId);
+        List<TCommunityArticle> tCommunityArticleList = communityArticleBaseService.list(queryWrapper);
+        return CommunityMapper.INSTANCE.toArticleDtoList(tCommunityArticleList);
+    }
 }

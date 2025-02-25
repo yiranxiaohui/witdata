@@ -7,6 +7,8 @@ import java.util.List;
 public interface TagService {
     List<TagDto> getTagList();
 
+    List<TagDto> getTagListByIdList(List<Long> idList);
+
     void addTag(TagDto tagDto);
 
     List<TagDto> getTagListByType(String type);

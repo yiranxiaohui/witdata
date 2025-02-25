@@ -4,4 +4,5 @@ export type Community = {
     title: string
     url: string,
     description: string,
+    creator: string
 }

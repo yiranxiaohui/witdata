@@ -63,3 +63,33 @@ export const joinCommunity = (communityId: string, userId: string) => {
         "userId": userId
     })
 }
+
+export const leaveCommunity = (communityId: string, userId: string) => {
+    return request.post("/community/member/leave", {
+        "communityId": communityId,
+        "userId": userId
+    })
+}
+
+export const getCommunityTagList = (communityId: string) => {
+    return request.get("/community/tag/list", {
+        params: {
+            "communityId": communityId
+        }
+    })
+}
+
+export const dissolveCommunity = (communityId: string) => {
+    return request.post("/community/dissolve", {
+        "id": communityId
+    });
+}
+
+export const getArticleListByTagId = (communityId: string, tagId: string) => {
+    return request.get("/community/article/list/tag", {
+        params: {
+            "communityId": communityId,
+            "tagId": tagId
+        }
+    })
+}

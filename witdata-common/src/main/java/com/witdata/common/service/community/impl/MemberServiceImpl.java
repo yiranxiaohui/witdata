@@ -55,4 +55,15 @@ public class MemberServiceImpl implements MemberService {
         if (exists) throw new GlobalException(Status.AlreadyJoined);
         addMember(communityMemberDto.getCommunityId(), communityMemberDto.getUserId());
     }
+
+    @Override
+    public void leaveCommunity(CommunityMemberDto communityMemberDto) {
+        QueryWrapper queryWrapper = new QueryWrapper();
+        queryWrapper.eq("community_id", communityMemberDto.getCommunityId());
+        queryWrapper.eq("user_id", communityMemberDto.getUserId());
+        boolean exists = communityMemberBaseService.exists(queryWrapper);
+        if (!exists) throw new GlobalException(Status.NotJoin);
+        boolean remove = communityMemberBaseService.remove(queryWrapper);
+        if (!remove) throw new GlobalException(Status.LeaveError);
+    }
 }

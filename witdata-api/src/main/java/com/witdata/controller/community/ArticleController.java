@@ -24,4 +24,10 @@ public class ArticleController {
         return Result.ok(Status.SUCCESS, articleList);
     }
 
+    @GetMapping("/list/tag")
+    public Result<List<ArticleDto>> getArticleListByTagId(@RequestParam("communityId") Long communityId, @RequestParam("tagId") Long tagId) {
+        List<ArticleDto> articleList = articleService.getArticleListByTagId(communityId, tagId);
+        return Result.ok(Status.SUCCESS, articleList);
+    }
+
 }

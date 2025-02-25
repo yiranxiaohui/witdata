@@ -4,11 +4,13 @@ import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.base.service.CommunityBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.CommunityDto;
+import com.witdata.common.domain.dto.CommunityMemberDto;
 import com.witdata.common.domain.entity.TCommunity;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.CommunityMapper;
 import com.witdata.common.service.FileService;
 import com.witdata.common.service.community.CommunityService;
+import com.witdata.common.service.community.CommunityTagService;
 import com.witdata.common.service.community.MemberService;
 import com.witdata.common.util.IdUtils;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +24,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CommunityServiceImpl implements CommunityService {
     private final CommunityBaseService communityBaseService;
+    private final CommunityTagService communityTagService;
     private final MemberService memberService;
     private final FileService fileService;
     private final IdUtils idUtils;
@@ -64,5 +67,16 @@ public class CommunityServiceImpl implements CommunityService {
         boolean save = communityBaseService.save(community);
         if (!save) throw new GlobalException(Status.CREATEERROR);
         memberService.addMember(id, userId);
+        communityTagService.addDefaultTag(id);
+    }
+
+    @Override
+    @Transactional
+    public void dissolveCommunity(CommunityDto communityDto) {
+        Long id = communityDto.getId();
+        Long userId = idUtils.getUserIdByRequest();
+        boolean remove = communityBaseService.remove(new QueryWrapper().eq("id", id));
+        if (!remove) throw new GlobalException(Status.DissolveError);
+        memberService.leaveCommunity(CommunityMemberDto.builder().communityId(id).userId(userId).build());
     }
 }
