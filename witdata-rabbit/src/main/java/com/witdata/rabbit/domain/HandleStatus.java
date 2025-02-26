@@ -12,7 +12,7 @@ import lombok.ToString;
 @AllArgsConstructor
 public class HandleStatus {
     private Long id;
-    private Long serverId;
+    private String recv;
     private Status status;
     private Handle handle;
     private String data;

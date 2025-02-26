@@ -6,7 +6,9 @@ import com.witdata.common.domain.dto.InstanceContainerDto;
 public interface ExecuteService {
     String createExecute(InstanceContainerDto instanceContainerDto);
 
-    void startExecute(ExecuteDto instanceContainerDto);
+    void startExecute(ExecuteDto executeDto);
 
-    void sendCommand(ExecuteDto instanceContainerDto);
+    void sendCommand(ExecuteDto executeDto);
+
+    void stopCommand(ExecuteDto executeDto);
 }

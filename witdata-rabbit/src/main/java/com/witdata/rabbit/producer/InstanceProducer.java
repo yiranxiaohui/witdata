@@ -38,7 +38,7 @@ public class InstanceProducer {
         Long id = IdUtils.createId();
         HandleStatus handleStatus = HandleStatus.builder()
                 .id(id)
-                .serverId(serverId)
+                .recv("/"+serverId+"/recv")
                 .status(HandleStatus.Status.Waiting)
                 .handle(handle)
                 .build();
@@ -69,7 +69,7 @@ public class InstanceProducer {
     public <T> void syncSend(Long instanceId, Handle handle,T data) {
         HandleStatus handleStatus = HandleStatus.builder()
                 .id(IdUtils.createId())
-                .serverId(serverId)
+                .recv("/"+serverId+"/recv")
                 .handle(handle)
                 .data(JSON.toJSONString(data))
                 .build();

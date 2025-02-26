@@ -41,4 +41,12 @@ public class ExecuteServiceImpl implements ExecuteService {
                         .command(executeDto.getCommand())
                 .build());
     }
+
+    @Override
+    public void stopCommand(ExecuteDto executeDto) {
+        instanceProducer.send(executeDto.getInstanceId(), Handle.StopExecute, Execute.builder()
+                .id(executeDto.getExecuteId())
+                .build()
+        );
+    }
 }
