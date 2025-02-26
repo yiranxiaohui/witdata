@@ -31,6 +31,13 @@ const run = () => {
     runCode(codeId.value, codeContent.value.content);
 }
 listen<String>('/execute/message', async (event) => {
+    const a = event.payload.replace(/[\r\n]/g, "");
+    const b = codeContent.value.content.replace(/[\r\n]/g, "");
+    if (a.includes(b)) {
+        return;
+    }
+    // if (string.includes(event.payload.indexOf))
+    // if (codeContent.value.content)
     show.value = true;
     showContent.value = showContent.value + event.payload;
 })

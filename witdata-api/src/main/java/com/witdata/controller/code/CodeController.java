@@ -29,6 +29,12 @@ public class CodeController {
         return Result.ok(Status.CREATESUCCESS);
     }
 
+    @PostMapping("/stop")
+    public Result<String> stopCode(@RequestBody CodeContentDto codeContentDto) {
+        codeService.stopCode(codeContentDto);
+        return Result.ok(Status.STOPDOCKERSUCCESS);
+    }
+
     @PostMapping("/run")
     public Result<String> runCode(@RequestBody CodeContentDto codeContentDto) {
         if (ObjectUtils.isEmpty(codeContentDto.getCodeId())) return Result.fail(Status.PARAMERROR);

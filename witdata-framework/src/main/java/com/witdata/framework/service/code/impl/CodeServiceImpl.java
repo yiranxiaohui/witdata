@@ -139,4 +139,13 @@ public class CodeServiceImpl implements CodeService {
         TCodeContent tCodeContent = codeContentBaseService.getOne(new QueryWrapper().eq("code_id", codeId));
         return CodeMapper.INSTANCE.toCodeContentDto(tCodeContent);
     }
+
+    @Override
+    public void stopCode(CodeContentDto codeContentDto) {
+        TUserCode tUserCode = userCodeBaseService.getById(codeContentDto.getCodeId());
+        containerService.stopContainer(InstanceContainerDto.builder()
+                        .instanceId(tUserCode.getInstanceId())
+                        .containerId(tUserCode.getContainerId())
+                .build());
+    }
 }

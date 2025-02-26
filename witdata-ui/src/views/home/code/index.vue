@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import Editor from './components/Editor.vue';
 import { Environment } from '@/api/code/environment/type';
-import { getCodeContent, getEnvironmentInfoByCodeId } from '@/api/code';
+import { getCodeContent, getEnvironmentInfoByCodeId, stopCode } from '@/api/code';
 import { CodeContent } from '@/api/code/type';
 
 const environment = ref({} as Environment)
@@ -24,6 +24,11 @@ onMounted(async () => {
         show.value = true;
     }
 })
+
+onUnmounted(() => {
+    stopCode(codeId.value);
+})
+
 </script>
 
 <template>

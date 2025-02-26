@@ -20,6 +20,6 @@ public enum Handle {
     StartExecute,
     RunCommand,
     Heartbeat,
-    StopExecute,
+    StopExecute, RemoveExecute,
 }
 

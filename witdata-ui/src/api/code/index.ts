@@ -23,8 +23,13 @@ export const createUserEnvironment = (name: string, user: User, instance: Instan
     })
 }
 
+export const stopCode = (codeId: string) => {
+    return request.post("/code/stop", {
+        "codeId": codeId,
+    })
+}
+
 export const runCode = async (codeId: string, content: string) => {
-    console.log(codeId, content);
     const res = await getCodeInfoByCodeId(codeId);
     const code = res.data as UserEnvironment;
     const execute = await createExecute(code.instance.id, code.containerId);

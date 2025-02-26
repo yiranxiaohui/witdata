@@ -11,4 +11,6 @@ public interface ExecuteService {
     void sendCommand(ExecuteDto executeDto);
 
     void stopCommand(ExecuteDto executeDto);
+
+    void removeExecute(ExecuteDto executeDto);
 }

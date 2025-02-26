@@ -28,7 +28,6 @@ public class InstanceConsumer implements ChannelAwareMessageListener {
     @Override
     public void onMessage(Message message, Channel channel) {
         new Thread(() -> {
-            long deliveryTag = message.getMessageProperties().getDeliveryTag();
             HandleStatus handleStatus = JSON.parseObject(message.getBody(), HandleStatus.class);
             if (handleStatus.getHandle() == Handle.RegisterInstance) {
                 instanceDisplay.registerInstance(handleStatus.getData());
@@ -37,21 +36,10 @@ public class InstanceConsumer implements ChannelAwareMessageListener {
             }else {
                 HandleStatus lock = instanceProducer.getHandleStatusMap().get(handleStatus.getId());
                 if (!ObjectUtils.isEmpty(lock)) {
-                    try {
-                        channel.basicAck(deliveryTag, false);
-                    } catch (IOException e) {
-                        log.error("消息ACK处理失败！{}", e.getMessage());
-                    }
                     synchronized (lock) {
                         lock.setStatus(handleStatus.getStatus());
                         lock.setData(handleStatus.getData());
                         lock.notify();
-                    }
-                } else {
-                    try {
-                        channel.basicNack(deliveryTag, false, true);
-                    } catch (IOException e) {
-                        log.error("消息重新入队失败！{}", e.getMessage());
                     }
                 }
             }

@@ -49,4 +49,11 @@ public class ExecuteServiceImpl implements ExecuteService {
                 .build()
         );
     }
+
+    @Override
+    public void removeExecute(ExecuteDto executeDto) {
+        instanceProducer.send(executeDto.getInstanceId(), Handle.RemoveExecute, Execute.builder()
+                .id(executeDto.getExecuteId())
+                .build());
+    }
 }

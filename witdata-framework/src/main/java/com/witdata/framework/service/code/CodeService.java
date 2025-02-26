@@ -24,4 +24,6 @@ public interface CodeService {
     void saveContent(CodeContentDto codeContentDto);
 
     CodeContentDto getCodeContent(Long codeId);
+
+    void stopCode(CodeContentDto codeContentDto);
 }

@@ -7,7 +7,6 @@ import com.witdata.common.util.IdUtils;
 import com.witdata.rabbit.domain.Handle;
 import com.witdata.rabbit.domain.HandleStatus;
 import lombok.Data;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageProperties;

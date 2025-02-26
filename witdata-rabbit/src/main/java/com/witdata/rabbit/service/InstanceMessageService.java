@@ -26,7 +26,6 @@ public class InstanceMessageService {
         this.container = new SimpleMessageListenerContainer();
         container.setConnectionFactory(connectionFactory);
         container.setMessageListener(instanceConsumer);
-        container.setAcknowledgeMode(AcknowledgeMode.MANUAL);
     }
 
     public void addQueue(String queueName) {
