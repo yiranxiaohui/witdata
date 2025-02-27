@@ -11,7 +11,6 @@ const check = () => {
     doCheckUpdate().then((res) => {
         if (res) {
             getLatestVersion().then((res) => {
-                console.log(res);
                 version.value = res.data;
                 show.value = true;
             })

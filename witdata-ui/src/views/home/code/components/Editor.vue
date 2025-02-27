@@ -36,8 +36,6 @@ listen<String>('/execute/message', async (event) => {
     if (a.includes(b)) {
         return;
     }
-    // if (string.includes(event.payload.indexOf))
-    // if (codeContent.value.content)
     show.value = true;
     showContent.value = showContent.value + event.payload;
 })

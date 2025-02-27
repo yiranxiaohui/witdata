@@ -1,7 +1,7 @@
 use core::str;
-use std::{sync::OnceLock, time::Duration};
 use log::error;
 use rumqttc::v5::{AsyncClient, EventLoop, MqttOptions};
+use std::{sync::OnceLock, time::Duration};
 use tauri::{AppHandle, Emitter};
 
 use crate::RUNTIME;
@@ -19,7 +19,10 @@ pub async fn publish(topic: String) {
         }
         Some(client) => {
             let topic = topic;
-            if let Err(err) = client.subscribe(topic, rumqttc::v5::mqttbytes::QoS::AtMostOnce).await {
+            if let Err(err) = client
+                .subscribe(topic, rumqttc::v5::mqttbytes::QoS::AtMostOnce)
+                .await
+            {
                 error!("error => {}", err);
             }
         }

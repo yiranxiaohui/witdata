@@ -29,6 +29,7 @@
     "store:allow-load",
     "log:default",
     "notification:default",
-    "http:default"
+    "http:default",
+    "upload:default"
   ]
 }

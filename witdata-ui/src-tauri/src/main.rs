@@ -3,5 +3,3 @@
 fn main() {
     witdata_ui_lib::run()
 }
-
-
