@@ -30,6 +30,10 @@
     "log:default",
     "notification:default",
     "http:default",
-    "upload:default"
+    "upload:default",
+    "fs:default",
+    "fs:allow-app-read-recursive",
+    "install:default",
+    "os:default"
   ]
 }

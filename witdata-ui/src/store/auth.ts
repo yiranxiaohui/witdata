@@ -41,7 +41,6 @@ export const useAuthStore = defineStore('auth', () => {
         const store = await Store.load("store.auth");
         if (store != null) {
             const get = await store.get("token") as Token;
-            console.log(get);
             if (get != null && typeof get == 'object') {
                 token.value = get as Token;
                 isLogin.value = true

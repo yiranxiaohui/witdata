@@ -22,6 +22,9 @@ onMounted(() => {
         <el-table :data="environmentList" style="width: 100%" stripe border>
             <el-table-column prop="name" label="环境名" />
             <el-table-column prop="imageName" label="镜像名" />
+            <el-table-column prop="type" label="类型" />
+            <el-table-column prop="prefixCommand" label="前置命令" />
+            <el-table-column prop="suffixCommand" label="后置命令" />
         </el-table>
         <Create v-model:show="showCreate"></Create>
     </div>

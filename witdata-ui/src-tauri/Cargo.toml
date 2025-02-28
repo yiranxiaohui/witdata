@@ -34,3 +34,7 @@ tauri-plugin-http = "2"
 tauri-plugin-upload = "2"
 
 jni = "0.21"
+tauri-plugin-fs = "2"
+
+tauri-plugin-install = { path = "../tauri-plugin-install" }
+tauri-plugin-os = "2"

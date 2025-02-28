@@ -26,7 +26,7 @@ public class VersionServiceImpl implements VersionService {
 
     @Override
     public boolean check(String version) {
-        TVersion tVersion = versionBaseService.getOne(new QueryWrapper().orderBy("upload_time"));
+        TVersion tVersion = versionBaseService.getOne(new QueryWrapper().orderBy("upload_time", true));
         return compareVersion(version, tVersion.getName());
     }
 

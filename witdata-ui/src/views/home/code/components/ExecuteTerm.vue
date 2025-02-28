@@ -18,7 +18,7 @@ onUnmounted(() => {
     });
 })
 
-watch(content, () => {
+watch(() => content.value, () => {
     terminal.value.clear();
     terminal.value.write(content.value);
 })
@@ -31,6 +31,7 @@ const initTerm = () => {
             cursor: '#569CD6', // 光标颜色
         }
     })
+    terminal.value.write(content.value);
     fitAddon.value = new FitAddon();
     terminal.value.loadAddon(fitAddon.value);
     if (terminalContainer.value) {

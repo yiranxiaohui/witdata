@@ -1,4 +1,6 @@
 import request from "@/utils/request"
+import { Blob } from "buffer"
+import { writeFileSync } from "fs"
 
 export const checkUpdate = (version: string) => {
     return request.get("/system/version/check", {
