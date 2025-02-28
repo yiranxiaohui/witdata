@@ -15,7 +15,7 @@ public class SystemServiceImpl implements SystemService {
     @Override
     public void check(String version) {
         System.out.println("version = " + version);
-        TVersion tVersion = versionBaseService.getOne(new QueryWrapper().orderBy("upload_time", true));
+        TVersion tVersion = versionBaseService.getOne(new QueryWrapper().orderBy("upload_time", false));
         System.out.println("tVersion = " + tVersion);
     }
 }
