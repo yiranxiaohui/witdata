@@ -54,7 +54,7 @@ public class VersionServiceImpl implements VersionService {
 
     @Override
     public VersionDto getLatestVersion() {
-        TVersion tVersion = versionBaseService.getOne(new QueryWrapper().orderBy("upload_time"));
+        TVersion tVersion = versionBaseService.getOne(new QueryWrapper().orderBy("upload_time", false));
         return VersionMapper.INSTANCE.toVersionDto(tVersion);
     }
 
