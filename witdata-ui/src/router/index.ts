@@ -48,9 +48,8 @@ const routes = [
         component: () => import('@/views/message/search/index.vue')
     },
     {
-        path: '/user/index/:id',
+        path: '/user/index',
         component: () => import('@/views/my/index/index.vue'),
-        props: true
     },
     {
         name: 'MessageChat',

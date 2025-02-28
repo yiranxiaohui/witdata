@@ -7,18 +7,17 @@ import { router } from '@/router';
 import { useUserStore } from '@/store/user';
 import { onMounted, ref } from 'vue';
 import Avatar from './components/Avatar.vue';
-
-const props = defineProps({
-    id: String
-})
+import { useRoute } from 'vue-router';
 
 const userInfo = ref({} as User);
 const show = ref(true)
 
 onMounted(() => {
-    if (props.id != undefined) {
-        check(props.id);
-        getUserInfoById(props.id).then((res) => {
+    const route = useRoute();
+    const id = route.query.id;
+    if (id != undefined && !Array.isArray(id)) {
+        check(id);
+        getUserInfoById(id).then((res) => {
             userInfo.value = res.data as User;
         });
     }

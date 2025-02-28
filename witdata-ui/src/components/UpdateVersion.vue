@@ -7,9 +7,9 @@ import { BaseDirectory, exists, mkdir } from '@tauri-apps/plugin-fs';
 import { ping } from '@tauri-apps/plugin-install';
 import { type } from '@tauri-apps/plugin-os';
 import { download } from '@tauri-apps/plugin-upload';
-import { onMounted, Ref, ref } from 'vue';
+import { onMounted, ref } from 'vue';
 
-const isMounted = defineModel() as Ref<boolean>;
+const emit = defineEmits(["close"]);
 const show = ref(false);
 const version = ref({} as Version);
 const percentage = ref(0);
@@ -29,7 +29,7 @@ onMounted(() => {
 })
 const close = () => {
     show.value = false;
-    isMounted.value = false;
+    emit("close");
 }
 const doUpdate = async () => {
     const osType = type();

@@ -6,7 +6,6 @@ import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import { useUserStore } from "./user";
 import { User } from "@/api/user/type";
-import { showToast } from "vant";
 
 export const useAuthStore = defineStore('auth', () => {
     const isLogin = ref(false)
@@ -26,6 +25,7 @@ export const useAuthStore = defineStore('auth', () => {
             token.value = data.token;
             isLogin.value = true;
             await saveStatus();
+            init();
             router.push("/my");
         })
     }
@@ -47,6 +47,8 @@ export const useAuthStore = defineStore('auth', () => {
             } else {
                 goLogin();
             }
+        } else {
+            goLogin();
         }
         if (isLogin.value) {
             const userStore = useUserStore();

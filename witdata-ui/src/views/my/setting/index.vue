@@ -64,7 +64,7 @@ const showCheck = ref(false);
                 <van-button round type="danger">退出登录</van-button>
             </div>
         </div>
-        <UpdateVersion v-if="showCheck" v-model="showCheck"></UpdateVersion>
+        <UpdateVersion v-if="showCheck" @close="showCheck = false"></UpdateVersion>
     </div>
 </template>
 
