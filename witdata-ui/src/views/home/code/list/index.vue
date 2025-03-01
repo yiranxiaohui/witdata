@@ -7,6 +7,7 @@ import { router } from '@/router';
 import { getUserEnvironmentList } from '@/api/code';
 import { startContainer, stopContainer } from '@/api/docker';
 import { showToast } from 'vant';
+import { Result } from '@/utils/request';
 
 const dataList = ref([] as UserEnvironment[])
 const loading = ref(false);
@@ -50,8 +51,10 @@ const toCreate = () => {
 
 const start = (item: UserEnvironment, event: Event) => {
     event.stopPropagation();
-    startContainer(item.instance.id, item.containerId).then(() => {
+    startContainer(item.instance.id, item.containerId).then((res) => {
         item.status = 'Running';
+        const {msg} = res as Result;
+        showToast(msg);
     })
 }
 

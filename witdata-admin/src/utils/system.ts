@@ -1,5 +1,5 @@
-import { useAuthStore } from "@/store/auth";
-import { useMessageStore } from "@/store/message";
+import { useAuthStore } from "@/stores/auth";
+import { useMessageStore } from "@/stores/message";
 
 export const init = async () => {
     const authStore = useAuthStore();

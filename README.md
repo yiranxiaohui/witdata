@@ -79,6 +79,7 @@ docker run \
 ```bash
 docker pull web.yunnet.top:12500/witdata:latest
 docker run -d \
+  -e TZ=Asia/Shanghai \
   --restart always \
   -p 12888:12888 \
   web.yunnet.top:12500/witdata:latest

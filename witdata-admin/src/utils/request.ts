@@ -1,5 +1,5 @@
 import { useAuthStore } from "@/stores/auth";
-import axios from "axios";
+import axios, { type AxiosResponse } from "axios";
 import { ElMessage } from "element-plus";
 
 const instance = axios.create(getConfig())
@@ -25,10 +25,6 @@ instance.interceptors.response.use(
     (response) => {
         const { code, msg} = response.data as Result;
         if(code === 200) {
-            ElMessage({
-                type: 'success',
-                message: msg,
-            })
             return response.data;
         } else if (code == 2000) {
             return response.data;
@@ -59,7 +55,7 @@ export function getConfig() {
     };
 }
 
-export type Result = {
+export interface Result extends AxiosResponse {
     code: number;
     msg: string;
     data: any;

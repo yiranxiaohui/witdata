@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { uploadVersion } from '@/api/system/version';
 import type { Version } from '@/api/system/version/type';
-import type { UploadInstance, UploadRawFile, UploadRequestOptions, UploadUserFile } from 'element-plus';
+import { ElMessage, type UploadInstance, type UploadRawFile, type UploadRequestOptions, type UploadUserFile } from 'element-plus';
 import { ref } from 'vue';
+import type { Result } from '../../../../utils/request';
 
 const uploadRef = ref<UploadInstance>()
 const dialogVisible = defineModel();
@@ -16,7 +17,13 @@ const upload = (rawFile: UploadRawFile) => {
 
 const submitUpload = () => {
     if (fileList.value[0].raw != undefined) {
-        uploadVersion(fileList.value[0].raw, data.value);
+        uploadVersion(fileList.value[0].raw, data.value).then((res) => {
+            const {msg} = res as Result;
+            ElMessage({
+                type: 'success',
+                message: msg,
+            })
+        })
     }
     console.log(fileList.value);
     dialogVisible.value = false
