@@ -7,15 +7,15 @@ import YHeader from '@/components/YHeader.vue';
 import { router } from '@/router';
 import { onMounted, ref } from 'vue';
 import Avatar from './components/Avatar.vue';
+import { useRoute } from 'vue-router';
 
-const props = defineProps({
-    id: String
-})
 const userInfo = ref({} as User);
 
 onMounted(() => {
-    if (props.id != undefined) {
-        getUserInfoById(props.id).then((res) => {
+    const route = useRoute();
+    const id = route.query.id;
+    if (id != undefined && !Array.isArray(id)) {
+        getUserInfoById(id).then((res) => {
             userInfo.value = res.data as User;
         });
     }

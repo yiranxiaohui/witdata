@@ -3,6 +3,7 @@ import Course from './components/Course.vue';
 import Article from './components/Article.vue';
 import Module from './components/Module.vue';
 import { ref } from 'vue';
+import UpdateVersion from '@/components/UpdateVersion.vue';
 
 const value = ref('');
 
@@ -21,6 +22,7 @@ const value = ref('');
         <Module style="margin-bottom: 3%;"></Module>
         <Course style="padding-bottom: 3%;"></Course>
         <Article></Article>
+        <UpdateVersion></UpdateVersion>
     </div>
 </template>
 

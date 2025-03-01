@@ -25,7 +25,12 @@ const goLogin = () => {
 }
 
 const goUserIndex = () => {
-    router.push(`/user/index/${user.value.id}`);
+    router.push({
+        name: 'UserIndex',
+        query: {
+            'id': user.value.id
+        }
+    });
 }
 
 const goSet = () => {

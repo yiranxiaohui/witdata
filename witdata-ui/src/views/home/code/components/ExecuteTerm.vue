@@ -1,26 +1,26 @@
 <script setup lang="ts">
 import { FitAddon } from '@xterm/addon-fit';
 import { Terminal } from '@xterm/xterm';
-import { onMounted, onUnmounted, ref, watch, type Ref } from 'vue';
+import { onMounted, onUnmounted, Ref, ref, watch } from 'vue';
 
-const content = defineModel() as Ref<string>
+const content = defineModel() as Ref<string>;
 const terminal = ref({} as Terminal);
 const terminalContainer = ref<HTMLElement | null>(null);
 const fitAddon = ref({} as FitAddon);
 
-onMounted(() => {
+onMounted(async () => {
     initTerm();
+})
+
+watch(() => content.value, () => {
+    terminal.value.clear();
+    terminal.value.write(content.value)
 })
 
 onUnmounted(() => {
     window.removeEventListener('resize', () => {
         fitAddon.value.fit();
     });
-})
-
-watch(() => content.value, () => {
-    terminal.value.clear();
-    terminal.value.write(content.value);
 })
 
 const initTerm = () => {
@@ -31,7 +31,6 @@ const initTerm = () => {
             cursor: '#569CD6', // 光标颜色
         }
     })
-    terminal.value.write(content.value);
     fitAddon.value = new FitAddon();
     terminal.value.loadAddon(fitAddon.value);
     if (terminalContainer.value) {

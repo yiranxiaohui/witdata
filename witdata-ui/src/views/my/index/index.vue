@@ -44,7 +44,10 @@ const toChat = () => {
 
 const toInfo = () => {
     router.push({
-        path: `/user/info/${userInfo.value.id}`
+        name: 'UserInfo',
+        query: {
+            'id': userInfo.value.id
+        }
     })
 }
 

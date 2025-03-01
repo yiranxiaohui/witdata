@@ -30,7 +30,12 @@ const onFollow = (userId: string) => {
 }
 
 const toUserIndex = (userId: string) => {
-    router.push(`/user/index/${userId}`);
+    router.push({
+        name: "UserIndex",
+        query: {
+            "id": userId
+        }
+    });
 }
 
 </script>

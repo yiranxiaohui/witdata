@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { User } from '@/api/user/type';
 import YInfo from './components/YInfo.vue';
 import YIcon from '@/components/YIcon.vue';
 import { onMounted, ref } from 'vue';
@@ -14,7 +13,6 @@ onMounted(() => {
 const checkRole = () => {
     const userStore = useUserStore();
     let userRoleCode = userStore.getRoleCode;
-    console.log(userRoleCode);
     if (userRoleCode == 'TEACHER') {
         showTeacher.value = true;
     }else{

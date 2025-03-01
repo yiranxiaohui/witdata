@@ -78,7 +78,7 @@ docker run \
 1. 后端服务部署（Docker方式）
 ```bash
 docker pull web.yunnet.top:12500/witdata:latest
-docker run -d --name witdata \
+docker run -d \
   --restart always \
   -p 12888:12888 \
   web.yunnet.top:12500/witdata:latest

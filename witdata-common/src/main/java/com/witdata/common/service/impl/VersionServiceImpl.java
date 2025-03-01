@@ -11,6 +11,7 @@ import com.witdata.common.service.FileService;
 import com.witdata.common.service.VersionService;
 import com.witdata.common.util.IdUtils;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -20,13 +21,16 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class VersionServiceImpl implements VersionService {
     private final VersionBaseService versionBaseService;
     private final FileService fileService;
 
     @Override
     public boolean check(String version) {
-        TVersion tVersion = versionBaseService.getOne(new QueryWrapper().orderBy("upload_time", true));
+        log.info("now => {}", version);
+        TVersion tVersion = versionBaseService.getOne(new QueryWrapper().orderBy("upload_time", false));
+        log.info("tVersion => {}", tVersion);
         return compareVersion(version, tVersion.getName());
     }
 

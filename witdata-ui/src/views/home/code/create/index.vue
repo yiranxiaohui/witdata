@@ -8,6 +8,8 @@ import { createUserEnvironment } from '@/api/code';
 import { useUserStore } from '@/store/user';
 import { Environment } from '@/api/code/environment/type';
 import { router } from '@/router';
+import { Result } from '@/utils/request';
+import { showToast } from 'vant';
 
 const name = ref('');
 const environment = ref({} as Environment);
@@ -16,7 +18,9 @@ const instance = ref({} as Instance);
 const onSubmit = () => {
     const userStore = useUserStore();
     createUserEnvironment(name.value, userStore.getUser, instance.value, environment.value)
-        .then(() => {
+        .then((res) => {
+            const {msg} = res as Result; 
+            showToast(msg);
             router.back();
         })
 }

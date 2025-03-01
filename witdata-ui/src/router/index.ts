@@ -48,6 +48,7 @@ const routes = [
         component: () => import('@/views/message/search/index.vue')
     },
     {
+        name: 'UserIndex',
         path: '/user/index',
         component: () => import('@/views/my/index/index.vue'),
     },
@@ -74,9 +75,8 @@ const routes = [
     },
     {
         name: 'UserInfo',
-        path: '/user/info/:id',
+        path: '/user/info',
         component: () => import('@/views/my/info/index.vue'),
-        props: true,
     },
     {
         name: 'Nickname',

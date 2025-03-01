@@ -1,5 +1,5 @@
 import { useAuthStore } from "@/store/auth";
-import axios from "axios";
+import axios, { AxiosResponse } from "axios";
 import { showToast } from "vant";
 
 const instance = axios.create(getConfig())
@@ -28,7 +28,6 @@ instance.interceptors.response.use(
         if(code === 200) {
             return response.data;
         } else if (code == 2000) {
-            showToast(msg);
             return response.data;
         } else if (code == 4500) {
             const authStore = useAuthStore();
@@ -57,11 +56,11 @@ function getConfig() {
     };
 }
 
-export type Result = {
+export interface Result extends AxiosResponse {
     code: number;
     msg: string;
     data: any;
-};
+}
 
 const noDisplay = [
     6032

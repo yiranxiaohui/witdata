@@ -5,6 +5,7 @@ import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.VersionDto;
 import com.witdata.common.service.VersionService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -19,7 +20,6 @@ public class VersionController {
     @GetMapping("/check")
     public Result<Boolean> check(@RequestParam("version") String version) {
         boolean check = versionService.check(version);
-        System.out.println("check = " + check);
         return Result.ok(Status.SUCCESS, check);
     }
 

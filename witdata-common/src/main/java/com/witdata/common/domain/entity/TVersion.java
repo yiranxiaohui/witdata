@@ -6,10 +6,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 /**
  * 应用版本表 实体类。
@@ -22,6 +19,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table("t_version")
+@ToString
 public class TVersion implements Serializable {
 
     private static final long serialVersionUID = 1L;

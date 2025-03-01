@@ -5,10 +5,10 @@ import Header from './Header.vue';
 import { ref, Ref, watch } from 'vue';
 import * as monaco from 'monaco-editor'
 import { runCode } from '@/api/code';
-import { listen } from '@tauri-apps/api/event';
 import Close from '@/components/icons/code/Close.vue';
 import ExecuteTerm from './ExecuteTerm.vue';
 import { CodeContent } from '@/api/code/type';
+import { listen } from '@tauri-apps/api/event';
 const codeId = defineModel("codeId") as Ref<string>;
 const environment = defineModel() as Ref<Environment>;
 const codeContent = defineModel("codeContent") as Ref<CodeContent>;
@@ -29,16 +29,18 @@ watch(environment, () => {
 const run = () => {
     showContent.value = '';
     runCode(codeId.value, codeContent.value.content);
+    show.value = true;
 }
+
 listen<String>('/execute/message', async (event) => {
     const a = event.payload.replace(/[\r\n]/g, "");
     const b = codeContent.value.content.replace(/[\r\n]/g, "");
-    if (a.includes(b)) {
+    if (a.includes(b) && (a.length - b.length) <= 5) {
         return;
     }
-    show.value = true;
     showContent.value = showContent.value + event.payload;
 })
+
 </script>
 
 <template>
