@@ -32,13 +32,13 @@ const close = () => {
 }
 const doUpdate = async () => {
     const osType = type();
-    if (!await exists("files", { baseDir: BaseDirectory.AppData })) {
-        await mkdir('files', {
-            baseDir: BaseDirectory.AppData,
-        });
-    }
-    const url = await path.appDataDir()+"/files/"+version.value.name+".apk";
     if (osType === 'android') {
+        if (!await exists("files", { baseDir: BaseDirectory.AppData })) {
+            await mkdir('files', {
+                baseDir: BaseDirectory.AppData,
+            });
+        }
+        const url = await path.appDataDir()+"/files/"+version.value.name+".apk";
         await download(version.value.url, url, ({progressTotal, total}) => {
             percentage.value = Math.floor(progressTotal * 100 / total);
         });
