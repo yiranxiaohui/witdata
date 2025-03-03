@@ -295,14 +295,24 @@
       "type": "string",
       "oneOf": [
         {
-          "description": "Enables the ping command without any pre-configured scope.",
+          "description": "Enables the download command without any pre-configured scope.",
           "type": "string",
-          "const": "allow-ping"
+          "const": "allow-download"
         },
         {
-          "description": "Denies the ping command without any pre-configured scope.",
+          "description": "Denies the download command without any pre-configured scope.",
           "type": "string",
-          "const": "deny-ping"
+          "const": "deny-download"
+        },
+        {
+          "description": "Enables the install command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-install"
+        },
+        {
+          "description": "Denies the install command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-install"
         },
         {
           "description": "Default permissions for the plugin",

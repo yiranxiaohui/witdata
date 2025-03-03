@@ -3,7 +3,6 @@ use tauri::{
   plugin::{PluginApi, PluginHandle},
   AppHandle, Runtime,
 };
-
 use crate::models::*;
 
 #[cfg(target_os = "ios")]
@@ -25,10 +24,10 @@ pub fn init<R: Runtime, C: DeserializeOwned>(
 pub struct Install<R: Runtime>(PluginHandle<R>);
 
 impl<R: Runtime> Install<R> {
-  pub fn ping(&self, payload: PingRequest) -> crate::Result<PingResponse> {
+  pub fn install(&self, payload: InstallRequest) -> crate::Result<InstallResponse> {
     self
       .0
-      .run_mobile_plugin("ping", payload)
+      .run_mobile_plugin("install", payload)
       .map_err(Into::into)
   }
 }

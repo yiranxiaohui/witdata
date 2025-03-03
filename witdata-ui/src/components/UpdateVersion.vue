@@ -3,10 +3,8 @@ import { getLatestVersion } from '@/api/system/version';
 import { Version } from '@/api/system/version/type';
 import { doCheckUpdate } from '@/utils/system';
 import { path } from '@tauri-apps/api';
-import { invoke } from '@tauri-apps/api/core';
-import { listen } from '@tauri-apps/api/event';
 import { BaseDirectory, exists, mkdir } from '@tauri-apps/plugin-fs';
-import { ping } from '@tauri-apps/plugin-install';
+import { download, install } from '@tauri-apps/plugin-install';
 import { type } from '@tauri-apps/plugin-os';
 import { onMounted, ref } from 'vue';
 
@@ -32,10 +30,6 @@ const close = () => {
     show.value = false;
     emit("close");
 }
-listen<{progressTotal: number, total: number}>('/file/download', async (event) => {
-    const {progressTotal, total} = event.payload;
-    percentage.value = Math.floor(progressTotal * 100 / total);
-});
 const doUpdate = async () => {
     const osType = type();
     if (!await exists("files", { baseDir: BaseDirectory.AppData })) {
@@ -44,12 +38,11 @@ const doUpdate = async () => {
         });
     }
     const url = await path.appDataDir()+"/files/"+version.value.name+".apk";
-    await invoke('download', {
-        "url": version.value.url,
-        "path": url
-    });
     if (osType === 'android') {
-        await ping(url);
+        await download(version.value.url, url, ({progressTotal, total}) => {
+            percentage.value = Math.floor(progressTotal * 100 / total);
+        });
+        await install(url);
     }
 }
 </script>

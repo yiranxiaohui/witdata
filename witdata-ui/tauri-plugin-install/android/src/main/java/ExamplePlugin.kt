@@ -10,8 +10,8 @@ import app.tauri.plugin.Plugin
 import app.tauri.plugin.Invoke
 
 @InvokeArg
-class PingArgs {
-  var value: String? = null
+class InstallArgs {
+  var path: String = ""
 }
 
 @TauriPlugin
@@ -19,11 +19,9 @@ class ExamplePlugin(private val activity: Activity): Plugin(activity) {
     private val implementation = Example()
 
     @Command
-    fun ping(invoke: Invoke) {
+    fun install(invoke: Invoke) {
         val context: Context = activity
-        val args = invoke.parseArgs(PingArgs::class.java)
-        val ret = JSObject()
-        ret.put("value", implementation.pong(context, args.value ?: "default value :("))
-        invoke.resolve(ret)
+        val args = invoke.parseArgs(InstallArgs::class.java)
+        implementation.install(context, args.path)
     }
 }

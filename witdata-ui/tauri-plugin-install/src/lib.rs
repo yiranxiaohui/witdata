@@ -7,7 +7,7 @@ pub use models::*;
 
 #[cfg(desktop)]
 mod desktop;
-#[cfg(mobile)]
+// #[cfg(mobile)]
 mod mobile;
 
 mod commands;
@@ -35,7 +35,7 @@ impl<R: Runtime, T: Manager<R>> crate::InstallExt<R> for T {
 /// Initializes the plugin.
 pub fn init<R: Runtime>() -> TauriPlugin<R> {
   Builder::new("install")
-    .invoke_handler(tauri::generate_handler![commands::ping])
+    .invoke_handler(tauri::generate_handler![commands::install, commands::download])
     .setup(|app, api| {
       #[cfg(mobile)]
       let install = mobile::init(app, api)?;

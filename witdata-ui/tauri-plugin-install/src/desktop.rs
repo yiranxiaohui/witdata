@@ -14,9 +14,7 @@ pub fn init<R: Runtime, C: DeserializeOwned>(
 pub struct Install<R: Runtime>(AppHandle<R>);
 
 impl<R: Runtime> Install<R> {
-  pub fn ping(&self, payload: PingRequest) -> crate::Result<PingResponse> {
-    Ok(PingResponse {
-      value: payload.value,
-    })
+  pub fn install(&self, _payload: InstallRequest) {
+    
   }
 }

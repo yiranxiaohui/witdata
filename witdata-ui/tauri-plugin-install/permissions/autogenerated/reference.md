@@ -2,7 +2,8 @@
 
 Default permissions for the plugin
 
-- `allow-ping`
+- `allow-install`
+- `allow-download`
 
 ## Permission Table
 
@@ -16,12 +17,12 @@ Default permissions for the plugin
 <tr>
 <td>
 
-`install:allow-ping`
+`install:allow-download`
 
 </td>
 <td>
 
-Enables the ping command without any pre-configured scope.
+Enables the download command without any pre-configured scope.
 
 </td>
 </tr>
@@ -29,12 +30,38 @@ Enables the ping command without any pre-configured scope.
 <tr>
 <td>
 
-`install:deny-ping`
+`install:deny-download`
 
 </td>
 <td>
 
-Denies the ping command without any pre-configured scope.
+Denies the download command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`install:allow-install`
+
+</td>
+<td>
+
+Enables the install command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`install:deny-install`
+
+</td>
+<td>
+
+Denies the install command without any pre-configured scope.
 
 </td>
 </tr>
