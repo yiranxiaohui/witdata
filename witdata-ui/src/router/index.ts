@@ -109,6 +109,18 @@ const routes = [
         name: 'CommunityArticleEdit',
         path: '/community/article/edit',
         component: () => import('@/views/community/article/edit/index.vue')
+    },
+    {
+        name: 'Subject',
+        path: '/subject',
+        redirect: { name: 'SubjectList'},
+        children: [
+            {
+                name: 'SubjectList',
+                path: 'list',
+                component: () => import('@/views/home/subject/list/index.vue')
+            }
+        ]
     }
 ] as Readonly<RouteRecordRaw[]>;
 

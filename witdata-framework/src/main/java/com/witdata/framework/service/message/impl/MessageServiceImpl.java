@@ -1,8 +1,7 @@
-package com.witdata.common.service.impl;
+package com.witdata.framework.service.message.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.mybatisflex.core.query.QueryWrapper;
-import com.mybatisflex.core.util.UpdateEntity;
 import com.witdata.common.base.service.SessionMessageBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.MessageDto;
@@ -11,12 +10,12 @@ import com.witdata.common.domain.entity.TSessionMessage;
 import com.witdata.common.domain.vo.UserVo;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.MessageMapper;
-import com.witdata.common.util.MqttUtils;
 import com.witdata.common.domain.dto.MessageListDto;
-import com.witdata.common.service.MessageService;
-import com.witdata.common.service.SessionService;
+import com.witdata.framework.service.message.SessionService;
 import com.witdata.common.service.UserService;
 import com.witdata.common.util.IdUtils;
+import com.witdata.framework.service.message.MessageService;
+import com.witdata.mqtt.service.MqttMessageSender;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -32,6 +31,7 @@ public class MessageServiceImpl implements MessageService {
     private final SessionService sessionService;
     private final UserService userService;
     private final HttpServletRequest request;
+    private final MqttMessageSender mqttMessageSender;
 
     @Override
     public MessageListDto getMessageList(Long sessionId) {
@@ -55,7 +55,7 @@ public class MessageServiceImpl implements MessageService {
         tSessionMessage.setSendTime(LocalDateTime.now());
         Long userId = IdUtils.getUserIdByRequest(request);
         Long receiverId = sessionService.getReceiverIdByUserId(message.getSessionId(), userId);
-        MqttUtils.sendMessage("/chat/message/"+receiverId, JSON.toJSONString(message));
+        mqttMessageSender.send("/chat/message/"+receiverId, JSON.toJSONString(message));
         sessionMessageBaseService.save(tSessionMessage);
     }
 

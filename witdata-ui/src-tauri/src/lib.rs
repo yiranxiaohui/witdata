@@ -3,6 +3,7 @@ mod mqtt;
 mod file;
 
 use std::sync::LazyLock;
+use log::LevelFilter;
 use tokio::runtime::Runtime;
 pub static RUNTIME: LazyLock<Runtime> = LazyLock::new(|| Runtime::new().unwrap());
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
@@ -15,6 +16,7 @@ pub fn run() {
         .plugin(tauri_plugin_notification::init())
         .plugin(
             tauri_plugin_log::Builder::new()
+                .level(LevelFilter::Info)
                 .target(tauri_plugin_log::Target::new(
                     tauri_plugin_log::TargetKind::Webview,
                 ))

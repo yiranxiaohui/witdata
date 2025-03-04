@@ -1,4 +1,4 @@
-package com.witdata.common.service;
+package com.witdata.framework.service.message;
 
 import com.witdata.common.domain.dto.SessionDto;
 import com.witdata.common.domain.res.SessionResponse;

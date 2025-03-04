@@ -254,3 +254,24 @@ create table t_article_comment (
     content bigint comment '评论内容',
     created datetime comment '创建时间'
 ) engine InnoDB default charset = utf8mb4 comment '文章评论表';
+
+drop table if exists t_subject_set;
+create table t_subject_set (
+    id bigint primary key comment '题目集ID',
+    parent_id bigint comment '父题目集ID',
+    name varchar(255) comment '题目集名',
+    url varchar(255) comment '题目集图片',
+    creator bigint comment '创建者',
+    created datetime comment '创建时间',
+    updated datetime comment '更新时间'
+) engine InnoDB default charset = utf8mb4 comment '题目集表';
+
+drop table if exists t_subject;
+create table t_subject (
+    id bigint primary key comment '题目ID',
+    question text comment '问题',
+    type varchar(255) comment '题目类型',
+    answer json comment '答案',
+    created datetime comment '创建时间',
+    updated datetime comment '更新时间'
+) engine InnoDB default charset = utf8mb4 comment '题目表';

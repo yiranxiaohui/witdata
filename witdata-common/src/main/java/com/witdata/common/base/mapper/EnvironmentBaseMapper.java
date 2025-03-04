@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TEnvironment;
  * 环境表 映射层。
  *
  * @author admin
- * @since 2025-02-25
+ * @since 2025-03-03
  */
 public interface EnvironmentBaseMapper extends BaseMapper<TEnvironment> {
 

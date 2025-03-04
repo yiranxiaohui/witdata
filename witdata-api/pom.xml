@@ -51,6 +51,11 @@
             <groupId>com.witdata</groupId>
             <artifactId>witdata-rabbit</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.witdata</groupId>
+            <artifactId>witdata-mqtt</artifactId>
+            <version>1.0.0</version>
+        </dependency>
     </dependencies>
 
     <build>

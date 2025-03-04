@@ -2,7 +2,7 @@ package com.witdata.rabbit.display;
 
 import com.alibaba.fastjson2.JSON;
 import com.witdata.common.domain.docker.Execute;
-import com.witdata.common.util.MqttUtils;
+import com.witdata.mqtt.service.MqttMessageSender;
 import com.witdata.rabbit.producer.InstanceProducer;
 import com.witdata.rabbit.service.InstanceService;
 import lombok.Data;
@@ -19,11 +19,12 @@ import org.springframework.util.StringUtils;
 public class ExecuteDisplay {
     private final InstanceService instanceService;
     private final InstanceProducer instanceProducer;
+    private final MqttMessageSender mqttMessageSender;
 
     public void sendExecuteResponse(String data) {
         Execute execute = JSON.parseObject(data, Execute.class);
         if (!ObjectUtils.isEmpty(execute) && StringUtils.hasText(execute.getId())){
-            MqttUtils.sendMessage("/execute/message/"+execute.getId(), execute.getOutput());
+            mqttMessageSender.send("/execute/message/"+execute.getId(), execute.getOutput());
         }
     }
 

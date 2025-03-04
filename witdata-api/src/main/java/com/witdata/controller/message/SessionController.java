@@ -5,7 +5,7 @@ import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.SessionDto;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.domain.res.SessionResponse;
-import com.witdata.common.service.SessionService;
+import com.witdata.framework.service.message.SessionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;

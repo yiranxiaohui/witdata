@@ -1,19 +1,17 @@
-package com.witdata.common.service.impl;
+package com.witdata.framework.service.message.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.base.service.SessionBaseService;
-import com.witdata.common.base.service.UserSessionBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.MessageDto;
 import com.witdata.common.domain.dto.SessionDto;
 import com.witdata.common.domain.entity.TSession;
-import com.witdata.common.domain.entity.TUserSession;
 import com.witdata.common.domain.vo.UserVo;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.domain.res.SessionResponse;
 import com.witdata.common.mapper.SessionMapper;
-import com.witdata.common.service.MessageService;
-import com.witdata.common.service.SessionService;
+import com.witdata.framework.service.message.MessageService;
+import com.witdata.framework.service.message.SessionService;
 import com.witdata.common.service.UserService;
 import com.witdata.common.util.IdUtils;
 import jakarta.servlet.http.HttpServletRequest;

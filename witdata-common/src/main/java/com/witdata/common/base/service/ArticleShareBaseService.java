@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TArticleShare;
  * 文章转发表 服务层。
  *
  * @author admin
- * @since 2025-02-25
+ * @since 2025-03-03
  */
 public interface ArticleShareBaseService extends IService<TArticleShare> {
 

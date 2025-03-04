@@ -23,6 +23,10 @@
             <artifactId>witdata-common</artifactId>
         </dependency>
         <dependency>
+            <groupId>com.witdata</groupId>
+            <artifactId>witdata-mqtt</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.mybatis-flex</groupId>
             <artifactId>mybatis-flex-codegen</artifactId>
         </dependency>

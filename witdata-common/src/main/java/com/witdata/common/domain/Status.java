@@ -112,7 +112,8 @@ public enum Status {
     LeaveSuccess(200, "离开成功！"),
     LeaveError(7013, "离开失败！"),
     DissolveError(7014, "解散失败！"),
-    PublishSuccess(200, "发布成功！");
+    PublishSuccess(200, "发布成功！"),
+    AddSuccess(200, "新增成功！");
 
 
     private final Integer code;

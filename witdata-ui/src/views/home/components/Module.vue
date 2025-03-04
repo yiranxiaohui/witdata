@@ -10,6 +10,12 @@ const toUserCode = (_event: MouseEvent) => {
         name: 'UserCodeList'
     })
 }
+
+const toSubject = () => {
+    router.push({
+        name: 'Subject'
+    })
+}
 </script>
 
 <template>
@@ -21,7 +27,7 @@ const toUserCode = (_event: MouseEvent) => {
                         <OnlineCode></OnlineCode>
                     </template>
                 </van-grid-item>
-                <van-grid-item icon="photo-o" text="刷题测验">
+                <van-grid-item icon="photo-o" text="刷题测验" @click="toSubject">
                     <template #icon>
                         <Topic></Topic>
                     </template>

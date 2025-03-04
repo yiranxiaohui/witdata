@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onMounted } from 'vue';
 import MyCommunity from './components/MyCommunity.vue';
-const search = ref('');
+import Search from './components/Search.vue';
+import MoreCommunity from './components/MoreCommunity.vue';
 onMounted(() => {
     
 })
@@ -9,12 +10,9 @@ onMounted(() => {
 
 <template>
     <div class="container">
-        <div class="search">
-            <van-search v-model="search" shape="round" :clearable="true" :show-action="true"
-                placeholder="请输入搜索关键词"
-            />
-        </div>
+        <Search class="search"></Search>
         <MyCommunity></MyCommunity>
+        <MoreCommunity></MoreCommunity>
     </div>
 </template>
 

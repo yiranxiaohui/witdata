@@ -26,6 +26,10 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-amqp</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.witdata</groupId>
+            <artifactId>witdata-mqtt</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

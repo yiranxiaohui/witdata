@@ -16,6 +16,7 @@
         <module>witdata-security</module>
         <module>witdata-rabbit</module>
         <module>witdata-quartz</module>
+        <module>witdata-mqtt</module>
     </modules>
 
     <properties>
@@ -43,12 +44,7 @@
         <dependencies>
             <dependency>
                 <groupId>com.witdata</groupId>
-                <artifactId>witdata-grpc</artifactId>
-                <version>${witdata.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.witdata</groupId>
-                <artifactId>witdata</artifactId>
+                <artifactId>witdata-mqtt</artifactId>
                 <version>${witdata.version}</version>
             </dependency>
             <dependency>
