@@ -14,9 +14,6 @@ pub fn start_mqtt(app: AppHandle, user_id: &str) {
 #[tauri::command]
 pub async fn publish(topic: String) {
     match CLIENT.get() {
-        None => {
-            error!("MQTT client is not configured");
-        }
         Some(client) => {
             let topic = topic;
             if let Err(err) = client
@@ -25,6 +22,9 @@ pub async fn publish(topic: String) {
             {
                 error!("error => {}", err);
             }
+        }
+        _ => {
+            error!("MQTT client is not configured");
         }
     }
 }
