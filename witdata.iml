@@ -17,6 +17,12 @@
       <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/buildSrc/build" />
       <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/schemas" />
       <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/target" />
+      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/.idea" />
+      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/tauri-plugin-install/.idea" />
+      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/tauri-plugin-install/android/.idea" />
+      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/tauri-plugin-install/android/.tauri" />
+      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/tauri-plugin-install/android/build" />
+      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/tauri-plugin-install/target" />
     </content>
   </component>
 </module>

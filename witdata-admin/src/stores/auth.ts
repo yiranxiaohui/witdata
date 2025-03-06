@@ -11,8 +11,8 @@ export const useAuthStore = defineStore('auth', () => {
     const token = ref({} as Token)
     const getToken = computed(() => `${token.value.prefix} ${token.value.content}`)
     const getIsLogin = computed(() => isLogin.value)
-    function login(username : string, password : string) {
-        doLogin({
+    const login = (username : string, password : string) : Promise<void> => {
+        return doLogin({
             username, password, rememberMe: false,
             captcha: {
                 captchaBase64: '',
@@ -23,9 +23,7 @@ export const useAuthStore = defineStore('auth', () => {
             const data = res.data as LoginResult;
             token.value = data.token;
             isLogin.value = true;
-            saveStatus();
-            router.push("/my");
-        })
+        });
     }
     function logout() {
         doLogout().then(() => {
@@ -36,18 +34,11 @@ export const useAuthStore = defineStore('auth', () => {
         });
     }
     async function init() {
-        // const store = await Store.load("store.auth");
-        // if (store != null) {
-        //     const get = await store.get("token") as Token;
-        //     if (get != null && typeof get == 'object') {
-        //         token.value = get as Token;
-        //         isLogin.value = true
-        //     }
-        // }
-        // if (isLogin.value) {
-        //     const userStore = useUserStore();
-        //     await userStore.doGetUserInfo();
-        // }
+        if (getIsLogin) {
+            router.push("/");
+        } else {
+            goLogin();
+        }
     }
     async function saveStatus() {
         // const store = await Store.load("store.auth");

@@ -7,7 +7,7 @@ pub use models::*;
 
 #[cfg(desktop)]
 mod desktop;
-// #[cfg(mobile)]
+#[cfg(mobile)]
 mod mobile;
 
 mod commands;

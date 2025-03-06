@@ -9,7 +9,6 @@ use crate::models::*;
 tauri::ios_plugin_binding!(init_plugin_install);
 
 // initializes the Kotlin or Swift plugin classes
-#[cfg(mobile)]
 pub fn init<R: Runtime, C: DeserializeOwned>(
   _app: &AppHandle<R>,
   api: PluginApi<R, C>,
@@ -23,7 +22,6 @@ pub fn init<R: Runtime, C: DeserializeOwned>(
 
 /// Access to the install APIs.
 pub struct Install<R: Runtime>(PluginHandle<R>);
-#[cfg(mobile)]
 impl<R: Runtime> Install<R> {
   pub fn install(&self, payload: InstallRequest) -> crate::Result<InstallResponse> {
     self

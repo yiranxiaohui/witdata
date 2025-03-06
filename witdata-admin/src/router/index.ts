@@ -37,38 +37,42 @@ const router = createRouter({
 				{
 					path: '/docker',
 					name: 'Docker',
-					component: () => import('@/views/docker/index.vue'),
-					meta: { title: 'Docker管理' }
-				},
-				{
-					"path": '/docker/container',
-					"name": 'DockerContainer',
-					component: () => import('@/views/docker/container/index.vue'),
-					meta: { title: '容器管理' }
-				},
-				{
-					"path": '/docker/instance',
-					"name": 'DockerInstance',
-					component: () => import('@/views/docker/instance/index.vue'),
-					meta: { title: '实例管理' }
-				},
-				{
-					"path": '/docker/image',
-					"name": 'DockerImage',
-					component: () => import('@/views/docker/image/index.vue'),
-					meta: { title: '镜像管理' }
+					redirect: { name: "DockerInstance"},
+					meta: { title: 'Docker管理' },
+					children: [
+						{
+							path: 'instance',
+							name: 'DockerInstance',
+							component: () => import('@/views/docker/instance/index.vue'),
+							meta: { title: '实例管理' }
+						},
+						{
+							"path": 'container',
+							"name": 'DockerContainer',
+							component: () => import('@/views/docker/container/index.vue'),
+							meta: { title: '容器管理' }
+						},
+						{
+							"path": 'image',
+							"name": 'DockerImage',
+							component: () => import('@/views/docker/image/index.vue'),
+							meta: { title: '镜像管理' }
+						},
+					]
 				},
 				{
 					"path": '/code',
 					"name": 'OnlineCode',
-					component: () => import('@/views/code/index.vue'),
-					meta: { title: '在线编程' }
-				},
-				{
-					path: "/code/environment",
-					name: "OnlineCodeEnvironment",
-					component: () => import('@/views/code/environment/index.vue'),
-					meta: { title: '环境管理' }
+					redirect: { name: "OnlineCodeEnvironment" },
+					meta: { title: '在线编程' },
+					children: [
+						{
+							path: "environment",
+							name: "OnlineCodeEnvironment",
+							component: () => import('@/views/code/environment/index.vue'),
+							meta: { title: '环境管理' }
+						},
+					]
 				},
 				{
 					path: "/system/version",
@@ -84,13 +88,30 @@ const router = createRouter({
 					path: "/system/tag",
 					name: "SystemTag",
 					component: () => import('@/views/system/tag/index.vue')
+				},
+				{
+					path: "/subject",
+					name: "Subject",
+					redirect: { name: "SubjectSet" },
+					children: [
+						{
+							path: "/subject/list",
+							name: "SubjectList",
+							component: () => import("@/views/subject/index.vue")
+						},
+						{
+							path: "/subject/set",
+							name: "SubjectSet",
+							component: () => import("@/views/subject/set/index.vue")
+						}
+					]
 				}
 			]
 		},
 		{
 			path: '/login',
 			name: 'Login',
-			component: () => import('@/views/login/index.vue'),
+			component: () => import('@/views/auth/login/index.vue'),
 		}
 	],
 })

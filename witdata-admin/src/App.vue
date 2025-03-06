@@ -2,7 +2,9 @@
 import { onMounted } from 'vue';
 import { RouterView } from 'vue-router'
 import { saveLog } from './utils/log';
+import { init } from './utils/system';
 onMounted(() => {
+	init();
 	saveLog();
 })
 </script>
