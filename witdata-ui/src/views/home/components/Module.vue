@@ -16,6 +16,12 @@ const toSubject = () => {
         name: 'Subject'
     })
 }
+
+const toClassroom = () => {
+    router.push({
+        name: 'Classroom'
+    })
+}
 </script>
 
 <template>
@@ -37,7 +43,7 @@ const toSubject = () => {
                         <Search></Search>
                     </template>
                 </van-grid-item>
-                <van-grid-item text="加入课堂">
+                <van-grid-item text="课堂列表" @click="toClassroom">
                     <template #icon>
                         <Class></Class>
                     </template>
@@ -52,11 +58,13 @@ const toSubject = () => {
     display: flex;
     justify-content: center;
     width: 100%;
+
     .grid {
         width: 94%;
         border-radius: 15px;
         background-color: white;
         display: flex;
+
         .margin {
             width: 100%;
             margin: 3%;

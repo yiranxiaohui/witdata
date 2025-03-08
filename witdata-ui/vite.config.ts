@@ -14,19 +14,19 @@ export default defineConfig(async () => {
         }
       }
     },
-  
+
     define: {
       'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development')
     },
-  
+
     plugins: [vue()],
-  
+
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'), // 配置 @ 指向 src 目录
       },
     },
-  
+
     // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
     //
     // 1. prevent vite from obscuring rust errors
@@ -38,17 +38,25 @@ export default defineConfig(async () => {
       host: '0.0.0.0',
       hmr: host
         ? {
-            protocol: "ws",
-            host,
-            port: 1421,
-          }
+          protocol: "ws",
+          host,
+          port: 1421,
+        }
         : undefined,
       watch: {
         // 3. tell vite to ignore watching `src-tauri`
         ignored: ["**/src-tauri/**"],
       },
+      proxy: {
+        '/oneapi': {
+          target: "http://localhost:12800",
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/oneapi/, ''),
+          ws: true
+        }
+      }
     },
-  
+
     envPrefix: ['VITE_', 'TAURI_ENV_*'],
     build: {
       // Tauri 在 Windows 上使用 Chromium，在 macOS 和 Linux 上使用 WebKit

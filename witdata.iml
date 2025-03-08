@@ -1,28 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <module org.jetbrains.idea.maven.project.MavenProjectsManager.isMavenModule="true" type="JAVA_MODULE" version="4">
-  <component name="AdditionalModuleElements">
-    <content url="file://$MODULE_DIR$" dumb="true">
-      <excludeFolder url="file://$MODULE_DIR$/Repository" />
-      <excludeFolder url="file://$MODULE_DIR$/server" />
-      <excludeFolder url="file://$MODULE_DIR$/server158772069008543744" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-docker/.idea" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-docker/target" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/dist" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/.gradle" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/.idea" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/app/build" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/app/src/main/java/com/witdata/app/generated" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/app/src/main/java/com/witdata_ui/app/generated" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/buildSrc/.gradle" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/android/buildSrc/build" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/gen/schemas" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/target" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/src-tauri/.idea" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/tauri-plugin-install/.idea" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/tauri-plugin-install/android/.idea" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/tauri-plugin-install/android/.tauri" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/tauri-plugin-install/android/build" />
-      <excludeFolder url="file://$MODULE_DIR$/witdata-ui/tauri-plugin-install/target" />
+  <component name="NewModuleRootManager" LANGUAGE_LEVEL="JDK_X">
+    <output url="file://$MODULE_DIR$/target/classes" />
+    <output-test url="file://$MODULE_DIR$/target/test-classes" />
+    <content url="file://$MODULE_DIR$">
+      <excludeFolder url="file://$MODULE_DIR$/target" />
     </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>

@@ -113,7 +113,7 @@ const routes = [
     {
         name: 'Subject',
         path: '/subject',
-        redirect: { name: 'SubjectList'},
+        redirect: { name: 'SubjectList' },
         children: [
             {
                 name: 'SubjectList',
@@ -121,7 +121,25 @@ const routes = [
                 component: () => import('@/views/home/subject/list/index.vue')
             }
         ]
-    }
+    },
+    {
+        name: 'Classroom',
+        path: '/classroom',
+        redirect: { name: 'classroomList' },
+        children: [
+            {
+                name: 'classroomList',
+                path: 'list',
+                component: () => import('@/views/home/classroom/list/index.vue')
+            },
+            {
+                name: 'course',
+                path: 'course',
+                component: () => import('@/views/home/classroom/course/index.vue'),
+            },
+        ]
+    },
+
 ] as Readonly<RouteRecordRaw[]>;
 
 export const router = createRouter({

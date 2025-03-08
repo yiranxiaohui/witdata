@@ -10,6 +10,7 @@
     "tauri": "tauri"
   },
   "dependencies": {
+    "@microsoft/fetch-event-source": "^2.0.1",
     "@tauri-apps/api": "^2",
     "@tauri-apps/plugin-fs": "~2",
     "@tauri-apps/plugin-http": "~2",
@@ -26,6 +27,7 @@
     "markdown-it": "^14.1.0",
     "monaco-editor": "^0.52.2",
     "pinia": "^2.2.5",
+    "uuid": "^11.1.0",
     "vant": "^4.9.8",
     "vue": "^3.3.4",
     "vue-router": "4"
