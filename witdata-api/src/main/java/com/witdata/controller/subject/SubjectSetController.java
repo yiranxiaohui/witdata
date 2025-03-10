@@ -6,6 +6,7 @@ import com.witdata.common.domain.dto.SubjectSetDto;
 import com.witdata.common.service.subject.SubjectSetService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -21,9 +22,9 @@ public class SubjectSetController {
         return Result.ok(Status.SUCCESS, subjectSetList);
     }
 
-    @PostMapping("/add")
-    public Result<String> addSubjectSet(@RequestBody SubjectSetDto subjectDto) {
-        subjectSetService.addSubjectSet(subjectDto);
+    @PostMapping("/create")
+    public Result<String> createSubjectSet(@RequestParam("name") String name, @RequestParam("avatar") MultipartFile avatar) {
+        subjectSetService.createSubjectSet(name, avatar);
         return Result.ok(Status.AddSuccess);
     }
 }

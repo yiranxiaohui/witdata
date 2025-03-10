@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
  * 题目集表 实体类。
  *
  * @author admin
- * @since 2025-03-03
+ * @since 2025-03-10
  */
 @Data
 @Builder
@@ -45,7 +45,7 @@ public class TSubjectSet implements Serializable {
     /**
      * 题目集图片
      */
-    private String url;
+    private String avatar;
 
     /**
      * 创建者

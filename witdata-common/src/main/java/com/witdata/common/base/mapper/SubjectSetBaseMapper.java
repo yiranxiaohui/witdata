@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TSubjectSet;
  * 题目集表 映射层。
  *
  * @author admin
- * @since 2025-03-03
+ * @since 2025-03-10
  */
 public interface SubjectSetBaseMapper extends BaseMapper<TSubjectSet> {
 

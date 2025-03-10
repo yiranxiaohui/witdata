@@ -1,7 +1,7 @@
 import { createApp } from "vue";
 import App from "./App.vue";
 import { router } from "./router"
-import { Icon, Tabbar, TabbarItem, Image, Form, Field, CellGroup, Button, Uploader, Toast, Grid, GridItem, Dialog, Popover, Search, List, Cell, Cascader, Badge, Picker, Popup, Swipe, SwipeItem, FloatingPanel, Tab, Tabs, Progress, PullRefresh } from "vant";
+import { Icon, Tabbar, TabbarItem, Image, Form, Field, CellGroup, Button, Uploader, Toast, Grid, GridItem, Dialog, Popover, Search, List, Cell, Cascader, Badge, Picker, Popup, Swipe, SwipeItem, FloatingPanel, Tab, Tabs, Progress, PullRefresh, Tag } from "vant";
 import { createPinia } from "pinia";
 import '@vant/touch-emulator';
 import "@xterm/xterm/css/xterm.css"
@@ -45,6 +45,7 @@ app.use(Tab);
 app.use(Tabs);
 app.use(Progress);
 app.use(PullRefresh);
+app.use(Tag);
 
 app.mount("#app");
 

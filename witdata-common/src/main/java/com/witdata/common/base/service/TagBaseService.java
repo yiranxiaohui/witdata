@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TTag;
  * 标签表 服务层。
  *
  * @author admin
- * @since 2025-03-03
+ * @since 2025-03-10
  */
 public interface TagBaseService extends IService<TTag> {
 

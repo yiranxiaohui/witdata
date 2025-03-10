@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TCommunityTag;
  * 社区标签表 服务层。
  *
  * @author admin
- * @since 2025-03-03
+ * @since 2025-03-10
  */
 public interface CommunityTagBaseService extends IService<TCommunityTag> {
 

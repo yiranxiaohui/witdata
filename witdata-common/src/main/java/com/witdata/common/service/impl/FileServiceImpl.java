@@ -19,6 +19,11 @@ public class FileServiceImpl implements FileService {
     private final MinioConfiguration minioConfiguration;
 
     @Override
+    public String uploadAvatar(MultipartFile file, Long id, String path) {
+        return "";
+    }
+
+    @Override
     public String uploadAvatar(MultipartFile avatar, Long userId) {
         String bucketName = minioConfiguration.getBucketName();
         String type = "";

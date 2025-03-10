@@ -119,6 +119,11 @@ const routes = [
                 name: 'SubjectList',
                 path: 'list',
                 component: () => import('@/views/home/subject/list/index.vue')
+            },
+            {
+                name: 'SubjectCreate',
+                path: 'create',
+                component: () => import('@/views/home/subject/create/index.vue')
             }
         ]
     },

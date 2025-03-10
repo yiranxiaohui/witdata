@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TPerm;
  * 权限表 映射层。
  *
  * @author admin
- * @since 2025-03-03
+ * @since 2025-03-10
  */
 public interface PermBaseMapper extends BaseMapper<TPerm> {
 

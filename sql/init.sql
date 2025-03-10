@@ -260,7 +260,7 @@ create table t_subject_set (
     id bigint primary key comment '题目集ID',
     parent_id bigint comment '父题目集ID',
     name varchar(255) comment '题目集名',
-    url varchar(255) comment '题目集图片',
+    avatar varchar(255) comment '题目集图片',
     creator bigint comment '创建者',
     created datetime comment '创建时间',
     updated datetime comment '更新时间'

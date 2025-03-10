@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 角色权限表 服务层实现。
  *
  * @author admin
- * @since 2025-03-03
+ * @since 2025-03-10
  */
 @Service
 public class RolePermBaseServiceImpl extends ServiceImpl<RolePermBaseMapper, TRolePerm> implements RolePermBaseService {

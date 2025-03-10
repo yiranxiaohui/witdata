@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TCommunityMember;
  * 社区成员表 服务层。
  *
  * @author admin
- * @since 2025-03-03
+ * @since 2025-03-10
  */
 public interface CommunityMemberBaseService extends IService<TCommunityMember> {
 

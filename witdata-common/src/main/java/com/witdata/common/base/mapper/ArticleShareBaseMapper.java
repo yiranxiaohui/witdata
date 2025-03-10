@@ -7,7 +7,7 @@ import com.witdata.common.domain.entity.TArticleShare;
  * 文章转发表 映射层。
  *
  * @author admin
- * @since 2025-03-03
+ * @since 2025-03-10
  */
 public interface ArticleShareBaseMapper extends BaseMapper<TArticleShare> {
 

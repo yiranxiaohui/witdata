@@ -33,7 +33,7 @@ public class SubjectSetDto {
     /**
      * 题目集图片
      */
-    private String url;
+    private String avatar;
 
     /**
      * 创建者
