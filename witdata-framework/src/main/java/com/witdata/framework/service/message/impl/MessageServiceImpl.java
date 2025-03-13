@@ -2,11 +2,11 @@ package com.witdata.framework.service.message.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.SessionMessageBaseService;
+import com.witdata.mysql.base.service.SessionMessageBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.MessageDto;
 import com.witdata.common.domain.dto.SessionDto;
-import com.witdata.common.domain.entity.TSessionMessage;
+import com.witdata.mysql.domain.entity.TSessionMessage;
 import com.witdata.common.domain.vo.UserVo;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.MessageMapper;

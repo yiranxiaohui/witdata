@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { getSubjectSetList } from '@/api/subject';
+import { getSubjectList } from '@/api/subject';
 import type { Result } from '@/utils/request';
 import { ElMessage } from 'element-plus';
 import { onMounted, ref } from 'vue';
 
 const onShow = ref(false);
-const subjectSetList = ref([]);
+const SubjectList = ref([]);
 
 onMounted(() => {
-    getSubjectSetList().then((res) => {
+    getSubjectList().then((res) => {
         const {msg,data} = res as Result;
         ElMessage({
             message: msg,
@@ -24,7 +24,7 @@ onMounted(() => {
         <div class="header">
             <el-button @click="onShow = true" type="primary">添加</el-button>
         </div>
-        <el-table :data="subjectSetList" style="width: 100%" stripe border>
+        <el-table :data="SubjectList" style="width: 100%" stripe border>
             <el-table-column prop="name" label="题目集名" />
             <el-table-column prop="url" label="图片" />
             <el-table-column prop="creator" label="创建者" />

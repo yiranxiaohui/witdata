@@ -1,21 +1,30 @@
 <script setup lang="ts">
-import { getSubjectSetList } from '@/api/subject';
-import { SubjectSet } from '@/api/subject/type';
+import { getSubjectList } from '@/api/subject';
+import { Subject } from '@/api/subject/type';
 import MySubject from '@/components/icons/subject/MySubject.vue';
 import { router } from '@/router';
 import { onMounted, ref } from 'vue';
 
-const subjectSetList = ref([] as SubjectSet[]);
+const SubjectList = ref([] as Subject[]);
 
 const toCreate = () => {
     router.push({name: 'SubjectCreate'});
 }
 
 onMounted(() => {
-    getSubjectSetList().then((res) => {
-        subjectSetList.value = res.data;
+    getSubjectList().then((res) => {
+        SubjectList.value = res.data;
     });
 })
+
+const toHome = (id: string) => {
+    router.push({
+        name: "SubjectHome",
+        query: {
+            "id": id
+        }
+    });
+}
 
 </script>
 
@@ -33,7 +42,7 @@ onMounted(() => {
             </div>
         </div>
         <div class="list">
-            <div v-for="(item, index) in subjectSetList" class="item">
+            <div v-for="(item, index) in SubjectList" class="item" :key="index" @click="toHome(item.id)">
                 <div class="avatar">
                     <van-image :src="item.avatar" width="80px" height="80px" fit="contain"></van-image>
                 </div>

@@ -1,0 +1,68 @@
+package com.witdata.common.service.subject.impl;
+
+import com.witdata.mysql.base.service.SubjectBaseService;
+import com.witdata.common.domain.Status;
+import com.witdata.common.domain.dto.SubjectDto;
+import com.witdata.mysql.domain.entity.TSubject;
+import com.witdata.common.domain.vo.UserVo;
+import com.witdata.common.exception.GlobalException;
+import com.witdata.common.mapper.SubjectMapper;
+import com.witdata.common.service.FileService;
+import com.witdata.common.service.UserService;
+import com.witdata.common.service.subject.SubjectService;
+import com.witdata.common.util.IdUtils;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+@Slf4j
+@RequiredArgsConstructor
+public class SubjectServiceImpl implements SubjectService {
+    private final SubjectBaseService SubjectBaseService;
+    private final FileService fileService;
+    private final UserService userService;
+    private final IdUtils idUtils;
+
+    @Override
+    public List<SubjectDto> getSubjectList() {
+        List<TSubject> tSubjectList = SubjectBaseService.list();
+        return SubjectMapper.INSTANCE.toSubjectDtoList(tSubjectList);
+    }
+
+    @Override
+    @Transactional
+    public void createSubject(String name, MultipartFile avatar) {
+        Long id = IdUtils.createId();
+        String url = fileService.uploadFile(avatar, "/subject/set/" + id);
+        TSubject tSubject = TSubject.builder()
+                .id(id)
+                .name(name)
+                .avatar(url)
+                .creator(idUtils.getUserIdByRequest())
+                .created(LocalDateTime.now())
+                .updated(LocalDateTime.now())
+                .build();
+        boolean save = SubjectBaseService.save(tSubject);
+        if (!save) throw new GlobalException(Status.SAVEERROR);
+    }
+
+    @Override
+    public SubjectDto getSubjectInfo() {
+        return null;
+    }
+
+    @Override
+    public SubjectDto getSubjectInfoById(Long id) {
+        TSubject tSubject = SubjectBaseService.getById(id);
+        UserVo userVo = userService.getUserVoById(tSubject.getCreator());
+        SubjectDto SubjectDto = SubjectMapper.INSTANCE.toSubjectDto(tSubject);
+        SubjectDto.setCreator(userVo);
+        return SubjectDto;
+    }
+}

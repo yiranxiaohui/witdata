@@ -1,9 +1,9 @@
 import request from "@/utils/request";
-import { SubjectSet } from "./type";
+import { Subject } from "./type";
 
-export const createSubjectSet = (subjectSet: SubjectSet, avatar: File) => {
-    return request.post("/subject/set/create", {
-        "name": subjectSet.name,
+export const createSubject = (Subject: Subject, avatar: File) => {
+    return request.post("/subject/create", {
+        "name": Subject.name,
         "avatar": avatar,
     }, {
         headers: {
@@ -13,6 +13,14 @@ export const createSubjectSet = (subjectSet: SubjectSet, avatar: File) => {
     });
 }
 
-export const getSubjectSetList = () => {
-    return request.get("/subject/set/list");
+export const getSubjectList = () => {
+    return request.get("/subject/list");
+}
+
+export const getSubjectInfo = (id: string) => {
+    return request.get("/subject/info", {
+        params: {
+            "id": id
+        }
+    });
 }

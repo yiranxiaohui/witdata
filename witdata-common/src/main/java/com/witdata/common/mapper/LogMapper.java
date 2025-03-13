@@ -1,7 +1,7 @@
 package com.witdata.common.mapper;
 
 import com.witdata.common.domain.dto.LogDto;
-import com.witdata.common.domain.entity.TLog;
+import com.witdata.mysql.domain.entity.TLog;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 

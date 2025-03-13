@@ -21,3 +21,9 @@ export type UserInfo = {
     email: string,
     status: number
 }
+
+export type UserVo = {
+    id: string,
+    avatar: string,
+    nickname: string,
+}

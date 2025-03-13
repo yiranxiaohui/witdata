@@ -1,9 +1,9 @@
 package com.witdata.common.service.community.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.CommunityArticleBaseService;
 import com.witdata.common.domain.dto.ArticleDto;
-import com.witdata.common.domain.entity.TCommunityArticle;
+import com.witdata.mysql.base.service.CommunityArticleBaseService;
+import com.witdata.mysql.domain.entity.TCommunityArticle;
 import com.witdata.common.domain.vo.ArticleVo;
 import com.witdata.common.mapper.CommunityMapper;
 import com.witdata.common.service.UserService;
@@ -12,7 +12,6 @@ import com.witdata.common.service.community.CommunityService;
 import com.witdata.common.service.system.TagService;
 import com.witdata.common.util.IdUtils;
 import lombok.RequiredArgsConstructor;
-import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 

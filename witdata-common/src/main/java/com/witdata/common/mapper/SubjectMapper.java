@@ -1,8 +1,9 @@
 package com.witdata.common.mapper;
 
-import com.witdata.common.domain.dto.SubjectSetDto;
-import com.witdata.common.domain.entity.TSubjectSet;
+import com.witdata.common.domain.dto.SubjectDto;
+import com.witdata.mysql.domain.entity.TSubject;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
 
 import java.util.List;
@@ -11,12 +12,14 @@ import java.util.List;
 public interface SubjectMapper {
     SubjectMapper INSTANCE = Mappers.getMapper(SubjectMapper.class);
 
-    List<TSubjectSet> toTSubjectSetList(List<SubjectSetDto> subjectDtoList);
+    List<TSubject> toTSubjectList(List<SubjectDto> subjectDtoList);
 
-    List<SubjectSetDto> toSubjectSetDtoList(List<TSubjectSet> tSubjectSetList);
+    List<SubjectDto> toSubjectDtoList(List<TSubject> tSubjectList);
 
-    SubjectSetDto toSubjectSetDto(TSubjectSet tSubjectSet);
+    @Mapping(source = "creator", target = "creator", ignore = true)
+    SubjectDto toSubjectDto(TSubject tSubject);
 
-    TSubjectSet toTSubjectSet(SubjectSetDto subjectDto);
+    @Mapping(source = "creator.id", target = "creator", ignore = true)
+    TSubject toTSubject(SubjectDto subjectDto);
 
 }

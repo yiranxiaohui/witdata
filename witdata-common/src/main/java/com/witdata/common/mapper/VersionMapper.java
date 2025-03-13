@@ -1,7 +1,7 @@
 package com.witdata.common.mapper;
 
 import com.witdata.common.domain.dto.VersionDto;
-import com.witdata.common.domain.entity.TVersion;
+import com.witdata.mysql.domain.entity.TVersion;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 

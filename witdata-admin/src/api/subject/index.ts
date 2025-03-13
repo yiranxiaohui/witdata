@@ -1,5 +1,5 @@
 import request from "@/utils/request";
 
-export const getSubjectSetList = () => {
+export const getSubjectList = () => {
     return request.get("/subject/set/list");
 }

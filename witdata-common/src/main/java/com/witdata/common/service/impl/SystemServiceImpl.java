@@ -1,8 +1,8 @@
 package com.witdata.common.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.VersionBaseService;
-import com.witdata.common.domain.entity.TVersion;
+import com.witdata.mysql.base.service.VersionBaseService;
+import com.witdata.mysql.domain.entity.TVersion;
 import com.witdata.common.service.SystemService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

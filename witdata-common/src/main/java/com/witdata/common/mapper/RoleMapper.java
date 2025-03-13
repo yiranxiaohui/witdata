@@ -1,7 +1,7 @@
 package com.witdata.common.mapper;
 
 import com.witdata.common.domain.dto.RoleDto;
-import com.witdata.common.domain.entity.TRole;
+import com.witdata.mysql.domain.entity.TRole;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 

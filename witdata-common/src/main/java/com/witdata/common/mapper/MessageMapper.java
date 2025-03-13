@@ -1,7 +1,7 @@
 package com.witdata.common.mapper;
 
 import com.witdata.common.domain.dto.MessageDto;
-import com.witdata.common.domain.entity.TSessionMessage;
+import com.witdata.mysql.domain.entity.TSessionMessage;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 

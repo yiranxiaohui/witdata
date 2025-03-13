@@ -1,9 +1,9 @@
 package com.witdata.common.service.community.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.CommunityTagBaseService;
+import com.witdata.mysql.base.service.CommunityTagBaseService;
 import com.witdata.common.domain.dto.TagDto;
-import com.witdata.common.domain.entity.TCommunityTag;
+import com.witdata.mysql.domain.entity.TCommunityTag;
 import com.witdata.common.service.community.CommunityTagService;
 import com.witdata.common.service.system.TagService;
 import com.witdata.common.util.IdUtils;

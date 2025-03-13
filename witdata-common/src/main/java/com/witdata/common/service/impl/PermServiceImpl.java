@@ -1,14 +1,14 @@
 package com.witdata.common.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.PermBaseService;
-import com.witdata.common.base.service.RolePermBaseService;
-import com.witdata.common.base.service.UserPermBaseService;
+import com.witdata.mysql.base.service.PermBaseService;
+import com.witdata.mysql.base.service.RolePermBaseService;
+import com.witdata.mysql.base.service.UserPermBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.PermDto;
-import com.witdata.common.domain.entity.TPerm;
-import com.witdata.common.domain.entity.TRolePerm;
-import com.witdata.common.domain.entity.TUserPerm;
+import com.witdata.mysql.domain.entity.TPerm;
+import com.witdata.mysql.domain.entity.TRolePerm;
+import com.witdata.mysql.domain.entity.TUserPerm;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.PermMapper;
 import com.witdata.common.util.SnowflakeUtils;

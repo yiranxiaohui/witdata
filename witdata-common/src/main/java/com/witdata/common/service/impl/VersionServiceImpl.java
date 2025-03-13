@@ -1,10 +1,10 @@
 package com.witdata.common.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.VersionBaseService;
+import com.witdata.mysql.base.service.VersionBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.VersionDto;
-import com.witdata.common.domain.entity.TVersion;
+import com.witdata.mysql.domain.entity.TVersion;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.VersionMapper;
 import com.witdata.common.service.FileService;

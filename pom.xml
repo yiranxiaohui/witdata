@@ -17,6 +17,7 @@
         <module>witdata-rabbit</module>
         <module>witdata-quartz</module>
         <module>witdata-mqtt</module>
+        <module>witdata-mysql</module>
     </modules>
 
     <properties>
@@ -42,6 +43,11 @@
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>com.witdata</groupId>
+                <artifactId>witdata-mysql</artifactId>
+                <version>${witdata.version}</version>
+            </dependency>
             <dependency>
                 <groupId>com.witdata</groupId>
                 <artifactId>witdata-mqtt</artifactId>

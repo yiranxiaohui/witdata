@@ -1,14 +1,13 @@
 package com.witdata.rabbit.service.impl;
 
-import com.witdata.common.base.service.InstanceBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.InstanceDto;
-import com.witdata.common.domain.entity.TInstance;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.InstanceMapper;
 import com.witdata.common.util.IdUtils;
+import com.witdata.mysql.base.service.InstanceBaseService;
+import com.witdata.mysql.domain.entity.TInstance;
 import com.witdata.rabbit.service.InstanceService;
-import com.witdata.rabbit.domain.Handle;
 import com.witdata.rabbit.producer.InstanceProducer;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

@@ -17,7 +17,7 @@ import Quartz from './icons/quartz/Quartz.vue';
 import Notice from './icons/system/Notice.vue';
 import Log from './icons/log/Log.vue';
 import Subject from './icons/subject/Subject.vue';
-import SubjectSet from './icons/subject/SubjectSet.vue';
+import Subject from './icons/subject/Subject.vue';
 
 const isCollapse = defineModel("isCollapse");
 
@@ -122,7 +122,7 @@ const handleClose = () => {
                     <span>题目管理</span>
                 </template>
                 <el-menu-item index="/subject/set">
-                    <el-icon><SubjectSet /></el-icon>
+                    <el-icon><Subject /></el-icon>
                     <span>题目集</span>
                 </el-menu-item>
             </el-sub-menu>

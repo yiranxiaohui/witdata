@@ -92,7 +92,7 @@ const router = createRouter({
 				{
 					path: "/subject",
 					name: "Subject",
-					redirect: { name: "SubjectSet" },
+					redirect: { name: "Subject" },
 					children: [
 						{
 							path: "/subject/list",
@@ -101,7 +101,7 @@ const router = createRouter({
 						},
 						{
 							path: "/subject/set",
-							name: "SubjectSet",
+							name: "Subject",
 							component: () => import("@/views/subject/set/index.vue")
 						}
 					]

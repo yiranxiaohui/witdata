@@ -1,10 +1,10 @@
 package com.witdata.common.service.system.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.TagBaseService;
+import com.witdata.mysql.base.service.TagBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.TagDto;
-import com.witdata.common.domain.entity.TTag;
+import com.witdata.mysql.domain.entity.TTag;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.SystemMapper;
 import com.witdata.common.service.system.TagService;

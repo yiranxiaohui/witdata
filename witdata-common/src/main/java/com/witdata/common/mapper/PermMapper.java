@@ -1,7 +1,7 @@
 package com.witdata.common.mapper;
 
 import com.witdata.common.domain.dto.PermDto;
-import com.witdata.common.domain.entity.TPerm;
+import com.witdata.mysql.domain.entity.TPerm;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 

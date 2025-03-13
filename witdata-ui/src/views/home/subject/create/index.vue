@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { createSubjectSet } from '@/api/subject';
-import { SubjectSet } from '@/api/subject/type';
+import { createSubject } from '@/api/subject';
+import { Subject } from '@/api/subject/type';
 import YHeader from '@/components/YHeader.vue';
 import { UploaderFileListItem } from 'vant';
 import { ref } from 'vue';
 import Required from '@/components/icons/Required.vue';
-const subjectSet = ref({
+const Subject = ref({
     name: ''
-} as SubjectSet);
+} as Subject);
 const file = ref({} as {
     url: string,
     avatar: File
@@ -19,7 +19,7 @@ const afterRead = (uploader: UploaderFileListItem | UploaderFileListItem[]) => {
     }
 }
 const onSubmit = () => {
-    createSubjectSet(subjectSet.value, file.value.avatar);
+    createSubject(Subject.value, file.value.avatar);
 }
 const removeTag = () => {
 
@@ -45,7 +45,7 @@ const removeTag = () => {
                         <p>题目集名称</p>
                         <Required></Required>
                     </div>
-                    <van-field class="input" v-model="subjectSet.name" placeholder="名称简单明了~" />
+                    <van-field class="input" v-model="Subject.name" placeholder="名称简单明了~" />
                 </div>
                 <div class="row">
                     <div class="name">
@@ -60,7 +60,7 @@ const removeTag = () => {
                     <div></div>
                 </div>
                 <div style="margin: 16px; width: 80%;">
-                    <van-button :disabled="subjectSet.name.length === 0" round block type="primary" native-type="submit" @click="onSubmit">
+                    <van-button :disabled="Subject.name.length === 0" round block type="primary" native-type="submit" @click="onSubmit">
                     立即创建
                     </van-button>
                 </div>

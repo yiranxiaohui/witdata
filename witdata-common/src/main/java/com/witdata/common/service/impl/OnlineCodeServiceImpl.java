@@ -1,8 +1,8 @@
 package com.witdata.common.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.UserInstanceBaseService;
-import com.witdata.common.domain.entity.TUserInstance;
+import com.witdata.mysql.base.service.UserInstanceBaseService;
+import com.witdata.mysql.domain.entity.TUserInstance;
 import com.witdata.common.domain.dto.UserInstanceDto;
 import com.witdata.common.mapper.UserMapper;
 import com.witdata.common.service.OnlineCodeService;

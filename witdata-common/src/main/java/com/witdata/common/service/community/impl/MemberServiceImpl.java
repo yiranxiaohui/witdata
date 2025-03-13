@@ -1,10 +1,10 @@
 package com.witdata.common.service.community.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.CommunityMemberBaseService;
+import com.witdata.mysql.base.service.CommunityMemberBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.CommunityMemberDto;
-import com.witdata.common.domain.entity.TCommunityMember;
+import com.witdata.mysql.domain.entity.TCommunityMember;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.service.community.MemberService;
 import com.witdata.common.util.IdUtils;

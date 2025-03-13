@@ -1,7 +1,7 @@
 package com.witdata.common.mapper;
 
 import com.witdata.common.domain.dto.TagDto;
-import com.witdata.common.domain.entity.TTag;
+import com.witdata.mysql.domain.entity.TTag;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 

@@ -2,10 +2,10 @@ package com.witdata.framework.service.code.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.EnvironmentBaseService;
+import com.witdata.mysql.base.service.EnvironmentBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.EnvironmentDto;
-import com.witdata.common.domain.entity.TEnvironment;
+import com.witdata.mysql.domain.entity.TEnvironment;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.EnvironmentMapper;
 import com.witdata.common.util.IdUtils;

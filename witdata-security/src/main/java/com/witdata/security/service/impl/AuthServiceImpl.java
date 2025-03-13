@@ -1,13 +1,13 @@
 package com.witdata.security.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.UserBaseService;
-import com.witdata.common.base.service.UserRoleBaseService;
+import com.witdata.mysql.base.service.UserBaseService;
+import com.witdata.mysql.base.service.UserRoleBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.CaptchaDto;
 import com.witdata.common.domain.dto.UserRoleDto;
-import com.witdata.common.domain.entity.TUser;
-import com.witdata.common.domain.entity.TUserRole;
+import com.witdata.mysql.domain.entity.TUser;
+import com.witdata.mysql.domain.entity.TUserRole;
 import com.witdata.common.domain.req.LoginRequest;
 import com.witdata.common.domain.req.RegisterRequest;
 import com.witdata.common.domain.res.LoginResponse;

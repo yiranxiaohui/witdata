@@ -1,11 +1,11 @@
 package com.witdata.framework.service.message.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.SessionBaseService;
+import com.witdata.mysql.base.service.SessionBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.MessageDto;
 import com.witdata.common.domain.dto.SessionDto;
-import com.witdata.common.domain.entity.TSession;
+import com.witdata.mysql.domain.entity.TSession;
 import com.witdata.common.domain.vo.UserVo;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.domain.res.SessionResponse;

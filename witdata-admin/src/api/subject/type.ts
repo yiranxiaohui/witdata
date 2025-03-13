@@ -1,4 +1,4 @@
-export type SubjectSet = {
+export type Subject = {
     id: string,
     name: string,
     url: string,

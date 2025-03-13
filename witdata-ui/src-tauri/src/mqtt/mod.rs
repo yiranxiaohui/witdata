@@ -37,7 +37,14 @@ fn init(app: AppHandle, user_id: &str) {
         .set_keep_alive(Duration::from_secs(5))
         .set_credentials("test01", "123456");
     let (client, event_loop) = AsyncClient::new(mqttoptions, 10);
-    CLIENT.set(client).unwrap();
+    match CLIENT.set(client) {
+        Ok(_ok) => {
+
+        },
+        Err(error) => {
+            error!("error => {:?}", error);
+        },
+    };
     let runtime = &RUNTIME;
     runtime.spawn(subscribe(app, event_loop));
 }

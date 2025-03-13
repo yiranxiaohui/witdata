@@ -1,10 +1,10 @@
 package com.witdata.common.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.common.base.service.LogBaseService;
+import com.witdata.mysql.base.service.LogBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.LogDto;
-import com.witdata.common.domain.entity.TLog;
+import com.witdata.mysql.domain.entity.TLog;
 import com.witdata.common.domain.vo.VisitTimesVo;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.LogMapper;

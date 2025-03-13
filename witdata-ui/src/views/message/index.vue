@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import YHeader from './components/YHeader.vue';
+import Header from './components/Header.vue';
 import { getSessionList } from '@/api/message';
 import { SessionInfo } from '@/api/message/type';
 import { router } from '@/router';
@@ -26,7 +26,7 @@ const toChat = (receiverId: string) => {
 
 <template>
     <div class="container">
-        <YHeader class="border"></YHeader>
+        <Header class="border"></Header>
         <van-list class="content">
             <div v-for="(item, index) in list" class="list">
                 <div class="row" @click="toChat(item.receiver.id)">

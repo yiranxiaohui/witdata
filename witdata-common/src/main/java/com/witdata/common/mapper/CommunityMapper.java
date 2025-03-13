@@ -2,8 +2,8 @@ package com.witdata.common.mapper;
 
 import com.witdata.common.domain.dto.ArticleDto;
 import com.witdata.common.domain.dto.CommunityDto;
-import com.witdata.common.domain.entity.TCommunity;
-import com.witdata.common.domain.entity.TCommunityArticle;
+import com.witdata.mysql.domain.entity.TCommunity;
+import com.witdata.mysql.domain.entity.TCommunityArticle;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 

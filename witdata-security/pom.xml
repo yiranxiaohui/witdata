@@ -24,6 +24,10 @@
         </dependency>
         <dependency>
             <groupId>com.witdata</groupId>
+            <artifactId>witdata-mysql</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.witdata</groupId>
             <artifactId>witdata-framework</artifactId>
         </dependency>
         <dependency>

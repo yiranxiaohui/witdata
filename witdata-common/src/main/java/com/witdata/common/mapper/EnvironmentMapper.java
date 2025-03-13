@@ -2,8 +2,7 @@ package com.witdata.common.mapper;
 
 import com.witdata.common.domain.dto.CodeDto;
 import com.witdata.common.domain.dto.EnvironmentDto;
-import com.witdata.common.domain.entity.TEnvironment;
-import com.witdata.common.domain.entity.TUserEnvironment;
+import com.witdata.mysql.domain.entity.TEnvironment;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
@@ -22,9 +21,4 @@ public interface EnvironmentMapper {
     TEnvironment toTEnvironment(EnvironmentDto environmentDto);
 
     List<EnvironmentDto> toEnvironmentDtoList(List<TEnvironment> tEnvironment);
-
-    TUserEnvironment toTUserEnvironment(EnvironmentDto environmentDto);
-
-    CodeDto toCodeDto(TUserEnvironment tUserEnvironment);
-
 }

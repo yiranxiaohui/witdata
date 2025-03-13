@@ -1,7 +1,7 @@
 package com.witdata.common.mapper;
 
 import com.witdata.common.domain.dto.InstanceDto;
-import com.witdata.common.domain.entity.TInstance;
+import com.witdata.mysql.domain.entity.TInstance;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
