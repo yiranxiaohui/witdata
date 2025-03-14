@@ -5,7 +5,7 @@ import Latest from './Latest.vue';
 import Hottest from './Hottest.vue';
 import Recommend from './Recommend.vue';
 
-const Subject = defineModel() as Ref<Subject>;
+const subject = defineModel() as Ref<Subject>;
 const active = ref(0);
 </script>
 

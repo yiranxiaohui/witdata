@@ -5,7 +5,7 @@ import MySubject from '@/components/icons/subject/MySubject.vue';
 import { router } from '@/router';
 import { onMounted, ref } from 'vue';
 
-const SubjectList = ref([] as Subject[]);
+const subjectList = ref([] as Subject[]);
 
 const toCreate = () => {
     router.push({name: 'SubjectCreate'});
@@ -13,7 +13,7 @@ const toCreate = () => {
 
 onMounted(() => {
     getSubjectList().then((res) => {
-        SubjectList.value = res.data;
+        subjectList.value = res.data;
     });
 })
 
@@ -42,7 +42,7 @@ const toHome = (id: string) => {
             </div>
         </div>
         <div class="list">
-            <div v-for="(item, index) in SubjectList" class="item" :key="index" @click="toHome(item.id)">
+            <div v-for="(item, index) in subjectList" class="item" :key="index" @click="toHome(item.id)">
                 <div class="avatar">
                     <van-image :src="item.avatar" width="80px" height="80px" fit="contain"></van-image>
                 </div>

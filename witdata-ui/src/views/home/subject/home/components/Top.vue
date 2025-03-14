@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import { Subject } from '@/api/subject/type';
+import type { Subject } from '@/api/subject/type';
 import { router } from '@/router';
 import { useUserStore } from '@/store/user';
 import { onMounted, ref, Ref } from 'vue';
 
-const Subject = defineModel() as Ref<Subject>;
+const subject = defineModel() as Ref<Subject>;
 const userId = ref('');
 onMounted(() => {
     const userStore = useUserStore();
     userId.value = userStore.getId;
 })
 const toManage = () => {
-    if (Subject.value.id != null && Subject.value.id != undefined) {
+    if (subject.value.id != null && subject.value.id != undefined) {
         router.push({
             name: 'QuestionManage',
             query: {
-                "id": Subject.value.id
+                "id": subject.value.id
             }
         });
     }
@@ -26,15 +26,15 @@ const toManage = () => {
     <div class="top">
         <div class="image">
             <van-image width="100" height="100" round
-                :src="Subject.avatar"
+                :src="subject.avatar"
             />
-            <div class="button" v-if="Subject.creator.id === userId">
+            <div class="button" v-if="subject.creator.id === userId">
                 <van-button type="primary" @click="toManage">管理</van-button>
             </div>
         </div>
         <div class="right">
-            <p>{{ Subject.name }}</p>
-            <p style="font-size: 13px;">创建者：{{ Subject.creator.nickname }}</p>
+            <p>{{ subject.name }}</p>
+            <p style="font-size: 13px;">创建者：{{ subject.creator.nickname }}</p>
         </div>
     </div>
 </template>

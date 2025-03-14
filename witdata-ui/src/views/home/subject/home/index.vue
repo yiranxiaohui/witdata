@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { getSubjectInfo } from '@/api/subject';
-import { Subject } from '@/api/subject/type';
+import type { Subject } from '@/api/subject/type';
 import { onBeforeMount, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import Top from './components/Top.vue';
 import Body from './components/Body.vue';
 import Header from './components/Header.vue';
 const id = ref('');
-const Subject = ref({
+const subject = ref({
     creator: {
         nickname: ''
     }
@@ -23,7 +23,7 @@ onBeforeMount(() => {
 
 const init = () => {
     getSubjectInfo(id.value).then((res) => {
-        Subject.value = res.data;
+        subject.value = res.data;
     })
 }
 
@@ -33,8 +33,8 @@ const init = () => {
     <div class="container">
         <Header></Header>
         <div class="content">
-            <Top v-model="Subject"></Top>
-            <Body v-model="Subject"></Body>
+            <Top v-model="subject"></Top>
+            <Body v-model="subject"></Body>
         </div>
     </div>
 </template>

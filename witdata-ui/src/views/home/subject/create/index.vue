@@ -2,10 +2,12 @@
 import { createSubject } from '@/api/subject';
 import { Subject } from '@/api/subject/type';
 import YHeader from '@/components/YHeader.vue';
-import { UploaderFileListItem } from 'vant';
+import { showToast, UploaderFileListItem } from 'vant';
 import { ref } from 'vue';
 import Required from '@/components/icons/Required.vue';
-const Subject = ref({
+import { Result } from '@/utils/request';
+import { router } from '@/router';
+const subject = ref({
     name: ''
 } as Subject);
 const file = ref({} as {
@@ -19,7 +21,11 @@ const afterRead = (uploader: UploaderFileListItem | UploaderFileListItem[]) => {
     }
 }
 const onSubmit = () => {
-    createSubject(Subject.value, file.value.avatar);
+    createSubject(subject.value, file.value.avatar).then((res) => {
+        const {msg} = res as Result;
+        showToast(msg);
+        router.back();
+    })
 }
 const removeTag = () => {
 
