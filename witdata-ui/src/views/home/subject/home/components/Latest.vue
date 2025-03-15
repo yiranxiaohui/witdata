@@ -29,8 +29,8 @@ onMounted(() => {
 
 <template>
     <div class="container">
-        <van-list>
-            <van-cell v-for="question in questions" :key="question.id" @click="toAnswer(question.id)" clickable>
+        <van-list class="list">
+            <van-cell v-for="question in questions" :key="question.id" @click="toAnswer(question.id)" clickable class="item">
                 <template #title>
                     <div class="title">
                         <van-tag type="primary" style="margin-right: 8px;">{{ question.type }}</van-tag>
@@ -47,7 +47,13 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .container {
-    padding: 16px;
+    width: 94%;
+    margin: 3%;
+    .list {
+        .item {
+            border-radius: 15px;
+        }
+    }
     .title {
         display: flex;
         align-items: center;
