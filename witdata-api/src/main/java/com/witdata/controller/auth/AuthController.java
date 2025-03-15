@@ -9,17 +9,27 @@ import com.witdata.common.domain.req.RegisterRequest;
 import com.witdata.common.domain.res.LoginResponse;
 import com.witdata.security.service.AuthService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
 public class AuthController {
     private final AuthService authService;
+    private final RedisTemplate<String,String> redisTemplate;
 
     @PostMapping("/login")
     public Result<LoginResponse> login(@RequestBody LoginRequest loginRequest) {
         LoginResponse loginResponse = authService.login(loginRequest);
+        Date date = new Date();
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        String format = simpleDateFormat.format(date);
+        redisTemplate.opsForValue().set(loginRequest.getUsername() + date.getDay(),format );
+        redisTemplate.opsForValue().set("userName", loginRequest.getUsername());
         return Result.ok(Status.LOGINSUCCESS, loginResponse);
     }
 

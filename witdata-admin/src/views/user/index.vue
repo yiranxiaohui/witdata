@@ -67,6 +67,36 @@ const addUserRole = () => {
     dialogFormVisible.value = false;
 }
 
+import {getSty1} from '@/api/study/sty.js';
+
+const diaSty1 = async () => {  
+    try {  
+        const response = await fetch('http://localhost:12888/api/students/findInfo');  
+        
+        // 检查响应是否成功  
+        if (!response.ok) {  
+            throw new Error('Network response was not ok');  
+        }  
+
+        const blob = await response.blob(); // 将响应转换为 Blob  
+        const url = window.URL.createObjectURL(blob); // 创建一个 URL  
+
+        // 创建一个临时链接，并模拟点击来下载文件  
+        const link = document.createElement('a');  
+        link.href = url;  
+        link.setAttribute('download', 'students.csv'); // 指定下载的文件名  
+        document.body.appendChild(link);  
+        link.click(); // 模拟点击以下载  
+        document.body.removeChild(link); // 下载后移除链接  
+
+        // 释放 URL 对象  
+        window.URL.revokeObjectURL(url);  
+    } catch (error) {  
+        console.error('Error downloading the file:', error);  
+    }  
+};  
+
+
 </script>
 
 <template>
@@ -74,6 +104,9 @@ const addUserRole = () => {
         <div class="header">
             <el-button @click="dialogFormVisible = true" type="primary">
                 用户添加角色
+            </el-button>
+            <el-button @click="diaSty1" type="primary">
+                学情分析
             </el-button>
             <el-dialog v-model="dialogFormVisible" title="用户添加角色" width="500">
                 <el-form :model="userRole" label-width="auto" style="max-width: 300px">

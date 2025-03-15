@@ -15,7 +15,7 @@ import com.witdata.framework.service.message.SessionService;
 import com.witdata.common.service.UserService;
 import com.witdata.common.util.IdUtils;
 import com.witdata.framework.service.message.MessageService;
-import com.witdata.mqtt.service.MqttMessageSender;
+//import com.witdata.mqtt.service.MqttMessageSender;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -31,7 +31,7 @@ public class MessageServiceImpl implements MessageService {
     private final SessionService sessionService;
     private final UserService userService;
     private final HttpServletRequest request;
-    private final MqttMessageSender mqttMessageSender;
+//    private final MqttMessageSeznder mqttMessageSender;
 
     @Override
     public MessageListDto getMessageList(Long sessionId) {
@@ -55,7 +55,7 @@ public class MessageServiceImpl implements MessageService {
         tSessionMessage.setSendTime(LocalDateTime.now());
         Long userId = IdUtils.getUserIdByRequest(request);
         Long receiverId = sessionService.getReceiverIdByUserId(message.getSessionId(), userId);
-        mqttMessageSender.send("/chat/message/"+receiverId, JSON.toJSONString(message));
+//        mqttMessageSender.send("/chat/message/"+receiverId, JSON.toJSONString(message));
         sessionMessageBaseService.save(tSessionMessage);
     }
 
