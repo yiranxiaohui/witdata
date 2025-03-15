@@ -15,3 +15,9 @@ export type Question = {
     created: string,
     updated: string
 }
+
+export type Choice = {
+    options: string[],
+    isMultiple: boolean,
+    correctAnswer: string[]
+}
