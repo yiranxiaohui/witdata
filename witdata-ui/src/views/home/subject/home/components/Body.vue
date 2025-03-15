@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { Subject } from '@/api/subject/type';
-import { ref, Ref } from 'vue';
+import { ref } from 'vue';
 import Latest from './Latest.vue';
 import Hottest from './Hottest.vue';
 import Recommend from './Recommend.vue';
 
-const subject = defineModel() as Ref<Subject>;
 const active = ref(0);
 </script>
 

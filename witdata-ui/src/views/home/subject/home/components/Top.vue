@@ -28,13 +28,13 @@ const toManage = () => {
             <van-image width="100" height="100" round
                 :src="subject.avatar"
             />
-            <div class="button" v-if="subject.creator.id === userId">
-                <van-button type="primary" @click="toManage">管理</van-button>
-            </div>
         </div>
         <div class="right">
             <p>{{ subject.name }}</p>
             <p style="font-size: 13px;">创建者：{{ subject.creator.nickname }}</p>
+            <div class="button" v-if="subject.creator.id === userId">
+                <van-button type="primary" @click="toManage">管理</van-button>
+            </div>
         </div>
     </div>
 </template>
@@ -50,9 +50,6 @@ const toManage = () => {
         width: 50%;
         display: flex;
         align-items: center;
-        .button {
-            margin-left: 10%;
-        }
     }
     .right {
         display: flex;
@@ -60,6 +57,9 @@ const toManage = () => {
         align-items: center;
         width: 50%;
         justify-content: center;
+        .button {
+            margin-top: 10px;
+        }
     }
 }
 </style>
