@@ -97,7 +97,7 @@ const router = createRouter({
 						{
 							path: "list",
 							name: "SubjectList",
-							component: () => import("@/views/subject/index.vue")
+							component: () => import("@/views/subject/list/index.vue")
 						},
 					]
 				}
