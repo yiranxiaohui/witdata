@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 题目表 服务层实现。
  *
  * @author admin
- * @since 2025-03-13
+ * @since 2025-03-14
  */
 @Service
 public class QuestionBaseServiceImpl extends ServiceImpl<QuestionBaseMapper, TQuestion> implements QuestionBaseService {

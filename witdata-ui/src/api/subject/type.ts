@@ -6,3 +6,12 @@ export type Subject = {
     avatar: string,
     creator: UserVo,
 }
+
+export type Question = {
+    id: string,
+    title: string,
+    type: string,
+    answer: string,
+    created: string,
+    updated: string
+}

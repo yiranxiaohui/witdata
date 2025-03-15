@@ -1,0 +1,27 @@
+<script setup lang="ts">
+import { Question } from '@/api/subject/type';
+import { ref } from 'vue';
+
+const question = ref({} as Question);
+const emit = defineEmits(["submit"]);
+const submit = () => {
+    question.value.type = 'Blank';
+    emit('submit', question.value);
+}
+</script>
+
+<template>
+    <div class="form">
+        <van-field v-model="question.title" label="题目描述" type="textarea" rows="3" placeholder="请输入题目描述" />
+        <van-field v-model="question.answer" label="答案" type="textarea" rows="2" placeholder="请输入答案" />
+        <div class="submit">
+            <van-button type="primary" block @click="submit">提交</van-button>
+        </div>
+    </div>
+</template>
+
+<style lang="scss" scoped>
+.submit {
+    margin-top: 24px;
+}
+</style>

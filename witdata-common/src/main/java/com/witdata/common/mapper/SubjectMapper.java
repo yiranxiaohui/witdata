@@ -1,6 +1,8 @@
 package com.witdata.common.mapper;
 
+import com.witdata.common.domain.dto.QuestionDto;
 import com.witdata.common.domain.dto.SubjectDto;
+import com.witdata.mysql.domain.entity.TQuestion;
 import com.witdata.mysql.domain.entity.TSubject;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -22,4 +24,7 @@ public interface SubjectMapper {
     @Mapping(source = "creator.id", target = "creator", ignore = true)
     TSubject toTSubject(SubjectDto subjectDto);
 
+    QuestionDto toQuestionDto(TQuestion question);
+
+    List<QuestionDto> toQuestionDtoList(List<TQuestion> tQuestionList);
 }

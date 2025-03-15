@@ -138,6 +138,11 @@ const routes = [
                         name: 'QuestionManage',
                         path: 'manage',
                         component: () => import("@/views/home/subject/question/manage/index.vue")
+                    },
+                    {
+                        name: 'QuestionCreate',
+                        path: 'create',
+                        component: () => import("@/views/home/subject/question/create/index.vue")
                     }
                 ]
             }

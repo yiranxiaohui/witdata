@@ -7,7 +7,7 @@ import com.witdata.mysql.domain.entity.TArticleComment;
  * 文章评论表 服务层。
  *
  * @author admin
- * @since 2025-03-13
+ * @since 2025-03-14
  */
 public interface ArticleCommentBaseService extends IService<TArticleComment> {
 

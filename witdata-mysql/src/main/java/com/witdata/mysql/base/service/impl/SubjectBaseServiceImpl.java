@@ -7,10 +7,10 @@ import com.witdata.mysql.base.service.SubjectBaseService;
 import org.springframework.stereotype.Service;
 
 /**
- * 题目集表 服务层实现。
+ * 题单表 服务层实现。
  *
  * @author admin
- * @since 2025-03-13
+ * @since 2025-03-14
  */
 @Service
 public class SubjectBaseServiceImpl extends ServiceImpl<SubjectBaseMapper, TSubject> implements SubjectBaseService {

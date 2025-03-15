@@ -7,7 +7,7 @@ import com.witdata.mysql.domain.entity.TUserInstance;
  * 用户实例表 映射层。
  *
  * @author admin
- * @since 2025-03-13
+ * @since 2025-03-14
  */
 public interface UserInstanceBaseMapper extends BaseMapper<TUserInstance> {
 

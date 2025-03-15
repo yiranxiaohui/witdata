@@ -7,7 +7,7 @@ import com.witdata.mysql.domain.entity.TInstance;
  * 实例表 映射层。
  *
  * @author admin
- * @since 2025-03-13
+ * @since 2025-03-14
  */
 public interface InstanceBaseMapper extends BaseMapper<TInstance> {
 

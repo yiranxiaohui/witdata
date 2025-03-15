@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { createSubject } from '@/api/subject';
-import { Subject } from '@/api/subject/type';
+import type { Subject } from '@/api/subject/type';
 import YHeader from '@/components/YHeader.vue';
 import { showToast, UploaderFileListItem } from 'vant';
 import { ref } from 'vue';
@@ -51,7 +51,7 @@ const removeTag = () => {
                         <p>题目集名称</p>
                         <Required></Required>
                     </div>
-                    <van-field class="input" v-model="Subject.name" placeholder="名称简单明了~" />
+                    <van-field class="input" v-model="subject.name" placeholder="名称简单明了~" />
                 </div>
                 <div class="row">
                     <div class="name">
@@ -66,7 +66,7 @@ const removeTag = () => {
                     <div></div>
                 </div>
                 <div style="margin: 16px; width: 80%;">
-                    <van-button :disabled="Subject.name.length === 0" round block type="primary" native-type="submit" @click="onSubmit">
+                    <van-button :disabled="subject.name.length === 0" round block type="primary" native-type="submit" @click="onSubmit">
                     立即创建
                     </van-button>
                 </div>

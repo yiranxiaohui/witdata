@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
  * 题目表 实体类。
  *
  * @author admin
- * @since 2025-03-13
+ * @since 2025-03-14
  */
 @Data
 @Builder
@@ -33,9 +33,9 @@ public class TQuestion implements Serializable {
     private Long id;
 
     /**
-     * 问题
+     * 题目
      */
-    private String question;
+    private String title;
 
     /**
      * 题目类型

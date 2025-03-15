@@ -24,3 +24,11 @@ export const getSubjectInfo = (id: string) => {
         }
     });
 }
+
+export const getQuestionListBySubjectId = (subjectId: string) => {
+    return request.get("/question/list", {
+        params: {
+            "subjectId": subjectId
+        }
+    })
+}

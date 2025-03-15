@@ -7,7 +7,7 @@ import com.witdata.mysql.domain.entity.TUserCode;
  * 用户编码表 映射层。
  *
  * @author admin
- * @since 2025-03-13
+ * @since 2025-03-14
  */
 public interface UserCodeBaseMapper extends BaseMapper<TUserCode> {
 

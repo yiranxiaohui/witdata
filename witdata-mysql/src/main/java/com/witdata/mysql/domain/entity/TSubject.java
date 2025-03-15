@@ -12,10 +12,10 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 题目集表 实体类。
+ * 题单表 实体类。
  *
  * @author admin
- * @since 2025-03-13
+ * @since 2025-03-14
  */
 @Data
 @Builder
@@ -27,23 +27,18 @@ public class TSubject implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 题目集ID
+     * 题单ID
      */
     @Id
     private Long id;
 
     /**
-     * 父题目集ID
-     */
-    private Long parentId;
-
-    /**
-     * 题目集名
+     * 题单名
      */
     private String name;
 
     /**
-     * 题目集图片
+     * 题单图片
      */
     private String avatar;
 
