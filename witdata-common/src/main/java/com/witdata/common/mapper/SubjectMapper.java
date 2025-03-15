@@ -27,4 +27,6 @@ public interface SubjectMapper {
     QuestionDto toQuestionDto(TQuestion question);
 
     List<QuestionDto> toQuestionDtoList(List<TQuestion> tQuestionList);
+
+    TQuestion toTQuestion(QuestionDto questionDto);
 }

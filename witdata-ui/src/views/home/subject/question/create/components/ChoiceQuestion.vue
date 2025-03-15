@@ -7,7 +7,7 @@ const emit = defineEmits(["submit"]);
 const isMultipleChoice = ref(false);
 const options = ref(['']);
 const checkbox = ref([false]);
-const radiobox = ref('');
+const radiobox = ref(-1);
 const addOption = () => {
     options.value.push('');
     checkbox.value.push(false);
@@ -28,10 +28,10 @@ const submit = () => {
         question.value.answer = JSON.stringify({
             isMultiple: isMultipleChoice.value,
             options: options.value,
-            correctAnswer: radiobox.value
+            correctAnswer: [radiobox.value]
         });
     }
-    question.value.type = 'Essay';
+    question.value.type = 'Choice';
     emit('submit', question.value);
 }
 </script>
@@ -74,7 +74,7 @@ const submit = () => {
                     <van-radio
                         v-for="(_, index) in options"
                         :key="index"
-                        :name="index.toString()"
+                        :name="index"
                     >
                         {{ String.fromCharCode(65 + index) }}
                     </van-radio>

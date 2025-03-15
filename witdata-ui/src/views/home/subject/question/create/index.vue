@@ -7,6 +7,9 @@ import ChoiceQuestion from './components/ChoiceQuestion.vue';
 import JudgeQuestion from './components/JudgeQuestion.vue';
 import BlankQuestion from './components/BlankQuestion.vue';
 import EssayQuestion from './components/EssayQuestion.vue';
+import { createQuestion } from '@/api/subject';
+import { showToast } from 'vant';
+import { Result } from '@/utils/request';
 
 const subjectId = ref('');
 
@@ -17,9 +20,13 @@ onMounted(() => {
         subjectId.value = id as string;
     }
 })
-const activeTab = ref('Choice');
+const activeTab = ref(0);
 const submit = (question: Question) => {
     console.log(question, subjectId.value);
+    createQuestion(subjectId.value, question).then((res) => {
+        const {msg} = res as Result;
+        showToast(msg);
+    })
 }
 </script>
 

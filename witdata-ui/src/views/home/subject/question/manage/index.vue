@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { getQuestionListBySubjectId } from '@/api/subject';
+import { getQuestionListBySubjectId, deleteQuestion } from '@/api/subject';
 import { Question } from '@/api/subject/type';
 import YHeader from '@/components/YHeader.vue';
 import { router } from '@/router';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import { showDialog, showToast } from 'vant';
 
 const subjectId = ref('');
 const questionList = ref([] as Question[]);
@@ -27,6 +28,24 @@ const toCreate = () => {
         }
     });
 }
+
+const handleDelete = (questionId: string) => {
+    showDialog({
+        title: '确认删除',
+        message: '确定要删除这道题目吗？',
+        showCancelButton: true,
+    }).then(() => {
+        deleteQuestion(questionId).then(() => {
+            showToast('删除成功');
+            // 刷新题目列表
+            getQuestionListBySubjectId(subjectId.value).then((res) => {
+                questionList.value = res.data;
+            });
+        });
+    }).catch(() => {
+        // 取消删除
+    });
+}
 </script>
 
 <template>
@@ -41,8 +60,11 @@ const toCreate = () => {
             </div>
             <div class="list">
                 <div v-for="(item, index) in questionList" :key="index" class="item">
-                    <div>
+                    <div class="question-content">
                         <p>{{ item.title }}</p>
+                    </div>
+                    <div class="delete-btn">
+                        <van-button type="danger" size="small" @click="handleDelete(item.id)">删除</van-button>
                     </div>
                 </div>
             </div>
@@ -68,8 +90,24 @@ const toCreate = () => {
     .list {
         display: flex;
         flex-direction: column;
+        margin: 0 3%;
         .item {
             display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            .question-content {
+                flex: 1;
+                p {
+                    margin: 0;
+                }    
+            }
+            .delete-btn {
+                margin-left: 15px;
+            }
         }
     }
 }

@@ -5,11 +5,12 @@ import { ElMessage } from 'element-plus';
 import { onMounted, ref } from 'vue';
 
 const onShow = ref(false);
-const SubjectList = ref([]);
+const subjectList = ref([]);
 
 onMounted(() => {
     getSubjectList().then((res) => {
         const {msg,data} = res as Result;
+        subjectList.value = data;
         ElMessage({
             message: msg,
             type: 'success',
@@ -24,10 +25,10 @@ onMounted(() => {
         <div class="header">
             <el-button @click="onShow = true" type="primary">添加</el-button>
         </div>
-        <el-table :data="SubjectList" style="width: 100%" stripe border>
+        <el-table :data="subjectList" style="width: 100%" stripe border>
             <el-table-column prop="name" label="题目集名" />
             <el-table-column prop="url" label="图片" />
-            <el-table-column prop="creator" label="创建者" />
+            <el-table-column prop="creator.nickname" label="创建者" />
             <el-table-column prop="created" label="创建时间" />
             <el-table-column prop="updated" label="更新时间" />
         </el-table>
