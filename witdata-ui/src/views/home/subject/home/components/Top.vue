@@ -32,7 +32,7 @@ const toManage = () => {
         <div class="right">
             <p>{{ subject.name }}</p>
             <p style="font-size: 13px;">创建者：{{ subject.creator.nickname }}</p>
-            <div class="button" v-if="subject.creator.id === userId">
+            <div class="button">
                 <van-button type="primary" @click="toManage">管理</van-button>
             </div>
         </div>
