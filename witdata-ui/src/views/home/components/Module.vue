@@ -22,6 +22,12 @@ const toClassroom = () => {
         name: 'Classroom'
     })
 }
+
+const toAISearch = () => {
+    router.push({
+        name: 'AISearch'
+    })
+}
 </script>
 
 <template>
@@ -38,7 +44,7 @@ const toClassroom = () => {
                         <Topic></Topic>
                     </template>
                 </van-grid-item>
-                <van-grid-item icon="photo-o" text="AI搜索">
+                <van-grid-item icon="photo-o" text="AI搜索" @click="toAISearch">
                     <template #icon>
                         <Search></Search>
                     </template>

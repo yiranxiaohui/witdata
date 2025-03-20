@@ -7,6 +7,7 @@
     "skipLibCheck": true,
 
     "types": ["vite/client", "node"],
+    "typeRoots": ["./node_modules/@types", "./src/types"],
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"]
@@ -22,6 +23,8 @@
 
     /* Linting */
     "strict": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true

@@ -12,6 +12,11 @@ const routes = [
                 component: () => import('@/views/home/index.vue'),
             },
             {
+                name: 'AISearch',
+                path: '/home/ai-search',
+                component: () => import('@/views/home/ai-search/index.vue')
+            },
+            {
                 path: '/assistant',
                 component: () => import('@/views/assistant/index.vue'),
             },
