@@ -3,11 +3,11 @@
 ## 安装
 
  - 建议python版本为3.8及以上
- - `pip install -r requirement.txt`
+ - `pip install -r requirements.txt`
 
 ## 运行
 
- - `python main.py`
+ - `python main.py` || `uvicorn main:app --reload`
 
 ## 流程
 

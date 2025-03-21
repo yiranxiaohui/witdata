@@ -26,7 +26,7 @@ const save = () => {
 }
 const toSolve = () => {
     router.push({
-        name: ""
+        name: "AiSolveError"
     })
 }
 
@@ -50,7 +50,7 @@ onUnmounted(() => {
             <Run class="run" @click="run"></Run>
             <Save style="margin-left: 10px;" @click="save"></Save>
             <Set style="margin-left: 10px;"></Set>
-            <Ai style="margin-left: 10px;margin-top: 1px;" v-model:termContent="termContent" @click="toSolve"></Ai>
+            <Ai style="margin-left: 10px;margin-top: 1px;" @click="toSolve"></Ai>
         </div>
     </div>
 </template>
