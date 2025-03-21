@@ -1,4 +1,4 @@
-const getApiUrl = (endpoint: string): string => {
+export const getApiUrl = (endpoint: string): string => {
     const baseUrl = "http://localhost:12800";
     return `${baseUrl}/oneapi${endpoint}`;
 };

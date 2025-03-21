@@ -45,12 +45,9 @@ listen<String>('/execute/message', async (event) => {
 
 <template>
     <div class="container">
-        <Header class="header" @run="run" v-model:codeId="codeId"
-            v-model:name="environment.name" v-model:codeContent="codeContent"
-        />
-        <MonacoEditor v-model:content="codeContent.content"
-            class="editor"
-        />
+        <Header class="header" @run="run" v-model:codeId="codeId" v-model:name="environment.name"
+            v-model:codeContent="codeContent" v-model:termContent="showContent" />
+        <MonacoEditor v-model:content="codeContent.content" class="editor" />
         <van-floating-panel v-if="show" :content-draggable="false" v-model:height="height" :anchors="anchors">
             <div class="term">
                 <ExecuteTerm v-model="showContent"></ExecuteTerm>
@@ -58,10 +55,7 @@ listen<String>('/execute/message', async (event) => {
             <template #header>
                 <div class="panel-header">
                     <p>运行结果</p>
-                    <Close class="icon" 
-                        style="width: 20px;height: 20px;"
-                        @click="show = false"
-                    />
+                    <Close class="icon" style="width: 20px;height: 20px;" @click="show = false" />
                 </div>
             </template>
         </van-floating-panel>
@@ -72,21 +66,25 @@ listen<String>('/execute/message', async (event) => {
 .container {
     height: 100%;
     width: 100%;
+
     .header {
         height: 50px;
         background-color: black;
     }
+
     .editor {
         width: calc(100%);
         height: calc(100% - 50px);
     }
 }
+
 .term {
     background-color: black;
     height: 100%;
     width: 100%;
     display: flex;
 }
+
 .panel-header {
     height: 30px;
     width: 100%;
@@ -96,12 +94,14 @@ listen<String>('/execute/message', async (event) => {
     justify-content: center;
     align-items: center;
     position: relative;
+
     p {
         margin: 0px;
         color: white;
     }
+
     .icon {
-        position:absolute;
+        position: absolute;
         right: 10px;
     }
 }

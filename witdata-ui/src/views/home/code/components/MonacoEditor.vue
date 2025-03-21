@@ -1,13 +1,17 @@
 <script setup lang="ts">
-import { defineComponent, onBeforeMount, onBeforeUnmount, onMounted, onWatcherCleanup, Ref, ref, watch } from 'vue'
+import { onMounted, onUnmounted, Ref, ref, shallowRef, watch } from 'vue'
 import * as monaco from 'monaco-editor'
+import { getCodeSuggestions } from '@/api/code/codeCompletion';
+import { debounce } from 'lodash-es';
 
 // const editor = defineModel("editor") as Ref<monaco.editor.IStandaloneCodeEditor>;
 const codeEditBox = ref<HTMLElement | null>(null);
 // const content = defineModel("content") as Ref<string>;
 const content = defineModel("content") as Ref<string>;
 const options = ref({} as monaco.editor.IStandaloneEditorConstructionOptions);
-let editor = {} as monaco.editor.IStandaloneCodeEditor;
+// let editor = {} as monaco.editor.IStandaloneCodeEditor;
+const editor = shallowRef({} as monaco.editor.IStandaloneCodeEditor);
+const loading = ref(false);
 
 onMounted(() => {
     init();
@@ -24,6 +28,7 @@ const init = () => {
     })
     options.value.value = content.value;
     options.value.wordWrap = 'on';
+    options.value.language = 'sql';
     options.value.theme = 'vs-dark';
     options.value.automaticLayout = true;
     options.value.suggest = {
@@ -32,18 +37,86 @@ const init = () => {
         showKeywords: true
     }
     if (codeEditBox.value != null) {
-        editor = monaco.editor.create(codeEditBox.value, options.value)
+        editor.value = monaco.editor.create(codeEditBox.value, options.value)
     }
-    editor.onDidChangeModelContent(() => {
-        const now = editor.getValue();
+    editor.value.onDidChangeModelContent(() => {
+        const now = editor.value.getValue();
         content.value = now;
     })
+    // 注册AI补全提供者
+    handleEditorMount();
 }
+// 销毁编辑器
+onUnmounted(() => {
+    if (editor.value) {
+        editor.value.dispose();
+    }
+});
+
+const handleEditorMount = () => {
+    // 注册补全建议提供者
+    monaco.languages.registerCompletionItemProvider('sql', {
+        triggerCharacters: [' ', '.', ',', '('],
+        async provideCompletionItems(model, position) {
+            loading.value = true;
+            const trigger = new Set([' ', '.', ',', '(']);
+            try {
+                const code = model.getLineContent(position.lineNumber);
+                console.log("code: ", code);
+                const wordPos = new monaco.Position(position.lineNumber, position.column);
+                const wordInfo = model.getWordUntilPosition(wordPos);
+                const suggestions = await fetchAISuggestions(code);
+                // console.log("wordInfo: ", wordInfo);
+                return {
+                    suggestions: suggestions.map(suggestion => ({
+                        label: suggestion.text,
+                        kind: monaco.languages.CompletionItemKind.Function,
+                        insertText: suggestion.text,
+                        detail: 'AI 建议',
+                        range: new monaco.Range(
+                            position.lineNumber,
+                            wordInfo.startColumn,
+                            position.lineNumber,
+                            wordInfo.endColumn
+                        )
+                    }))
+                };
+            } finally {
+                loading.value = false;
+            }
+        }
+    });
+};
+
+// AI接口
+const fetchAISuggestions = async (codeContent: string) => {
+    const response = await getCodeSuggestions(codeContent);
+    const data = await response.data;
+    // console.log('response-data:', data);
+    return data.suggestions.map(c => ({ label: c.description, text: c.code }));
+};
 </script>
 
 <template>
     <div ref="codeEditBox" class="codeEditBox"></div>
+    <div v-if="loading" class="loading-indicator">AI正在思考...</div>
 </template>
 
 <style lang="scss" scoped>
+.codeEditBox {
+    width: 100%;
+    height: 100%;
+}
+
+.loading-indicator {
+    position: absolute;
+    top: 50px;
+    right: 5px;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
 </style>

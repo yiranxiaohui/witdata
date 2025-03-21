@@ -13,6 +13,7 @@ onMounted(async () => {
 })
 
 watch(() => content.value, () => {
+    console.log(content.value);
     terminal.value.clear();
     terminal.value.write(content.value)
 })
@@ -58,11 +59,14 @@ const initTerm = () => {
 <style>
 /* 隐藏滚动条 */
 .xterm-viewport::-webkit-scrollbar {
-    display: none; /* 针对 WebKit 浏览器（如 Chrome、Safari） */
+    display: none;
+    /* 针对 WebKit 浏览器（如 Chrome、Safari） */
 }
 
 .xterm-viewport {
-    scrollbar-width: none; /* 针对 Firefox */
-    -ms-overflow-style: none; /* 针对 IE/Edge */
+    scrollbar-width: none;
+    /* 针对 Firefox */
+    -ms-overflow-style: none;
+    /* 针对 IE/Edge */
 }
 </style>

@@ -3,6 +3,7 @@ import Run from '@/components/icons/code/Run.vue';
 import Save from '@/components/icons/code/Save.vue';
 import Set from '@/components/icons/code/Set.vue';
 import Back from '@/components/icons/code/Back.vue';
+import Ai from '@/components/icons/code/Ai.vue';
 import { router } from '@/router';
 import { onUnmounted, ref, Ref, watch } from 'vue';
 import { CodeContent } from '@/api/code/type';
@@ -10,6 +11,7 @@ import { saveCodeContent } from '@/api/code';
 const name = defineModel("name")
 const codeContent = defineModel("codeContent") as Ref<CodeContent>;
 const codeId = defineModel("codeId") as Ref<string>;
+const termContent = defineModel("termContent") as Ref<string>
 const timeout = ref({} as NodeJS.Timeout);
 const emit = defineEmits(["run"])
 const back = () => {
@@ -43,6 +45,7 @@ onUnmounted(() => {
             <Run class="run" @click="run"></Run>
             <Save style="margin-left: 10px;" @click="save"></Save>
             <Set style="margin-left: 10px;"></Set>
+            <Ai style="margin-left: 10px;margin-top: 1px;"></Ai>
         </div>
     </div>
 </template>
@@ -52,12 +55,14 @@ p {
     width: 50%;
     color: white;
 }
+
 .content {
     display: flex;
     align-items: center;
     width: 94%;
     padding-left: 3%;
     padding-right: 3%;
+
     .right {
         width: calc(50%);
         display: flex;
