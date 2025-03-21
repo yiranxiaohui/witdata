@@ -2,7 +2,6 @@
 import { onMounted, onUnmounted, Ref, ref, shallowRef, watch } from 'vue'
 import * as monaco from 'monaco-editor'
 import { getCodeSuggestions } from '@/api/code/codeCompletion';
-import { debounce } from 'lodash-es';
 
 // const editor = defineModel("editor") as Ref<monaco.editor.IStandaloneCodeEditor>;
 const codeEditBox = ref<HTMLElement | null>(null);
@@ -98,8 +97,9 @@ const fetchAISuggestions = async (codeContent: string) => {
 </script>
 
 <template>
-    <div ref="codeEditBox" class="codeEditBox"></div>
-    <div v-if="loading" class="loading-indicator">AI正在思考...</div>
+    <div ref="codeEditBox" class="codeEditBox">
+        <div v-if="loading" class="loading-indicator">AI正在思考...</div>
+    </div>
 </template>
 
 <style lang="scss" scoped>
