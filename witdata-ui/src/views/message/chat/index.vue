@@ -32,7 +32,6 @@ onMounted(() => {
 })
 
 const refresh = () => {
-    console.log(session.value.id);
     if (session.value.id != undefined) {
         getMessageList(session.value.id)
             .then((res) => {
@@ -112,7 +111,7 @@ const scrollToBottom= ()=> {
                                     </div>
                                 </div>
                                 <div>
-                                    <van-image :src="messageList.receiver.avatar" round width="40" height="40"/>
+                                    <van-image :src="messageList.sender.avatar" round width="40" height="40"/>
                                 </div>
                             </div>
                         </div>
