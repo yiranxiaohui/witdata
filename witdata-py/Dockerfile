@@ -3,7 +3,7 @@ FROM web.yunnet.top:12500/python:3.11-slim
 
 RUN mkdir /opt/app
 
-COPY .. /opt/app
+COPY . /opt/app
 
 # 设置工作目录
 WORKDIR /opt/app
