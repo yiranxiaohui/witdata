@@ -24,6 +24,11 @@ const save = () => {
     codeContent.value.codeId = codeId.value;
     saveCodeContent(codeContent.value);
 }
+const toSolve = () => {
+    router.push({
+        name: ""
+    })
+}
 
 watch(() => codeContent.value.content, () => {
     if (timeout.value) clearTimeout(timeout.value);
@@ -45,7 +50,7 @@ onUnmounted(() => {
             <Run class="run" @click="run"></Run>
             <Save style="margin-left: 10px;" @click="save"></Save>
             <Set style="margin-left: 10px;"></Set>
-            <Ai style="margin-left: 10px;margin-top: 1px;"></Ai>
+            <Ai style="margin-left: 10px;margin-top: 1px;" v-model:termContent="termContent" @click="toSolve"></Ai>
         </div>
     </div>
 </template>

@@ -67,7 +67,7 @@ const handleEditorMount = () => {
                 const suggestions = await fetchAISuggestions(code);
                 // console.log("wordInfo: ", wordInfo);
                 return {
-                    suggestions: suggestions.map(suggestion => ({
+                    suggestions: suggestions.map((suggestion: { text: string; }) => ({
                         label: suggestion.text,
                         kind: monaco.languages.CompletionItemKind.Function,
                         insertText: suggestion.text,
@@ -92,7 +92,7 @@ const fetchAISuggestions = async (codeContent: string) => {
     const response = await getCodeSuggestions(codeContent);
     const data = await response.data;
     // console.log('response-data:', data);
-    return data.suggestions.map(c => ({ label: c.description, text: c.code }));
+    return data.suggestions.map((c: { description: any; code: any; }) => ({ label: c.description, text: c.code }));
 };
 </script>
 
