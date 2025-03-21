@@ -12,6 +12,8 @@ WORKDIR /opt/app
 ENV PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 ENV PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
 
+RUN ls -al
+
 # 安装开发依赖
 COPY ./requirements.txt /opt/app/requirements.txt
 
