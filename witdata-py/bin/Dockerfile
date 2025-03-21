@@ -13,6 +13,8 @@ ENV PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 ENV PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
 
 # 安装开发依赖
+COPY requirements.txt /opt/app/requirements.txt
+
 RUN pip install --no-cache-dir "uvicorn[standard]" gunicorn \
     && pip install --no-cache-dir -r requirements.txt
 
