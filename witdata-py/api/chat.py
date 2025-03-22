@@ -5,22 +5,21 @@ from openai import APIError
 from starlette.responses import StreamingResponse
 
 from model.oneapi import ChatCompletionRequest, ChatCompletionResponse, CodeCompletionRequest, code_completion_prompt, \
-	code_completion_prompt_lang, CodeCompletionResponse, Suggestion, Suggestions
+	code_completion_prompt_lang, CodeCompletionResponse, Suggestion, Suggestions, ChatCompletion
 from model.status import Status
 from service.oneapi_service import OneAPIClient
 
 router = APIRouter(tags=["OneAPI"])
 logger = logging.getLogger(__name__)
 
-@router.post("/oneapi")
+@router.post("/solve",status_code=Status.SUCCESS, response_model=ChatCompletionResponse)
 async def chat_completions(
 		request: ChatCompletionRequest,
 		client: OneAPIClient = Depends()
 ):
 	try:
 		openai_response = await client.chat_completion(request)
-		
-		return ChatCompletionResponse(**openai_response)
+		return ChatCompletionResponse(data=ChatCompletion(**openai_response))
 	except APIError as e:
 		raise HTTPException(status_code=e.status_code, detail=e.message)
 	except Exception as e:

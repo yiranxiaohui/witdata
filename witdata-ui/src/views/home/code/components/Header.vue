@@ -8,12 +8,22 @@ import { router } from '@/router';
 import { onUnmounted, ref, Ref, watch } from 'vue';
 import { CodeContent } from '@/api/code/type';
 import { saveCodeContent } from '@/api/code';
+import { showDialog } from 'vant';
+import { usePyChatStore } from '@/store/chat';
+import { storeToRefs } from 'pinia';
+import { getSolveSuggestions } from '@/api/code/codeCompletion';
+
 const name = defineModel("name")
 const codeContent = defineModel("codeContent") as Ref<CodeContent>;
 const codeId = defineModel("codeId") as Ref<string>;
 const termContent = defineModel("termContent") as Ref<string>
 const timeout = ref({} as NodeJS.Timeout);
-const emit = defineEmits(["run"])
+const chatStore = usePyChatStore();
+const { solveText, loading } = storeToRefs(chatStore);
+const emit = defineEmits(["run"]);
+const solveNotice = ref("您好！欢迎使用SQL纠错助手，请输入代码或运行代码~🫡");
+const showPopup = ref(false);
+let showText = ref('AI思考中...');
 const back = () => {
     router.back();
 }
@@ -24,10 +34,43 @@ const save = () => {
     codeContent.value.codeId = codeId.value;
     saveCodeContent(codeContent.value);
 }
-const toSolve = () => {
-    router.push({
-        name: "AiSolveError"
-    })
+
+function getErrorLogText(text: string): string {
+    // 正则表达式匹配以 ERROR 开头的段落
+    const errorRegex = /^ERROR[\s\S]*?(?=\n{2,}|$)/gm;
+    const errorParagraphs = text.match(errorRegex) || [];
+
+    // 将段落用换行符拼接
+    return errorParagraphs.join('\n');
+}
+
+const toSolve = async () => {
+    console.log("solveText: ", solveText.value);
+    console.log("termContent: ", termContent.value);
+    showPopup.value = true;
+    if (termContent.value.length !== 0 || codeContent.value.content.length !== 0) {
+        const errorLog = getErrorLogText(termContent.value);
+        const codeText = codeContent.value.content;
+        console.log("errorLog: ", errorLog);
+        // await chatStore.solveProblem(`你是一个SQL教学助手, 请根据${codeText}代码和${errorLog}日志提供解决方案`);
+        let response = await getSolveSuggestions(`你是一个SQL教学助手, 请根据${codeText}代码和${errorLog}日志提供解决方案, 使用中文回答, 只返回解决方案并禁止使用markdown语法`);
+        console.log("response: ", response)
+        showText.value = response.data.choices[0].message.content;
+        // showText.value += solveText.value.content;
+    } else {
+        showText.value = '';
+        showText.value = solveNotice.value;
+    }
+    // showDialog({
+    //     title: "SQL纠错助手",
+    //     message: showText,
+    // }).then(() => {
+    //     // on close
+    // });
+    // router.push({
+    //     name: "AiSolveError",
+    //     query: { rawLog: termContent.value }
+    // })
 }
 
 watch(() => codeContent.value.content, () => {
@@ -50,8 +93,15 @@ onUnmounted(() => {
             <Run class="run" @click="run"></Run>
             <Save style="margin-left: 10px;" @click="save"></Save>
             <Set style="margin-left: 10px;"></Set>
-            <Ai style="margin-left: 10px;margin-top: 1px;" @click="toSolve"></Ai>
+            <van-loading v-if="loading" type="spinner" size="23px" style="margin-left: 10px;padding-top: 3px;"
+                color="#7F98AB" />
+            <Ai v-else="loading" style="margin-left: 10px;padding-top: 1px;" @click="toSolve"></Ai>
         </div>
+        <van-popup v-model:show="showPopup" closeable round :style="{ height: '50%', padding: '30px' }">
+            <p>SQL纠错助手</p>
+            {{ showText
+            }}
+        </van-popup>
     </div>
 </template>
 

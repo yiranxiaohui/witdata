@@ -7,7 +7,7 @@ type MessageType = {
   type: 'user' | 'ai';
   content: string;
 } & (
-  | { 
+    | {
       hasThinking: true;
       thinking: {
         content: string;
@@ -19,15 +19,181 @@ type MessageType = {
       references?: any[];
       referenceCount?: number;
     }
-  | {
+    | {
       hasThinking?: false;
       thinking?: undefined;
       hasReferences?: boolean;
       references?: any[];
       referenceCount?: number;
     }
-);
+  );
 
+import { streamUrl } from '@/api/assistant'
+import { fetchEventSource } from '@microsoft/fetch-event-source'
+interface Message {
+  id: string
+  role: 'user' | 'assistant'
+  content: string
+}
+
+export const usePyChatStore = defineStore('chat', {
+  state: () => ({
+    messages: [] as Message[],
+    loading: false,
+    errorMessage: '',
+    currentRequestId: '',
+    solveText: {} as Message,
+  }),
+
+  actions: {
+    async sendMessage(content: string) {
+      if (this.loading || !content.trim()) return;
+
+      const userMessage: Message = {
+        id: uuidv4(),
+        role: 'user',
+        content,
+      };
+
+      this.messages.push(userMessage);
+      this.loading = true;
+
+      const request = {
+        messages: this.messages,
+      };
+
+      const controller = new AbortController();
+
+      try {
+        await fetchEventSource(streamUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(request),
+          signal: controller.signal,
+          onmessage: (event) => {
+            if (event.data === '[DONE]') {
+              controller.abort();
+              return;
+            }
+
+            try {
+              const data = JSON.parse(event.data);
+              const delta = data.choices[0]?.delta?.content || '';
+
+              if (delta) {
+                const lastMsg = this.messages[this.messages.length - 1];
+
+                if (lastMsg?.role === 'assistant') {
+                  lastMsg.content += delta;
+                } else {
+                  this.messages.push({
+                    id: uuidv4(),
+                    role: 'assistant',
+                    content: delta,
+                  });
+                }
+              }
+
+              this.loading = false;
+            } catch (e) {
+              this.errorMessage = '消息解析失败';
+              console.error(e);
+            }
+          },
+          onclose: () => {
+            this.loading = false;
+          },
+          onerror: (err) => {
+            this.errorMessage = '连接异常';
+            this.loading = false;
+            throw err;
+          },
+        });
+      } catch (error) {
+        this.errorMessage = '请求失败';
+        this.loading = false;
+      }
+    },
+    async solveProblem(content: string) {
+      if (this.loading || !content.trim()) return;
+
+      const userMessage: Message = {
+        id: uuidv4(),
+        role: 'user',
+        content,
+      };
+
+      this.messages.push(userMessage);
+      this.loading = true;
+
+      const request = {
+        messages: this.messages,
+      };
+
+      const controller = new AbortController();
+
+      try {
+        await fetchEventSource(streamUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(request),
+          signal: controller.signal,
+          onmessage: (event) => {
+            if (event.data === '[DONE]') {
+              controller.abort();
+              return;
+            }
+
+            try {
+              const data = JSON.parse(event.data);
+              const delta = data.choices[0]?.delta?.content || '';
+
+              if (delta) {
+                const lastMsg = this.messages[this.messages.length - 1];
+
+                if (lastMsg?.role === 'assistant') {
+                  lastMsg.content += delta;
+                } else {
+                  // this.messages.push({
+                  //     id: uuidv4(),
+                  //     role: 'assistant',
+                  //     content: delta,
+                  // });
+                  console.log("solveText: ", delta);
+                  this.solveText = {
+                    id: uuidv4(),
+                    role: 'assistant',
+                    content: delta,
+                  }
+                }
+              }
+
+              this.loading = false;
+            } catch (e) {
+              this.errorMessage = '消息解析失败';
+              console.error(e);
+            }
+          },
+          onclose: () => {
+            this.loading = false;
+          },
+          onerror: (err) => {
+            this.errorMessage = '连接异常';
+            this.loading = false;
+            throw err;
+          },
+        });
+      } catch (error) {
+        this.errorMessage = '请求失败';
+        this.loading = false;
+      }
+    }
+  }
+});
 type ChatSession = {
   id: string;
   messages: MessageType[];
@@ -52,7 +218,7 @@ const ASSISTANT_API_URL = "http://114.132.83.76:1699/api/websocket/stream";
 const SEARCH_API_URL = "http://114.132.83.76:1699/api/websocket/stream/search";
 
 export const useChatStore = defineStore(
-  'chat', 
+  'chat',
   () => {
     const assistantSessions = ref<Record<string, ChatSession>>({});
     const aiSearchSessions = ref<Record<string, ChatSession>>({});
@@ -144,14 +310,14 @@ export const useChatStore = defineStore(
 
     const connectWebSocket = (sessionId: string, type: 'assistant' | 'search') => {
       closeWebSocket();
-      
+
       const wsUrl = `${WS_BASE_URL}/${sessionId}`;
       console.log('连接WebSocket:', wsUrl);
-      
+
       try {
         const socket = new WebSocket(wsUrl);
         connectionState.value.socket = socket;
-        
+
         socket.onopen = () => {
           console.log(`${type} WebSocket已连接`);
           if (type === 'assistant') {
@@ -162,12 +328,12 @@ export const useChatStore = defineStore(
             connectionState.value.searchSessionId = sessionId;
           }
         };
-        
+
         socket.onmessage = (event) => {
           const data = event.data;
           handleIncomingMessage(data, type);
         };
-        
+
         socket.onerror = (event) => {
           console.error('WebSocket错误:', event);
           connectionState.value.error = 'WebSocket连接出错';
@@ -177,7 +343,7 @@ export const useChatStore = defineStore(
             connectionState.value.searchLoading = false;
           }
         };
-        
+
         socket.onclose = () => {
           console.log(`${type} WebSocket连接已关闭`);
           if (type === 'assistant') {
@@ -186,7 +352,7 @@ export const useChatStore = defineStore(
             connectionState.value.isSearchConnected = false;
           }
         };
-        
+
         return true;
       } catch (err) {
         console.error('创建WebSocket失败:', err);
@@ -194,7 +360,7 @@ export const useChatStore = defineStore(
         return false;
       }
     };
-    
+
     const handleIncomingMessage = (data: string, type: 'assistant' | 'search') => {
       if (data && data.trim() === 'END') {
         if (type === 'assistant') {
@@ -206,7 +372,7 @@ export const useChatStore = defineStore(
         }
         return;
       }
-      
+
       try {
         const cleanData = data.replace(/^START\s*/g, '');
         if (type === 'assistant') {
@@ -250,22 +416,22 @@ export const useChatStore = defineStore(
       }
       closeWebSocket();
     };
-    
+
     const sendAssistantMessage = async (sessionId: string, messageText: string) => {
       if (!messageText.trim()) {
         connectionState.value.error = '消息不能为空';
         return;
       }
-      
+
       connectionState.value.assistantLoading = true;
       connectionState.value.assistantMessage = '';
-      
+
       try {
         const wsConnected = connectWebSocket(sessionId, 'assistant');
         if (!wsConnected) {
           throw new Error('WebSocket连接失败');
         }
-        
+
         console.log('发送AI助教POST请求到:', ASSISTANT_API_URL);
         const response = await fetch(ASSISTANT_API_URL, {
           method: 'POST',
@@ -278,7 +444,7 @@ export const useChatStore = defineStore(
             type: 'assistant'
           })
         });
-        
+
         if (!response.ok) {
           throw new Error(`HTTP错误: ${response.status}`);
         }
@@ -289,22 +455,22 @@ export const useChatStore = defineStore(
         closeWebSocket();
       }
     };
-    
+
     const sendSearchMessage = async (sessionId: string, messageText: string) => {
       if (!messageText.trim()) {
         connectionState.value.error = '消息不能为空';
         return;
       }
-      
+
       connectionState.value.searchLoading = true;
       connectionState.value.searchMessage = '';
-      
+
       try {
         const wsConnected = connectWebSocket(sessionId, 'search');
         if (!wsConnected) {
           throw new Error('WebSocket连接失败');
         }
-        
+
         console.log('发送AI搜索POST请求到:', SEARCH_API_URL);
         const response = await fetch(SEARCH_API_URL, {
           method: 'POST',
@@ -316,7 +482,7 @@ export const useChatStore = defineStore(
             message: messageText
           })
         });
-        
+
         if (!response.ok) {
           throw new Error(`HTTP错误: ${response.status}`);
         }
@@ -327,11 +493,11 @@ export const useChatStore = defineStore(
         closeWebSocket();
       }
     };
-    
+
     const clearAssistantMessage = () => {
       connectionState.value.assistantMessage = '';
     };
-    
+
     const clearSearchMessage = () => {
       connectionState.value.searchMessage = '';
     };
@@ -353,7 +519,7 @@ export const useChatStore = defineStore(
       clearAllSessions,
       getAssistantSessionList,
       getSearchSessionList,
-      
+
       sendAssistantMessage,
       sendSearchMessage,
       stopStream,

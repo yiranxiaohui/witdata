@@ -82,13 +82,17 @@ class ChatCompletionRequest(BaseModel):
     stream: Optional[bool] = False
 
 
-class ChatCompletionResponse(BaseModel):
+class ChatCompletion(BaseModel):
     id: str
     object: str
     created: int
     model: str
     choices: List[dict]
     
+class ChatCompletionResponse(BaseModel):
+    code: Status = Status.SUCCESS
+    data: ChatCompletion
+    message: str = "成功"
 
 class CodeCompletionRequest(BaseModel):
     model: str = "qwen2.5-vl-72b-instruct"
