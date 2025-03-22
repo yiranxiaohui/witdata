@@ -1,92 +1,133 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
-import { createSearchAPI } from '@/api/ai-search'
+import { ref, onMounted, onBeforeUnmount, watch, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { showToast, showDialog } from 'vant'
-import MarkdownIt from 'markdown-it'
-import hljs from 'highlight.js'
+import { showToast, showDialog, Icon, Popup } from 'vant'
+import { useChatStore } from '@/store/chat'
 import 'highlight.js/styles/github.css'
 import ReferenceMaterial from './components/ReferenceMaterial.vue'
-import ThinkingProcess from './components/ThinkingProcess.vue'
 import WebBrowser from './components/WebBrowser.vue'
+import SearchInput from './components/SearchInput.vue'
+import MessageList from './components/MessageList.vue'
+import WelcomeMessage from './components/WelcomeMessage.vue'
 
 const router = useRouter()
-const searchText = ref('')
-const historyMessages = ref<{ type: 'user' | 'ai', content: string }[]>([])
-const md = new MarkdownIt({
-  html: true,
-  linkify: true,
-  typographer: true,
-  highlight: function (str: string, lang: string) {
-    if (lang && hljs.getLanguage(lang)) {
-      try {
-        return hljs.highlight(str, { language: lang }).value
-      } catch (__) {}
+
+type MessageType = {
+  type: 'user' | 'ai';
+  content: string;
+} & (
+  | { 
+      hasThinking: true;
+      thinking: {
+        content: string;
+        done: boolean;
+        time: number;
+        startTime?: number;
+      };
+      hasReferences?: boolean;
+      references?: any[];
+      referenceCount?: number;
     }
-    return ''
+  | {
+      hasThinking?: false;
+      thinking?: undefined;
+      hasReferences?: boolean;
+      references?: any[];
+      referenceCount?: number;
+    }
+);
+
+const chatStore = useChatStore()
+
+const historyMessages = ref<MessageType[]>([])
+
+const sessionId = ref('')
+const message = computed(() => chatStore.connectionState.searchMessage)
+const loading = computed(() => chatStore.connectionState.searchLoading)
+const error = computed(() => chatStore.connectionState.error)
+
+const initSession = () => {
+  if (chatStore.currentSearchSessionId) {
+    sessionId.value = chatStore.currentSearchSessionId
+    const savedMessages = chatStore.getCurrentSearchMessages()
+    if (savedMessages && savedMessages.length > 0) {
+      historyMessages.value = savedMessages
+    }
+  } else {
+    sessionId.value = chatStore.generateSessionId()
+    chatStore.currentSearchSessionId = sessionId.value
   }
-})
+}
 
-const {
-  sessionId,
-  connected,
-  message,
-  loading,
-  error,
-  sendMessage,
-  close,
-  clearMessage,
-  generateSessionId,
-  stopStream
-} = createSearchAPI()
-
-sessionId.value = generateSessionId()
+initSession()
 
 const goBack = () => {
   router.back()
 }
 
-const handleSearch = () => {
-  if (!searchText.value.trim()) {
-    showToast('请输入搜索内容')
-    return
-  }
-  
-  // 添加用户消息到历史记录
+const handleSearch = (searchText: string) => {
   historyMessages.value.push({
     type: 'user',
-    content: searchText.value
-  })
+    content: searchText
+  } as MessageType)
   
-  // 添加一个空的AI消息占位
-  const aiMessage = {
-    type: 'ai' as 'ai',
-    content: ''
+  const aiMessage: MessageType = {
+    type: 'ai',
+    content: '',
+    hasThinking: false,
+    hasReferences: false,
+    references: [],
+    referenceCount: 0
   }
   historyMessages.value.push(aiMessage)
-  sendMessage(sessionId.value, searchText.value)
-  searchText.value = ''
+  
+  chatStore.sendSearchMessage(sessionId.value, searchText)
   scrollToBottom()
   shouldAutoScroll.value = true
+  
+  chatStore.saveSearchMessages(sessionId.value, historyMessages.value)
 }
 
 const handleStopStream = () => {
-  stopStream()
-  loading.value = false
+  chatStore.stopStream('search')
+  
+  const lastIndex = historyMessages.value.length - 1
+  if (lastIndex >= 0 && historyMessages.value[lastIndex].type === 'ai') {
+    const lastAIMessage = historyMessages.value[lastIndex]
+    
+    if (lastAIMessage.hasThinking && lastAIMessage.thinking) {
+      const thinkingMessage = lastAIMessage as Extract<MessageType, { hasThinking: true }>;
+      thinkingMessage.thinking.done = true;
+      
+      if (!thinkingMessage.thinking.time || thinkingMessage.thinking.time <= 0) {
+        if (thinkingMessage.thinking.startTime) {
+          const elapsedTime = Date.now() - thinkingMessage.thinking.startTime;
+          thinkingMessage.thinking.time = Math.max(1, Math.round(elapsedTime / 1000));
+        } else {
+          thinkingMessage.thinking.time = 1;
+        }
+      }
+    }
+    
+    if (!lastAIMessage.content && (!lastAIMessage.hasThinking || 
+        (lastAIMessage.hasThinking && !lastAIMessage.thinking?.content))) {
+      lastAIMessage.content = '回答已中断'
+    }
+  }
 }
 
 const clearHistory = () => {
+  if (loading.value) {
+    handleStopStream()
+  }
+  
   historyMessages.value = []
-  clearMessage()
-  hasReferences.value = false
-  hasThinking.value = false
-  thinking.value = false
-  thinkingContent.value = ''
-  thinkingTime.value = 0
-  thinkingDone.value = false
-  references.value = []
-  referenceCount.value = 0
-  sessionId.value = generateSessionId()
+  chatStore.clearSearchMessage()
+  
+  chatStore.clearSearchMessages(sessionId.value)
+  
+  sessionId.value = chatStore.generateSessionId()
+  chatStore.currentSearchSessionId = sessionId.value
 }
 
 const shouldAutoScroll = ref(true)
@@ -123,44 +164,6 @@ const handleScroll = () => {
   }, 150)
 }
 
-// 监听消息变化
-const watchMessage = (): void => {
-  if (message.value) {
-    // 查找最后一条AI消息
-    const lastAIMessages = historyMessages.value.filter(msg => msg.type === 'ai')
-    const lastAIMessage = lastAIMessages[lastAIMessages.length - 1]
-    
-    if (lastAIMessage) {
-      const hasThinkStartTag = message.value.includes('<think>');
-      const hasThinkEndTag = message.value.includes('</think>');
-      const parsedMessage = parseAIMessage(message.value)
-      if (parsedMessage.references.length > 0) {
-        references.value = parsedMessage.references
-        hasReferences.value = true
-        referenceCount.value = parsedMessage.references.length
-      }
-      if (hasThinkStartTag) {
-        hasThinking.value = true
-        thinking.value = !hasThinkEndTag
-        thinkingContent.value = parsedMessage.thinking
-        thinkingDone.value = hasThinkEndTag
-        if (hasThinkEndTag && !thinkingTime.value) {
-          thinkingTime.value = Math.floor(Math.random() * 5) + 2
-        }
-      }
-      if (!hasThinkStartTag || hasThinkEndTag) {
-        lastAIMessage.content = parsedMessage.content
-      } else {
-        lastAIMessage.content = ''
-      }
-      if (shouldAutoScroll.value && !isUserScrolling.value) {
-        scrollToBottom()
-      }
-    }
-  }
-}
-
-// 解析AI消息
 const parseAIMessage = (msg: string) => {
   const result = {
     content: '',
@@ -170,10 +173,7 @@ const parseAIMessage = (msg: string) => {
   }
   
   try {
-    // 保存原始消息
     let originalMsg = msg;
-    
-    // 解析引用资料
     const refMatch = originalMsg.match(/联网搜索结果: (.+?)(?=<think>|$)/s);
     if (refMatch && refMatch[1]) {
       try {
@@ -195,7 +195,6 @@ const parseAIMessage = (msg: string) => {
 
         if (refs.length > 0) {
           result.references = refs;
-          console.log('成功解析引用资料:', refs.length, '条');
         } else {
           console.log('使用备用方案解析引用资料');
           // 备用方案：尝试标准JSON解析
@@ -225,7 +224,7 @@ const parseAIMessage = (msg: string) => {
               }
             }
           } catch (jsonErr) {
-            console.error('备用JSON解析也失败:', jsonErr);
+            console.error('JSON解析失败:', jsonErr);
           }
         }
       } catch (e) {
@@ -268,27 +267,91 @@ const parseAIMessage = (msg: string) => {
   return result;
 }
 
-// 监听错误
+const watchMessage = (): void => {
+  if (message.value) {
+    const lastIndex = historyMessages.value.length - 1;
+    if (lastIndex >= 0 && historyMessages.value[lastIndex].type === 'ai') {
+      const lastAIMessage = historyMessages.value[lastIndex];
+      
+      const parsedMessage = parseAIMessage(message.value);
+      
+      if (parsedMessage.references.length > 0) {
+        lastAIMessage.references = parsedMessage.references;
+        lastAIMessage.hasReferences = true;
+        lastAIMessage.referenceCount = parsedMessage.references.length;
+      }
+      
+      const hasThinkStartTag = message.value.includes('<think>');
+      const hasThinkEndTag = message.value.includes('</think>');
+      
+      if (hasThinkStartTag && parsedMessage.thinking.trim() !== '') {
+        if (!lastAIMessage.hasThinking) {
+          const thinkingMessage: Extract<MessageType, { hasThinking: true }> = {
+            ...lastAIMessage,
+            hasThinking: true,
+            thinking: {
+              content: parsedMessage.thinking,
+              done: hasThinkEndTag,
+              time: 0,
+              startTime: Date.now()
+            }
+          };
+          
+          historyMessages.value[lastIndex] = thinkingMessage;
+        } else {
+          const thinkingMessage = lastAIMessage as Extract<MessageType, { hasThinking: true }>;
+          thinkingMessage.thinking.content = parsedMessage.thinking;
+          
+          if (hasThinkEndTag && !thinkingMessage.thinking.done) {
+            thinkingMessage.thinking.done = true;
+            
+            if (thinkingMessage.thinking.startTime) {
+              const elapsedTime = Date.now() - thinkingMessage.thinking.startTime;
+              thinkingMessage.thinking.time = Math.max(1, Math.round(elapsedTime / 1000));
+            } else {
+              thinkingMessage.thinking.time = 3; 
+            }
+          }
+        }
+      } else if (!hasThinkStartTag && lastAIMessage.hasThinking) {
+        const nonThinkingMessage: Extract<MessageType, { hasThinking?: false }> = {
+          ...lastAIMessage,
+          hasThinking: false,
+          thinking: undefined
+        };
+        
+        historyMessages.value[lastIndex] = nonThinkingMessage;
+      }
+      
+      if (!hasThinkStartTag || hasThinkEndTag) {
+        historyMessages.value[lastIndex].content = parsedMessage.content;
+      }
+      
+      chatStore.saveSearchMessages(sessionId.value, historyMessages.value)
+      
+      if (shouldAutoScroll.value && !isUserScrolling.value) {
+        scrollToBottom();
+      }
+    }
+  }
+}
+
 const watchError = (): void => {
   if (error.value) {
     showToast(error.value)
-    // 清除错误，防止重复显示
     setTimeout(() => {
-      error.value = ''
+      chatStore.connectionState.error = ''
     }, 100)
   }
 }
 
-// 组件挂载时添加滚动事件监听
 onMounted(() => {
   if (chatContent.value) {
     chatContent.value.addEventListener('scroll', handleScroll)
   }
 })
 
-// 组件卸载前关闭WebSocket
 onBeforeUnmount(() => {
-  close()
   if (chatContent.value) {
     chatContent.value.removeEventListener('scroll', handleScroll)
   }
@@ -297,12 +360,10 @@ onBeforeUnmount(() => {
   }
 })
 
-// 直接监听消息变化
-watch(message, (newVal) => {
+watch(message, () => {
   watchMessage();
 });
 
-// 监听错误变化
 watch(error, (newVal) => {
   if (newVal) {
     watchError()
@@ -310,33 +371,20 @@ watch(error, (newVal) => {
 })
 watch(loading, (newVal: boolean, oldVal: boolean) => {
   if (newVal === false && oldVal === true) {
-    // 加载完成时，应重置滚动状态
     shouldAutoScroll.value = true
-    // scrollToBottom()
   }
 })
 
-// 引用资料状态
-const references = ref<any[]>([])
 const showReferences = ref(false)
 const selectedReference = ref<any>(null)
 const showExternalSite = ref(false)
-const hasReferences = ref(false)
-const referenceCount = ref(0)
+const selectedReferences = ref<any[]>([]);
 
-// 思考过程状态
-const thinking = ref(false)
-const thinkingContent = ref('')
-const thinkingTime = ref(0)
-const thinkingDone = ref(false)
-const hasThinking = ref(false)
-
-// 显示引用资料弹出层
-const openReferences = () => {
-  showReferences.value = true
+const openReferences = (references: any[]) => {
+  selectedReferences.value = references;
+  showReferences.value = true;
 }
 
-// 选择引用资料
 const selectReference = (ref: any) => {
   selectedReference.value = ref
   showDialog({
@@ -353,7 +401,6 @@ const selectReference = (ref: any) => {
   })
 }
 
-// 关闭外部网站浏览
 const closeExternalSite = () => {
   showExternalSite.value = false
 }
@@ -363,116 +410,42 @@ const closeExternalSite = () => {
   <div class="ai-search-container">
     <div class="header">
       <div class="back-button" @click="goBack">
-        <van-icon name="arrow-left" size="24" />
+        <Icon name="arrow-left" size="24" />
       </div>
       <div class="title">AI搜索</div>
       <div class="right-button" @click="clearHistory">
-        <van-icon name="delete" size="20" />
+        <div class="clear-button">
+          <Icon name="delete-o" size="16" />
+          <span>清空</span>
+        </div>
       </div>
     </div>
 
     <div class="chat-content" ref="chatContent">
-      <div v-if="historyMessages.length === 0" class="welcome-wrapper">
-        <div class="welcome-message">
-          <div class="welcome-icon">
-            <van-icon name="search" size="48" color="#4080ff" />
-          </div>
-          <div class="welcome-text">
-            <h2>欢迎使用AI搜索</h2>
-            <p>请输入想要搜索的内容，AI将为您提供智能回答</p>
-          </div>
-        </div>
-      </div>
+      <WelcomeMessage v-if="historyMessages.length === 0" />
       
-      <div v-else class="message-list">
-        <div 
-          v-for="(msg, index) in historyMessages" 
-          :key="index" 
-          :class="['message-item', msg.type === 'user' ? 'user-message' : 'ai-message']"
-        >
-          <template v-if="msg.type === 'user'">
-            <div class="message-bubble user-bubble">
-              {{ msg.content }}
-            </div>
-          </template>
-          
-          <template v-else>
-            <div class="ai-message-container">
-              <div 
-                v-if="hasReferences && index === historyMessages.length - 1" 
-                class="references-header" 
-                @click="openReferences"
-              >
-                找到{{ referenceCount }}篇资料作为参考 <van-icon name="arrow" />
-              </div>
-              
-              <div class="message-bubble ai-bubble">
-                <div v-if="loading && !hasThinking && msg.content === ''" class="loading-dots">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-                
-                <ThinkingProcess
-                  v-if="hasThinking && index === historyMessages.length - 1"
-                  :thinking="thinking"
-                  :content="thinkingContent"
-                  :time="thinkingTime"
-                  :done="thinkingDone"
-                />
-                
-                <div v-if="hasThinking && thinkingDone && msg.content" class="separator"></div>
-                
-                <div 
-                  v-if="msg.content" 
-                  class="markdown-content typing-effect"
-                  v-html="md.render(msg.content)"
-                ></div>
-              </div>
-            </div>
-          </template>
-        </div>
-      </div>
+      <MessageList
+        v-else
+        :messages="historyMessages"
+        :loading="loading"
+        @open-references="openReferences"
+      />
     </div>
     
-    <div class="input-area">
-      <van-field
-        v-model="searchText"
-        placeholder="请输入您想要搜索的内容"
-        class="search-input"
-        :disabled="loading"
-        @keyup.enter="handleSearch"
-      >
-        <template #button>
-          <van-button 
-            v-if="!loading"
-            type="primary" 
-            size="small" 
-            :disabled="!searchText.trim()" 
-            @click="handleSearch"
-          >
-            搜索
-          </van-button>
-          <van-button 
-            v-else
-            type="danger" 
-            size="small" 
-            @click="handleStopStream"
-          >
-            <van-icon name="stop" /> 停止
-          </van-button>
-        </template>
-      </van-field>
-    </div>
+    <SearchInput
+      :loading="loading"
+      @search="handleSearch"
+      @stop="handleStopStream"
+    />
 
     <ReferenceMaterial
       :show="showReferences"
       @update:show="showReferences = $event"
-      :references="references"
+      :references="selectedReferences"
       @select="selectReference"
     />
     
-    <van-popup
+    <Popup
       v-model:show="showExternalSite"
       position="right"
       :style="{ width: '100%', height: '100%' }"
@@ -483,7 +456,7 @@ const closeExternalSite = () => {
         :url="selectedReference?.url"
         @close="closeExternalSite"
       />
-    </van-popup>
+    </Popup>
   </div>
 </template>
 
@@ -509,7 +482,16 @@ const closeExternalSite = () => {
     z-index: 10;
     
     .back-button {
-      padding: 4px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      border-radius: 50%;
+      
+      &:active {
+        background-color: rgba(0, 0, 0, 0.05);
+      }
     }
     
     .title {
@@ -517,10 +499,24 @@ const closeExternalSite = () => {
       text-align: center;
       font-size: 18px;
       font-weight: 500;
+      color: #333;
     }
     
     .right-button {
-      padding: 4px;
+      .clear-button {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 12px;
+        background-color: #f5f5f5;
+        border-radius: 16px;
+        color: #666;
+        font-size: 14px;
+        
+        &:active {
+          background-color: #e8e8e8;
+        }
+      }
     }
   }
   
@@ -528,280 +524,12 @@ const closeExternalSite = () => {
     flex: 1;
     overflow-y: auto;
     padding: 16px;
-    padding-bottom: 30px;
-    
-    .welcome-wrapper {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      
-      .welcome-message {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        text-align: center;
-        max-width: 100%;
-        
-        .welcome-icon {
-          margin-bottom: 20px;
-          background-color: rgba(64, 128, 255, 0.1);
-          border-radius: 50%;
-          width: 80px;
-          height: 80px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        
-        .welcome-text {
-          h2 {
-            margin-bottom: 8px;
-            color: #333;
-          }
-          
-          p {
-            color: #666;
-            font-size: 14px;
-          }
-        }
-      }
-    }
-    
-    .message-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      
-      .message-item {
-        display: flex;
-        margin-bottom: 16px;
-        
-        &.user-message {
-          justify-content: flex-end;
-        }
-        
-        &.ai-message {
-          justify-content: flex-start;
-        }
-        
-        .message-bubble {
-          max-width: 90%;
-          padding: 12px 16px;
-          border-radius: 16px;
-          word-break: break-word;
-          
-          &.user-bubble {
-            background-color: #4080ff;
-            color: white;
-            border-top-right-radius: 4px;
-            max-width: 80%;
-          }
-          
-          &.ai-bubble {
-            background-color: white;
-            color: #333;
-            border-top-left-radius: 4px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-            width: 90%;
-            
-            .loading-dots {
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              height: 24px;
-              
-              span {
-                display: inline-block;
-                width: 8px;
-                height: 8px;
-                margin: 0 2px;
-                background-color: #ccc;
-                border-radius: 50%;
-                animation: dot-flashing 1s infinite alternate;
-                
-                &:nth-child(2) {
-                  animation-delay: 0.2s;
-                }
-                
-                &:nth-child(3) {
-                  animation-delay: 0.4s;
-                }
-              }
-            }
-            
-            .separator {
-              height: 1px;
-              background-color: #eee;
-              margin: 12px 0;
-              width: 100%;
-            }
-            
-            .markdown-content {
-              line-height: 1.5;
-              
-              :deep(pre) {
-                background-color: #f5f7fa;
-                padding: 12px;
-                border-radius: 8px;
-                overflow-x: auto;
-                margin: 8px 0;
-              }
-              
-              :deep(code) {
-                font-family: 'Courier New', Courier, monospace;
-                background-color: #f5f7fa;
-                padding: 2px 4px;
-                border-radius: 4px;
-              }
-              
-              :deep(p) {
-                margin: 8px 0;
-              }
-              
-              :deep(ul), :deep(ol) {
-                padding-left: 20px;
-                margin: 8px 0;
-              }
-              
-              :deep(h1), :deep(h2), :deep(h3), :deep(h4), :deep(h5), :deep(h6) {
-                margin: 16px 0 8px;
-              }
-              
-              :deep(table) {
-                border-collapse: collapse;
-                width: 100%;
-                margin: 12px 0;
-                
-                th, td {
-                  border: 1px solid #eee;
-                  padding: 8px;
-                  text-align: left;
-                }
-                
-                th {
-                  background-color: #f5f7fa;
-                }
-              }
-              
-              :deep(blockquote) {
-                border-left: 4px solid #ddd;
-                padding-left: 16px;
-                color: #666;
-                margin: 12px 0;
-              }
-              
-              &.fade-in {
-                animation: fadeIn 0.3s ease-in-out;
-              }
-              
-              &.typing-effect {
-                position: relative;
-                overflow: hidden;
-                
-                &::after {
-                  content: '|';
-                  position: absolute;
-                  right: -4px;
-                  bottom: 0;
-                  color: transparent;
-                  animation: cursor-blink 0.8s infinite;
-                }
-              }
-              
-              :deep(a) {
-                color: #4080ff;
-                text-decoration: none;
-                cursor: pointer;
-              }
-              
-              :deep(.reference-link) {
-                color: #4080ff;
-                cursor: pointer;
-                font-weight: 500;
-                padding: 4px 0;
-                display: inline-block;
-              }
-            }
-          }
-        }
-        
-        .ai-message-container {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-          width: 100%;
-          
-          .references-header {
-            background-color: rgba(64, 128, 255, 0.1);
-            color: #4080ff;
-            padding: 8px 12px;
-            border-radius: 16px;
-            font-size: 14px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 8px;
-            
-            &:hover {
-              background-color: rgba(64, 128, 255, 0.15);
-            }
-            
-            .van-icon {
-              font-size: 12px;
-              margin-left: 2px;
-            }
-          }
-        }
-      }
-    }
-  }
-  
-  .input-area {
-    padding: 12px 16px;
-    background-color: white;
-    border-top: 1px solid #eee;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 10;
-    
-    .search-input {
-      background-color: #f5f7fa;
-      border-radius: 20px;
-      
-      :deep(.van-field__body) {
-        padding-right: 8px;
-      }
-    }
-  }
-}
-
-@keyframes dot-flashing {
-  0% {
-    opacity: 0.2;
-  }
-  100% {
-    opacity: 1;
+    padding-bottom: 60px;
   }
 }
 
 @keyframes fadeIn {
   from { opacity: 0.7; }
   to { opacity: 1; }
-}
-
-@keyframes cursor-blink {
-  0%, 100% { opacity: 0; }
-  50% { opacity: 1; color: #333; }
 }
 </style>
