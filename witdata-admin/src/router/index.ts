@@ -37,7 +37,7 @@ const router = createRouter({
 				{
 					path: '/docker',
 					name: 'Docker',
-					redirect: { name: "DockerInstance"},
+					redirect: { name: "DockerInstance" },
 					meta: { title: 'Docker管理' },
 					children: [
 						{
@@ -71,6 +71,32 @@ const router = createRouter({
 							name: "OnlineCodeEnvironment",
 							component: () => import('@/views/code/environment/index.vue'),
 							meta: { title: '环境管理' }
+						},
+					]
+				},
+				{
+					path: '/ai',
+					name: 'Ai',
+					redirect: { name: "Ai" },
+					meta: { title: 'Ai管理' },
+					children: [
+						{
+							path: 'model',
+							name: 'AiModel',
+							component: () => import('@/views/ai/model/index.vue'),
+							meta: { title: '模型管理' }
+						},
+						{
+							"path": 'prompt',
+							"name": 'AiPrompt',
+							component: () => import('@/views/ai/prompt/index.vue'),
+							meta: { title: '提示词管理' }
+						},
+						{
+							"path": 'knowledge',
+							"name": 'AiKnowledge',
+							component: () => import('@/views/ai/knowledge/index.vue'),
+							meta: { title: '知识库管理' }
 						},
 					]
 				},
