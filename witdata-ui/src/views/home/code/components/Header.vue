@@ -8,20 +8,17 @@ import { router } from '@/router';
 import { onUnmounted, ref, Ref, watch } from 'vue';
 import { CodeContent } from '@/api/code/type';
 import { saveCodeContent } from '@/api/code';
-import { showDialog } from 'vant';
-import { usePyChatStore } from '@/store/chat';
-import { storeToRefs } from 'pinia';
 import { getSolveSuggestions } from '@/api/code/codeCompletion';
+import MarkdownRenderer from './MarkdownRenderer.vue'
 
 const name = defineModel("name")
 const codeContent = defineModel("codeContent") as Ref<CodeContent>;
 const codeId = defineModel("codeId") as Ref<string>;
 const termContent = defineModel("termContent") as Ref<string>
 const timeout = ref({} as NodeJS.Timeout);
-const chatStore = usePyChatStore();
-const { solveText, loading } = storeToRefs(chatStore);
+const loading = ref(false);
 const emit = defineEmits(["run"]);
-const solveNotice = ref("您好！欢迎使用SQL纠错助手，请输入代码或运行代码~🫡");
+const solveNotice = ref("您好！\n欢迎使用SQL纠错助手，请输入代码或运行代码~🫡");
 const showPopup = ref(false);
 let showText = ref('AI思考中...');
 const back = () => {
@@ -44,33 +41,34 @@ function getErrorLogText(text: string): string {
     return errorParagraphs.join('\n');
 }
 
+const onClickCloseIcon = () => {
+    showText.value = '';
+}
+
 const toSolve = async () => {
-    console.log("solveText: ", solveText.value);
     console.log("termContent: ", termContent.value);
     showPopup.value = true;
     if (termContent.value.length !== 0 || codeContent.value.content.length !== 0) {
         const errorLog = getErrorLogText(termContent.value);
         const codeText = codeContent.value.content;
+        loading.value = true;
         console.log("errorLog: ", errorLog);
-        // await chatStore.solveProblem(`你是一个SQL教学助手, 请根据${codeText}代码和${errorLog}日志提供解决方案`);
-        let response = await getSolveSuggestions(`你是一个SQL教学助手, 请根据${codeText}代码和${errorLog}日志提供解决方案, 使用中文回答, 只返回解决方案并禁止使用markdown语法`);
-        console.log("response: ", response)
-        showText.value = response.data.choices[0].message.content;
-        // showText.value += solveText.value.content;
+        try {
+            let data = await getSolveSuggestions(codeText, errorLog);
+            console.log("response: ", data)
+            if (data.length === 0) {
+                throw new Error(`解析错误！未获取到数据`);
+            }
+            showText.value = data.substring(3, data.length - 3);
+        } catch (e) {
+            showText.value = "SQL纠错助手暂时出现错误💀<br>请稍后重试🤕";
+        } finally {
+            loading.value = false;
+        }
     } else {
         showText.value = '';
         showText.value = solveNotice.value;
     }
-    // showDialog({
-    //     title: "SQL纠错助手",
-    //     message: showText,
-    // }).then(() => {
-    //     // on close
-    // });
-    // router.push({
-    //     name: "AiSolveError",
-    //     query: { rawLog: termContent.value }
-    // })
 }
 
 watch(() => codeContent.value.content, () => {
@@ -97,10 +95,10 @@ onUnmounted(() => {
                 color="#7F98AB" />
             <Ai v-else="loading" style="margin-left: 10px;padding-top: 1px;" @click="toSolve"></Ai>
         </div>
-        <van-popup v-model:show="showPopup" closeable round :style="{ height: '50%', padding: '30px' }">
-            <p>SQL纠错助手</p>
-            {{ showText
-            }}
+        <van-popup v-model:show="showPopup" closeable round @click-close-icon="onClickCloseIcon" style=""
+            class="popupView">
+            <h3 style="width: 100%;text-align: center;">SQL纠错助手</h3>
+            <MarkdownRenderer style="width: 100%;" :content="showText" />
         </van-popup>
     </div>
 </template>
@@ -123,5 +121,22 @@ p {
         display: flex;
         justify-content: right;
     }
+}
+
+.popupView {
+    width: 80%;
+    height: 50%;
+    padding: 15px;
+    overflow-x: auto;
+    /* Firefox 64+ */
+    scrollbar-width: none;
+    /* IE/Edge */
+    -ms-overflow-style: none;
+}
+
+/* WebKit 内核浏览器 */
+.popupView::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari/Opera */
 }
 </style>

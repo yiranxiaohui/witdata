@@ -90,9 +90,14 @@ const handleEditorMount = () => {
 // AI接口
 const fetchAISuggestions = async (codeContent: string) => {
     const response = await getCodeSuggestions(codeContent);
-    const data = await response.data;
-    // console.log('response-data:', data);
-    return data.suggestions.map((c: { description: any; code: any; }) => ({ label: c.description, text: c.code }));
+    const data = await response;
+    const dataList = data.substring(3, data.length - 3)
+        .split('\n')
+        .filter((item) => {
+            return item.trim().length !== 0 && item.indexOf('sql') === -1
+        })
+    console.log('response-data:', data, 'datalist:', dataList,);
+    return dataList.map((c) => ({ label: c, text: c }));
 };
 </script>
 

@@ -48,11 +48,17 @@ export default defineConfig(async () => {
         ignored: ["**/src-tauri/**"],
       },
       proxy: {
+        // '/oneapi': {
+        //   target: "http://114.132.83.76:1699",
+        //   changeOrigin: true,
+        //   rewrite: (path) => path.replace(/^\/oneapi/, ''),
+        //   ws: true
+        // },
         '/oneapi': {
-          target: "http://localhost:12800",
+          // target: 'http://localhost:1699',
+          target: 'http://114.132.83.76:1699',
           changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/oneapi/, ''),
-          ws: true
+          rewrite: (path) => path.replace(/^\/oneapi/, '')
         }
       }
     },
