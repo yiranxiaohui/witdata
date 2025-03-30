@@ -1,20 +1,13 @@
 <template>
   <div class="message-list">
-    <MessageItem
-      v-for="(msg, index) in messages"
-      :key="index"
-      :type="msg.type"
-      :content="msg.content"
-      :has-thinking="msg.hasThinking"
-      :thinking="msg.thinking"
-      :is-loading="loading"
-      :is-last="index === messages.length - 1"
-    />
+    <MessageItem v-for="(msg, index) in messages" :key="index" :type="msg.type" :content="msg.content"
+      :has-thinking="msg.hasThinking" :thinking="msg.thinking" :is-loading="loading"
+      :is-last="index === messages.length - 1" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { defineProps } from 'vue'
+// import { defineProps } from 'vue'
 import MessageItem from './MessageItem.vue'
 
 interface MessageType {

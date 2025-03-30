@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, defineEmits, defineProps, watch, nextTick } from 'vue'
+import { ref, watch, nextTick } from 'vue'
 import { Field, Button, Icon } from 'vant'
 
 defineProps({
@@ -52,34 +52,15 @@ watch(inputText, () => {
 
 <template>
   <div class="input-area">
-    <Field
-      v-model="inputText"
-      type="textarea"
-      rows="1"
-      autosize
-      class="chat-textarea"
-      placeholder="请输入您的问题"
-      :disabled="disabled || loading"
-      @input="handleTextareaInput"
-      @keyup.enter.prevent="handleSend"
-    >
+    <Field v-model="inputText" type="textarea" rows="1" autosize class="chat-textarea" placeholder="请输入您的问题"
+      :disabled="disabled || loading" @input="handleTextareaInput" @keyup.enter.prevent="handleSend">
       <template #button>
-        <Button 
-          v-if="!loading"
-          class="action-button send-button" 
-          size="small" 
-          :disabled="!inputText.trim() || disabled" 
-          @click="handleSend"
-        >
+        <Button v-if="!loading" class="action-button send-button" size="small" :disabled="!inputText.trim() || disabled"
+          @click="handleSend">
           <Icon name="guide-o" size="18" />
           <span>发送</span>
         </Button>
-        <Button 
-          v-else
-          class="action-button stop-button" 
-          size="small" 
-          @click="handleStopStream"
-        >
+        <Button v-else class="action-button stop-button" size="small" @click="handleStopStream">
           <Icon name="close" size="18" />
           <span>停止</span>
         </Button>
@@ -99,15 +80,15 @@ watch(inputText, () => {
   right: 0;
   z-index: 10;
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
-  
+
   .chat-textarea {
     background-color: #f8f9fa;
     border-radius: 20px;
-    
+
     :deep(.van-field__body) {
       padding-right: 8px;
     }
-    
+
     :deep(.van-field__control) {
       min-height: 24px;
       max-height: 144px;
@@ -117,13 +98,13 @@ watch(inputText, () => {
       resize: none;
       font-size: 15px;
     }
-    
+
     :deep(.van-field__button) {
       align-self: flex-end;
       margin-bottom: 8px;
     }
   }
-  
+
   .action-button {
     display: flex;
     align-items: center;
@@ -133,25 +114,25 @@ watch(inputText, () => {
     border-radius: 20px;
     font-weight: 500;
     font-size: 14px;
-    
+
     &.send-button {
       background-color: #4080ff;
       color: white;
-      
+
       &:active {
         background-color: #3070ee;
       }
-      
+
       &[disabled] {
         background-color: #a7c0ff;
         opacity: 0.8;
       }
     }
-    
+
     &.stop-button {
       background-color: #ff4d4f;
       color: white;
-      
+
       &:active {
         background-color: #f5222d;
       }

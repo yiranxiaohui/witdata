@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineProps, ref, watch, computed } from 'vue'
+import { ref, watch, computed } from 'vue'
 import { Loading, Icon } from 'vant'
 
 interface ThinkingProps {
@@ -43,7 +43,7 @@ const toggleExpand = () => {
         <Icon name="arrow-down" class="arrow-icon" :class="{ 'arrow-expanded': expanded }" />
       </template>
     </div>
-    
+
     <transition name="slide-fade">
       <div v-show="expanded" class="thinking-content">
         {{ content }}
@@ -66,11 +66,11 @@ const toggleExpand = () => {
     padding: 8px 4px;
     border-radius: 8px;
     transition: background-color 0.2s ease;
-    
+
     &:hover {
       background-color: rgba(0, 0, 0, 0.02);
     }
-    
+
     .thinking-status {
       display: flex;
       align-items: center;
@@ -78,29 +78,29 @@ const toggleExpand = () => {
       font-size: 14px;
       padding: 4px 10px;
       border-radius: 16px;
-      
+
       &.thinking {
         color: #4080ff;
         background-color: rgba(64, 128, 255, 0.08);
       }
-      
+
       &.done {
         color: #52c41a;
         background-color: rgba(82, 196, 26, 0.08);
       }
     }
-    
+
     .arrow-icon {
       transition: transform 0.3s ease;
       transform: rotate(0deg);
       color: #999;
     }
-    
+
     .arrow-expanded {
       transform: rotate(180deg);
     }
   }
-  
+
   .thinking-content {
     margin-top: 8px;
     color: #666;
@@ -113,13 +113,13 @@ const toggleExpand = () => {
     overflow: hidden;
     border-left: 3px solid #4080ff;
   }
-  
+
   .slide-fade-enter-active,
   .slide-fade-leave-active {
     transition: all 0.3s ease;
     max-height: 1000px;
   }
-  
+
   .slide-fade-enter-from,
   .slide-fade-leave-to {
     opacity: 0;

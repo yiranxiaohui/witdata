@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineProps, defineEmits, ref } from 'vue'
+import { ref } from 'vue'
 import { Icon, Loading } from 'vant'
 
 interface WebBrowserProps {
@@ -57,19 +57,13 @@ const formatTitle = () => {
         </div>
       </div>
     </div>
-    
+
     <div class="browser-content">
       <div v-if="loading" class="loading-container">
         <Loading type="spinner" color="#4080ff" size="36" />
         <span>网页加载中...</span>
       </div>
-      <iframe
-        v-if="url"
-        ref="iframeRef"
-        :src="safeUrl()"
-        frameborder="0"
-        @load="handleLoad"
-      ></iframe>
+      <iframe v-if="url" ref="iframeRef" :src="safeUrl()" frameborder="0" @load="handleLoad"></iframe>
     </div>
   </div>
 </template>
@@ -80,14 +74,14 @@ const formatTitle = () => {
   flex-direction: column;
   height: 100%;
   background-color: white;
-  
+
   .browser-header {
     display: flex;
     align-items: center;
     padding: 12px 16px;
     border-bottom: 1px solid #eee;
     background-color: #f8f9fa;
-    
+
     .back-button {
       width: 36px;
       height: 36px;
@@ -96,12 +90,12 @@ const formatTitle = () => {
       justify-content: center;
       border-radius: 50%;
       margin-right: 12px;
-      
+
       &:active {
         background-color: rgba(0, 0, 0, 0.05);
       }
     }
-    
+
     .title {
       flex: 1;
       font-size: 16px;
@@ -111,10 +105,10 @@ const formatTitle = () => {
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    
+
     .browser-controls {
       display: flex;
-      
+
       .browser-icon {
         width: 36px;
         height: 36px;
@@ -123,18 +117,18 @@ const formatTitle = () => {
         justify-content: center;
         border-radius: 50%;
         color: #666;
-        
+
         &:active {
           background-color: rgba(0, 0, 0, 0.05);
         }
       }
     }
   }
-  
+
   .browser-content {
     flex: 1;
     position: relative;
-    
+
     .loading-container {
       position: absolute;
       top: 0;
@@ -148,13 +142,13 @@ const formatTitle = () => {
       gap: 24px;
       background-color: #f9f9f9;
       z-index: 5;
-      
+
       span {
         color: #666;
         font-size: 16px;
       }
     }
-    
+
     iframe {
       width: 100%;
       height: 100%;

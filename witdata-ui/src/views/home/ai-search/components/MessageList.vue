@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineProps, defineEmits, ref } from 'vue'
+import { ref } from 'vue'
 import MessageItem from './MessageItem.vue'
 
 interface MessageType {
@@ -37,20 +37,10 @@ const handleOpenReferences = (references: any[]) => {
 
 <template>
   <div class="message-list">
-    <MessageItem
-      v-for="(msg, index) in messages"
-      :key="index"
-      :type="msg.type"
-      :content="msg.content"
-      :has-thinking="msg.hasThinking"
-      :thinking="msg.thinking"
-      :has-references="msg.hasReferences"
-      :references="msg.references"
-      :reference-count="msg.referenceCount"
-      :is-loading="loading"
-      :is-last="index === messages.length - 1"
-      @open-references="handleOpenReferences"
-    />
+    <MessageItem v-for="(msg, index) in messages" :key="index" :type="msg.type" :content="msg.content"
+      :has-thinking="msg.hasThinking" :thinking="msg.thinking" :has-references="msg.hasReferences"
+      :references="msg.references" :reference-count="msg.referenceCount" :is-loading="loading"
+      :is-last="index === messages.length - 1" @open-references="handleOpenReferences" />
   </div>
 </template>
 
