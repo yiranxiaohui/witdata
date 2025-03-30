@@ -73,11 +73,11 @@ const routes = [
         path: '/online/code/create',
         component: () => import('@/views/home/code/create/index.vue')
     },
-    {
-        name: 'AiSolveError',
-        path: '/online/code/solve',
-        component: () => import('@/views/home/code/components/AiSolveError.vue')
-    },
+    // {
+    //     name: 'AiSolveError',
+    //     path: '/online/code/solve',
+    //     component: () => import('@/views/home/code/components/AiSolveError.vue')
+    // },
     {
         name: 'UserCodeList',
         path: '/user/code/list',
