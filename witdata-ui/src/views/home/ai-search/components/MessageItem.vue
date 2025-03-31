@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// import { defineProps, defineEmits } from 'vue'
 import { Icon, Loading } from 'vant'
 import ThinkingProcess from './ThinkingProcess.vue'
 import MarkdownIt from 'markdown-it'
