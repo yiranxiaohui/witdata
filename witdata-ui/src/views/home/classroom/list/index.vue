@@ -131,7 +131,7 @@ defineExpose({
 
 </template>
 
-<style scoped>
+<style lang="scss" scoped>
 .list-container {
     height: 80%;
     padding: 5px;
