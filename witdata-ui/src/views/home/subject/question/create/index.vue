@@ -2,7 +2,7 @@
 import { Question } from '@/api/subject/type';
 import YHeader from '@/components/YHeader.vue';
 import { onMounted, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import ChoiceQuestion from './components/ChoiceQuestion.vue';
 import JudgeQuestion from './components/JudgeQuestion.vue';
 import BlankQuestion from './components/BlankQuestion.vue';
@@ -20,12 +20,14 @@ onMounted(() => {
         subjectId.value = id as string;
     }
 })
+const router = useRouter();
 const activeTab = ref(0);
 const submit = (question: Question) => {
     console.log(question, subjectId.value);
     createQuestion(subjectId.value, question).then((res) => {
         const {msg} = res as Result;
         showToast(msg);
+        router.go(-1);
     })
 }
 </script>

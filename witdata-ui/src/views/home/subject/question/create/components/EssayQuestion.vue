@@ -1,11 +1,20 @@
 <script setup lang="ts">
 import { Question } from '@/api/subject/type';
+import { showToast } from 'vant';
 import { ref } from 'vue';
 
 const question = ref({} as Question);
 const emit = defineEmits(["submit"]);
 const submit = () => {
     question.value.type = 'Essay';
+    if (!question.value.title || !question.value.title.trim()) {
+    showToast('题目描述不能为空');
+    return;
+  }
+    if (!question.value.answer || !question.value.answer.trim()) {
+    showToast('答案不能为空');
+    return;
+  }
     emit('submit', question.value);
 }
 </script>

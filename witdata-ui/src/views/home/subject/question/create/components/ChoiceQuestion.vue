@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Question } from '@/api/subject/type';
+import { showToast } from 'vant';
 import { ref } from 'vue';
 
 const question = ref({} as Question);
@@ -31,6 +32,47 @@ const submit = () => {
             correctAnswer: [radiobox.value]
         });
     }
+    if (!question.value.title || !question.value.title.trim()) {
+    showToast('题目描述不能为空');
+    return;
+  }
+    if (options.value.length < 2) {
+    showToast('请至少添加2个选项');
+    return;
+  }
+    if (options.value.some((opt) => !opt.trim())) {
+    showToast('选项内容不能为空');
+    return;
+  }
+  if (isMultipleChoice.value) {
+    // 多选时，checkbox.value是boolean数组，比如[true, false, true]等
+    // 如果全部是false，说明没选任何正确答案
+    const hasAnyTrue = checkbox.value.some(b => b);
+    if (!hasAnyTrue) {
+      showToast('请至少选择一个正确答案');
+      return;
+    }
+  } else {
+    // 单选时，radiobox.value是被选中的下标，若为-1表示没选
+    if (radiobox.value < 0) {
+      showToast('请选择正确答案');
+      return;
+    }
+  }
+  // 4. 准备好 question.value 的 answer 字段
+  if (isMultipleChoice.value) {
+    question.value.answer = JSON.stringify({
+      isMultiple: true,
+      options: options.value,
+      correctAnswer: checkbox.value, // [true, false, true] 等
+    });
+  } else {
+    question.value.answer = JSON.stringify({
+      isMultiple: false,
+      options: options.value,
+      correctAnswer: [radiobox.value], // [2] 表示第3个选项正确
+    });
+  }
     question.value.type = 'Choice';
     emit('submit', question.value);
 }
@@ -38,7 +80,7 @@ const submit = () => {
 
 <template>
     <div class="form">
-        <van-field v-model="question.title" label="题目描述" type="textarea" rows="3" placeholder="请输入题目描述" />
+        <van-field v-model="question.title" label="题目描述" required type="textarea" rows="3" placeholder="请输入题目描述" />
         <van-field name="questionType" label="题目类型">
             <template #input>
                 <van-radio-group v-model="isMultipleChoice" direction="horizontal">

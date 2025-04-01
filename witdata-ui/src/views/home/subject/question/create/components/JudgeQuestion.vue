@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Question } from '@/api/subject/type';
+import { showToast } from 'vant';
 import { ref } from 'vue';
 
 const question = ref({} as Question);
@@ -10,6 +11,10 @@ const submit = () => {
     question.value.answer = JSON.stringify({
         correctAnswer: judge.value
     });
+    if (!question.value.title || !question.value.title.trim()) {
+    showToast('题目描述不能为空');
+    return;
+  }
     emit('submit', question.value);
 }
 </script>

@@ -6,6 +6,7 @@ const props = defineProps({
 });
 
 const back = () => {
+    console.log("我要准备返回了嘛？")
     router.back();
 }
 
