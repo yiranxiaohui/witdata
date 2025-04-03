@@ -11,4 +11,6 @@ public interface ArticleService {
     List<ArticleVo> getArticleListByTagId(Long communityId, Long tagId);
 
     void publishArticle(ArticleDto articleDto);
+
+    void deleteArticle(Long articleId);
 }

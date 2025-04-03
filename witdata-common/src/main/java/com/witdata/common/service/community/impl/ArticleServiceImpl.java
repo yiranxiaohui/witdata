@@ -1,7 +1,9 @@
 package com.witdata.common.service.community.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
+import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.ArticleDto;
+import com.witdata.common.exception.GlobalException;
 import com.witdata.mysql.base.service.CommunityArticleBaseService;
 import com.witdata.mysql.domain.entity.TCommunityArticle;
 import com.witdata.common.domain.vo.ArticleVo;
@@ -26,6 +28,7 @@ public class ArticleServiceImpl implements ArticleService {
     private final TagService tagService;
     private final CommunityService communityService;
     private final UserService userService;
+    private final IdUtils idUtils;
 
     @Override
     public List<ArticleDto> getArticleList(Long communityId) {
@@ -65,5 +68,16 @@ public class ArticleServiceImpl implements ArticleService {
         tCommunityArticle.setUpdated(LocalDateTime.now());
         tCommunityArticle.setCreated(LocalDateTime.now());
         communityArticleBaseService.save(tCommunityArticle);
+    }
+
+    @Override
+    public void deleteArticle(Long articleId) {
+        Long userId = idUtils.getUserIdByRequest();
+        QueryWrapper queryWrapper = new QueryWrapper().eq("id", articleId).eq("author_id", userId);
+        if (!communityArticleBaseService.exists(queryWrapper)) {
+            throw new GlobalException(Status.DELETEERROR);
+        }
+        boolean remove = communityArticleBaseService.remove(queryWrapper);
+        if (!remove) throw new GlobalException(Status.DELETEERROR);
     }
 }

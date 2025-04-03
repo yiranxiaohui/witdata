@@ -42,4 +42,12 @@ public class ArticleController {
         return Result.ok(Status.PublishSuccess);
     }
 
+    /**
+     * 删除文章
+     */
+    @DeleteMapping("/delete")
+    public Result<String> deleteArticle(@RequestParam("articleId") Long articleId) {
+        articleService.deleteArticle(articleId);
+        return Result.ok(Status.DELETESUCCESS);
+    }
 }
