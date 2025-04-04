@@ -33,7 +33,7 @@ public class Myfilter implements Filter {
         logger.debug("Filtering request: {}", requestURI);
 
         // 排除登录页面，避免干扰
-        if (requestURI.equals("/auth/login") || requestURI.equals("/auth/register") || requestURI.equals("/user/info")) {
+        if (requestURI.equals("/auth/login") || requestURI.equals("/auth/register") || requestURI.equals("/user/info") || requestURI.equals("/auth/captcha")) {
             filterChain.doFilter(servletRequest, servletResponse);
             return;
         }
