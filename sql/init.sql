@@ -293,3 +293,15 @@ create table t_exercise_records (
     user_answer json comment '用户答案',
     is_correct boolean comment '是否正确'
 ) engine InnoDB default charset = utf8mb4 comment '做题记录表';
+
+drop table if exists user_learning_session;
+create table user_learning_session
+(
+    user_id          int                                          null,
+    starttime        bigint                                       null,
+    end_time         bigint                                       null,
+    totaltime        bigint                      default 0        null,
+    lastactivitytime bigint                                       null,
+    status           enum ('ACTIVE', 'INACTIVE') default 'ACTIVE' null,
+    username         varchar(32)                                  null
+)engine InnoDB default charset = utf8mb4 comment '学情分析表'
