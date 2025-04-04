@@ -282,3 +282,14 @@ create table t_subject_question (
     question_id bigint comment '题目ID',
     joined datetime comment '加入时间'
 ) engine InnoDB default charset = utf8mb4 comment '题单题目表';
+
+drop table if exists t_exercise_records;
+create table t_exercise_records (
+    id bigint primary key comment 'ID',
+    user_id bigint comment '用户ID',
+    question_id bigint comment '题目ID',
+    create_time datetime comment '创建时间',
+    submit_time datetime comment '提交时间',
+    user_answer json comment '用户答案',
+    is_correct boolean comment '是否正确'
+) engine InnoDB default charset = utf8mb4 comment '做题记录表';

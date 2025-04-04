@@ -63,7 +63,7 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     @Transactional
     public void deleteQuestionById(Long questionId) {
-        boolean removed = subjectQuestionBaseService.removeById(questionId);
+        boolean removed = subjectQuestionBaseService.remove(new QueryWrapper().eq("question_id", questionId));
         boolean removed1 = questionBaseService.removeById(questionId);
         if (!removed || !removed1) throw new GlobalException(Status.DELETEERROR);
     }
