@@ -27,4 +27,7 @@ public interface UserLearningSessionBaseMapper extends BaseMapper<UserLearningSe
 
     @Update("update user_learning_session set status = 'INACTIVE' where username = #{username};")
     void updateStatus(String username);
+
+    @Select("select username,totaltime,starttime,lastactivitytime,status from user_learning_session")
+    List<UserLearningSession> selectAllInfo();
 }

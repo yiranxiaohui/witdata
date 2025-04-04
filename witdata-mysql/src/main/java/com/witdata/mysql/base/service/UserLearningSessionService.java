@@ -18,4 +18,6 @@ public interface UserLearningSessionService extends IService<UserLearningSession
     List<UserLearningSession> getAllUserActivities(String userName);
 
     void updateStatus(String username);
+
+    List<UserLearningSession> selectAll();
 }

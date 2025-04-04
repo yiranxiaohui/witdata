@@ -12,8 +12,9 @@ import {
     showFailToast,
     showSuccessToast
 } from 'vant';
-import { useRoute } from 'vue-router';
+import { useRouter, useRoute } from 'vue-router';
 const router = useRoute();
+const route = useRouter();
 const classTitle = ref(router.query.t);
 const classDes = ref(router.query.d);
 const joining = ref(false); // 加入课堂加载状态
@@ -81,6 +82,11 @@ const handleJoinClass = async () => {
         joining.value = false;
     }
 };
+
+
+const stuInfo = () => {
+    route.push('/stuInfo')
+}
 </script>
 
 <template>
@@ -97,6 +103,7 @@ const handleJoinClass = async () => {
                     <Button type="primary" size="small" :loading="joining" @click="handleJoinClass" class="join-btn">
                         {{ joining ? '加入中...' : '加入课堂' }}
                     </Button>
+                    <Button @click="stuInfo">统计</Button>
                 </div>
             </template>
             <template #desc>

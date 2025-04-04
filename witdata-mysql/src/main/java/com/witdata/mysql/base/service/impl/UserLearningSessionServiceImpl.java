@@ -42,6 +42,11 @@ public class UserLearningSessionServiceImpl extends ServiceImpl<UserLearningSess
         userLearningSessionMapper.updateStatus(username);
     }
 
+    @Override
+    public List<UserLearningSession> selectAll() {
+        return userLearningSessionMapper.selectAllInfo();
+    }
+
     /**
      * 更新用户的最后活跃时间
      */
