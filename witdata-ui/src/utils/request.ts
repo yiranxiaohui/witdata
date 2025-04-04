@@ -40,7 +40,13 @@ instance.interceptors.response.use(
         }
     },
     (error) => {
-        showToast(error);
+        if (error.response && error.response.status === 401) {
+            console.log('Received 401 Unauthorized:', error.response.data);
+            const authStore = useAuthStore();
+            authStore.goLogin();
+        } else {
+            showToast(error.message || 'Request failed');
+        }
         return Promise.reject(error);
     }
 )
