@@ -4,6 +4,7 @@ import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.ArticleDto;
 import com.witdata.common.exception.GlobalException;
+import com.witdata.mysql.base.service.ArticleLikeBaseService;
 import com.witdata.mysql.base.service.CommunityArticleBaseService;
 import com.witdata.mysql.domain.entity.TCommunityArticle;
 import com.witdata.common.domain.vo.ArticleVo;
@@ -15,6 +16,7 @@ import com.witdata.common.service.system.TagService;
 import com.witdata.common.util.IdUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDateTime;
@@ -25,6 +27,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ArticleServiceImpl implements ArticleService {
     private final CommunityArticleBaseService communityArticleBaseService;
+    private final ArticleLikeBaseService articleLikeBaseService;
     private final TagService tagService;
     private final CommunityService communityService;
     private final UserService userService;
@@ -70,6 +73,7 @@ public class ArticleServiceImpl implements ArticleService {
         communityArticleBaseService.save(tCommunityArticle);
     }
 
+    @Transactional
     @Override
     public void deleteArticle(Long articleId) {
         Long userId = idUtils.getUserIdByRequest();
@@ -79,5 +83,6 @@ public class ArticleServiceImpl implements ArticleService {
         }
         boolean remove = communityArticleBaseService.remove(queryWrapper);
         if (!remove) throw new GlobalException(Status.DELETEERROR);
+        articleLikeBaseService.remove(new QueryWrapper().eq("article_id", articleId));
     }
 }
