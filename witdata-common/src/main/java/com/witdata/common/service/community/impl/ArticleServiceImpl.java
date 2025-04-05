@@ -8,6 +8,8 @@ import com.witdata.common.exception.GlobalException;
 import com.witdata.mysql.base.service.ArticleCommentBaseService;
 import com.witdata.mysql.base.service.ArticleLikeBaseService;
 import com.witdata.mysql.base.service.CommunityArticleBaseService;
+import com.witdata.mysql.domain.entity.TArticleComment;
+import com.witdata.mysql.domain.entity.TArticleLike;
 import com.witdata.mysql.domain.entity.TCommunityArticle;
 import com.witdata.common.domain.vo.ArticleVo;
 import com.witdata.common.mapper.CommunityMapper;
@@ -23,6 +25,7 @@ import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 @Service
@@ -89,17 +92,44 @@ public class ArticleServiceImpl implements ArticleService {
         articleLikeBaseService.remove(new QueryWrapper().eq("article_id", articleId));
     }
 
+    /**
+     * 获取带有点赞和评论数的社区文章列表
+     * @return 返回一个ArticleListWithLikeAndCommentCountVo对象的列表，每个对象包含文章的详细信息、点赞数、评论数和当前用户是否点赞的信息
+     */
     @Override
     public List<ArticleListWithLikeAndCommentCountVo> getArticleListWithLikeAndCommentCount(Long communityId) {
+        // 创建查询条件，筛选出指定社区的所有文章
         QueryWrapper queryWrapper = new QueryWrapper();
         queryWrapper.eq("community_id", communityId);
         List<TCommunityArticle> tCommunityArticleList = communityArticleBaseService.list(queryWrapper);
+        // 初始化最终返回的文章列表
         List<ArticleListWithLikeAndCommentCountVo> articleVoList = new ArrayList<>();
+        // 获取当前请求用户的ID，用于判断文章是否被当前用户点赞
         Long userId = idUtils.getUserIdByRequest();
+        // 获取所有文章的点赞记录和评论记录
+        List<TArticleLike> articleLikes = articleLikeBaseService.list();
+        List<TArticleComment> articleComments = articleCommentBaseService.list();
+        // 使用HashMap统计每篇文章的点赞数、评论数和当前用户是否点赞
+        HashMap<Long, Long> articleLikeMap = new HashMap<>();
+        HashMap<Long, Long>  articleCommentMap = new HashMap<>();
+        HashMap<Long, Boolean> isLikedMap = new HashMap<>();
+        // 统计每篇文章的点赞数和当前用户是否点赞
+        for (TArticleLike articleLike : articleLikes) {
+            articleLikeMap.put(articleLike.getArticleId(), articleLikeMap.getOrDefault(articleLike.getArticleId(), 0L) + 1);
+            if(articleLike.getUserId().equals(userId)){
+                isLikedMap.put(articleLike.getArticleId(), true);
+            }
+        }
+        // 统计每篇文章的评论数
+        for (TArticleComment articleComment : articleComments) {
+            articleCommentMap.put(articleComment.getArticleId(), articleCommentMap.getOrDefault(articleComment.getArticleId(), 0L) + 1);
+        }
+        // 遍历社区文章列表，构建带有点赞数、评论数和当前用户是否点赞信息的文章列表
         for (TCommunityArticle tCommunityArticle : tCommunityArticleList) {
-            long likeCount = articleLikeBaseService.count(new QueryWrapper().eq("article_id", tCommunityArticle.getId()));
-            long commentCount = articleCommentBaseService.count(new QueryWrapper().eq("article_id", tCommunityArticle.getId()));
-            boolean isLiked = articleLikeBaseService.exists(new QueryWrapper().eq("article_id", tCommunityArticle.getId()).eq("user_id", userId));
+            long likeCount = articleLikeMap.getOrDefault(tCommunityArticle.getId(), 0L);
+            long commentCount = articleCommentMap.getOrDefault(tCommunityArticle.getId(), 0L);
+            boolean isLiked = isLikedMap.getOrDefault(tCommunityArticle.getId(), false);
+            // 构建ArticleListWithLikeAndCommentCountVo对象，并添加到最终返回的文章列表中
             ArticleListWithLikeAndCommentCountVo articleListVo = ArticleListWithLikeAndCommentCountVo.builder()
                     .id(tCommunityArticle.getId())
                     .tagId(tCommunityArticle.getTagId())
