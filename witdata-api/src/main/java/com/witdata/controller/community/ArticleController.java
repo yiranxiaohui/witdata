@@ -3,6 +3,7 @@ package com.witdata.controller.community;
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.ArticleDto;
+import com.witdata.common.domain.vo.ArticleListWithLikeAndCommentCountVo;
 import com.witdata.common.domain.vo.ArticleVo;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.service.community.ArticleService;
@@ -10,7 +11,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 
-import java.io.ObjectInput;
 import java.util.List;
 
 @RestController
@@ -49,5 +49,14 @@ public class ArticleController {
     public Result<String> deleteArticle(@RequestParam("articleId") Long articleId) {
         articleService.deleteArticle(articleId);
         return Result.ok(Status.DELETESUCCESS);
+    }
+
+    /**
+     * 获取文章列表包含点赞数和评论数已经是否点赞
+     */
+    @GetMapping("/list/info")
+    public Result<List<ArticleListWithLikeAndCommentCountVo>> getArticleListWithLikeAndCommentCount(@RequestParam("communityId") Long communityId) {
+        List<ArticleListWithLikeAndCommentCountVo> articleList = articleService.getArticleListWithLikeAndCommentCount(communityId);
+        return Result.ok(Status.SUCCESS, articleList);
     }
 }

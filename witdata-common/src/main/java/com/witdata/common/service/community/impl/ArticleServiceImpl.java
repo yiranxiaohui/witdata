@@ -3,7 +3,9 @@ package com.witdata.common.service.community.impl;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.ArticleDto;
+import com.witdata.common.domain.vo.ArticleListWithLikeAndCommentCountVo;
 import com.witdata.common.exception.GlobalException;
+import com.witdata.mysql.base.service.ArticleCommentBaseService;
 import com.witdata.mysql.base.service.ArticleLikeBaseService;
 import com.witdata.mysql.base.service.CommunityArticleBaseService;
 import com.witdata.mysql.domain.entity.TCommunityArticle;
@@ -28,6 +30,7 @@ import java.util.List;
 public class ArticleServiceImpl implements ArticleService {
     private final CommunityArticleBaseService communityArticleBaseService;
     private final ArticleLikeBaseService articleLikeBaseService;
+    private final ArticleCommentBaseService articleCommentBaseService;
     private final TagService tagService;
     private final CommunityService communityService;
     private final UserService userService;
@@ -84,5 +87,31 @@ public class ArticleServiceImpl implements ArticleService {
         boolean remove = communityArticleBaseService.remove(queryWrapper);
         if (!remove) throw new GlobalException(Status.DELETEERROR);
         articleLikeBaseService.remove(new QueryWrapper().eq("article_id", articleId));
+    }
+
+    @Override
+    public List<ArticleListWithLikeAndCommentCountVo> getArticleListWithLikeAndCommentCount(Long communityId) {
+        QueryWrapper queryWrapper = new QueryWrapper();
+        queryWrapper.eq("community_id", communityId);
+        List<TCommunityArticle> tCommunityArticleList = communityArticleBaseService.list(queryWrapper);
+        List<ArticleListWithLikeAndCommentCountVo> articleVoList = new ArrayList<>();
+        Long userId = idUtils.getUserIdByRequest();
+        for (TCommunityArticle tCommunityArticle : tCommunityArticleList) {
+            long likeCount = articleLikeBaseService.count(new QueryWrapper().eq("article_id", tCommunityArticle.getId()));
+            long commentCount = articleCommentBaseService.count(new QueryWrapper().eq("article_id", tCommunityArticle.getId()));
+            boolean isLiked = articleLikeBaseService.exists(new QueryWrapper().eq("article_id", tCommunityArticle.getId()).eq("user_id", userId));
+            ArticleListWithLikeAndCommentCountVo articleListVo = ArticleListWithLikeAndCommentCountVo.builder()
+                    .id(tCommunityArticle.getId())
+                    .tagId(tCommunityArticle.getTagId())
+                    .communityId(tCommunityArticle.getCommunityId())
+                    .content(tCommunityArticle.getContent())
+                    .authorId(tCommunityArticle.getAuthorId())
+                    .likeCount(likeCount)
+                    .commentCount(commentCount)
+                    .isLiked(isLiked)
+                    .build();
+            articleVoList.add(articleListVo);
+        }
+        return articleVoList;
     }
 }
