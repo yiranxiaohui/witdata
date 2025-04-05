@@ -1,6 +1,7 @@
 package com.witdata.common.service.community;
 
 import com.witdata.common.domain.dto.ArticleDto;
+import com.witdata.common.domain.vo.ArticleInfoVo;
 import com.witdata.common.domain.vo.ArticleListWithLikeAndCommentCountVo;
 import com.witdata.common.domain.vo.ArticleVo;
 
@@ -16,4 +17,6 @@ public interface ArticleService {
     void deleteArticle(Long articleId);
 
     List<ArticleListWithLikeAndCommentCountVo> getArticleListWithLikeAndCommentCount(Long communityId);
+
+    ArticleInfoVo getArticleInfo(Long articleId);
 }

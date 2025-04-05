@@ -3,6 +3,7 @@ package com.witdata.controller.community;
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.ArticleDto;
+import com.witdata.common.domain.vo.ArticleInfoVo;
 import com.witdata.common.domain.vo.ArticleListWithLikeAndCommentCountVo;
 import com.witdata.common.domain.vo.ArticleVo;
 import com.witdata.common.exception.GlobalException;
@@ -58,5 +59,14 @@ public class ArticleController {
     public Result<List<ArticleListWithLikeAndCommentCountVo>> getArticleListWithLikeAndCommentCount(@RequestParam("communityId") Long communityId) {
         List<ArticleListWithLikeAndCommentCountVo> articleList = articleService.getArticleListWithLikeAndCommentCount(communityId);
         return Result.ok(Status.SUCCESS, articleList);
+    }
+
+    /**
+     * 根据文章id获取文章详情和评论
+     */
+    @GetMapping("/info")
+    public Result<ArticleInfoVo> getArticleInfo(@RequestParam("articleId") Long articleId) {
+        ArticleInfoVo articleInfo = articleService.getArticleInfo(articleId);
+        return Result.ok(Status.SUCCESS, articleInfo);
     }
 }

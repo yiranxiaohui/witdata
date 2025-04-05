@@ -3,6 +3,7 @@ package com.witdata.common.service.community.impl;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.ArticleDto;
+import com.witdata.common.domain.vo.ArticleInfoVo;
 import com.witdata.common.domain.vo.ArticleListWithLikeAndCommentCountVo;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.mysql.base.service.ArticleCommentBaseService;
@@ -143,5 +144,23 @@ public class ArticleServiceImpl implements ArticleService {
             articleVoList.add(articleListVo);
         }
         return articleVoList;
+    }
+
+    @Override
+    public ArticleInfoVo getArticleInfo(Long articleId) {
+        QueryWrapper wrapper = new QueryWrapper().eq("id", articleId);
+        TCommunityArticle article = communityArticleBaseService.getOne(wrapper);
+        if (article == null) {
+            throw new GlobalException(Status.ARTICLENOTFOUND);
+        }
+        List<TArticleComment> articleComments = articleCommentBaseService.list(new QueryWrapper().eq("article_id", articleId));
+        return ArticleInfoVo.builder()
+                .id(article.getId())
+                .tagId(article.getTagId())
+                .communityId(article.getCommunityId())
+                .content(article.getContent())
+                .authorId(article.getAuthorId())
+                .comments(articleComments)
+                .build();
     }
 }
