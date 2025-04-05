@@ -41,9 +41,10 @@ public class ArticleCommentServiceImpl implements ArticleCommentService {
      */
     @Override
     public void publishArticleComment(ArticleCommentDto articleCommentDto) {
+        articleCommentDto.setId(IdUtils.createId());
+        articleCommentDto.setUserId(idUtils.getUserIdByRequest());
+        articleCommentDto.setCreated(LocalDateTime.now());
         TArticleComment tArticleComment = ArticleCommentMapper.INSTANCE.toTArticleComment(articleCommentDto);
-        tArticleComment.setId(IdUtils.createId());
-        tArticleComment.setCreated(LocalDateTime.now());
         articleCommentBaseService.save(tArticleComment);
     }
 

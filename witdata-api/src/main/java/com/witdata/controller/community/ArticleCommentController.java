@@ -3,11 +3,14 @@ package com.witdata.controller.community;
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.ArticleCommentDto;
+import com.witdata.common.exception.GlobalException;
 import com.witdata.common.service.community.ArticleCommentService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * @author LiuQi
@@ -32,6 +35,10 @@ public class ArticleCommentController {
      */
     @PostMapping("/publish")
     public Result<String> publishArticleComment(@RequestBody ArticleCommentDto articleCommentDto) {
+        if (ObjectUtils.isEmpty(articleCommentDto) || ObjectUtils.isEmpty(articleCommentDto.getArticleId())||
+                ObjectUtils.isEmpty(articleCommentDto.getContent())) {
+            throw new GlobalException(Status.PARAMERROR);
+        }
         articleCommentService.publishArticleComment(articleCommentDto);
         return Result.ok(Status.PublishSuccess);
     }
