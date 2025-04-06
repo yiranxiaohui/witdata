@@ -7,12 +7,17 @@ import { useRoute } from 'vue-router';
 import ChoiceAnswer from './components/ChoiceAnswer.vue';
 import JudgeAnswer from './components/JudgeAnswer.vue';
 import EssayAnswer from './components/EssayAnswer.vue';
-
+import { getAnalysis } from '@/api/code/codeCompletion';
+import MarkdownRenderer from '@/views/home/code/components/MarkdownRenderer.vue';
 const route = useRoute();
 const question = ref({} as Question);
 const answer = ref('');
 const choice = ref({} as Choice);
 const title = ref('');
+const isFinish = ref(false);
+const isRight = ref(false);
+const analysis = ref('AI思考中...');
+
 onMounted(() => {
     const id = route.query.id;
     if (id != undefined && !Array.isArray(id)) {
@@ -33,6 +38,26 @@ onMounted(() => {
         })
     }
 })
+
+const submitAnswer = async () => {
+    isFinish.value = true;
+    if (question.value.type === 'Choice') {
+        isRight.value = false;
+        if(choice.value.isMultiple){
+            isRight.value = answer.value.split(',').length === choice.value.options.length && choice.value.options.every(item => answer.value.split(',').includes(item))
+        }else{
+            isRight.value = answer.value === choice.value.options[choice.value.correctAnswer];
+        }
+    } else if (question.value.type === 'Judge') {
+        isRight.value = answer.value === question.value.answer;
+    }
+    // 获取AI解析
+    try {
+        analysis.value = await getAnalysis(question.value.title, answer.value);
+    } catch (error) {
+        analysis.value = 'AI解析失败';
+    }
+}
 </script>
 
 <template>
@@ -58,8 +83,29 @@ onMounted(() => {
                     <EssayAnswer v-model="answer" />
                 </template>
             </div>
+            <div class="answer-result" v-if="isFinish">
+                <div v-if="isRight">
+                    <van-tag type="success">回答正确</van-tag>
+                    <h4>你的答案</h4>
+                    {{ answer }}
+                </div>
+                <div v-else>
+                    <van-tag type="danger">回答错误</van-tag>
+                    <h4>你的答案</h4>
+                    {{ answer }}
+                </div>
+                <div>
+                    <h4>正确答案</h4>
+                    {{ choice.options[choice.correctAnswer] }}
+                </div>
+                <div>
+                    <h4>AI解析</h4>
+                    <MarkdownRenderer style="width: 100%;line-height: 1.6;" :content="analysis" />
+                </div>
+            </div>
             <div class="submit">
-                <van-button type="primary" block>提交答案</van-button>
+                <van-button type="primary" block v-if="!isFinish" @click="submitAnswer">提交答案</van-button>
+
             </div>
         </div>
     </div>
@@ -89,6 +135,13 @@ onMounted(() => {
                 font-weight: 500;
                 line-height: 1.5;
             }
+        }
+
+        .answer-result {
+            background-color: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
         }
 
         .answer-area {
