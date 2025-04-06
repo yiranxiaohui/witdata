@@ -200,6 +200,7 @@ public class ArticleServiceImpl implements ArticleService {
                 .content(articleSubComment.getContent())
                 .likeCount(likeMap.getOrDefault(articleSubComment.getId(), 0L))
                 .isLike(isLikedMap.getOrDefault(articleSubComment.getId(), false))
+                .created(articleSubComment.getCreated())
                 .build()).toList();
         //统计当前文章的点赞数
         List<TArticleLike> articleLikes = articleLikeBaseService.list(new QueryWrapper().eq("article_id", articleId));
