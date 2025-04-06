@@ -31,7 +31,7 @@ public class ArticleInfoVo {
     @JsonSerialize(using = ToStringSerializer.class)
     private Long authorId;
 
-    private List<TArticleComment> comments;
+    private List<ArticleCommentVo> comments;
 
-    private List<TArticleSubComment> secondComments;
+    private List<ArticleSubCommentVo> secondComments;
 }

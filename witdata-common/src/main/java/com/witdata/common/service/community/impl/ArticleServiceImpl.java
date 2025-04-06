@@ -3,19 +3,12 @@ package com.witdata.common.service.community.impl;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.ArticleDto;
-import com.witdata.common.domain.vo.ArticleInfoVo;
-import com.witdata.common.domain.vo.ArticleListWithLikeAndCommentCountVo;
+import com.witdata.common.domain.vo.*;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.service.community.ArticleCommentService;
-import com.witdata.mysql.base.service.ArticleCommentBaseService;
-import com.witdata.mysql.base.service.ArticleLikeBaseService;
-import com.witdata.mysql.base.service.ArticleSubCommentBaseService;
-import com.witdata.mysql.base.service.CommunityArticleBaseService;
-import com.witdata.mysql.domain.entity.TArticleComment;
-import com.witdata.mysql.domain.entity.TArticleLike;
-import com.witdata.mysql.domain.entity.TArticleSubComment;
-import com.witdata.mysql.domain.entity.TCommunityArticle;
-import com.witdata.common.domain.vo.ArticleVo;
+import com.witdata.common.service.community.CommentLikeService;
+import com.witdata.mysql.base.service.*;
+import com.witdata.mysql.domain.entity.*;
 import com.witdata.common.mapper.CommunityMapper;
 import com.witdata.common.service.UserService;
 import com.witdata.common.service.community.ArticleService;
@@ -32,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -44,6 +38,7 @@ public class ArticleServiceImpl implements ArticleService {
     private final UserService userService;
     private final IdUtils idUtils;
     private final ArticleSubCommentBaseService articleSubCommentBaseService;
+    private final CommentLikeBaseService commentLikeBaseService;
 
     @Override
     public List<ArticleDto> getArticleList(Long communityId) {
@@ -157,23 +152,68 @@ public class ArticleServiceImpl implements ArticleService {
         return articleVoList;
     }
 
+    /**
+     * 获取文章详细信息，包括主评论和子评论
+     *
+     * @param articleId 文章ID
+     * @return 返回包含文章信息、评论和子评论的ArticleInfoVo对象
+     * @throws GlobalException 如果文章未找到，则抛出全局异常
+     */
     @Override
     public ArticleInfoVo getArticleInfo(Long articleId) {
+        // 根据文章ID查询文章基本信息
         QueryWrapper wrapper = new QueryWrapper().eq("id", articleId);
         TCommunityArticle article = communityArticleBaseService.getOne(wrapper);
+        // 如果文章不存在，抛出异常
         if (article == null) {
             throw new GlobalException(Status.ARTICLENOTFOUND);
         }
+        // 查询文章的所有主评论和子评论
         List<TArticleComment> articleComments = articleCommentBaseService.list(new QueryWrapper().eq("article_id", articleId));
         List<TArticleSubComment> articleSubComments = articleSubCommentBaseService.list(new QueryWrapper().eq("article_id", articleId));
+        // 查询所有的评论点赞信息
+        List<TCommentLike> commentLikes = commentLikeBaseService.list();
+        // 获取当前用户ID
+        Long userId = idUtils.getUserIdByRequest();
+        // 初始化点赞数和是否点赞的映射
+        HashMap<Long, Long> likeMap = new HashMap<>();
+        HashMap<Long, Boolean> isLikedMap = new HashMap<>();
+        // 遍历评论点赞信息，构建点赞数和是否点赞的映射
+        for (TCommentLike commentLike : commentLikes) {
+            likeMap.put(commentLike.getCommentId(), likeMap.getOrDefault(commentLike.getCommentId(), 0L) + 1);
+            if(commentLike.getUserId().equals(userId)){
+                isLikedMap.put(commentLike.getCommentId(), true);
+            }
+        }
+        // 将主评论列表转换为ArticleCommentVo列表
+        List<ArticleCommentVo> articleCommentVos = articleComments.stream().map(articleComment -> ArticleCommentVo.builder()
+                .id(articleComment.getId())
+                .articleId(articleComment.getArticleId())
+                .userId(articleComment.getUserId())
+                .content(articleComment.getContent())
+                .likeCount(likeMap.getOrDefault(articleComment.getId(), 0L))
+                .isLike(isLikedMap.getOrDefault(articleComment.getId(), false))
+                .created(articleComment.getCreated())
+                .build()).toList();
+        // 将子评论列表转换为ArticleSubCommentVo列表
+        List<ArticleSubCommentVo> articleSubCommentVos = articleSubComments.stream().map(articleSubComment -> ArticleSubCommentVo.builder()
+                .id(articleSubComment.getId())
+                .parentCommentId(articleSubComment.getParentCommentId())
+                .articleId(articleSubComment.getArticleId())
+                .userId(articleSubComment.getUserId())
+                .content(articleSubComment.getContent())
+                .likeCount(likeMap.getOrDefault(articleSubComment.getId(), 0L))
+                .isLike(isLikedMap.getOrDefault(articleSubComment.getId(), false))
+                .build()).toList();
+        // 构建并返回ArticleInfoVo对象
         return ArticleInfoVo.builder()
                 .id(article.getId())
                 .tagId(article.getTagId())
                 .communityId(article.getCommunityId())
                 .content(article.getContent())
                 .authorId(article.getAuthorId())
-                .comments(articleComments)
-                .secondComments(articleSubComments)
+                .comments(articleCommentVos)
+                .secondComments(articleSubCommentVos)
                 .build();
     }
 }

@@ -238,6 +238,16 @@ create table t_article_like (
     created datetime comment '创建时间'
 ) engine InnoDB default charset = utf8mb4 comment '文章喜欢表';
 
+drop table if exists t_comment_like;
+CREATE TABLE t_comment_like
+(
+    id BIGINT NOT NULL COMMENT '喜欢ID'
+        PRIMARY KEY,
+    comment_id BIGINT NOT NULL COMMENT '评论ID，关联t_article_comment.id',
+    user_id BIGINT NOT NULL COMMENT '用户ID',
+    created DATETIME NULL COMMENT '创建时间'
+)engine InnoDB default charset = utf8mb4 comment '评论喜欢表';
+
 drop table if exists t_article_share;
 create table t_article_share (
     id bigint primary key comment '转发ID',
@@ -251,7 +261,7 @@ create table t_article_comment (
     id bigint primary key comment '评论ID',
     article_id bigint comment '文章ID',
     user_id bigint comment '用户ID',
-    content bigint comment '评论内容',
+    content text comment '评论内容',
     created datetime comment '创建时间'
 ) engine InnoDB default charset = utf8mb4 comment '文章评论表';
 

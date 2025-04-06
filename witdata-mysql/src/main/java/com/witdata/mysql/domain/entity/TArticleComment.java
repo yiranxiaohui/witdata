@@ -14,8 +14,8 @@ import lombok.NoArgsConstructor;
 /**
  * 文章评论表 实体类。
  *
- * @author admin
- * @since 2025-03-14
+ * @author HP
+ * @since 2025-04-06
  */
 @Data
 @Builder
@@ -45,7 +45,7 @@ public class TArticleComment implements Serializable {
     /**
      * 评论内容
      */
-    private Long content;
+    private String content;
 
     /**
      * 创建时间
