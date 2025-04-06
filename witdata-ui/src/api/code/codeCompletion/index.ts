@@ -131,3 +131,54 @@ export const getSolveSuggestions = async (codeContent: string, errorContent: str
     }
     return response.text();
 }
+
+const analysisPrompt = (question: string, userAnswer: string) => {
+    return `
+**角色**：多数据库SQL专家，分析题目错误原因，给出解析
+**处理流程**  
+    1. **输入分析**  
+        - 根据题目内容和用户答案，分析错误原因
+    2. **输出结构**   
+        💡 解析：给出基本解析  
+**交互规则**  
+    信息不足时请根据已有的信息给出方案
+**示例**  
+    用户输入：\`在MySQL中，以下哪个SQL语句用于从表 students 中选择所有年龄大于20岁的学生记录？\`，\`SELECT * FROM students WHERE age > 20\`  
+    AI输出：  
+        💡 解析：给出基本解析 
+---
+题目内容:${question}
+用户答案:${userAnswer}
+`.replace("\n", " ");
+}
+
+export const getAnalysis = async (question: string, userAnswer: string) => {
+    const data = "";
+    // 原始参数
+    const message = analysisPrompt(question, userAnswer);
+    const model = 'gpt-4o';
+    const maxTokens = 4096;
+    const temperature = 0.6;
+
+    // 对参数逐个编码
+    const encodedMessage = encodeURIComponent(message);
+    const encodedModel = encodeURIComponent(model);
+    const encodedMaxTokens = encodeURIComponent(maxTokens);
+    const encodedTemperature = encodeURIComponent(temperature);
+
+    // 构建 URL
+    const reqUrl = BASE_CHAT_URL + `/ai/model?message=${encodedMessage}&model=${encodedModel}&maxTokens=${encodedMaxTokens}&temperature=${encodedTemperature}`;
+    const response = await fetch(reqUrl, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json;UTF-8',
+            "Connection": "keep-alive",
+            "Accept": "*/*",
+            "Accept-Encoding": "gzip, deflate, br"
+        },
+    });
+    if (!response.ok) {
+        return data;
+    }
+    return response.text();
+}
