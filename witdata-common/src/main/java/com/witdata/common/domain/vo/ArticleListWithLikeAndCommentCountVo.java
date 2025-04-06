@@ -34,5 +34,5 @@ public class ArticleListWithLikeAndCommentCountVo {
     @JsonSerialize(using = ToStringSerializer.class)
     private Long commentCount;
 
-    private boolean isLiked;
+    private Boolean isLike;
 }
