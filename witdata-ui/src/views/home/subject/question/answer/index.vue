@@ -38,7 +38,7 @@ onMounted(() => {
         })
     }
 })
-
+//TODO: 只做了单选题的解析，其他题型的解析需要后续补充
 const submitAnswer = async () => {
     isFinish.value = true;
     if (question.value.type === 'Choice') {

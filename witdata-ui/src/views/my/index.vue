@@ -3,6 +3,7 @@ import YInfo from './components/YInfo.vue';
 import YIcon from '@/components/YIcon.vue';
 import { onMounted, ref } from 'vue';
 import { useUserStore } from '@/store/user';
+import { router } from '@/router';
 
 const showTeacher = ref(false);
 
@@ -19,6 +20,12 @@ const checkRole = () => {
         showTeacher.value = false;
     }
 }
+
+const toJoinClassroom = () => {
+    router.push({
+        name: 'joinClassroom'
+    })
+}
 </script>
 
 <template>
@@ -31,10 +38,16 @@ const checkRole = () => {
             <YIcon class="icon" name="zanguo" :size="50" text="赞过"></YIcon>
         </div>
         <div class="row" v-if="showTeacher">
-            <YIcon class="icon" name="pinglun" :size="50" text="课堂管理"></YIcon>
-            <YIcon class="icon" name="pinglun" :size="50" text="学生管理"></YIcon>
-            <YIcon class="icon" name="pinglun" :size="50" text="教师管理"></YIcon>
-            <YIcon class="icon" name="pinglun" :size="50" text="一键出题"></YIcon>
+            <!-- <YIcon class="icon" name="ketangxueyuan" :size="50" text="学生管理"></YIcon> -->
+            <!-- <YIcon class="icon" name="pinqingwaipinjiaoshi" :size="50" text="教师管理"></YIcon> -->
+            <!-- <YIcon class="icon" name="yuanxiaoduibi" :size="50" text="课堂管理"></YIcon> -->
+            <YIcon class="icon" name="luqufenshubiao" :size="50" text="一键出题"></YIcon>
+        </div>
+        <div class="row" v-else>
+            <!-- <YIcon class="icon" name="ketangxueyuan" :size="50" text="学生管理"></YIcon> -->
+            <!-- <YIcon class="icon" name="pinqingwaipinjiaoshi" :size="50" text="教师管理"></YIcon> -->
+            <YIcon class="icon" name="zhuanyetisheng" :size="50" text="加入课堂" @click="toJoinClassroom"></YIcon>
+            <!-- <YIcon class="icon" name="chuti" :size="50" text="一键出题"></YIcon> -->
         </div>
     </div>
 </template>

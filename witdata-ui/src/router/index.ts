@@ -73,11 +73,6 @@ const routes = [
         path: '/online/code/create',
         component: () => import('@/views/home/code/create/index.vue')
     },
-    // {
-    //     name: 'AiSolveError',
-    //     path: '/online/code/solve',
-    //     component: () => import('@/views/home/code/components/AiSolveError.vue')
-    // },
     {
         name: 'UserCodeList',
         path: '/user/code/list',
@@ -183,6 +178,47 @@ const routes = [
                 path: 'course',
                 component: () => import('@/views/home/classroom/course/index.vue'),
             },
+            {
+                name: 'joinClassroom',
+                path: 'join',
+                component: () => import('@/views/home/classroom/join/index.vue'),
+            },
+            {
+                name: 'manageStudents',
+                path: '/classroom/manage/students',
+                component: () => import('@/views/home/classroom/manage/Students.vue'),
+            },
+            {
+                name: 'manageTeachers',
+                path: '/classroom/manage/teachers',
+                component: () => import('@/views/home/classroom/manage/Teachers.vue'),
+            },
+            {
+                name: 'manageAssignments',
+                path: '/classroom/manage/assignments',
+                component: () => import('@/views/home/classroom/manage/Assignments.vue'),
+            },
+            {
+                name: 'submissions',
+                path: '/classroom/manage/assignments/detail',
+                component: () => import('@/views/home/classroom/manage/Submissions.vue'),
+            },
+            {
+                name: 'manageExams',
+                path: '/classroom/manage/exams',
+                component: () => import('@/views/home/classroom/manage/Exams.vue'),
+            },
+            {
+                name: 'examDetail',
+                path: '/classroom/manage/exams/detail',
+                component: () => import('@/views/home/classroom/manage/ExamsDetail.vue'),
+            },
+            {
+                name: 'examResults',
+                path: '/classroom/manage/exams/results',
+                component: () => import('@/views/home/classroom/manage/ExamsResults.vue'),
+            }
+            
         ]
     },
     {

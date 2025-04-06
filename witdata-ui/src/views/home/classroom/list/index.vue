@@ -39,18 +39,18 @@ const filteredList = computed(() => {
 // 模拟异步加载数据
 const onLoad = () => {
     setTimeout(() => {
-        for (let i = 0; i < 10; i++) {
+        for (let i = 0; i < 5; i++) {
             list.value.push({
                 image: 'https://tse2-mm.cn.bing.net/th/id/OIP-C.Ko3rLErQKPke4WpPgvdBBAHaHa?rs=1&pid=ImgDetMain',
-                title: `课堂 ${list.value.length + 1}`,
+                title: `我的课堂 ${list.value.length + 1}`,
                 description: '这是课堂描述',
                 icon: 'fire-o',
             });
         }
         loading.value = false; // 结束加载
 
-        // 如果列表长度大于等于 30，标记为加载完成
-        if (list.value.length >= 30) {
+        // 如果列表长度大于等于 5，标记为加载完成
+        if (list.value.length >= 5) {
             finished.value = true;
         }
     }, 1000);
@@ -105,8 +105,8 @@ defineExpose({
         <YHeader></YHeader>
         <div class="list-container">
             <!-- 搜索框 -->
-            <van-search v-model="searchKeyword" placeholder="请输入课堂名称" show-action @search="onSearch"
-                @cancel="onCancel" />
+            <!-- <van-search v-model="searchKeyword" placeholder="请输入课堂名称" show-action @search="onSearch"
+                @cancel="onCancel" /> -->
             <div class="classroom-list">
                 <!-- 下拉刷新 -->
                 <van-pull-refresh v-model="isLoading" @refresh="onRefresh">

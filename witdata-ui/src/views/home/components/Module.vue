@@ -49,7 +49,7 @@ const toAISearch = () => {
                         <Search></Search>
                     </template>
                 </van-grid-item>
-                <van-grid-item text="课堂列表" @click="toClassroom">
+                <van-grid-item text="我的课堂" @click="toClassroom">
                     <template #icon>
                         <Class></Class>
                     </template>

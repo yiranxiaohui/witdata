@@ -1,31 +1,111 @@
-<script setup>
-import { reactive, ref } from 'vue';
-import YHeader from '@/components/YHeader.vue';
-import {
-    Card,
-    Grid,
-    GridItem,
-    Image as VanImage,
-    Divider,
-    List,
-    Cell,
-    showFailToast,
-    showSuccessToast
-} from 'vant';
-import { useRouter, useRoute } from 'vue-router';
-const router = useRoute();
-const route = useRouter();
-const classTitle = ref(router.query.t);
-const classDes = ref(router.query.d);
-const joining = ref(false); // 加入课堂加载状态
+<template>
+    
+    <div class="classroom-manage">
+      <!-- <y-header title="课堂管理" left-arrow @click-left="onBack" /> -->
+      <YHeader></YHeader>
+      <div class="course-info">
+        <div class="course-avatar">
+          <van-image
+            round
+            width="60"
+            height="60"
+            :src="courseInfo.coverImage || 'https://fastly.jsdelivr.net/npm/@vant/assets/cat.jpeg'"
+          />
+        </div>
+        <div class="course-detail">
+            <h3>{{ courseInfo.name || '未命名课程' }}</h3>
+            <p>教师：{{ courseInfo.teacher?.nickname || '未知' }}</p>
+            <p>学生数：{{ courseInfo.studentCount || 0 }}</p>
+            <!-- 教师列表 -->
+            <!-- <Divider content-position="left">授课教师</Divider>
+            <Grid :column-num="3" :border="false">
+                <GridItem v-for="teacher in teachers" :key="teacher.id">
+                    <VanImage round width="60" height="60" :src="teacher.avatar" />
+                    <div class="teacher-name">{{ teacher.name }}</div>
+                    <div class="teacher-title">{{ teacher.title }}</div>
+                </GridItem>
+            </Grid> -->
 
-// 课堂信息
-const classInfo = reactive({
-    title: classTitle.value,
-    description: classDes.value,
-    cover: 'https://img.yzcdn.cn/vant/cat.jpeg',
-});
-
+            <!-- 学生列表 -->
+            <!-- <Divider content-position="left">班级成员</Divider>
+            <List>
+                <Cell v-for="student in students" :key="student.id" :title="student.name" :label="student.studentId">
+                    <template #icon>
+                        <VanImage round width="40" height="40" :src="student.avatar" style="margin-right: 12px" />
+                    </template>
+                </Cell>
+            </List> -->
+        </div>
+      </div>
+      
+      <van-grid :column-num="2" :gutter="10" square v-if="isTeacher">
+        <van-grid-item 
+          v-for="(item, index) in managementOptions" 
+          :key="index"
+          :icon="item.icon"
+          :text="item.text"
+          @click="navigateTo(item.path)"
+        />
+      </van-grid>
+      
+      <div class="course-code-section" v-if="courseInfo.code && isTeacher">
+        <div class="code-title">邀请码</div>
+        <div class="code-content">
+          <span class="code">{{ courseInfo.code }}</span>
+          <van-button size="small" type="primary" @click="copyCode">复制</van-button>
+        </div>
+        <p class="code-tip">分享此邀请码给学生，让他们加入课程</p>
+      </div>
+    </div>
+  </template>
+  
+  <script setup lang="ts">
+  import { ref, onMounted, reactive } from 'vue';
+  import { useRouter, useRoute } from 'vue-router';
+  import { showToast } from 'vant';
+  import YHeader from '@/components/YHeader.vue';
+  import type { Course } from '@/api/classroom/type';
+  import { useUserStore } from '@/store/user';
+  import { v4 as uuidv4 } from 'uuid';
+  // 模拟数据，实际应该从API获取
+  const courseInfo = ref<Course>({
+    id: uuidv4(),
+    name: '高级Web开发',
+    description: '学习现代Web开发技术和框架',
+    coverImage: '',
+    teacher: {
+      id: '1',
+      nickname: '张教授',
+      avatar: ''
+    },
+    studentCount: 42,
+    createTime: new Date().toISOString(),
+    code: 'WEBDEV2023'
+  });
+  
+  const managementOptions = [
+    { 
+      text: '学生管理', 
+      icon: 'friends-o', 
+      path: '/classroom/manage/students' 
+    },
+    { 
+      text: '教师管理', 
+      icon: 'manager-o', 
+      path: '/classroom/manage/teachers' 
+    },
+    { 
+      text: '作业管理', 
+      icon: 'bookmark-o', 
+      path: '/classroom/manage/assignments' 
+    },
+    { 
+      text: '考试管理', 
+      icon: 'todo-list-o', 
+      path: '/classroom/manage/exams' 
+    }
+  ];
+  
 // 教师列表
 const teachers = reactive([
     {
@@ -58,85 +138,123 @@ const students = reactive([
     },
 ]);
 
-const handleJoinClass = async () => {
-    // if (!localStorage.getItem('token')) {
-    //     Toast('请先登录');
-    //     return router.push('/login');
-    // }
+  const router = useRouter();
+  const isTeacher = ref(false);
 
-    try {
-        joining.value = true;
-        // 模拟API请求
-        await new Promise(resolve => setTimeout(resolve, 1000));
-
-        showSuccessToast('加入成功');
-        // 刷新学生列表（实际应通过API更新）
-        students.value.push({
-            id: Math.random(),
-            name: '新学员',
-            studentId: 'S003'
-        });
-    } catch (error) {
-        showFailToast('加入失败');
-    } finally {
-        joining.value = false;
+  const checkRole = () => {
+    const userStore = useUserStore();
+    let userRoleCode = userStore.getRoleCode;
+    if (userRoleCode == 'TEACHER') {
+        isTeacher.value = true;
+    }else{
+        isTeacher.value = false;
     }
-};
-
-
-const stuInfo = () => {
-    route.push('/stuInfo')
 }
-</script>
+  
+  onMounted(async () => {
+    // 实际项目中应该从API获取课程信息
+    // const courseId = route.query.id as string;
+    // if (courseId) {
+    //   try {
+    //     const res = await getCourseDetail(courseId);
+    //     courseInfo.value = res.data;
+    //   } catch (error) {
+    //     console.error('获取课程信息失败', error);
+    //   }
+    // }
+    checkRole();
+  });
+  
+  
+  const navigateTo = (path: string) => {
+    router.push({
+      path,
+      query: { courseId: courseInfo.value.id }
+    });
+  };
+  
+  const copyCode = () => {
+    if (courseInfo.value.code) {
+      navigator.clipboard.writeText(courseInfo.value.code)
+        .then(() => {
+          showToast('邀请码已复制');
+        })
+        .catch(err => {
+          console.error('复制失败', err);
+          showToast('复制失败');
+        });
+    }
+  };
+  </script>
+  
+  <style scoped lang="scss">
+  .classroom-manage {
+    background-color: #f7f8fa;
+    min-height: 100vh;
+    padding-bottom: 20px;
+  }
+  
+  .course-info {
+    margin: 16px;
+    padding: 16px;
+    background-color: #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  
+  .course-avatar {
+    margin-right: 16px;
+  }
+  
+  .course-detail h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  
+  .course-detail p {
+    margin: 4px 0;
+    color: #646566;
+    font-size: 14px;
+  }
+  
+  .course-code-section {
+    margin: 20px 16px;
+    padding: 16px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  
+  .code-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  
+  .code-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  
+  .code {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #1989fa;
+  }
+  
+  .code-tip {
+    font-size: 13px;
+    color: #969799;
+    margin: 8px 0 0 0;
+  }
 
-<template>
-    <YHeader></YHeader>
-    <div class="classroom-page">
-        <!-- 课堂介绍 -->
-        <Card class="class-card">
-            <template #thumb>
-                <VanImage width="80" height="80" :src="classInfo.cover" radius="8" />
-            </template>
-            <template #title>
-                <div class="header-container">
-                    <h3>{{ classInfo.title }}</h3>
-                    <Button type="primary" size="small" :loading="joining" @click="handleJoinClass" class="join-btn">
-                        {{ joining ? '加入中...' : '加入课堂' }}
-                    </Button>
-                    <Button @click="stuInfo">统计</Button>
-                </div>
-            </template>
-            <template #desc>
-                <div class="class-desc">
-                    {{ classInfo.description }}
-                </div>
-            </template>
-        </Card>
-
-        <!-- 教师列表 -->
-        <Divider content-position="left">授课教师</Divider>
-        <Grid :column-num="3" :border="false">
-            <GridItem v-for="teacher in teachers" :key="teacher.id">
-                <VanImage round width="60" height="60" :src="teacher.avatar" />
-                <div class="teacher-name">{{ teacher.name }}</div>
-                <div class="teacher-title">{{ teacher.title }}</div>
-            </GridItem>
-        </Grid>
-
-        <!-- 学生列表 -->
-        <Divider content-position="left">班级成员</Divider>
-        <List>
-            <Cell v-for="student in students" :key="student.id" :title="student.name" :label="student.studentId">
-                <template #icon>
-                    <VanImage round width="40" height="40" :src="student.avatar" style="margin-right: 12px" />
-                </template>
-            </Cell>
-        </List>
-    </div>
-</template>
-
-<style lang="scss">
-.classroom-page {
+  .classroom-page {
     height: 80%;
     padding: 5px;
 
@@ -187,4 +305,4 @@ const stuInfo = () => {
         }
     }
 }
-</style>
+  </style>
