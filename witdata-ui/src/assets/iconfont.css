@@ -169,3 +169,18 @@
   content: "\ffc8";
 }
 
+.custom-icon-ketangxueyuan:before {
+  content: "\e60f";
+}
+
+.custom-icon-chuti:before {
+  content: "\e625";
+}
+
+.custom-icon-pinqingwaipinjiaoshi:before {
+  content: "\e62a";
+}
+
+.custom-icon-hudongketang_48:before {
+  content: "\e7d3";
+}
