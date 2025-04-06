@@ -141,7 +141,7 @@ public class ArticleServiceImpl implements ArticleService {
                     .authorId(tCommunityArticle.getAuthorId())
                     .likeCount(likeCount)
                     .commentCount(commentCount)
-                    .isLiked(isLiked)
+                    .isLike(isLiked)
                     .build();
             articleVoList.add(articleListVo);
         }
