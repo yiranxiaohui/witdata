@@ -5,16 +5,14 @@ import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.ArticleDto;
 import com.witdata.common.domain.vo.*;
 import com.witdata.common.exception.GlobalException;
-import com.witdata.common.service.community.ArticleCommentService;
-import com.witdata.common.service.community.CommentLikeService;
-import com.witdata.mysql.base.service.*;
-import com.witdata.mysql.domain.entity.*;
 import com.witdata.common.mapper.CommunityMapper;
 import com.witdata.common.service.UserService;
 import com.witdata.common.service.community.ArticleService;
 import com.witdata.common.service.community.CommunityService;
 import com.witdata.common.service.system.TagService;
 import com.witdata.common.util.IdUtils;
+import com.witdata.mysql.base.service.*;
+import com.witdata.mysql.domain.entity.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,10 +20,8 @@ import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -205,12 +201,25 @@ public class ArticleServiceImpl implements ArticleService {
                 .likeCount(likeMap.getOrDefault(articleSubComment.getId(), 0L))
                 .isLike(isLikedMap.getOrDefault(articleSubComment.getId(), false))
                 .build()).toList();
+        //统计当前文章的点赞数
+        List<TArticleLike> articleLikes = articleLikeBaseService.list(new QueryWrapper().eq("article_id", articleId));
+        long likeCount = articleLikes.size();
+        boolean isLiked = false;
+        for (TArticleLike articleLike : articleLikes) {
+            if (articleLike.getUserId().equals(userId)) {
+                isLiked = true;
+                break;
+            }
+        }
         // 构建并返回ArticleInfoVo对象
         return ArticleInfoVo.builder()
                 .id(article.getId())
                 .tagId(article.getTagId())
                 .communityId(article.getCommunityId())
                 .content(article.getContent())
+                .likeCount(likeCount)
+                .isLike(isLiked)
+                .commentCount((long) (articleComments.size()+articleSubComments.size()))
                 .authorId(article.getAuthorId())
                 .comments(articleCommentVos)
                 .secondComments(articleSubCommentVos)

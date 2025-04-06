@@ -2,8 +2,6 @@ package com.witdata.common.domain.vo;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
-import com.witdata.mysql.domain.entity.TArticleComment;
-import com.witdata.mysql.domain.entity.TArticleSubComment;
 import lombok.*;
 
 import java.util.List;
@@ -27,6 +25,14 @@ public class ArticleInfoVo {
     private Long communityId;
 
     private String content;
+
+    @JsonSerialize(using = ToStringSerializer.class)
+    private Long likeCount;
+
+    private Boolean isLike;
+
+    @JsonSerialize(using = ToStringSerializer.class)
+    private Long commentCount;
 
     @JsonSerialize(using = ToStringSerializer.class)
     private Long authorId;
