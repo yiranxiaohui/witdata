@@ -3,6 +3,7 @@ package com.witdata.common.domain.vo;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import com.witdata.mysql.domain.entity.TArticleComment;
+import com.witdata.mysql.domain.entity.TArticleSubComment;
 import lombok.*;
 
 import java.util.List;
@@ -31,4 +32,6 @@ public class ArticleInfoVo {
     private Long authorId;
 
     private List<TArticleComment> comments;
+
+    private List<TArticleSubComment> secondComments;
 }

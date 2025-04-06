@@ -6,11 +6,14 @@ import com.witdata.common.domain.dto.ArticleDto;
 import com.witdata.common.domain.vo.ArticleInfoVo;
 import com.witdata.common.domain.vo.ArticleListWithLikeAndCommentCountVo;
 import com.witdata.common.exception.GlobalException;
+import com.witdata.common.service.community.ArticleCommentService;
 import com.witdata.mysql.base.service.ArticleCommentBaseService;
 import com.witdata.mysql.base.service.ArticleLikeBaseService;
+import com.witdata.mysql.base.service.ArticleSubCommentBaseService;
 import com.witdata.mysql.base.service.CommunityArticleBaseService;
 import com.witdata.mysql.domain.entity.TArticleComment;
 import com.witdata.mysql.domain.entity.TArticleLike;
+import com.witdata.mysql.domain.entity.TArticleSubComment;
 import com.witdata.mysql.domain.entity.TCommunityArticle;
 import com.witdata.common.domain.vo.ArticleVo;
 import com.witdata.common.mapper.CommunityMapper;
@@ -26,6 +29,7 @@ import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 
@@ -39,6 +43,7 @@ public class ArticleServiceImpl implements ArticleService {
     private final CommunityService communityService;
     private final UserService userService;
     private final IdUtils idUtils;
+    private final ArticleSubCommentBaseService articleSubCommentBaseService;
 
     @Override
     public List<ArticleDto> getArticleList(Long communityId) {
@@ -91,6 +96,8 @@ public class ArticleServiceImpl implements ArticleService {
         boolean remove = communityArticleBaseService.remove(queryWrapper);
         if (!remove) throw new GlobalException(Status.DELETEERROR);
         articleLikeBaseService.remove(new QueryWrapper().eq("article_id", articleId));
+        articleCommentBaseService.remove(new QueryWrapper().eq("article_id", articleId));
+        articleSubCommentBaseService.remove(new QueryWrapper().eq("article_id", articleId));
     }
 
     /**
@@ -110,6 +117,7 @@ public class ArticleServiceImpl implements ArticleService {
         // 获取所有文章的点赞记录和评论记录
         List<TArticleLike> articleLikes = articleLikeBaseService.list();
         List<TArticleComment> articleComments = articleCommentBaseService.list();
+        List<TArticleSubComment> articleSubComments = articleSubCommentBaseService.list();
         // 使用HashMap统计每篇文章的点赞数、评论数和当前用户是否点赞
         HashMap<Long, Long> articleLikeMap = new HashMap<>();
         HashMap<Long, Long>  articleCommentMap = new HashMap<>();
@@ -124,6 +132,9 @@ public class ArticleServiceImpl implements ArticleService {
         // 统计每篇文章的评论数
         for (TArticleComment articleComment : articleComments) {
             articleCommentMap.put(articleComment.getArticleId(), articleCommentMap.getOrDefault(articleComment.getArticleId(), 0L) + 1);
+        }
+        for (TArticleSubComment articleSubComment : articleSubComments) {
+            articleCommentMap.put(articleSubComment.getArticleId(), articleCommentMap.getOrDefault(articleSubComment.getArticleId(), 0L) + 1);
         }
         // 遍历社区文章列表，构建带有点赞数、评论数和当前用户是否点赞信息的文章列表
         for (TCommunityArticle tCommunityArticle : tCommunityArticleList) {
@@ -154,6 +165,7 @@ public class ArticleServiceImpl implements ArticleService {
             throw new GlobalException(Status.ARTICLENOTFOUND);
         }
         List<TArticleComment> articleComments = articleCommentBaseService.list(new QueryWrapper().eq("article_id", articleId));
+        List<TArticleSubComment> articleSubComments = articleSubCommentBaseService.list(new QueryWrapper().eq("article_id", articleId));
         return ArticleInfoVo.builder()
                 .id(article.getId())
                 .tagId(article.getTagId())
@@ -161,6 +173,7 @@ public class ArticleServiceImpl implements ArticleService {
                 .content(article.getContent())
                 .authorId(article.getAuthorId())
                 .comments(articleComments)
+                .secondComments(articleSubComments)
                 .build();
     }
 }
