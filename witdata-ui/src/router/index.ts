@@ -217,6 +217,11 @@ const routes = [
                 name: 'examResults',
                 path: '/classroom/manage/exams/results',
                 component: () => import('@/views/home/classroom/manage/ExamsResults.vue'),
+            },
+            {
+                name: 'createClassroom',
+                path: '/classroom/create',
+                component: () => import('@/views/home/classroom/create/index.vue'),
             }
             
         ]

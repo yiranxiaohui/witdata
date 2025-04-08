@@ -36,6 +36,7 @@
                 </Cell>
             </List> -->
         </div>
+        
       </div>
       
       <van-grid :column-num="2" :gutter="10" square v-if="isTeacher">
