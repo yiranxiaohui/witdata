@@ -16,9 +16,16 @@ import java.util.List;
 public class QuestionController {
     private final QuestionService questionService;
 
-    @GetMapping("/list")
-    public Result<List<QuestionDto>> getQuestionList(@RequestParam("subjectId") Long subjectId) {
-        List<QuestionDto> questionDtoList = questionService.getQuestionListBySubjectId(subjectId);
+    @GetMapping("/list/type")
+    public Result<List<QuestionDto>> getQuestionList(@RequestParam("subjectId") Long subjectId,
+                                                     @RequestParam(value = "type", defaultValue = "Choice") String type) {
+        List<QuestionDto> questionDtoList = questionService.getQuestionListBySubjectId(subjectId, type);
+        return Result.ok(Status.SUCCESS, questionDtoList);
+    }
+
+    @GetMapping("/list/type/all")
+    public Result<List<QuestionDto>> getQuestionList(@RequestParam(value = "type", defaultValue = "Choice") String type) {
+        List<QuestionDto> questionDtoList = questionService.getQuestionListByType(type);
         return Result.ok(Status.SUCCESS, questionDtoList);
     }
 
@@ -35,8 +42,9 @@ public class QuestionController {
     }
 
     @GetMapping("/latest")
-    public Result<List<QuestionDto>> getLatestQuestion(@RequestParam("subjectId") Long subjectId) {
-        List<QuestionDto> questionDtoList = questionService.getLatestQuestionListBySubjectId(subjectId);
+    public Result<List<QuestionDto>> getLatestQuestion(@RequestParam("subjectId") Long subjectId,
+                                                       @RequestParam(value = "type", defaultValue = "Choice") String type) {
+        List<QuestionDto> questionDtoList = questionService.getLatestQuestionListBySubjectId(subjectId, type);
         return Result.ok(Status.SUCCESS, questionDtoList);
     }
 
@@ -44,5 +52,12 @@ public class QuestionController {
     public Result<QuestionDto> getQuestionInfo(@RequestParam("id") Long id) {
         QuestionDto questionInfo = questionService.getQuestionInfo(id);
         return Result.ok(Status.SUCCESS, questionInfo);
+    }
+
+    @GetMapping("/submit")
+    public Result<Boolean> validateAnswer(@RequestParam("questionId") Long questionId,
+                                          @RequestParam("userAnswer") String[] userAnswer){
+        boolean b = questionService.validateAnswer(questionId, userAnswer);
+        return Result.ok(Status.SUCCESS, b);
     }
 }
