@@ -12,7 +12,8 @@ const toAnswer = (id: string) => {
     router.push({
         name: 'QuestionAnswer',
         query: {
-            id: id
+            id: id,
+            subjectId: route.query.id
         }
     });
 }
