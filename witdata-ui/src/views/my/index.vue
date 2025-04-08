@@ -26,6 +26,12 @@ const toJoinClassroom = () => {
         name: 'joinClassroom'
     })
 }
+
+const toCreateClassroom = () => {
+    router.push({
+        name: 'createClassroom'
+    })
+}
 </script>
 
 <template>
@@ -40,7 +46,7 @@ const toJoinClassroom = () => {
         <div class="row" v-if="showTeacher">
             <!-- <YIcon class="icon" name="ketangxueyuan" :size="50" text="学生管理"></YIcon> -->
             <!-- <YIcon class="icon" name="pinqingwaipinjiaoshi" :size="50" text="教师管理"></YIcon> -->
-            <!-- <YIcon class="icon" name="yuanxiaoduibi" :size="50" text="课堂管理"></YIcon> -->
+            <YIcon class="icon" name="yuanxiaoduibi" :size="50" text="创建课堂" @click="toCreateClassroom"></YIcon>
             <YIcon class="icon" name="luqufenshubiao" :size="50" text="一键出题"></YIcon>
         </div>
         <div class="row" v-else>
