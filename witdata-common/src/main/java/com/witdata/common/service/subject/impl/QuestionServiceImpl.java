@@ -1,5 +1,8 @@
 package com.witdata.common.service.subject.impl;
 
+import cn.hutool.json.JSONArray;
+import cn.hutool.json.JSONObject;
+import cn.hutool.json.JSONUtil;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.QuestionDto;
@@ -19,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
@@ -30,12 +34,13 @@ public class QuestionServiceImpl implements QuestionService {
     private final SubjectQuestionBaseService subjectQuestionBaseService;
 
     @Override
-    public List<QuestionDto> getQuestionListBySubjectId(Long subjectId) {
+    public List<QuestionDto> getQuestionListBySubjectId(Long subjectId, String type) {
         QueryWrapper queryWrapper = new QueryWrapper().eq("subject_id", subjectId);
         List<TSubjectQuestion> tSubjectQuestionList = subjectQuestionBaseService.list(queryWrapper);
         if (CollectionUtils.isEmpty(tSubjectQuestionList)) return List.of();
         List<Long> idList = tSubjectQuestionList.stream().map(TSubjectQuestion::getQuestionId).toList();
-        List<TQuestion> tQuestionList = questionBaseService.listByIds(idList);
+        QueryWrapper queryWrapper1 = new QueryWrapper().eq("type", type).in("id", idList);
+        List<TQuestion> tQuestionList = questionBaseService.list(queryWrapper1);
         if (CollectionUtils.isEmpty(tQuestionList)) return List.of();
         return SubjectMapper.INSTANCE.toQuestionDtoList(tQuestionList);
     }
@@ -69,8 +74,8 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public List<QuestionDto> getLatestQuestionListBySubjectId(Long subjectId) {
-        List<QuestionDto> questionDtoList = getQuestionListBySubjectId(subjectId);
+    public List<QuestionDto> getLatestQuestionListBySubjectId(Long subjectId, String type) {
+        List<QuestionDto> questionDtoList = getQuestionListBySubjectId(subjectId, type);
         questionDtoList.sort(Comparator.comparing(QuestionDto::getUpdated));
         return questionDtoList;
     }
@@ -79,5 +84,42 @@ public class QuestionServiceImpl implements QuestionService {
     public QuestionDto getQuestionInfo(Long id) {
         TQuestion tQuestion = questionBaseService.getById(id);
         return SubjectMapper.INSTANCE.toQuestionDto(tQuestion);
+    }
+
+    @Override
+    public List<QuestionDto> getQuestionListByType(String type) {
+        List<TQuestion> questionList = questionBaseService.list(new QueryWrapper().eq("type", type));
+        if (!CollectionUtils.isEmpty(questionList)) {
+            return SubjectMapper.INSTANCE.toQuestionDtoList(questionList);
+        }
+        return null;
+    }
+
+    /**
+     * 验证答案
+     * @param questionId
+     * @param userAnswer
+     * @return
+     */
+    @Override
+    public boolean validateAnswer(Long questionId, String[] userAnswer) {
+        TQuestion question = questionBaseService.getById(questionId);
+        // 判断题目是否存在
+        if (question != null) {
+            // 1. 获取correctAnswer
+            JSONObject jsonObj = JSONUtil.parseObj(question.getAnswer());
+            JSONArray correctAnswerArray = jsonObj.getJSONArray("correctAnswer");
+            // 2. 安全转换为String数组（避免ClassCastException）
+            String[] answers = correctAnswerArray.stream()
+                    .map(Object::toString)
+                    .toArray(String[]::new);
+            // 判断答案是否与用户答案一致
+            for (int i=0; i<answers.length; i++) {
+                if(!userAnswer[i].equals(answers[i])){
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }

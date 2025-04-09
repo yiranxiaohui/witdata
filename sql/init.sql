@@ -290,7 +290,7 @@ create table t_subject (
 
 drop table if exists t_question;
 create table t_question (
-    id bigint primary key comment '题目ID',
+    id bigint auto_increment primary key comment '题目ID',
     title text comment '题目',
     type varchar(255) comment '题目类型',
     answer json comment '答案',
