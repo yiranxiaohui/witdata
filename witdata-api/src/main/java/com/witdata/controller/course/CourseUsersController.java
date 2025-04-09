@@ -9,12 +9,14 @@ import com.witdata.common.domain.vo.UserVo;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.service.course.CourseUsersService;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/classroom/course/users")
+@Tag(name = "课程用户管理")
 public class CourseUsersController {
 
     private final CourseUsersService courseUsersService;

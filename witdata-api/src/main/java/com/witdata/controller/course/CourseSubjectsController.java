@@ -10,11 +10,13 @@ import com.witdata.common.domain.vo.CourseSubjectsVo;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.service.course.CourseSubjectsService;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/course/subjects")
+@Tag(name = "课程题单管理")
 public class CourseSubjectsController {
 
     private final CourseSubjectsService courseSubjectsService;

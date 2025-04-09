@@ -13,12 +13,14 @@ import com.witdata.common.exception.GlobalException;
 import com.witdata.common.service.course.CourseService;
 import com.witdata.common.service.course.CourseUsersService;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/classroom/course")
+@Tag(name = "课程管理")
 public class CourseController {
 
     private final CourseService courseService;
