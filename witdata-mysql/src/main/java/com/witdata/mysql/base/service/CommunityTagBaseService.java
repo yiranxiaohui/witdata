@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TCommunityTag;
 /**
  * 社区标签表 服务层。
  *
- * @author admin
- * @since 2025-03-14
+ * @author 20331
+ * @since 2025-04-10
  */
 public interface CommunityTagBaseService extends IService<TCommunityTag> {
 

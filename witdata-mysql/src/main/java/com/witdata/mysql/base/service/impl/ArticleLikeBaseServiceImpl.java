@@ -9,8 +9,8 @@ import org.springframework.stereotype.Service;
 /**
  * 文章喜欢表 服务层实现。
  *
- * @author admin
- * @since 2025-03-14
+ * @author 20331
+ * @since 2025-04-10
  */
 @Service
 public class ArticleLikeBaseServiceImpl extends ServiceImpl<ArticleLikeBaseMapper, TArticleLike> implements ArticleLikeBaseService {

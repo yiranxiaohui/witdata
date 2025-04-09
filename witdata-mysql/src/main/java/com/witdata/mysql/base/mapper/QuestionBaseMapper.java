@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TQuestion;
 /**
  * 题目表 映射层。
  *
- * @author admin
- * @since 2025-03-14
+ * @author 20331
+ * @since 2025-04-10
  */
 public interface QuestionBaseMapper extends BaseMapper<TQuestion> {
 

@@ -23,7 +23,13 @@ public class SqlCodegen {
     }
 
     public static GlobalConfig createGlobalConfigUseStyle() {
+
+        //从项目根目录启动
         String sourceDir = System.getProperty("user.dir") + "/witdata-mysql";
+
+        //从witdata-mysql单独启动
+        // String sourceDir = System.getProperty("user.dir");
+
         //创建配置内容
         GlobalConfig globalConfig = new GlobalConfig();
 

@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TUser;
 /**
  * 用户表 映射层。
  *
- * @author admin
- * @since 2025-03-14
+ * @author 20331
+ * @since 2025-04-10
  */
 public interface UserBaseMapper extends BaseMapper<TUser> {
 

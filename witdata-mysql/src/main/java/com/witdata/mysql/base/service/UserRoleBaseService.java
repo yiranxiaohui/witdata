@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TUserRole;
 /**
  * 用户角色表 服务层。
  *
- * @author admin
- * @since 2025-03-14
+ * @author 20331
+ * @since 2025-04-10
  */
 public interface UserRoleBaseService extends IService<TUserRole> {
 

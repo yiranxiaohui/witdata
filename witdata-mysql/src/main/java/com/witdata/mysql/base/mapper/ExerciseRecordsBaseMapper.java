@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TExerciseRecords;
 /**
  * 做题记录表 映射层。
  *
- * @author HP
- * @since 2025-04-06
+ * @author 20331
+ * @since 2025-04-10
  */
 public interface ExerciseRecordsBaseMapper extends BaseMapper<TExerciseRecords> {
 

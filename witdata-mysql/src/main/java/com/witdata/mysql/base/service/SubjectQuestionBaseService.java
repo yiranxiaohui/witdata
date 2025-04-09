@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TSubjectQuestion;
 /**
  * 题单题目表 服务层。
  *
- * @author admin
- * @since 2025-03-14
+ * @author 20331
+ * @since 2025-04-10
  */
 public interface SubjectQuestionBaseService extends IService<TSubjectQuestion> {
 

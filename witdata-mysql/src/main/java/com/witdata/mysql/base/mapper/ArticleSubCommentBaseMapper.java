@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TArticleSubComment;
 /**
  * 文章二级评论表 映射层。
  *
- * @author HP
- * @since 2025-04-06
+ * @author 20331
+ * @since 2025-04-10
  */
 public interface ArticleSubCommentBaseMapper extends BaseMapper<TArticleSubComment> {
 

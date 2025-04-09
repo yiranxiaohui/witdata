@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TUserLearningSession;
 /**
  *  服务层。
  *
- * @author HP
- * @since 2025-04-06
+ * @author 20331
+ * @since 2025-04-10
  */
 public interface UserLearningSessionBaseService extends IService<TUserLearningSession> {
 

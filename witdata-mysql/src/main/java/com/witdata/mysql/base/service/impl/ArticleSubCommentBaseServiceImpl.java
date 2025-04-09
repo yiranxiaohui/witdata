@@ -9,8 +9,8 @@ import org.springframework.stereotype.Service;
 /**
  * 文章二级评论表 服务层实现。
  *
- * @author HP
- * @since 2025-04-06
+ * @author 20331
+ * @since 2025-04-10
  */
 @Service
 public class ArticleSubCommentBaseServiceImpl extends ServiceImpl<ArticleSubCommentBaseMapper, TArticleSubComment> implements ArticleSubCommentBaseService {

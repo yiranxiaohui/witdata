@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TCommunityMember;
 /**
  * 社区成员表 服务层。
  *
- * @author admin
- * @since 2025-03-14
+ * @author 20331
+ * @since 2025-04-10
  */
 public interface CommunityMemberBaseService extends IService<TCommunityMember> {
 

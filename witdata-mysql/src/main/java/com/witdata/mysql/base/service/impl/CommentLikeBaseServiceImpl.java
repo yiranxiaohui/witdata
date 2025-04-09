@@ -9,8 +9,8 @@ import org.springframework.stereotype.Service;
 /**
  * 评论喜欢表 服务层实现。
  *
- * @author HP
- * @since 2025-04-06
+ * @author 20331
+ * @since 2025-04-10
  */
 @Service
 public class CommentLikeBaseServiceImpl extends ServiceImpl<CommentLikeBaseMapper, TCommentLike> implements CommentLikeBaseService {

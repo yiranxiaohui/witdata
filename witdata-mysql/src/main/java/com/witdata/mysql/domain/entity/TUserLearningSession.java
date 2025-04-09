@@ -12,8 +12,8 @@ import lombok.NoArgsConstructor;
 /**
  *  实体类。
  *
- * @author HP
- * @since 2025-04-06
+ * @author 20331
+ * @since 2025-04-10
  */
 @Data
 @Builder
@@ -24,7 +24,7 @@ public class TUserLearningSession implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    private Integer userId;
+    private Long userId;
 
     private Long starttime;
 
