@@ -4,11 +4,13 @@ import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.witdata.mysql.base.mapper.UserLearningSessionBaseMapper;
 import com.witdata.mysql.base.service.UserLearningSessionService;
 import com.witdata.mysql.domain.entity.UserLearningSession;
+
 import lombok.RequiredArgsConstructor;
+
 import org.springframework.stereotype.Service;
 
-import java.net.http.HttpRequest;
 import java.util.List;
+
 
 @Service
 @RequiredArgsConstructor
@@ -96,5 +98,9 @@ public class UserLearningSessionServiceImpl extends ServiceImpl<UserLearningSess
             return (currentTime - userActivity.getLastActivityTime()) > 10000;  // 10秒未活跃则认为不活跃
         }
         return true;  // 默认不活跃
+    }
+    @Override
+    public UserLearningSessionBaseMapper getMapper() {
+        return userLearningSessionMapper;
     }
 }
