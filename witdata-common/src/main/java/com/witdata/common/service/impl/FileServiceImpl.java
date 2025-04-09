@@ -54,4 +54,20 @@ public class FileServiceImpl implements FileService {
         }
         return minioConfiguration.getUrl() + fileName;
     }
+
+    @Override
+    public String uploadCover(MultipartFile cover, Long courseId) {
+        String bucketName = minioConfiguration.getBucketName();
+        String type = "";
+        if (cover.getOriginalFilename() != null) {
+            String[] split = cover.getOriginalFilename().split("\\.");
+            type = split[split.length - 1];
+        }
+        String imageName = "/cover/" + courseId + "." + type;
+        ObjectWriteResponse objectWriteResponse = minioUtils.uploadFile(bucketName, cover, imageName, cover.getContentType());
+        if (objectWriteResponse == null) {
+            throw new GlobalException(Status.UPLOADERROR);
+        }
+        return minioConfiguration.getUrl() + imageName;
+    }
 }
