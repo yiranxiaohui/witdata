@@ -327,4 +327,67 @@ create table user_learning_session
     lastactivitytime bigint                                       null,
     status           enum ('ACTIVE', 'INACTIVE') default 'ACTIVE' null,
     username         varchar(32)                                  null
-)engine InnoDB default charset = utf8mb4 comment '学情分析表'
+)engine InnoDB default charset = utf8mb4 comment '学情分析表';
+
+-- 课程表
+DROP TABLE IF EXISTS `t_courses`;
+CREATE TABLE `t_courses` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '课程ID',
+  `name` varchar(100) NOT NULL COMMENT '课程名称',
+  `code` varchar(20) DEFAULT NULL COMMENT '课程代码',
+  `term` tinyint(1) NOT NULL COMMENT '学期',
+  `cover_image` varchar(255) DEFAULT NULL COMMENT '封面图片URL',
+  `description` text NOT NULL COMMENT '课程描述',
+  `requirements` text DEFAULT NULL COMMENT '学习要求',
+  `allow_free_join` tinyint(1) NOT NULL DEFAULT 1 COMMENT '是否允许自由加入',
+  `enable_assignment` tinyint(1) NOT NULL DEFAULT 1 COMMENT '是否开启作业功能',
+  `enable_exam` tinyint(1) NOT NULL DEFAULT 1 COMMENT '是否开启考试功能',
+  `join_code` varchar(6) DEFAULT NULL COMMENT '加课验证码',
+  `max_students` int DEFAULT NULL COMMENT '人数上限',
+  `status` tinyint(1) NOT NULL DEFAULT 1 COMMENT '课程状态：未启用0，已启用1',
+  `creator_id` varchar(32) NOT NULL COMMENT '创建者ID',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='课程表';
+
+
+-- 课程时间表
+DROP TABLE IF EXISTS `t_course_schedules`;
+CREATE TABLE `t_course_schedules` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '课程时间ID',
+  `course_id` bigint NOT NULL COMMENT '课程ID',
+  `day_of_week` tinyint NOT NULL COMMENT '星期几(0-6)',
+  `start_time` time NOT NULL COMMENT '开始时间',
+  `end_time` time NOT NULL COMMENT '结束时间',
+  `classroom` varchar(50) DEFAULT NULL COMMENT '教室',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='课程时间表';
+
+-- 课程成员表
+DROP TABLE IF EXISTS `t_course_members`;
+CREATE TABLE `t_course_members` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '课程成员ID',
+  `course_id` bigint NOT NULL COMMENT '课程ID',
+  `user_id` bigint NOT NULL COMMENT '用户ID',
+  `role` tinyint NOT NULL COMMENT '角色：教师0，助教1，学生2',
+  `join_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '加入时间',
+  `status` tinyint(1) NOT NULL DEFAULT 1 COMMENT '状态：未启用0，已启用1',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_course_user` (`course_id`,`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='课程成员表';
+
+-- 课程题单表
+DROP TABLE IF EXISTS `t_course_subjects`;
+CREATE TABLE `t_course_subjects` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '课程题单ID',
+  `course_id` bigint NOT NULL COMMENT '课程ID',
+  `subject_id` bigint NOT NULL COMMENT '题单ID',
+  `type` tinyint NOT NULL COMMENT '模式：考试0，作业1',
+  `start_time` timestamp NOT NULL COMMENT '开始时间',
+  `end_time` timestamp NOT NULL COMMENT '结束时间',
+  `status` tinyint(1) NOT NULL DEFAULT 1 COMMENT '状态：未启用0，已启用1',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_course_user` (`course_id`,`subject_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='课程题单表';
