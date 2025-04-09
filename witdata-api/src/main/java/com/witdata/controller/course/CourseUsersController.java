@@ -15,7 +15,7 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/classroom/course/users")
+@RequestMapping("/classroom/users")
 @Tag(name = "课程用户管理")
 public class CourseUsersController {
 
