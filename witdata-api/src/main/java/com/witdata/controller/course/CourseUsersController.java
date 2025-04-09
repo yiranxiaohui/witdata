@@ -56,6 +56,13 @@ public class CourseUsersController {
         return Result.ok(Status.SUCCESS);
     }
 
+    @GetMapping("/remove/{courseId}/{assistantId}")
+    public Result<String> removeAssistant(@PathVariable Long courseId, @PathVariable Long assistantId) {
+        Boolean exists = courseUsersService.removeAssistant(courseId, assistantId);
+        if (!exists) throw new GlobalException(Status.REMOVE_ASSISTANT_FAILED);
+        return Result.ok(Status.SUCCESS);
+    }
+
     @GetMapping("/list/teacher/{teacherId}")
     public Result<List<UserVo>> getCourseTeacherList(@PathVariable Long teacherId) {
         return Result.ok(Status.SUCCESS, courseUsersService.getCourseTeacherList(teacherId));
