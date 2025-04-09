@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { getQuestionInfo, getLatestQuestions } from '@/api/subject';
 import type { Choice, Question } from '@/api/subject/type';
-import YHeader from '@/components/YHeader.vue';
+// import YHeader from '@/components/YHeader.vue';
 import { onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import ChoiceAnswer from './components/ChoiceAnswer.vue';
@@ -14,7 +14,7 @@ const route = useRoute();
 const router = useRouter();
 
 const question = ref({} as Question);
-const answer = ref<string | string[]>([]);  // 支持单选和多选的答案类型
+const answer = ref<string | string[]>([]);  
 const choice = ref({} as Choice);
 const title = ref('');
 const isFinish = ref(false);
@@ -23,6 +23,10 @@ const analysis = ref('AI思考中...');
 const questionIdList = ref<string[]>([]);
 const currentIndex = ref(0);
 
+
+const toSubjectHome = () => {
+  router.push({ name: 'SubjectHome', query: { id: route.query.subjectId } });
+};
 const fetchLatestQuestionIds = async () => {
   const subjectId = Array.isArray(route.query.subjectId)
     ? route.query.subjectId[0]
@@ -114,9 +118,11 @@ const submitAnswer = async () => {
   isFinish.value = true;
   if (question.value.type === 'Choice') {
     if (choice.value.isMultiple) {
-      isRight.value =
-        (answer.value as string[]).length === choice.value.correctAnswer.length &&
-        choice.value.correctAnswer.every(item => (answer.value as string[]).includes(item));
+      const userAnswerSet = new Set(answer.value as string[]); 
+      const correctAnswerSet = new Set(
+        choice.value.correctAnswer.map((index: number) => choice.value.options[index])  // 正确答案的选项值
+      );
+      isRight.value = userAnswerSet.size === correctAnswerSet.size && [...userAnswerSet].every(option => correctAnswerSet.has(option));
     } else {
       isRight.value = answer.value === choice.value.options[choice.value.correctAnswer];
     }
@@ -134,7 +140,15 @@ const submitAnswer = async () => {
 
 <template>
   <div class="container">
-    <YHeader :name="'答题'"></YHeader>
+    <!-- <YHeader :name="'答题'"></YHeader> -->
+    <div class="container-icon">
+        <div class="icon">
+            <van-icon @click="toSubjectHome" name="arrow-left" size="32" />
+        </div>
+        <div class="center">
+            <p style="margin: 0%; font-size: 15px;">答题</p>
+        </div>
+    </div>
     <div class="content" v-if="question">
       <div class="question-info">
         <div class="type">
@@ -164,7 +178,7 @@ const submitAnswer = async () => {
           </template>
           <template v-else-if="question.type === 'Choice'">
             <template v-if="choice.isMultiple">
-              {{ Array.isArray(answer) ? answer.join(', ') : answer }}
+            {{ Array.isArray(answer) ? answer.join(', ') : answer }}
             </template>
             <template v-else>
               {{ answer }}
@@ -191,7 +205,9 @@ const submitAnswer = async () => {
           <h4>正确答案</h4>
           <template v-if="question.type === 'Choice'">
             <template v-if="choice.isMultiple">
-            {{ Array.isArray(answer) ? answer.join(', ') : answer }}
+              <div v-for="(opt, index) in choice.correctAnswer" :key="index">
+                {{ choice.options[opt] }}
+              </div>
             </template>
             <template v-else>
               {{ choice.options[choice.correctAnswer] }}
@@ -257,5 +273,27 @@ const submitAnswer = async () => {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+.container-icon {
+    display: flex;
+    background-color: white;
+    flex-basis: 50px;
+    flex-direction: row;
+    align-items: center;
+    border-bottom: 1px rgba(0, 0, 0, 0.13) solid;
+    width: 100%;
+    position: relative; /* 为子元素的绝对定位提供参考 */
+    .icon {
+        position: absolute; /* 绝对定位 */
+        left: 16px; /* 距离左侧 16px */
+        display: flex;
+        align-items: center;
+    }
+    .center {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+    }
 }
 </style>

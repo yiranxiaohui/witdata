@@ -4,7 +4,7 @@ import { ref } from 'vue';
 
 const props = defineProps<{
   choice: Choice;
-  modelValue: string | string[];  // 这个可以是单个字符串（单选）或字符串数组（多选）
+  modelValue: string | string[]; 
 }>();
 
 const emit = defineEmits(['update:modelValue']);
@@ -29,7 +29,7 @@ const updateAnswer = (value: string | string[]) => {
       </van-cell>
     </van-radio-group>
 
-    <van-checkbox-group v-else v-model="answer" @change="updateAnswer">
+    <van-checkbox-group v-else v-model="answer" @change="val => updateAnswer(val)">
       <van-cell v-for="(option, index) in choice.options" :key="index">
         <template #title>
           <van-checkbox :name="option">{{ option }}</van-checkbox>

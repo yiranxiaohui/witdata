@@ -140,11 +140,6 @@ const routes = [
                 path: 'question',
                 children: [
                     {
-                        name: 'QuestionAnswer',
-                        path: 'answer',
-                        component: () => import("@/views/home/subject/question/answer/index.vue")
-                    },
-                    {
                         name: 'QuestionManage',
                         path: 'manage',
                         component: () => import("@/views/home/subject/question/manage/index.vue")

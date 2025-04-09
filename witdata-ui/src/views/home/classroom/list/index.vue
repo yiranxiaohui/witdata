@@ -16,6 +16,10 @@ onMounted(() => {
     checkRole();
 })
 
+const back = () => {
+    console.log("我要准备返回了嘛？")
+    router.push('/home');
+}
 const checkRole = () => {
     const userStore = useUserStore();
     let userRoleCode = userStore.getRoleCode;
@@ -102,7 +106,12 @@ defineExpose({
 
 <template>
     <div class="container">
-        <YHeader></YHeader>
+        <!-- <YHeader></YHeader> -->
+        <div class="container-icon">
+        <div class="icon">
+            <van-icon @click="back" name="arrow-left" size="32" />
+        </div>
+    </div>
         <div class="list-container">
             <!-- 搜索框 -->
             <!-- <van-search v-model="searchKeyword" placeholder="请输入课堂名称" show-action @search="onSearch"
