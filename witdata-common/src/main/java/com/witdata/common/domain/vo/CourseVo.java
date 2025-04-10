@@ -1,7 +1,11 @@
 package com.witdata.common.domain.vo;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import com.witdata.common.domain.dto.CourseDto;
 import com.witdata.common.domain.enums.classroom.Term;
+import com.witdata.common.serializer.ToLongDeSerializer;
 import com.witdata.mysql.domain.entity.TCourses;
 
 import lombok.AllArgsConstructor;
@@ -15,6 +19,10 @@ import lombok.ToString;
 @AllArgsConstructor
 
 public class CourseVo {
+
+    @JsonSerialize(using = ToStringSerializer.class)
+    @JsonDeserialize(using = ToLongDeSerializer.class)
+    private Long id;
 
     private String name;
 
@@ -35,6 +43,7 @@ public class CourseVo {
     private String teacherId;
 
     public CourseVo(TCourses tCourses) {
+        this.id = tCourses.getId();
         this.name = tCourses.getName();
         this.code = tCourses.getCode();
         this.term = tCourses.getTerm()?Term.UP.getCode():Term.DOWN.getCode();
@@ -47,6 +56,7 @@ public class CourseVo {
     }
 
     public CourseVo(CourseDto courseDto) {
+        this.id = courseDto.getId();
         this.name = courseDto.getName();
         this.code = courseDto.getCode();
         this.term = courseDto.getTerm().getCode();
