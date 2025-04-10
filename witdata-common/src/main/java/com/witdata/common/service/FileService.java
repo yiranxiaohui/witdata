@@ -10,5 +10,5 @@ public interface FileService {
 
     String uploadFile(MultipartFile file, String url);
 
-    String uploadCover(MultipartFile cover, Long courseId);
+    String uploadCover(MultipartFile cover);
 }
