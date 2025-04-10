@@ -27,17 +27,18 @@ public class TimeTaskController {
      * 每分钟检查一次不活跃用户
      */
     @Scheduled(fixedRate = 60000)
+//    @Scheduled(fixedRate = 10000)
     public void checkInactiveUsers() {
-        System.out.println("定时执行-------");
+//        System.out.println("定时执行-------");
         List<UserLearningSession> userActivities = userLearningSessionService.getAllUserActivities(redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName"));
 
         long now = System.currentTimeMillis();
         for (UserLearningSession userActivity : userActivities) {
             if ((now - userActivity.getLastActivityTime()) > INACTIVITY_THRESHOLD) {
                 // 用户不活跃，可以在这里处理不活跃用户
-                System.out.println("多少秒" + (now - userActivity.getLastActivityTime()));
+//                System.out.println("多少秒" + (now - userActivity.getLastActivityTime()));
                 userLearningSessionService.updateStatus(userActivity.getUsername());
-                System.out.println("User " + userActivity.getUsername() + " is inactive.");
+//                System.out.println("User " + userActivity.getUsername() + " is inactive.");
                 // 处理不活跃用户的逻辑，例如暂停计时、记录日志等
             }
         }

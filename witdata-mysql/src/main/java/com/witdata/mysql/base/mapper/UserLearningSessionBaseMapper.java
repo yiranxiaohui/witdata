@@ -2,6 +2,7 @@ package com.witdata.mysql.base.mapper;
 
 import java.util.List;
 
+import com.witdata.mysql.domain.entity.TUser;
 import org.apache.ibatis.annotations.*;
 
 import com.mybatisflex.core.BaseMapper;
@@ -15,8 +16,8 @@ import com.witdata.mysql.domain.entity.UserLearningSession;
  */
 public interface UserLearningSessionBaseMapper extends BaseMapper<UserLearningSession> {
 
-    @Insert("insert into user_learning_session (username,starttime,lastactivitytime,status ) values (#{username},#{startTime},#{lastTime},'ACTIVE')")
-    void saveUserName(@Param("username") String username, @Param("startTime") long startTime,@Param("lastTime") long lastTime);
+    @Insert("insert into user_learning_session (user_id,username,starttime,lastactivitytime,status ) values (#{id},#{username},#{startTime},#{lastTime},'ACTIVE')")
+    void saveUserName(@Param("id") long id,@Param("username") String username, @Param("startTime") long startTime,@Param("lastTime") long lastTime);
 
     @Update("update user_learning_session set lastactivitytime = #{lastActivityTime} , status = #{status},totaltime = #{totalTime} where username = #{username}")
     void save(UserLearningSession userActivity);
@@ -38,4 +39,9 @@ public interface UserLearningSessionBaseMapper extends BaseMapper<UserLearningSe
     @Select("select username,totaltime,starttime,lastactivitytime,status from user_learning_session")
     List<UserLearningSession> selectAllInfo();
 
+    @Select("select * from t_user where username = #{username}")
+    TUser findUserIdByUserName(String username);
+
+    @Select("select * from t_user where username = #{username}")
+    TUser selectByUserName(String username);
 }
