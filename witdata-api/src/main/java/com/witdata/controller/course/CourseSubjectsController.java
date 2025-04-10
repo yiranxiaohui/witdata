@@ -22,7 +22,7 @@ public class CourseSubjectsController {
     private final CourseSubjectsService courseSubjectsService;
     
     @GetMapping("/list/subjects/{courseId}")
-    public Result<List<CourseSubjectsVo>> getCourseSubjectsList(@PathVariable Long courseId) {
+    public Result<List<CourseSubjectsVo>> getCourseSubjectsList(@PathVariable("courseId") Long courseId) {
         return Result.ok(Status.SUCCESS, courseSubjectsService.getCourseSubjectsList(courseId));
     }
 
@@ -41,7 +41,7 @@ public class CourseSubjectsController {
     }
 
     @DeleteMapping("/delete/subjects/{courseSubjectsId}")
-    public Result<String> deleteCourseSubjects(@PathVariable Long courseSubjectsId) {
+    public Result<String> deleteCourseSubjects(@PathVariable("courseSubjectsId") Long courseSubjectsId) {
         Boolean exists = courseSubjectsService.deleteCourseSubjects(courseSubjectsId);
         if (!exists) throw new GlobalException(Status.COURSE_SUBJECTS_NOT_FOUND);
         return Result.ok(Status.SUCCESS);

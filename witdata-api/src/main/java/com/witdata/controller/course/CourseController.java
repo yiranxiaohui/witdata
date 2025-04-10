@@ -27,13 +27,13 @@ public class CourseController {
     private final CourseUsersService courseUsersService;
     
     @GetMapping("/list/{userId}")
-    public Result<List<CourseVo>> getCourseList(@PathVariable String userId) {
-        return Result.ok(Status.SUCCESS, courseUsersService.getUserCourseList(Long.valueOf(userId)));
+    public Result<List<CourseVo>> getCourseList(@PathVariable("userId") Long userId) {
+        return Result.ok(Status.SUCCESS, courseUsersService.getUserCourseList(userId));
     }
 
     @GetMapping("/detail/{courseId}")
-    public Result<CourseVo> getCourseDetail(@PathVariable String courseId) {
-        return Result.ok(Status.SUCCESS, courseService.getCourseById(Long.valueOf(courseId)));
+    public Result<CourseVo> getCourseDetail(@PathVariable("courseId") Long courseId) {
+        return Result.ok(Status.SUCCESS, courseService.getCourseById(courseId));
     }
 
     @PostMapping("/create")
@@ -51,8 +51,8 @@ public class CourseController {
     }
     
     @DeleteMapping("/delete/{courseId}")
-    public Result<String> deleteCourse(@PathVariable String courseId) {
-        Boolean exists = courseService.deleteCourse(Long.valueOf(courseId));
+        public Result<String> deleteCourse(@PathVariable("courseId") Long courseId) {
+        Boolean exists = courseService.deleteCourse(courseId);
         if (!exists) throw new GlobalException(Status.DELETE_COURSE_FAILED);
         return Result.ok(Status.SUCCESS);
     }
