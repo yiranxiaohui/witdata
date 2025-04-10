@@ -7,6 +7,7 @@ import com.witdata.common.domain.dto.UserRoleDto;
 import com.witdata.common.domain.req.LoginRequest;
 import com.witdata.common.domain.req.RegisterRequest;
 import com.witdata.common.domain.res.LoginResponse;
+import com.witdata.config.log.AsyncLoginLog;
 import com.witdata.mysql.base.service.UserLearningSessionService;
 import com.witdata.redisConstant.RedisConstants;
 import com.witdata.security.service.AuthService;
@@ -26,33 +27,11 @@ import static com.witdata.common.constant.RedisConstant.REDISKEYLOGIN;
 @RequiredArgsConstructor
 public class AuthController {
     private final AuthService authService;
-    private final UserLearningSessionService userLearningSessionService;
-    private final RedisTemplate<String,String> redisTemplate;
-
 
     @PostMapping("/login")
-    public Result<LoginResponse> login(@RequestBody LoginRequest loginRequest, HttpServletRequest request) {
+    @AsyncLoginLog
+    public Result<LoginResponse> login(@RequestBody LoginRequest loginRequest) {
         LoginResponse loginResponse = authService.login(loginRequest);
-//        //登录存储时间
-//        Date date = new Date();
-//        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-//        String format = simpleDateFormat.format(date);
-//        redisTemplate.opsForValue().set(loginRequest.getUsername() + date.getDay(),format );
-//        redisTemplate.opsForValue().set(REDISKEYLOGIN+"userName", loginRequest.getUsername());
-//        redisTemplate.opsForValue().set(RedisConstants.LOGIN_NUM + loginRequest.getUsername(),
-//                Objects.isNull(redisTemplate.opsForValue().get(RedisConstants.LOGIN_NUM+ loginRequest.getUsername()))
-//                        ? "1" : String.valueOf(Integer.valueOf(redisTemplate.opsForValue().get(RedisConstants.LOGIN_NUM+ loginRequest.getUsername()))+ 1));
-//        redisTemplate.expire(RedisConstants.LOGIN_NUM, Duration.ofSeconds(86400));
-//        redisTemplate.expire(REDISKEYLOGIN+"userName", Duration.ofSeconds(86400));
-//
-//        long startTime = System.currentTimeMillis();
-//        long lastTime = System.currentTimeMillis();
-//        if(userLearningSessionService.findByUsername(loginRequest.getUsername())==null){
-//            //存入
-//            userLearningSessionService.saveUserName(loginRequest.getUsername(),startTime,lastTime);
-//        }else{
-//            userLearningSessionService.saveTimeByUserName(loginRequest.getUsername(),startTime,lastTime);
-//        }
         return Result.ok(Status.LOGINSUCCESS, loginResponse);
     }
 

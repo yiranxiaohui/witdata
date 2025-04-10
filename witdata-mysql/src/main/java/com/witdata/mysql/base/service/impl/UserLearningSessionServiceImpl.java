@@ -3,6 +3,7 @@ package com.witdata.mysql.base.service.impl;
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.witdata.mysql.base.mapper.UserLearningSessionBaseMapper;
 import com.witdata.mysql.base.service.UserLearningSessionService;
+import com.witdata.mysql.domain.entity.TUser;
 import com.witdata.mysql.domain.entity.UserLearningSession;
 
 import lombok.RequiredArgsConstructor;
@@ -19,8 +20,13 @@ public class UserLearningSessionServiceImpl extends ServiceImpl<UserLearningSess
     private final UserLearningSessionBaseMapper userLearningSessionMapper;
 
     @Override
-    public void saveUserName(String username, long startTime,long lastTime) {
-        userLearningSessionMapper.saveUserName(username,startTime,lastTime);
+    public TUser selectByUserName(String username) {
+        return userLearningSessionMapper.selectByUserName(username);
+    }
+
+    @Override
+    public void saveUserName(long id,String username, long startTime,long lastTime) {
+        userLearningSessionMapper.saveUserName(id,username,startTime,lastTime);
     }
 
     @Override
@@ -47,6 +53,11 @@ public class UserLearningSessionServiceImpl extends ServiceImpl<UserLearningSess
     @Override
     public List<UserLearningSession> selectAll() {
         return userLearningSessionMapper.selectAllInfo();
+    }
+
+    @Override
+    public TUser findUserByUserName(String username) {
+        return userLearningSessionMapper.findUserIdByUserName(username);
     }
 
     /**

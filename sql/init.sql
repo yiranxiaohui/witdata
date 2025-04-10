@@ -320,9 +320,9 @@ create table t_exercise_records (
 drop table if exists user_learning_session;
 create table user_learning_session
 (
-    user_id          int                                          null,
+    user_id          bigint                                       not null
+        primary key,
     starttime        bigint                                       null,
-    end_time         bigint                                       null,
     totaltime        bigint                      default 0        null,
     lastactivitytime bigint                                       null,
     status           enum ('ACTIVE', 'INACTIVE') default 'ACTIVE' null,

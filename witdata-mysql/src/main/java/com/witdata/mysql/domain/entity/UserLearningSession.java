@@ -16,7 +16,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 public class UserLearningSession implements Serializable {
 
-    private Integer userId;
+    private Long userId;
     private Long startTime;
     private Long endTime;
     private Long totalTime;

@@ -17,7 +17,7 @@ import static com.witdata.common.constant.RedisConstant.REDISKEYLOGIN;
 
 
 @RequiredArgsConstructor
-//@WebFilter("/*")
+@WebFilter("/*")
 public class Myfilter implements Filter {
     private static final Logger logger = LoggerFactory.getLogger(Myfilter.class);
     private final UserLearningSessionService userLearningSessionService;
