@@ -16,6 +16,9 @@ export type Article = {
     tagId: string,
     communityId: string
     authorId: string,
+    likeCount?: string,
+    commentCount?: string,
+    isLike?: boolean
 }
 
 export type ArticleVo = {
@@ -24,4 +27,49 @@ export type ArticleVo = {
     tag: Tag,
     community: Community,
     user: User
+}
+
+export type Comment = {
+    id: string,
+    articleId: string,
+    userId: string,
+    content: string,
+    likeCount: string,
+    isLike: boolean,
+    created: string
+}
+
+export type SecondComment = {
+    id: string,
+    parentCommentId: string,
+    articleId: string,
+    userId: string,
+    content: string,
+    likeCount: string,
+    isLike: boolean,
+    created: string | null
+}
+
+export type ArticleDetail = {
+    id: string,
+    tagId: string,
+    communityId: string,
+    content: string,
+    authorId: string,
+    likeCount: string,
+    commentCount: string,
+    isLike: boolean,
+    comments: Comment[],
+    secondComments: SecondComment[]
+}
+
+export type CommentPublishParams = {
+    articleId: string,
+    content: string
+}
+
+export type SecondCommentPublishParams = {
+    parentCommentId: string,
+    articleId: string,
+    content: string
 }

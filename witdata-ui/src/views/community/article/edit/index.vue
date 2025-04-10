@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CSSProperties, onMounted, ref, StyleValue } from 'vue';
+import { CSSProperties, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import Header from './components/Header.vue';
 import { Article } from '@/api/community/type';
@@ -26,7 +26,7 @@ onMounted(() => {
         article.value.authorId = userStore.getId;
         getCommunityTagList(communityId.value).then((res) => {
             tagList.value = res.data;
-            tagList.value.forEach((i) => {
+            tagList.value.forEach(() => {
                 styleList.value.push({});
             })
         })

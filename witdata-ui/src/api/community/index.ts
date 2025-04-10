@@ -1,5 +1,4 @@
 import request from "@/utils/request";
-import { Article } from "./type";
 
 export const getCommunityList = () => {
     return request.get("/community/list");
@@ -86,15 +85,8 @@ export const dissolveCommunity = (communityId: string) => {
     });
 }
 
-export const getArticleListByTagId = (communityId: string, tagId: string) => {
-    return request.get("/community/article/list/tag", {
-        params: {
-            "communityId": communityId,
-            "tagId": tagId
-        }
-    })
-}
+export * from './article';
 
-export const publishArticle = (article: Article) => {
-    return request.post("/community/article/publish", article)
-}
+export * from './comment';
+
+export * from './type';

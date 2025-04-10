@@ -111,6 +111,12 @@ const routes = [
         component: () => import('@/views/community/setting/index.vue')
     },
     {
+        name: 'CommunityArticleDetail',
+        path: '/community/article/:id',
+        component: () => import('@/views/community/article/index.vue'),
+        props: true
+    },
+    {
         name: 'CommunityArticleEdit',
         path: '/community/article/edit',
         component: () => import('@/views/community/article/edit/index.vue')
