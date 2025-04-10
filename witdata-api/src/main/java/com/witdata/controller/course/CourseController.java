@@ -58,7 +58,7 @@ public class CourseController {
     }
 
     @PostMapping("/cover/upload")
-    public Result<String> uploadCover(@RequestParam MultipartFile cover) {
+    public Result<String> uploadCover(@RequestParam("cover") MultipartFile cover) {
         String url = courseService.uploadCover(cover);
         return Result.ok(Status.UPLOADSUCCESS, url);
     }
