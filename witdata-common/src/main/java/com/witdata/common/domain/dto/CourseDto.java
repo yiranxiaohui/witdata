@@ -12,6 +12,7 @@ import com.witdata.common.domain.enums.classroom.Term;
 import com.witdata.common.domain.enums.isAllow;
 import com.witdata.common.domain.vo.CourseVo;
 import com.witdata.common.serializer.ToLongDeSerializer;
+import com.witdata.common.util.IdUtils;
 import com.witdata.mysql.domain.entity.TCourses;
 
 import lombok.AllArgsConstructor;
@@ -61,10 +62,10 @@ public class CourseDto {
     private LocalDateTime updatedAt;
 
     public CourseDto(CourseVo courseVo) {
-        this.id = courseVo.getId();
+        this.id = IdUtils.createId();
         this.name = courseVo.getName();
         this.code = courseVo.getCode();
-        this.term = courseVo.getTerm();
+        this.term = Term.getTermByCode(courseVo.getTerm());
         this.description = courseVo.getDescription();
         this.coverImage = courseVo.getCoverImage();
         this.requirements = courseVo.getRequirements();
@@ -75,8 +76,8 @@ public class CourseDto {
         this.maxStudent = courseVo.getMaxStudent();
         this.status = ActiveStatus.ACTIVE;
         this.creatorId = Long.valueOf(courseVo.getTeacherId());
-        this.createdAt = courseVo.getCreatedAt();
-        this.updatedAt = courseVo.getCreatedAt();
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 
     public CourseDto(TCourses tCourses) {
