@@ -38,7 +38,9 @@ public class CourseController {
 
     @PostMapping("/create")
     public Result<String> addCourse(@RequestBody CourseVo courseVo) {
-        Boolean exists = courseService.createCourse(new CourseDto(courseVo));
+        CourseDto courseDto = new CourseDto(courseVo);
+        Boolean exists = courseService.createCourse(courseDto);
+        courseUsersService.addTeacher(courseDto.getId(), courseDto.getCreatorId());
         if (!exists) throw new GlobalException(Status.CREATE_COURSE_FAILED);
         return Result.ok(Status.SUCCESS);
     }
