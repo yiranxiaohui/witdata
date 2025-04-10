@@ -77,7 +77,7 @@ public class CourseServiceImpl implements CourseService {
     }
 
     @Override
-    public String uploadCover(MultipartFile cover, Long courseId) {
-        return fileService.uploadCover(cover, courseId);
+    public String uploadCover(MultipartFile cover) {
+        return fileService.uploadCover(cover);
     }
 }

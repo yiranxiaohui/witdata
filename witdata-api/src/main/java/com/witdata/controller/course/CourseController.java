@@ -27,18 +27,20 @@ public class CourseController {
     private final CourseUsersService courseUsersService;
     
     @GetMapping("/list/{userId}")
-    public Result<List<CourseVo>> getCourseList(@PathVariable String userId) {
-        return Result.ok(Status.SUCCESS, courseUsersService.getUserCourseList(Long.valueOf(userId)));
+    public Result<List<CourseVo>> getCourseList(@PathVariable("userId") Long userId) {
+        return Result.ok(Status.SUCCESS, courseUsersService.getUserCourseList(userId));
     }
 
     @GetMapping("/detail/{courseId}")
-    public Result<CourseVo> getCourseDetail(@PathVariable String courseId) {
-        return Result.ok(Status.SUCCESS, courseService.getCourseById(Long.valueOf(courseId)));
+    public Result<CourseVo> getCourseDetail(@PathVariable("courseId") Long courseId) {
+        return Result.ok(Status.SUCCESS, courseService.getCourseById(courseId));
     }
 
     @PostMapping("/create")
     public Result<String> addCourse(@RequestBody CourseVo courseVo) {
-        Boolean exists = courseService.createCourse(new CourseDto(courseVo));
+        CourseDto courseDto = new CourseDto(courseVo);
+        Boolean exists = courseService.createCourse(courseDto);
+        courseUsersService.addTeacher(courseDto.getId(), courseDto.getCreatorId());
         if (!exists) throw new GlobalException(Status.CREATE_COURSE_FAILED);
         return Result.ok(Status.SUCCESS);
     }
@@ -51,15 +53,15 @@ public class CourseController {
     }
     
     @DeleteMapping("/delete/{courseId}")
-    public Result<String> deleteCourse(@PathVariable String courseId) {
-        Boolean exists = courseService.deleteCourse(Long.valueOf(courseId));
+        public Result<String> deleteCourse(@PathVariable("courseId") Long courseId) {
+        Boolean exists = courseService.deleteCourse(courseId);
         if (!exists) throw new GlobalException(Status.DELETE_COURSE_FAILED);
         return Result.ok(Status.SUCCESS);
     }
 
     @PostMapping("/cover/upload")
-    public Result<String> uploadCover(@RequestParam MultipartFile cover, @RequestParam Long courseId) {
-        String url = courseService.uploadCover(cover, courseId);
+    public Result<String> uploadCover(@RequestParam("cover") MultipartFile cover) {
+        String url = courseService.uploadCover(cover);
         return Result.ok(Status.UPLOADSUCCESS, url);
     }
 }

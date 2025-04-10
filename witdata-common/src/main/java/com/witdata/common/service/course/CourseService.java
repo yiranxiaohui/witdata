@@ -17,5 +17,5 @@ public interface CourseService {
 
     CourseVo getCourseById(Long courseId);
 
-    String uploadCover(MultipartFile cover, Long courseId);
+    String uploadCover(MultipartFile cover);
 }
