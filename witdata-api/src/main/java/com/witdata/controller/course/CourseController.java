@@ -40,7 +40,7 @@ public class CourseController {
     public Result<String> addCourse(@RequestBody CourseVo courseVo) {
         CourseDto courseDto = new CourseDto(courseVo);
         Boolean exists = courseService.createCourse(courseDto);
-        courseUsersService.addTeacher(courseDto.getId(), courseDto.getCreatorId());
+        courseUsersService.addUser(courseDto.getId(), courseDto.getCreatorId(), 1);
         if (!exists) throw new GlobalException(Status.CREATE_COURSE_FAILED);
         return Result.ok(Status.SUCCESS);
     }
