@@ -1,12 +1,12 @@
 <script setup lang="ts">
-// import YHeader from '@/components/YHeader.vue';
 import { onMounted } from 'vue';
 import MySubjectList from './components/MySubjectList.vue';
 import { router } from '@/router';
 
 onMounted(() => {
-    
+    document.body.addEventListener('touchstart', () => {}, { passive: true });
 })
+
 const back = () => {
     console.log("我要准备返回了嘛？")
     router.push('/home');
@@ -15,40 +15,68 @@ const back = () => {
 
 <template>
     <div class="container">
-        <div class="container-icon">
-        <div class="icon">
-            <van-icon @click="back" name="arrow-left" size="32" />
+        <div class="header">
+            <div class="icon">
+                <van-icon @click="back" name="arrow-left" size="24" />
+            </div>
+            <div class="title">
+                题目集列表
+            </div>
         </div>
-    </div>
-        <MySubjectList></MySubjectList>
+        <div class="content">
+            <MySubjectList></MySubjectList>
+        </div>
     </div>
 </template>
 
 <style lang="scss" scoped>
 .container {
     display: flex;
-    align-items: center;
-}
-.container-icon {
-    display: flex;
-    background-color: white;
-    flex-basis: 50px;
-    flex-direction: row;
-    align-items: center;
-    border-bottom: 1px rgba(0, 0, 0, 0.13) solid;
+    flex-direction: column;
     width: 100%;
-    position: relative; /* 为子元素的绝对定位提供参考 */
+    height: 100vh;
+    background-color: #f5f5f5;
+    position: relative;
+    overflow: hidden;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: white;
+    border-bottom: 1px rgba(0, 0, 0, 0.1) solid;
+    position: relative;
+    height: 30px;
+    z-index: 10;
+    flex-shrink: 0; /* 防止header被压缩 */
+    
     .icon {
-        position: absolute; /* 绝对定位 */
-        left: 16px; /* 距离左侧 16px */
+        position: absolute;
+        left: 16px;
+        z-index: 1;
+        height: 40px;
+        width: 40px;
         display: flex;
         align-items: center;
-    }
-    .center {
-        display: flex;
-        width: 100%;
         justify-content: center;
-        align-items: center;
     }
+    
+    .title {
+        flex: 1;
+        text-align: center;
+        font-size: 18px;
+        font-weight: 500;
+    }
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+    position: relative;
+    -webkit-overflow-scrolling: touch;
 }
 </style>

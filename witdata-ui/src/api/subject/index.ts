@@ -4,12 +4,15 @@ import { Question, Subject } from "./type";
 export const createSubject = (subject: Subject, avatar: File) => {
     const formData = new FormData();
     formData.append("avatar", avatar);
-    const url = `/subject/create?name=${encodeURIComponent(subject.name)}`;
-    return request.post(url, formData, {
+    formData.append("name", subject.name);
+    
+    return request.post("/subject/create", formData, {
+        headers: {
+            'Content-Type': 'multipart/form-data',
+        },
         timeout: 60000,
     });
 }
-
 
 export const getSubjectList = () => {
     return request.get("/subject/list");
@@ -17,6 +20,14 @@ export const getSubjectList = () => {
 
 export const getSubjectInfo = (id: string) => {
     return request.get("/subject/info", {
+        params: {
+            "id": id
+        }
+    });
+}
+
+export const removeSubject = (id: string) => {
+    return request.get("/subject/remove", {
         params: {
             "id": id
         }
