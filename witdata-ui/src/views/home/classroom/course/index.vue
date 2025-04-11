@@ -24,7 +24,7 @@ let courseInfo = ref<Course>({
 const route = useRoute();
 const router = useRouter();
 const isTeacher = ref(false);
-const courseId = ref<string | undefined>(undefined);
+const courseId = ref<string>('');
 
 const checkRole = () => {
   const userStore = useUserStore();
@@ -108,7 +108,7 @@ const copyCode = () => {
       </div>
         
 
-      <ClassBody :courseId="courseId"></ClassBody>
+      <ClassBody :courseId="route.query.courseId"></ClassBody>
       <van-grid :column-num="2" :gutter="10" square v-if="isTeacher">
         <van-grid-item 
           v-for="(item, index) in managementOptions" 
