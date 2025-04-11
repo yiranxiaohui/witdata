@@ -46,7 +46,7 @@ public class Myfilter implements Filter {
             logger.warn("No session or username found, returning 401");
             httpServletResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED); // 设置 401 状态码
             httpServletResponse.setContentType("application/json"); // 设置响应类型为 JSON
-            httpServletResponse.getWriter().write("{\"error\": \"Unauthorized, please login\"}"); // 返回错误信息
+//            httpServletResponse.getWriter().write("{\"error\": \"Unauthorized, please login\"}"); // 返回错误信息
             redisTemplate.delete(REDISKEYLOGIN+"userName");
             return;
         }
