@@ -32,6 +32,12 @@ const toCreateClassroom = () => {
         name: 'createClassroom'
     })
 }
+
+const toCreateQuestion = () => {
+    router.push({
+        name: 'createQuestion'
+    })
+}
 </script>
 
 <template>
@@ -47,7 +53,7 @@ const toCreateClassroom = () => {
             <!-- <YIcon class="icon" name="ketangxueyuan" :size="50" text="学生管理"></YIcon> -->
             <!-- <YIcon class="icon" name="pinqingwaipinjiaoshi" :size="50" text="教师管理"></YIcon> -->
             <YIcon class="icon" name="yuanxiaoduibi" :size="50" text="创建课堂" @click="toCreateClassroom"></YIcon>
-            <YIcon class="icon" name="luqufenshubiao" :size="50" text="一键出题"></YIcon>
+            <YIcon class="icon" name="luqufenshubiao" :size="50" text="一键出题" @click="toCreateQuestion"></YIcon>
         </div>
         <div class="row" v-else>
             <!-- <YIcon class="icon" name="ketangxueyuan" :size="50" text="学生管理"></YIcon> -->

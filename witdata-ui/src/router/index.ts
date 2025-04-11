@@ -233,6 +233,11 @@ const routes = [
                 name: 'createClassroom',
                 path: '/classroom/create',
                 component: () => import('@/views/home/classroom/create/index.vue'),
+            },
+            {
+                name: 'createQuestion',
+                path: '/classroom/create/question',
+                component: () => import('@/views/home/classroom/question/index.vue'),
             }
             
         ]

@@ -1,4 +1,7 @@
 // const BASE_CHAT_URL = 'http://114.132.83.76:1699/api'
+
+import { uploadCourseCover } from "@/api/classroom";
+
 // const BASE_CHAT_URL = 'http://localhost:1699/api'
 const BASE_CHAT_URL = '/oneapi/api'
 const codePrompt = (codeContent: string, languageType: string = 'sql', SugNum: number = 3) => {
@@ -182,3 +185,69 @@ export const getAnalysis = async (question: string, userAnswer: string) => {
     }
     return response.text();
 }
+
+
+const generatePrompt = () => {
+    return `
+**角色**：多数据库SQL专家，根据文件内容给出相关题目，并给出选项、答案和解析
+**处理流程**  
+    1. **输入分析**  
+        - 根据文件内容给出相关题目，并给出选项、答案和解析
+    2. **输出结构** 
+        - 题目
+        - 选项
+        - 答案
+        - 解析
+**交互规则**  
+    信息不足时请根据已有的信息给出方案
+**示例**  
+    用户输入：\`在MySQL中，以下哪个SQL语句用于从表 students 中选择所有年龄大于20岁的学生记录？\`，\`SELECT * FROM students WHERE age > 20\`  
+    AI输出：  
+        - 题目：在MySQL中，以下哪个SQL语句用于从表 students 中选择所有年龄大于20岁的学生记录？
+        - 选项：SELECT * FROM students WHERE age < 20
+        - 选项：SELECT * FROM students WHERE age > 20 
+        - 选项：SELECT * FROM students WHERE age = 20 
+        - 选项：SELECT * FROM students WHERE age != 20
+        - 答案：B
+        - 解析：给出基本解析 
+`.replace("\n", " ");
+}
+
+export const getGenerateProblem = async (file: File) => {
+    const data = "";
+    // 原始参数
+    // const formData = new FormData()
+    // formData.append('file', file)
+    // const fileContent = await (await fetch(BASE_CHAT_URL + '/tools/tika/file', {
+    //     method: 'POST',
+    //     body: formData
+    // })).text();
+    // console.log(fileContent)
+    const formDatafile = new FormData() 
+    formDatafile.append('cover', file)
+    const fileUrl = await (await uploadCourseCover(formDatafile)).data
+    const message = generatePrompt()
+
+    // 构建 URL
+    const reqUrl = BASE_CHAT_URL + `/ai/image`;
+    const formData = new FormData();
+    formData.append('message', message);
+    formData.append('imageUrl', fileUrl);
+    
+
+    const response = await fetch(reqUrl, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json;UTF-8',
+            "Connection": "keep-alive",
+            "Accept": "*/*",
+            "Accept-Encoding": "gzip, deflate, br"
+        },
+    });
+    if (!response.ok) {
+        return data;
+    }
+    return response.text();
+}
+
+
