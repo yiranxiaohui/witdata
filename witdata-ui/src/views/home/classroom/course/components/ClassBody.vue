@@ -28,7 +28,7 @@ const con = () => {
 
             </van-tab>
             <van-tab title="教师">
-                <Teacher></Teacher>
+                <Teacher :courseId="props.courseId"></Teacher>
             </van-tab>
         </van-tabs>
     </div>

@@ -25,4 +25,17 @@ export const createCourse = (course: Course) => {
     return request.get<CourseDetailResponse>(`/classroom/course/detail/${courseId}`);
   }
 
-  
+
+export const addUser = (courseId: string, userId: string, type: number) => {
+  return request.get(`/classroom/users/add/${courseId}/${userId}/${type}`)
+}
+
+// 移除用户（学生/助教/教师）
+export const removeUser = (courseId: string, userId: string) => {
+  return request.get(`/classroom/users/remove/${courseId}/${userId}`)
+}
+
+// 获取某课程下的用户列表（学生/助教/教师）
+export const getUserList = (courseId: string, type: number) => {
+  return request.get(`/classroom/users/list/${courseId}/${type}`)
+}
