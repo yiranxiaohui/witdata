@@ -13,4 +13,6 @@ public interface SubjectService {
     SubjectDto getSubjectInfo();
 
     SubjectDto getSubjectInfoById(Long id);
+
+    void removeSubject(Long id);
 }

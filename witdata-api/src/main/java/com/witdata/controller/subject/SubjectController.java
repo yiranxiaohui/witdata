@@ -33,4 +33,10 @@ public class SubjectController {
         SubjectDto SubjectDto = subjectService.getSubjectInfoById(id);
         return Result.ok(Status.SUCCESS, SubjectDto);
     }
+
+    @GetMapping("/remove")
+    public Result<String> removeSubject(@RequestParam("id") Long id) {
+        subjectService.removeSubject(id);
+        return Result.ok(Status.SUCCESS);
+    }
 }

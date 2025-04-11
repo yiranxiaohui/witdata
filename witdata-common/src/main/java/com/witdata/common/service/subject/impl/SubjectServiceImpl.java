@@ -11,8 +11,10 @@ import com.witdata.common.service.FileService;
 import com.witdata.common.service.UserService;
 import com.witdata.common.service.subject.SubjectService;
 import com.witdata.common.util.IdUtils;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -22,11 +24,15 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mybatisflex.core.query.QueryWrapper;
+import com.witdata.mysql.base.service.QuestionBaseService;
+
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class SubjectServiceImpl implements SubjectService {
     private final SubjectBaseService SubjectBaseService;
+    private final QuestionBaseService questionBaseService;
     private final FileService fileService;
     private final UserService userService;
     private final IdUtils idUtils;
@@ -72,5 +78,13 @@ public class SubjectServiceImpl implements SubjectService {
         SubjectDto SubjectDto = SubjectMapper.INSTANCE.toSubjectDto(tSubject);
         SubjectDto.setCreator(userVo);
         return SubjectDto;
+    }
+
+    @Override
+    public void removeSubject(Long id) {
+        // 根据id删除所有题目
+        questionBaseService.remove(new QueryWrapper().eq("subject_id", id));
+        // 根据id删除题集
+        SubjectBaseService.removeById(id);
     }
 }
