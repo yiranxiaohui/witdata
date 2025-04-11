@@ -56,12 +56,13 @@ const toHome = (id: string) => {
 
 <style lang="scss" scoped>
 .mySubjectList {
-    height: 30%;
     width: 90%;
     justify-content: start;
     background-color: white;
     border-radius: 15px;
     margin-top: 3%;
+    padding: 10px; // 增加内边距
+    box-sizing: border-box; // 防止padding撑大
     .row {
         margin-left: 10px;
         margin-right: 10px;
@@ -85,14 +86,23 @@ const toHome = (id: string) => {
     .list {
         display: flex;
         flex-direction: column;
+        margin-top: 10px;
         .item {
             display: flex;
             padding: 3%;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0; // 每项之间加分隔线
             .avatar {
-                width: 40%;
+                width: 80px;
+                height: 80px;
+                flex-shrink: 0; // 防止缩小
             }
             .name {
-                margin-left: 3%;
+                margin-left: 10px;
+                p {
+                    font-size: 16px;
+                    word-break: break-all; // 防止文字超出
+                }
             }
         }
     }

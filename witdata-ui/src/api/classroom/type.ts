@@ -3,10 +3,30 @@ import { UserVo } from "../user/type";
 export type Course = {
   id: string;
   name: string;
+  code?: string;
   description: string;
   coverImage: string;
   teacher: UserVo;
   studentCount: number;
   createTime: string;
-  code?: string; // 课程邀请码
+  term: string; // 学期
+  teacherId?: string; // 教师ID
+}
+
+export interface CourseDetailData {
+  name: string;
+  code: string;
+  term: number;
+  description: string;
+  requirements: string;
+  coverImage: string;
+  joinCode: string;
+  maxStudent: number;
+  teacherId: string;
+}
+
+export interface CourseDetailResponse {
+  code: number;
+  msg: string;
+  data: CourseDetailData;
 }

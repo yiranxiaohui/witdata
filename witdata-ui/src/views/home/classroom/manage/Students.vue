@@ -1,101 +1,4 @@
-<template>
-    <div class="student-manage">
-      <!-- <y-header title="学生管理" left-arrow @click-left="onBack" /> -->
-      <YHeader></YHeader>
-      <div class="search-bar">
-        <van-search
-          v-model="searchValue"
-          placeholder="搜索学生姓名或学号"
-          @search="onSearch"
-        />
-        <van-button type="primary" size="small" icon="plus" @click="showAddStudent = true">添加学生</van-button>
-      </div>
-      
-      <div class="student-stats">
-        <div class="stat-item">
-          <span class="label">总人数</span>
-          <span class="value">{{ totalStudents }}</span>
-        </div>
-        <div class="stat-item">
-          <span class="label">活跃人数</span>
-          <span class="value">{{ activeStudents }}</span>
-        </div>
-      </div>
-      
-      <div class="student-list">
-        <van-empty v-if="students.length === 0" description="暂无学生" />
-        
-        <van-swipe-cell v-for="student in filteredStudents" :key="student.id">
-          <van-cell>
-            <template #title>
-              <div class="student-item">
-                <van-image
-                  round
-                  width="40"
-                  height="40"
-                  :src="student.avatar || 'https://fastly.jsdelivr.net/npm/@vant/assets/cat.jpeg'"
-                />
-                <div class="student-info">
-                  <div class="student-name">{{ student.name }}</div>
-                  <div class="student-id">学号: {{ student.studentId }}</div>
-                </div>
-              </div>
-            </template>
-            <template #right-icon>
-              <van-icon name="arrow" />
-            </template>
-          </van-cell>
-          <template #right>
-            <van-button square type="danger" text="删除" @click="confirmRemoveStudent(student)" />
-          </template>
-        </van-swipe-cell>
-      </div>
-      
-      <!-- 添加学生弹窗 -->
-      <van-dialog
-        v-model:show="showAddStudent"
-        title="添加学生"
-        show-cancel-button
-        @confirm="addStudent"
-      >
-        <van-form>
-          <van-field
-            v-model="newStudent.name"
-            name="name"
-            label="姓名"
-            placeholder="请输入学生姓名"
-            :rules="[{ required: true, message: '请输入学生姓名' }]"
-          />
-          <van-field
-            v-model="newStudent.studentId"
-            name="studentId"
-            label="学号"
-            placeholder="请输入学号"
-            :rules="[{ required: true, message: '请输入学号' }]"
-          />
-          <van-field
-            v-model="newStudent.email"
-            name="email"
-            label="邮箱"
-            placeholder="请输入邮箱"
-            :rules="[{ required: true, message: '请输入邮箱' }]"
-          />
-        </van-form>
-      </van-dialog>
-      
-      <!-- 删除确认弹窗 -->
-      <van-dialog
-        v-model:show="showRemoveConfirm"
-        title="确认删除"
-        show-cancel-button
-        @confirm="removeStudent"
-      >
-        <p style="padding: 20px 16px;">确定要将学生 {{ studentToRemove?.name }} 从课程中移除吗？</p>
-      </van-dialog>
-    </div>
-  </template>
-  
-  <script setup lang="ts">
+<script setup lang="ts">
   import { ref, computed, onMounted } from 'vue';
   import { useRouter, useRoute } from 'vue-router';
   import { showToast, showSuccessToast } from 'vant';
@@ -218,6 +121,104 @@
     showSuccessToast('移除成功');
   };
   </script>
+<template>
+    <div class="student-manage">
+      <!-- <y-header title="学生管理" left-arrow @click-left="onBack" /> -->
+      <YHeader></YHeader>
+      <div class="search-bar">
+        <van-search
+          v-model="searchValue"
+          placeholder="搜索学生姓名或学号"
+          @search="onSearch"
+        />
+        <van-button type="primary" size="small" icon="plus" @click="showAddStudent = true">添加学生</van-button>
+      </div>
+      
+      <div class="student-stats">
+        <div class="stat-item">
+          <span class="label">总人数</span>
+          <span class="value">{{ totalStudents }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">活跃人数</span>
+          <span class="value">{{ activeStudents }}</span>
+        </div>
+      </div>
+      
+      <div class="student-list">
+        <van-empty v-if="students.length === 0" description="暂无学生" />
+        
+        <van-swipe-cell v-for="student in filteredStudents" :key="student.id">
+          <van-cell>
+            <template #title>
+              <div class="student-item">
+                <van-image
+                  round
+                  width="40"
+                  height="40"
+                  :src="student.avatar || 'https://fastly.jsdelivr.net/npm/@vant/assets/cat.jpeg'"
+                />
+                <div class="student-info">
+                  <div class="student-name">{{ student.name }}</div>
+                  <div class="student-id">学号: {{ student.studentId }}</div>
+                </div>
+              </div>
+            </template>
+            <template #right-icon>
+              <van-icon name="arrow" />
+            </template>
+          </van-cell>
+          <template #right>
+            <van-button square type="danger" text="删除" @click="confirmRemoveStudent(student)" />
+          </template>
+        </van-swipe-cell>
+      </div>
+      
+      <!-- 添加学生弹窗 -->
+      <van-dialog
+        v-model:show="showAddStudent"
+        title="添加学生"
+        show-cancel-button
+        @confirm="addStudent"
+      >
+        <van-form>
+          <van-field
+            v-model="newStudent.name"
+            name="name"
+            label="姓名"
+            placeholder="请输入学生姓名"
+            :rules="[{ required: true, message: '请输入学生姓名' }]"
+          />
+          <van-field
+            v-model="newStudent.studentId"
+            name="studentId"
+            label="学号"
+            placeholder="请输入学号"
+            :rules="[{ required: true, message: '请输入学号' }]"
+          />
+          <van-field
+            v-model="newStudent.email"
+            name="email"
+            label="邮箱"
+            placeholder="请输入邮箱"
+            :rules="[{ required: true, message: '请输入邮箱' }]"
+          />
+        </van-form>
+      </van-dialog>
+      
+      <!-- 删除确认弹窗 -->
+      <van-dialog
+        v-model:show="showRemoveConfirm"
+        title="确认删除"
+        show-cancel-button
+        @confirm="removeStudent"
+      >
+        <p style="padding: 20px 16px;">确定要将学生 {{ studentToRemove?.name }} 从课程中移除吗？</p>
+      </van-dialog>
+    </div>
+  </template>
+  
+  
   
   <style scoped>
   .student-manage {

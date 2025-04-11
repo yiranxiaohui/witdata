@@ -1,91 +1,4 @@
-<template>
-    <div class="teacher-manage">
-      <y-header title="教师管理" left-arrow @click-left="onBack" />
-      
-      <div class="search-bar">
-        <van-search
-          v-model="searchValue"
-          placeholder="搜索教师姓名"
-          @search="onSearch"
-        />
-        <van-button type="primary" size="small" icon="plus" @click="showAddTeacher = true">添加教师</van-button>
-      </div>
-      
-      <div class="teacher-list">
-        <van-empty v-if="teachers.length === 0" description="暂无教师" />
-        
-        <van-swipe-cell v-for="teacher in filteredTeachers" :key="teacher.id">
-          <van-cell>
-            <template #title>
-              <div class="teacher-item">
-                <van-image
-                  round
-                  width="40"
-                  height="40"
-                  :src="teacher.avatar || 'https://fastly.jsdelivr.net/npm/@vant/assets/cat.jpeg'"
-                />
-                <div class="teacher-info">
-                  <div class="teacher-name">{{ teacher.name }}</div>
-                  <div class="teacher-role">{{ teacher.isMainTeacher ? '主讲教师' : '助教' }}</div>
-                </div>
-              </div>
-            </template>
-            <template #right-icon>
-              <van-icon name="arrow" />
-            </template>
-          </van-cell>
-          <template #right>
-            <van-button square type="danger" text="删除" @click="confirmRemoveTeacher(teacher)" />
-          </template>
-        </van-swipe-cell>
-      </div>
-      
-      <!-- 添加教师弹窗 -->
-      <van-dialog
-        v-model:show="showAddTeacher"
-        title="添加教师"
-        show-cancel-button
-        @confirm="addTeacher"
-      >
-        <van-form>
-          <van-field
-            v-model="newTeacher.name"
-            name="name"
-            label="姓名"
-            placeholder="请输入教师姓名"
-            :rules="[{ required: true, message: '请输入教师姓名' }]"
-          />
-          <van-field
-            v-model="newTeacher.email"
-            name="email"
-            label="邮箱"
-            placeholder="请输入邮箱"
-            :rules="[{ required: true, message: '请输入邮箱' }]"
-          />
-          <van-field name="role" label="角色">
-            <template #input>
-              <van-radio-group v-model="newTeacher.isMainTeacher" direction="horizontal">
-                <van-radio :name="true">主讲教师</van-radio>
-                <van-radio :name="false">助教</van-radio>
-              </van-radio-group>
-            </template>
-          </van-field>
-        </van-form>
-      </van-dialog>
-      
-      <!-- 删除确认弹窗 -->
-      <van-dialog
-        v-model:show="showRemoveConfirm"
-        title="确认删除"
-        show-cancel-button
-        @confirm="removeTeacher"
-      >
-        <p style="padding: 20px 16px;">确定要将教师 {{ teacherToRemove?.name }} 从课程中移除吗？</p>
-      </van-dialog>
-    </div>
-  </template>
-  
-  <script setup lang="ts">
+<script setup lang="ts">
   import { ref, computed, onMounted } from 'vue';
   import { useRouter, useRoute } from 'vue-router';
   import { showToast, showSuccessToast } from 'vant';
@@ -200,6 +113,94 @@
     showSuccessToast('移除成功');
   };
   </script>
+<template>
+    <div class="teacher-manage">
+      <y-header title="教师管理" left-arrow @click-left="onBack" />
+      
+      <div class="search-bar">
+        <van-search
+          v-model="searchValue"
+          placeholder="搜索教师姓名"
+          @search="onSearch"
+        />
+        <van-button type="primary" size="small" icon="plus" @click="showAddTeacher = true">添加教师</van-button>
+      </div>
+      
+      <div class="teacher-list">
+        <van-empty v-if="teachers.length === 0" description="暂无教师" />
+        
+        <van-swipe-cell v-for="teacher in filteredTeachers" :key="teacher.id">
+          <van-cell>
+            <template #title>
+              <div class="teacher-item">
+                <van-image
+                  round
+                  width="40"
+                  height="40"
+                  :src="teacher.avatar || 'https://fastly.jsdelivr.net/npm/@vant/assets/cat.jpeg'"
+                />
+                <div class="teacher-info">
+                  <div class="teacher-name">{{ teacher.name }}</div>
+                  <div class="teacher-role">{{ teacher.isMainTeacher ? '主讲教师' : '助教' }}</div>
+                </div>
+              </div>
+            </template>
+            <template #right-icon>
+              <van-icon name="arrow" />
+            </template>
+          </van-cell>
+          <template #right>
+            <van-button square type="danger" text="删除" @click="confirmRemoveTeacher(teacher)" />
+          </template>
+        </van-swipe-cell>
+      </div>
+      
+      <!-- 添加教师弹窗 -->
+      <van-dialog
+        v-model:show="showAddTeacher"
+        title="添加教师"
+        show-cancel-button
+        @confirm="addTeacher"
+      >
+        <van-form>
+          <van-field
+            v-model="newTeacher.name"
+            name="name"
+            label="姓名"
+            placeholder="请输入教师姓名"
+            :rules="[{ required: true, message: '请输入教师姓名' }]"
+          />
+          <van-field
+            v-model="newTeacher.email"
+            name="email"
+            label="邮箱"
+            placeholder="请输入邮箱"
+            :rules="[{ required: true, message: '请输入邮箱' }]"
+          />
+          <van-field name="role" label="角色">
+            <template #input>
+              <van-radio-group v-model="newTeacher.isMainTeacher" direction="horizontal">
+                <van-radio :name="true">主讲教师</van-radio>
+                <van-radio :name="false">助教</van-radio>
+              </van-radio-group>
+            </template>
+          </van-field>
+        </van-form>
+      </van-dialog>
+      
+      <!-- 删除确认弹窗 -->
+      <van-dialog
+        v-model:show="showRemoveConfirm"
+        title="确认删除"
+        show-cancel-button
+        @confirm="removeTeacher"
+      >
+        <p style="padding: 20px 16px;">确定要将教师 {{ teacherToRemove?.name }} 从课程中移除吗？</p>
+      </van-dialog>
+    </div>
+  </template>
+  
+  
   
   <style scoped>
   .teacher-manage {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Choice } from '@/api/subject/type';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
 const props = defineProps<{
   choice: Choice;
@@ -16,7 +16,12 @@ const updateAnswer = (value: string | string[]) => {
   answer.value = value;
   emit('update:modelValue', value);
 };
+
+watch(() => props.modelValue, (newValue) => {
+  answer.value = newValue; // 同步更新答案
+});
 </script>
+
 
 <template>
   <van-cell-group inset>

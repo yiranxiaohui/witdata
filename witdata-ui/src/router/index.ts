@@ -175,6 +175,16 @@ const routes = [
                 component: () => import('@/views/home/classroom/list/index.vue')
             },
             {
+                name: 'coursecreat',
+                path: '/coursecreate',
+                component: () => import('@/views/home/classroom/create/index.vue'),
+            },
+            {
+                name: 'MangerCourse',
+                path: '/MangerCourse',
+                component: () => import('@/views/home/classroom/manage/Course.vue'),
+            },
+            {
                 name: 'course',
                 path: 'course',
                 component: () => import('@/views/home/classroom/course/index.vue'),

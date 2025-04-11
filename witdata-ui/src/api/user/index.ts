@@ -1,6 +1,6 @@
 import request from "@/utils/request";
 import type { UserInfo } from "./type";
-import { AxiosRequestConfig } from "axios";
+
 
 export const getUserInfo = () => {
     return request.get("/user/info");

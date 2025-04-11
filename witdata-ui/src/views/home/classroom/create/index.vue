@@ -1,9 +1,129 @@
+<script setup lang="ts">
+import { ref, computed } from 'vue';
+import { useRouter } from 'vue-router';
+import { showToast, showSuccessToast } from 'vant';
+import YHeader from '@/components/YHeader.vue';
+import type { UploaderFileListItem } from 'vant';
+import { createCourse, uploadCourseCover } from '@/api/classroom';
+import { useUserStore } from '@/store/user';
+const userStore = useUserStore();
+const teacherId = userStore.getId || '';
+
+
+const router = useRouter();
+const isSubmitting = ref(false);
+
+// 表单数据
+const formData = ref({
+  name: '',
+  code: '',
+  term: '', 
+  coverImage: [] as UploaderFileListItem[],
+  description: '',
+  requirements: '',
+  joinCode: '',
+  maxStudent: '' 
+});
+
+const afterCoverRead = async (fileItem: UploaderFileListItem) => {
+  try {
+    const fData = new FormData();
+    fData.append('cover', fileItem.file as File);
+
+    const res = await uploadCourseCover(fData);
+    if (res.code === 2000) {
+      const imageUrl = res.data;
+      fileItem.url = imageUrl;
+      formData.value.coverImage = [fileItem];
+
+      showToast('图片上传成功');
+    } else {
+      showToast(res.data.msg || '上传失败');
+    }
+  } catch (error) {
+    console.error('图片上传错误：', error);
+    showToast('图片上传失败');
+  }
+};
+const onBack = () => {
+  router.back();
+};
+
+
+const beforeCoverRead = (file: File) => {
+  const allowedTypes = ['image/jpeg', 'image/png'];
+  if (!allowedTypes.includes(file.type)) {
+    showToast('请上传 JPG 或 PNG 格式的图片');
+    return false;
+  }
+  const maxSize = 2 * 1024 * 1024;
+  if (file.size > maxSize) {
+    showToast('图片大小不能超过 2MB');
+    return false;
+  }
+  
+  return true;
+};
+
+
+const generateJoinCode = () => {
+  const code = Math.random().toString(36).substr(2, 6).toUpperCase();
+  formData.value.joinCode = code;
+};
+
+const onSubmit = async () => {
+
+  if (!formData.value.name) {
+    showToast('请输入课程名称');
+    return;
+  }
+  if (formData.value.coverImage.length === 0) {
+    showToast('请上传课程封面');
+    return;
+  }
+  
+
+  try {
+    isSubmitting.value = true;
+    
+    const coverImgItem = formData.value.coverImage[0];
+    const coverImageUrl = coverImgItem.url || coverImgItem.content || '';
+
+    const payload = {
+      name: formData.value.name,
+      code: formData.value.code,
+      term: formData.value.term, 
+      description: formData.value.description,
+      requirements: formData.value.requirements,
+      coverImage: coverImageUrl,
+      joinCode: formData.value.joinCode,
+      maxStudent: formData.value.maxStudent
+        ? Number(formData.value.maxStudent)
+        : undefined,
+      teacherId: teacherId,
+      
+    };
+    const res = await createCourse(payload);
+    console.log(payload);
+    if (res.code === 200) {
+      showSuccessToast('课程创建成功');
+      router.push('/classroom/list');
+    } else {
+      showToast(res.data.msg || '创建课程失败');
+    }
+  } catch (error) {
+    console.error('创建课程失败：', error);
+    showToast('创建失败，请重试');
+  } finally {
+    isSubmitting.value = false;
+  }
+};
+</script>
 <template>
     <div class="create-classroom">
       <y-header title="创建课程" left-arrow @click-left="onBack" />
       
       <van-form @submit="onSubmit" class="create-form">
-        <!-- 基本信息部分 -->
         <div class="form-section">
           <div class="section-title">基本信息</div>
           <van-cell-group inset>
@@ -22,38 +142,20 @@
               placeholder="请输入课程代码（选填）"
             />
             
-            <van-field
-              name="category"
-              label="课程分类"
-              is-link
-              readonly
-              :model-value="formData.category?.name"
-              placeholder="请选择课程分类"
-              @click="showCategoryPicker = true"
-            />
             
             <van-field name="term" label="学期">
               <template #input>
                 <van-radio-group v-model="formData.term" direction="horizontal">
-                  <van-radio name="first">第一学期</van-radio>
-                  <van-radio name="second">第二学期</van-radio>
+                  <van-radio name="0">第一学期</van-radio>
+                 <van-radio name="1">第二学期</van-radio>
                 </van-radio-group>
               </template>
             </van-field>
             
-            <van-field
-              readonly
-              name="time"
-              label="上课时间"
-              :model-value="getTimeText"
-              placeholder="请选择上课时间"
-              is-link
-              @click="showTimePicker = true"
-            />
+
           </van-cell-group>
         </div>
-        
-        <!-- 课程封面部分 -->
+
         <div class="form-section">
           <div class="section-title">课程封面</div>
           <div class="cover-upload">
@@ -74,8 +176,7 @@
             </van-uploader>
           </div>
         </div>
-        
-        <!-- 课程简介部分 -->
+
         <div class="form-section">
           <div class="section-title">课程简介</div>
           <van-cell-group inset>
@@ -98,7 +199,6 @@
           </van-cell-group>
         </div>
         
-        <!-- 课程设置部分 -->
         <div class="form-section">
           <div class="section-title">课程设置</div>
           <van-cell-group inset>
@@ -132,7 +232,7 @@
             </van-field>
             
             <van-field
-              v-model.number="formData.maxStudents"
+              v-model.number="formData.maxStudent"
               type="digit"
               label="人数上限"
               placeholder="不填则不限制"
@@ -147,210 +247,10 @@
           </van-button>
         </div>
       </van-form>
-      
-      <!-- 分类选择弹窗 -->
-      <van-popup v-model:show="showCategoryPicker" position="bottom">
-        <van-picker
-          :columns="categoryColumns"
-          @confirm="onCategoryConfirm"
-          @cancel="showCategoryPicker = false"
-          :default-index="categoryDefaultIndex"
-        />
-      </van-popup>
-      
-      <!-- 时间选择弹窗 -->
-      <van-popup v-model:show="showTimePicker" position="bottom">
-        <van-picker
-          :columns="timeColumns"
-          @confirm="onTimeConfirm"
-          @cancel="showTimePicker = false"
-          :default-index="timeDefaultIndex"
-        />
-      </van-popup>
     </div>
   </template>
   
-  <script setup lang="ts">
-  import { ref, computed } from 'vue';
-  import { useRouter } from 'vue-router';
-  import { showToast, showSuccessToast } from 'vant';
-  import YHeader from '@/components/YHeader.vue';
-  import type { UploaderFileListItem } from 'vant';
-  
-  interface Category {
-    id: string;
-    name: string;
-  }
-  
-  interface CourseTime {
-    day: number;
-    startTime: string;
-    endTime: string;
-  }
-  
-  const router = useRouter();
-  const isSubmitting = ref(false);
-  
-  // 表单数据
-  const formData = ref({
-    name: '',
-    code: '',
-    category: null as Category | null,
-    term: 'first',
-    time: null as CourseTime | null,
-    coverImage: [] as UploaderFileListItem[],
-    description: '',
-    requirements: '',
-    allowFreeJoin: true,
-    enableAssignmentGrading: true,
-    enableExam: true,
-    joinCode: '',
-    maxStudents: ''
-  });
-  
-  // 分类选择相关
-  const showCategoryPicker = ref(false);
-  const categoryColumns = [
-    { text: '计算机科学', value: '1' },
-    { text: '软件工程', value: '2' },
-    { text: '人工智能', value: '3' },
-    { text: '数据科学', value: '4' },
-    { text: '网络安全', value: '5' }
-  ];
-  const categoryDefaultIndex = ref(0);
-  
-  // 时间选择相关
-  const showTimePicker = ref(false);
-  const weekdays = ['周一', '周二', '周三', '周四', '周五'];
-  const timeSlots = [
-    '08:00-09:40',
-    '10:00-11:40',
-    '14:00-15:40',
-    '16:00-17:40',
-    '19:00-20:40'
-  ];
-  
-  const timeColumns = [
-    {
-      values: weekdays,
-      defaultIndex: 0
-    },
-    {
-      values: timeSlots,
-      defaultIndex: 0
-    }
-  ];
-  const timeDefaultIndex = ref(0);
-  
-  // 计算属性：显示的时间文本
-  const getTimeText = computed(() => {
-    if (!formData.value.time) return '';
-    const weekday = weekdays[formData.value.time.day];
-    return `${weekday} ${formData.value.time.startTime}-${formData.value.time.endTime}`;
-  });
-  
-  // 返回上一页
-  const onBack = () => {
-    router.back();
-  };
-  
-  // 分类选择确认
-  const onCategoryConfirm = (value: { text: string; value: string }) => {
-    formData.value.category = {
-      id: value.value,
-      name: value.text
-    };
-    showCategoryPicker.value = false;
-  };
-  
-  // 时间选择确认
-  const onTimeConfirm = (values: string[]) => {
-    const [weekday, timeSlot] = values;
-    const weekdayIndex = weekdays.indexOf(weekday);
-    const [startTime, endTime] = timeSlot.split('-');
-    
-    formData.value.time = {
-      day: weekdayIndex,
-      startTime,
-      endTime
-    };
-    showTimePicker.value = false;
-  };
-  
-  // 封面上传前的验证
-  const beforeCoverRead = (file: File) => {
-    // 验证文件类型
-    const allowedTypes = ['image/jpeg', 'image/png'];
-    if (!allowedTypes.includes(file.type)) {
-      showToast('请上传 JPG 或 PNG 格式的图片');
-      return false;
-    }
-    
-    // 验证文件大小（最大 2MB）
-    const maxSize = 2 * 1024 * 1024;
-    if (file.size > maxSize) {
-      showToast('图片大小不能超过 2MB');
-      return false;
-    }
-    
-    return true;
-  };
-  
-  // 封面上传后的处理
-  const afterCoverRead = (file: UploaderFileListItem) => {
-    // 实际项目中这里应该调用API上传图片
-    console.log('上传图片:', file);
-  };
-  
-  // 生成加课验证码
-  const generateJoinCode = () => {
-    const code = Math.random().toString(36).substr(2, 6).toUpperCase();
-    formData.value.joinCode = code;
-  };
-  
-  // 表单提交
-  const onSubmit = async () => {
-    // 表单验证
-    if (!formData.value.category) {
-      showToast('请选择课程分类');
-      return;
-    }
-    
-    if (!formData.value.time) {
-      showToast('请选择上课时间');
-      return;
-    }
-    
-    if (formData.value.coverImage.length === 0) {
-      showToast('请上传课程封面');
-      return;
-    }
-    
-    if (!formData.value.allowFreeJoin && !formData.value.joinCode) {
-      showToast('请生成加课验证码');
-      return;
-    }
-    
-    try {
-      isSubmitting.value = true;
-      
-      // 实际项目中这里应该调用API创建课程
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      showSuccessToast('课程创建成功');
-      
-      // 跳转到课程列表页
-      router.push({
-        path: '/classroom/list'
-      });
-    } catch (error) {
-      console.error('创建课程失败:', error);
-      showToast('创建失败，请重试');
-    } finally {
-      isSubmitting.value = false;
-    }
-  };
-  </script>
+ 
   
   <style scoped>
   .create-classroom {

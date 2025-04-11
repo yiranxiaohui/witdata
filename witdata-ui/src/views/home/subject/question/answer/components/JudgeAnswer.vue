@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
 const props = defineProps<{
     modelValue: string;
@@ -13,6 +13,10 @@ const updateAnswer = (value: string) => {
     answer.value = value;
     emit('update:modelValue', value);
 };
+
+watch(() => props.modelValue, (newValue) => {
+    answer.value = newValue; // 同步更新答案
+});
 </script>
 
 <template>

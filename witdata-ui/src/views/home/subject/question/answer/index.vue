@@ -94,6 +94,7 @@ onMounted(async () => {
 watch(currentIndex, async () => {
   const currentId = questionIdList.value[currentIndex.value];
   if (currentId) {
+    answer.value = question.value.type === "Choice" && question.value.answer.includes(",") ? [] : ''; // 清空答案
     await fetchQuestionInfo(currentId); 
   }
 });

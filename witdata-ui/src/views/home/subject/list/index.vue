@@ -21,7 +21,6 @@ const back = () => {
         </div>
     </div>
         <MySubjectList></MySubjectList>
-        <p>题单列表</p>
     </div>
 </template>
 

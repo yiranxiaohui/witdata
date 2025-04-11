@@ -1,3 +1,42 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { showToast, showFailToast } from 'vant';
+import YHeader from '@/components/YHeader.vue';
+
+// 引入API（根据项目实际情况可能需要创建）
+// import { joinCourse } from '@/api/classroom';
+
+const router = useRouter();
+const courseCode = ref('');
+
+const onBack = () => {
+  router.back();
+};
+
+const onSubmit = async () => {
+  try {
+    // TODO: 调用加入课程API
+    // const result = await joinCourse(courseCode.value);
+    
+    // 模拟API调用
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    showToast({
+      type: 'success',
+      message: '加入课程成功',
+      onClose: () => {
+        router.push({
+          name: 'classroomList'
+        });
+      }
+    });
+  } catch (error) {
+    console.error('加入课程失败', error);
+    showFailToast('加入课程失败，请检查课程码是否正确');
+  }
+};
+</script>
 <template>
     <YHeader></YHeader>
     <div class="join-course-container">
@@ -32,45 +71,7 @@
     </div>
   </template>
   
-  <script setup lang="ts">
-  import { ref } from 'vue';
-  import { useRouter } from 'vue-router';
-  import { showToast, showFailToast } from 'vant';
-  import YHeader from '@/components/YHeader.vue';
-  
-  // 引入API（根据项目实际情况可能需要创建）
-  // import { joinCourse } from '@/api/classroom';
-  
-  const router = useRouter();
-  const courseCode = ref('');
-  
-  const onBack = () => {
-    router.back();
-  };
-  
-  const onSubmit = async () => {
-    try {
-      // TODO: 调用加入课程API
-      // const result = await joinCourse(courseCode.value);
-      
-      // 模拟API调用
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      showToast({
-        type: 'success',
-        message: '加入课程成功',
-        onClose: () => {
-          router.push({
-            name: 'classroomList'
-          });
-        }
-      });
-    } catch (error) {
-      console.error('加入课程失败', error);
-      showFailToast('加入课程失败，请检查课程码是否正确');
-    }
-  };
-  </script>
+ 
   
   <style scoped>
   .join-course-container {

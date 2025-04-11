@@ -1,17 +1,15 @@
 import request from "@/utils/request";
 import { Question, Subject } from "./type";
 
-export const createSubject = (Subject: Subject, avatar: File) => {
-    return request.post("/subject/create", {
-        "name": Subject.name,
-        "avatar": avatar,
-    }, {
-        headers: {
-            "Content-Type": "multipart/form-data"
-        },
-        timeout: 60000
+export const createSubject = (subject: Subject, avatar: File) => {
+    const formData = new FormData();
+    formData.append("avatar", avatar);
+    const url = `/subject/create?name=${encodeURIComponent(subject.name)}`;
+    return request.post(url, formData, {
+        timeout: 60000,
     });
 }
+
 
 export const getSubjectList = () => {
     return request.get("/subject/list");
@@ -26,7 +24,7 @@ export const getSubjectInfo = (id: string) => {
 }
 
 export const getQuestionListBySubjectId = (subjectId: string) => {
-    return request.get("/question/list", {
+    return request.get("/question/list/type", {
         params: {
             "subjectId": subjectId
         }
