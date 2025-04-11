@@ -40,64 +40,25 @@ public class CourseUsersServiceImpl implements CourseUsersService {
     private final UserBaseService userBaseService;
     private final CoursesBaseService coursesBaseService;
 
+
     @Override
-    public Boolean addTeacher(Long courseId, Long teacherId) {
-        // 判断教师是否存在
-        if (ObjectUtils.isEmpty(teacherId)) throw new GlobalException(Status.PARAMERROR);
-        Boolean exists = userBaseService.exists(new QueryWrapper().eq("id", teacherId));
+    public Boolean addUser(Long courseId, Long userId, Integer type) {
+        // 判断用户是否存在
+        if (ObjectUtils.isEmpty(userId)) throw new GlobalException(Status.PARAMERROR);
+        Boolean exists = userBaseService.exists(new QueryWrapper().eq("id", userId));
         if (!exists) throw new GlobalException(Status.USERNOTFOUND);
-        // 添加教师
-        return courseMembersBaseService.save(new TCourseMembers(IdUtils.createId(), courseId, teacherId, 0, Timestamp.valueOf(LocalDateTime.now()), true));
+        // 添加用户
+        return courseMembersBaseService.save(new TCourseMembers(IdUtils.createId(), courseId, userId, type, Timestamp.valueOf(LocalDateTime.now()), true));
     }
 
     @Override
-    public Boolean addStudent(Long courseId, Long studentId) {
-        // 判断学生是否存在
-        if (ObjectUtils.isEmpty(studentId)) throw new GlobalException(Status.PARAMERROR);
-        Boolean exists = userBaseService.exists(new QueryWrapper().eq("id", studentId));
+    public Boolean removeUser(Long courseId, Long userId) {
+        // 判断用户是否存在
+        if (ObjectUtils.isEmpty(userId)) throw new GlobalException(Status.PARAMERROR);
+        Boolean exists = courseMembersBaseService.exists(new QueryWrapper().eq("course_id", courseId).eq("user_id", userId));
         if (!exists) throw new GlobalException(Status.USERNOTFOUND);
-        // 添加学生
-        return courseMembersBaseService.save(new TCourseMembers(IdUtils.createId(), courseId, studentId, 1, Timestamp.valueOf(LocalDateTime.now()), true));
-    }
-    
-    @Override
-    public Boolean addAssistant(Long courseId, Long assistantId) {
-        // 判断助教是否存在
-        if (ObjectUtils.isEmpty(assistantId)) throw new GlobalException(Status.PARAMERROR);
-        Boolean exists = userBaseService.exists(new QueryWrapper().eq("id", assistantId));
-        if (!exists) throw new GlobalException(Status.USERNOTFOUND);
-        // 添加助教
-        return courseMembersBaseService.save(new TCourseMembers(IdUtils.createId(), courseId, assistantId, 2, Timestamp.valueOf(LocalDateTime.now()), true));
-    }
-
-    @Override
-    public Boolean removeTeacher(Long courseId, Long teacherId) {
-        // 判断教师是否存在
-        if (ObjectUtils.isEmpty(teacherId)) throw new GlobalException(Status.PARAMERROR);
-        Boolean exists = userBaseService.exists(new QueryWrapper().eq("id", teacherId));
-        if (!exists) throw new GlobalException(Status.USERNOTFOUND);
-        // 删除教师
-        return courseMembersBaseService.remove(new QueryWrapper().eq("course_id", courseId).eq("user_id", teacherId));
-    }
-
-    @Override
-    public Boolean removeAssistant(Long courseId, Long assistantId) {
-        // 判断助教是否存在
-        if (ObjectUtils.isEmpty(assistantId)) throw new GlobalException(Status.PARAMERROR);
-        Boolean exists = courseMembersBaseService.exists(new QueryWrapper().eq("course_id", courseId).eq("user_id", assistantId));
-        if (!exists) throw new GlobalException(Status.USERNOTFOUND);
-        // 删除助教
-        return courseMembersBaseService.remove(new QueryWrapper().eq("course_id", courseId).eq("user_id", assistantId));
-    }
-
-    @Override
-    public Boolean removeStudent(Long courseId, Long studentId) {
-        // 判断学生是否存在
-        if (ObjectUtils.isEmpty(studentId)) throw new GlobalException(Status.PARAMERROR);
-        Boolean exists = courseMembersBaseService.exists(new QueryWrapper().eq("course_id", courseId).eq("user_id", studentId));
-        if (!exists) throw new GlobalException(Status.USERNOTFOUND);
-        // 删除学生
-        return courseMembersBaseService.remove(new QueryWrapper().eq("course_id", courseId).eq("user_id", studentId));
+        // 删除用户
+        return courseMembersBaseService.remove(new QueryWrapper().eq("course_id", courseId).eq("user_id", userId));
     }
 
     @Override
@@ -111,44 +72,16 @@ public class CourseUsersServiceImpl implements CourseUsersService {
         List<Long> courseIds = list.stream().map(TCourseMembers::getCourseId).collect(Collectors.toList());
         return coursesBaseService.listByIds(courseIds).stream().map(CourseVo::new).collect(Collectors.toList());
     }
-
     @Override
-    public List<UserVo> getCourseTeacherList(Long teacherId) {
-        // 判断教师是否存在
-        if (ObjectUtils.isEmpty(teacherId)) throw new GlobalException(Status.PARAMERROR);
-        Boolean exists = courseMembersBaseService.exists(new QueryWrapper().eq("user_id", teacherId).eq("role", 0));
-        if (!exists) throw new GlobalException(Status.USERNOTFOUND);
-        // 获取教师课程列表
-        List<TCourseMembers> list = courseMembersBaseService.list(new QueryWrapper().eq("user_id", teacherId).eq("role", 0));
+    public List<UserVo> getCourseUserList(Long courseId, Integer type) {
+        // 判断课程是否存在
+        if (ObjectUtils.isEmpty(courseId)) throw new GlobalException(Status.PARAMERROR);
+        Boolean exists = coursesBaseService.exists(new QueryWrapper().eq("id", courseId));
+        if (!exists) throw new GlobalException(Status.COURSENOTFOUND);
+        // 获取课程用户列表
+        List<TCourseMembers> list = courseMembersBaseService.list(new QueryWrapper().eq("course_id", courseId).eq("role", type));
         List<Long> userIds = list.stream().map(TCourseMembers::getUserId).collect(Collectors.toList());
         List<TUser> tUserList = userBaseService.listByIds(userIds);
         return UserMapper.INSTANCE.toUserVoList(tUserList);
     }
-
-    @Override
-    public List<UserVo> getCourseStudentList(Long studentId) {
-        // 判断学生是否存在
-        if (ObjectUtils.isEmpty(studentId)) throw new GlobalException(Status.PARAMERROR);
-        Boolean exists = courseMembersBaseService.exists(new QueryWrapper().eq("user_id", studentId).eq("role", 1));
-        if (!exists) throw new GlobalException(Status.USERNOTFOUND);
-        // 获取学生课程列表
-        List<TCourseMembers> list = courseMembersBaseService.list(new QueryWrapper().eq("user_id", studentId).eq("role", 1));
-        List<Long> userIds = list.stream().map(TCourseMembers::getUserId).collect(Collectors.toList());
-        List<TUser> tUserList = userBaseService.listByIds(userIds);
-        return UserMapper.INSTANCE.toUserVoList(tUserList);
-    }
-
-    @Override
-    public List<UserVo> getCourseAssistantList(Long assistantId) {
-        // 判断助教是否存在
-        if (ObjectUtils.isEmpty(assistantId)) throw new GlobalException(Status.PARAMERROR);
-        Boolean exists = courseMembersBaseService.exists(new QueryWrapper().eq("user_id", assistantId).eq("role", 2));
-        if (!exists) throw new GlobalException(Status.USERNOTFOUND);
-        // 获取助教课程列表
-        List<TCourseMembers> list = courseMembersBaseService.list(new QueryWrapper().eq("user_id", assistantId).eq("role", 2));
-        List<Long> userIds = list.stream().map(TCourseMembers::getUserId).collect(Collectors.toList());
-        List<TUser> tUserList = userBaseService.listByIds(userIds);
-        return UserMapper.INSTANCE.toUserVoList(tUserList);
-    }
-
 }
