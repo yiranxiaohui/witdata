@@ -83,7 +83,7 @@ public class SubjectServiceImpl implements SubjectService {
     @Override
     public void removeSubject(Long id) {
         // 根据id删除所有题目
-        questionBaseService.remove(new QueryWrapper().eq("subject_id", id));
+        questionBaseService.remove(new QueryWrapper().eq("id", id));
         // 根据id删除题集
         SubjectBaseService.removeById(id);
     }
