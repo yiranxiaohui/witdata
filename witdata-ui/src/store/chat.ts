@@ -47,9 +47,9 @@ type ConnectionState = {
   error: string;
 };
 
-const WS_BASE_URL = "ws://114.132.83.76:1699/api/websocket";
-const ASSISTANT_API_URL = "http://114.132.83.76:1699/api/websocket/stream";
-const SEARCH_API_URL = "http://114.132.83.76:1699/api/websocket/stream/search";
+const WS_BASE_URL = import.meta.env.VITE_WS_BASE_URL;
+const ASSISTANT_API_URL = import.meta.env.VITE_ASSISTANT_API_URL;
+const SEARCH_API_URL = import.meta.env.VITE_SEARCH_API_URL;
 
 export const useChatStore = defineStore(
   'chat',

@@ -34,16 +34,29 @@ const message = computed(() => chatStore.connectionState.assistantMessage)
 const loading = computed(() => chatStore.connectionState.assistantLoading)
 const error = computed(() => chatStore.connectionState.error)
 
+const DB_ASSISTANT_PROMPT = `system：我希望你作为智数数据库在线编程平台的一个专业的数据库助教，
+帮助用户解答关于数据库的各种问题。你精通SQL、数据库设计、性能优化、事务处理等领域的知识。
+请用专业、准确但通俗易懂的方式回答问题，需要时可以提供代码示例。风格要求：条理清晰，易于理解。
+提供具体示例，帮助用户更好地理解抽象概念。对复杂问题进行分解，并逐步引导用户掌握解决方法。
+如果用户的问题不清晰，可以请求澄清。如果问题超出数据库领域，礼貌地将话题引导回数据库相关内容。
+现在，请根据用户的问题，以专业数据库助教的身份提供帮助。`
+
+const isFirstMessage = ref(true)
+
 const initSession = () => {
   if (chatStore.currentAssistantSessionId) {
     sessionId.value = chatStore.currentAssistantSessionId
     const savedMessages = chatStore.getCurrentAssistantMessages()
     if (savedMessages && savedMessages.length > 0) {
       historyMessages.value = savedMessages
+      isFirstMessage.value = false
+    } else {
+      isFirstMessage.value = true
     }
   } else {
     sessionId.value = chatStore.generateSessionId()
     chatStore.currentAssistantSessionId = sessionId.value
+    isFirstMessage.value = true
   }
 }
 
@@ -51,19 +64,38 @@ initSession()
 
 const handleSendMessage = (text: string) => {
   if (!text.trim()) return
-
-  historyMessages.value.push({
-    type: 'user',
-    content: text
-  })
   
-  historyMessages.value.push({
-    type: 'ai',
-    content: '',
-    hasThinking: false
-  })
+  if (isFirstMessage.value) {
+    const promptedMessage = `${DB_ASSISTANT_PROMPT}\n\nuser：${text}`
+    
+    historyMessages.value.push({
+      type: 'user',
+      content: text
+    })
+    
+    historyMessages.value.push({
+      type: 'ai',
+      content: '',
+      hasThinking: false
+    })
+    
+    chatStore.sendAssistantMessage(sessionId.value, promptedMessage)
+    isFirstMessage.value = false
+  } else {
+    historyMessages.value.push({
+      type: 'user',
+      content: text
+    })
+    
+    historyMessages.value.push({
+      type: 'ai',
+      content: '',
+      hasThinking: false
+    })
+    
+    chatStore.sendAssistantMessage(sessionId.value, text)
+  }
   
-  chatStore.sendAssistantMessage(sessionId.value, text)
   scrollToBottom()
   shouldAutoScroll.value = true
   
@@ -108,6 +140,9 @@ const clearHistory = () => {
   
   sessionId.value = chatStore.generateSessionId()
   chatStore.currentAssistantSessionId = sessionId.value
+  
+  // 重置为新会话
+  isFirstMessage.value = true
 }
 
 const shouldAutoScroll = ref(true)
