@@ -26,13 +26,14 @@ import java.util.List;
 
 import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.mysql.base.service.QuestionBaseService;
+import com.witdata.mysql.base.service.SubjectQuestionBaseService;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class SubjectServiceImpl implements SubjectService {
     private final SubjectBaseService SubjectBaseService;
-    private final QuestionBaseService questionBaseService;
+    private final SubjectQuestionBaseService subjectQuestionBaseService;
     private final FileService fileService;
     private final UserService userService;
     private final IdUtils idUtils;
@@ -83,7 +84,7 @@ public class SubjectServiceImpl implements SubjectService {
     @Override
     public void removeSubject(Long id) {
         // 根据id删除所有题目
-        questionBaseService.remove(new QueryWrapper().eq("id", id));
+        subjectQuestionBaseService.remove(new QueryWrapper().eq("subject_id", id));
         // 根据id删除题集
         SubjectBaseService.removeById(id);
     }
