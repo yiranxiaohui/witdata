@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { v4 as uuidv4 } from 'uuid'
 import { ref } from 'vue'
 import type { PersistenceOptions } from 'pinia-plugin-persistedstate'
+import { useUserStore } from './user';
 
 type MessageType = {
   type: 'user' | 'ai';
@@ -44,12 +45,21 @@ type ConnectionState = {
   searchMessage: string;
   assistantLoading: boolean;
   searchLoading: boolean;
+  references: FileReference[];
   error: string;
 };
+
+type FileReference = {
+  fileName: string
+  type: 'code' | 'document' | 'image'
+  content: string
+}
 
 const WS_BASE_URL = import.meta.env.VITE_WS_BASE_URL;
 const ASSISTANT_API_URL = import.meta.env.VITE_ASSISTANT_API_URL;
 const SEARCH_API_URL = import.meta.env.VITE_SEARCH_API_URL;
+const DIFY_API_KEY = 'app-zfSg9FueN3i8dwwtbaGeD8vK';
+const DIFY_API_URL = import.meta.env.VITE_DIFY_API_URL;
 
 export const useChatStore = defineStore(
   'chat',
@@ -70,7 +80,22 @@ export const useChatStore = defineStore(
       searchMessage: '',
       assistantLoading: false,
       searchLoading: false,
+      references: [],
       error: ''
+    });
+
+    const difyConnectionState = ref<ConnectionState>({
+      socket: null,
+      isAssistantConnected: false,
+      isSearchConnected: false,
+      assistantSessionId: '',
+      searchSessionId: '',
+      assistantMessage: '',
+      searchMessage: '',
+      assistantLoading: false,
+      searchLoading: false,
+      error: '',
+      references: []
     });
 
     const generateSessionId = (): string => {
@@ -289,6 +314,88 @@ export const useChatStore = defineStore(
         closeWebSocket();
       }
     };
+    const sendDifyMessage = async (sessionId: string, messageText: string) => {
+      if (!messageText.trim()) {
+        connectionState.value.error = '消息不能为空';
+        return;
+      }
+
+      connectionState.value.assistantLoading = true;
+      connectionState.value.assistantMessage = '';
+
+      try {
+        // const wsConnected = connectWebSocket(sessionId, 'assistant');
+        // if (!wsConnected) {
+        //   throw new Error('WebSocket连接失败');
+        // }
+
+        console.log('发送AI助教POST请求到:', DIFY_API_URL);
+        const response = await fetch(`${DIFY_API_URL}/chat-messages`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${DIFY_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            conversation_id: "",
+            inputs: {},
+            query: messageText,
+            response_mode: 'streaming',
+            user: useUserStore().user.id ? useUserStore().user.id : '1234567890',
+          }),
+        })
+
+        if (!response.ok) {
+          throw new Error(`HTTP错误: ${response.status}`);
+        }
+
+        const reader = response.body?.getReader()
+        let assistantMessage = ''
+        let references: FileReference[] = []
+        while (reader) {
+          const { done, value } = await reader.read()
+          if (done) break
+    
+          const chunk = new TextDecoder().decode(value)
+          const lines = chunk.split('\n').filter(line => line.trim())
+    
+          for (const line of lines) {
+            if (line.startsWith('data: ')) {
+              try {
+                const data = JSON.parse(line.slice(5))
+                if (data.event === 'message') {
+                  assistantMessage += data.answer
+                  // 更新最后一条消息
+                  connectionState.value.assistantMessage = assistantMessage
+                } else if (data.event === 'message_end') {
+                  connectionState.value.assistantSessionId = data.conversation_id
+                  // 处理文件引用（这里使用示例数据，实际应该从 API 响应中获取）
+                  if (data.metadata) {
+                    // references = data.metadata.retriever_resources
+                    const retriever_resources = data.metadata.retriever_resources   
+                    references = retriever_resources.map((resource: any) => ({
+                      fileName: resource.document_name,
+                      type: resource.data_source_type,
+                      content: resource.content
+                    }))
+                  }
+                }
+                // 完成思考，更新消息
+                connectionState.value.assistantLoading = false
+                connectionState.value.references = references
+              } catch (e) {
+                console.error('解析响应数据失败:', e)
+              }
+            }
+          }
+        }
+      } catch (err) {
+        console.error('发送AI助教消息失败:', err);
+        connectionState.value.error = `发送消息失败: ${err instanceof Error ? err.message : String(err)}`;
+        connectionState.value.assistantLoading = false;
+        // closeWebSocket();
+      }
+    };
 
     const sendSearchMessage = async (sessionId: string, messageText: string) => {
       if (!messageText.trim()) {
@@ -342,6 +449,7 @@ export const useChatStore = defineStore(
       currentAssistantSessionId,
       currentSearchSessionId,
       connectionState,
+      difyConnectionState,
 
       generateSessionId,
       getCurrentAssistantMessages,
@@ -355,6 +463,7 @@ export const useChatStore = defineStore(
       getSearchSessionList,
 
       sendAssistantMessage,
+      sendDifyMessage,
       sendSearchMessage,
       stopStream,
       closeWebSocket,

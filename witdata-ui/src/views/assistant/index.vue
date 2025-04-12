@@ -80,6 +80,7 @@ const handleSendMessage = (text: string) => {
     })
     
     chatStore.sendAssistantMessage(sessionId.value, promptedMessage)
+    // chatStore.sendDifyMessage(sessionId.value, promptedMessage)
     isFirstMessage.value = false
   } else {
     historyMessages.value.push({
@@ -94,6 +95,7 @@ const handleSendMessage = (text: string) => {
     })
     
     chatStore.sendAssistantMessage(sessionId.value, text)
+    // chatStore.sendDifyMessage(sessionId.value, text)
   }
   
   scrollToBottom()
