@@ -32,7 +32,6 @@ const back = () => {
     align-items: center;
     border-bottom: 1px rgba(0, 0, 0, 0.13) solid;
     width: 100%;
-    padding: 10px;
     position: relative; /* 为子元素的绝对定位提供参考 */
     .icon {
         position: absolute; /* 绝对定位 */

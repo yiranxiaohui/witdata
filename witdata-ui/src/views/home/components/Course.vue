@@ -1,8 +1,19 @@
+<script setup lang="ts">
+import { router } from '@/router';
+
+
+const toHome = () => {
+    router.push({
+        name: 'CourseHome'
+    });
+}
+</script>
+
 <template>
     <div class="course-container">
         <div class="course">
             <p class="text">课程推荐</p>
-            <div class="item">
+            <div class="item" @click="toHome">
                 <div class="image">
                     <van-image :src="'course-1.jpg'" fit="contain"/>
                 </div>

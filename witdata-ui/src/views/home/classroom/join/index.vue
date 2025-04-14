@@ -38,7 +38,6 @@ const onSubmit = async () => {
 };
 </script>
 <template>
-    <YHeader></YHeader>
     <div class="join-course-container">
       <!-- <y-header title="加入课程" left-arrow @click-left="onBack" /> -->
       

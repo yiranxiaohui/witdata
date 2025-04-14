@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { getQuestionListBySubjectId, deleteQuestion } from '@/api/subject';
 import { Question } from '@/api/subject/type';
-import YHeader from '@/components/YHeader.vue';
+import YHeader from '@/components/YHeader.vue'
 import { router } from '@/router';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
@@ -76,6 +76,7 @@ const handleDelete = (questionId: string) => {
 .content {
     display: flex;
     flex-direction: column;
+    width: 94%;
     .top {
         display: flex;
         flex-direction: column;
@@ -90,7 +91,7 @@ const handleDelete = (questionId: string) => {
     .list {
         display: flex;
         flex-direction: column;
-        margin: 0 3%;
+        margin: 3%;
         .item {
             display: flex;
             justify-content: space-between;

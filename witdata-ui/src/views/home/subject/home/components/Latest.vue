@@ -53,6 +53,7 @@ onMounted(() => {
     .list {
         .item {
             border-radius: 15px;
+            margin-top: 3%;
         }
     }
     .title {
