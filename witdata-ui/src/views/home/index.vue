@@ -21,7 +21,7 @@ const value = ref('');
         </div>
         <Module style="margin-bottom: 3%;"></Module>
         <Course style="padding-bottom: 3%;"></Course>
-        <Article></Article>
+        <!-- <Article></Article> -->
         <UpdateVersion></UpdateVersion>
     </div>
 </template>

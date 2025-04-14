@@ -7,6 +7,7 @@ import YUserInfoEdit from './components/YUserInfoEdit.vue';
 import YPasswordEdit from './components/YPasswordEdit.vue';
 import type { Role, UserRole } from '@/api/auth/type';
 import { addOneUserRole, getRoleList } from '@/api/auth';
+import type { Result } from '@/utils/request';
 
 const tableData = ref([] as UserInfo[]);
 const drawer = ref(false);
@@ -58,10 +59,11 @@ const resetPassword = (userInfo: UserInfo) => {
 
 const addUserRole = () => {
     addOneUserRole(userRole.value).then((res) => {
-        if (res.code === 5200) {
-            ElMessage.success(res.msg);
+        const {code, msg} = res as Result;
+        if (code === 5200) {
+            ElMessage.success(msg);
         } else {
-            ElMessage.error("错误码:"+res.code+"\n错误信息: "+res.msg);
+            ElMessage.error("错误码:"+code+"\n错误信息: "+msg);
         }
     });
     dialogFormVisible.value = false;
@@ -96,7 +98,7 @@ const addUserRole = () => {
                 </template>
             </el-dialog>
         </div>
-        <el-table :data="tableData" style="width: 100%" stripe border>
+        <el-table :data="tableData" style="width: 100%" stripe border class="table">
             <el-table-column prop="nickname" label="昵称" />
             <el-table-column prop="username" label="用户名" />
             <el-table-column prop="sex" label="性别" />
@@ -125,8 +127,14 @@ const addUserRole = () => {
 .content {
     background-color: white;
     padding: 1%;
+    height: 98%;
     .header {
         padding: 1%;
+        height: 8%;
+    }
+    .table {
+        overflow-y: scroll;
+        height: 90%;
     }
 }
 </style>
