@@ -1,12 +1,13 @@
 package com.witdata.common.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
+import com.witdata.common.domain.dto.RoleDto;
+import com.witdata.common.service.RoleService;
 import com.witdata.mysql.base.service.RoleBaseService;
 import com.witdata.mysql.base.service.UserBaseService;
 import com.witdata.mysql.base.service.UserFollowBaseService;
 import com.witdata.mysql.base.service.UserRoleBaseService;
 import com.witdata.common.domain.Status;
-import com.witdata.mysql.domain.entity.TRole;
 import com.witdata.mysql.domain.entity.TUser;
 import com.witdata.common.domain.dto.UserDto;
 import com.witdata.mysql.domain.entity.TUserFollow;
@@ -20,17 +21,20 @@ import com.witdata.common.util.IdUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
     private final UserBaseService userBaseService;
+    private final RoleService roleService;
     private final UserFollowBaseService userFollowBaseService;
     private final UserRoleBaseService userRoleBaseService;
     private final RoleBaseService roleBaseService;
@@ -60,6 +64,7 @@ public class UserServiceImpl implements UserService {
         if (exists){
             Long roleId = userRoleBaseService.getOne(new QueryWrapper().eq("user_id",userId)).getRoleId();
             userDto.setRoleCode(roleBaseService.getById(roleId).getCode()); ;
+            userDto.setRole(roleService.getRoleSetByUserId(userId));
         }
         return userDto;
     }
@@ -110,7 +115,13 @@ public class UserServiceImpl implements UserService {
     @Override
     public List<UserDto> getUserInfoList() {
         List<TUser> tUserList = userBaseService.list();
-        return UserMapper.INSTANCE.toUserDtoList(tUserList);
+        if (CollectionUtils.isEmpty(tUserList)) throw new GlobalException(Status.USERIDNOTFOUND);
+        List<UserDto> userDtoList = new ArrayList<>();
+        tUserList.forEach(tUser -> {
+            UserDto userDto = getUserInfoById(tUser.getId());
+            userDtoList.add(userDto);
+        });
+        return userDtoList;
     }
 
     @Override
@@ -138,5 +149,10 @@ public class UserServiceImpl implements UserService {
         Long userId = idUtils.getUserIdByRequest();
         String url = fileService.uploadAvatar(avatar, userId);
         userBaseService.updateById(TUser.builder().id(userId).avatar(url).build());
+    }
+
+    @Override
+    public List<RoleDto> getRoleByUserId(Long userId) {
+        return List.of();
     }
 }

@@ -39,7 +39,7 @@ const onSubmit = async () => {
 </script>
 <template>
     <div class="join-course-container">
-      <!-- <y-header title="加入课程" left-arrow @click-left="onBack" /> -->
+      <YHeader name="加入课堂"></YHeader>
       
       <div class="join-form">
         <van-form @submit="onSubmit">

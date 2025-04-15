@@ -1,5 +1,6 @@
 package com.witdata.common.service;
 
+import com.witdata.common.domain.dto.RoleDto;
 import com.witdata.common.domain.dto.UserDto;
 import com.witdata.common.domain.vo.UserVo;
 import org.springframework.web.multipart.MultipartFile;
@@ -31,4 +32,6 @@ public interface UserService {
     void editUserInfoByUserId(UserDto userDto);
 
     void uploadAvatar(MultipartFile avatar);
+
+    List<RoleDto> getRoleByUserId(Long userId);
 }

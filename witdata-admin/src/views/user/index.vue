@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { deleteUser, getUserInfoList } from '@/api/user';
+import { deleteUser, getRoleByUserId, getUserInfoList } from '@/api/user';
 import type { UserInfo } from '@/api/user/type';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { onMounted, ref } from 'vue';
@@ -101,6 +101,7 @@ const addUserRole = () => {
         <el-table :data="tableData" style="width: 100%" stripe border class="table">
             <el-table-column prop="nickname" label="昵称" />
             <el-table-column prop="username" label="用户名" />
+            <el-table-column prop="row" label="角色" />
             <el-table-column prop="sex" label="性别" />
             <el-table-column prop="email" label="邮箱" />
             <el-table-column prop="phone" label="电话" />
