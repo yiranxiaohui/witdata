@@ -14,8 +14,8 @@ import lombok.NoArgsConstructor;
 /**
  * 做题记录表 实体类。
  *
- * @author 20331
- * @since 2025-04-10
+ * @author Admin
+ * @since 2025-04-15
  */
 @Data
 @Builder
@@ -41,6 +41,11 @@ public class TExerciseRecords implements Serializable {
      * 题目ID
      */
     private Long questionId;
+
+    /**
+     * 得分
+     */
+    private Float score;
 
     /**
      * 创建时间

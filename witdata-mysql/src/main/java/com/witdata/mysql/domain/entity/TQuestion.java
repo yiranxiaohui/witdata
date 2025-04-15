@@ -15,8 +15,8 @@ import lombok.NoArgsConstructor;
 /**
  * 题目表 实体类。
  *
- * @author 20331
- * @since 2025-04-10
+ * @author Admin
+ * @since 2025-04-15
  */
 @Data
 @Builder
@@ -47,6 +47,11 @@ public class TQuestion implements Serializable {
      * 答案
      */
     private String answer;
+
+    /**
+     * 分数
+     */
+    private Integer score;
 
     /**
      * 创建时间

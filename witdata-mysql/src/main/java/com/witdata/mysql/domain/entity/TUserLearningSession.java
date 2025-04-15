@@ -1,5 +1,6 @@
 package com.witdata.mysql.domain.entity;
 
+import com.mybatisflex.annotation.Id;
 import com.mybatisflex.annotation.Table;
 import java.io.Serializable;
 
@@ -10,10 +11,10 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- *  实体类。
+ * 学情分析表 实体类。
  *
- * @author 20331
- * @since 2025-04-10
+ * @author Admin
+ * @since 2025-04-15
  */
 @Data
 @Builder
@@ -24,11 +25,10 @@ public class TUserLearningSession implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
+    @Id
     private Long userId;
 
     private Long starttime;
-
-    private Long endTime;
 
     private Long totaltime;
 
