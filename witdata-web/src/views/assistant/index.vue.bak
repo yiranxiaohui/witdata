@@ -1,0 +1,366 @@
+<template>
+    <div class="chat-container">
+    <van-nav-bar
+      title="AI 助手"
+      left-arrow
+      @click-left="onClickLeft"
+      fixed
+      safe-area-inset-top
+      class="chat-nav-bar"
+    />
+    
+    <!-- 消息列表区域 -->
+  <div class="message-list" ref="messageList">
+    <div 
+      v-for="(message, index) in messages" 
+      :key="index"
+      :class="['message-item', message.role]"
+    >
+      <!-- AI消息 -->
+      <template v-if="message.role === 'assistant'">
+        <div class="message-content">
+          <!-- 消息内容 -->
+          <div class="message-text" v-html="formatMessage(message.content)"></div>
+
+          <!-- 可折叠的思考过程 -->
+          <div v-if="message.thinkingSteps?.length" class="collapsible-section">
+            <div 
+              class="collapse-header"
+              @click="toggleThinking(index)"
+            >
+              <van-icon :name="message.showThinking ? 'arrow-down' : 'arrow'" />
+              思考过程
+            </div>
+            <div v-show="message.showThinking" class="thinking-status">
+              <div class="thinking-steps">
+                <div 
+                  v-for="(step, idx) in message.thinkingSteps" 
+                  :key="idx"
+                  class="thinking-step"
+                >
+                  <van-icon name="checked" v-if="step.completed" color="#07c160"/>
+                  <van-loading type="spinner" size="12px" v-else />
+                  <span>{{ step.text }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 可折叠的参考文件 -->
+          <div v-if="message.references?.length" class="collapsible-section">
+            <div 
+              class="collapse-header"
+              @click="toggleReferences(index)"
+            >
+              <van-icon :name="message.showReferences ? 'arrow-down' : 'arrow'" />
+              参考文件 ({{ message.references.length }})
+            </div>
+            <div v-show="message.showReferences" class="references">
+              <div class="reference-list">
+                <div 
+                  v-for="(ref, idx) in message.references" 
+                  :key="idx"
+                  class="reference-item"
+                  @click="showReferenceDetail(ref)"
+                >
+                  <van-icon :name="getFileIcon(ref.type)" />
+                  <span class="reference-name">{{ ref.fileName }}</span>
+                  <span class="reference-location">{{ ref.location }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+      
+      <!-- 用户消息部分保持不变 -->
+      <template v-else>
+        <div class="message-content">
+          <div class="message-text">{{ message.content }}</div>
+        </div>
+      </template>
+    </div>
+  </div>
+
+  <!-- 引用内容弹窗 -->
+  <van-popup
+    v-model:show="showReferencePopup"
+    round
+    position="bottom"
+    :style="{ height: '70%' }"
+  >
+    <div class="reference-detail">
+      <div class="reference-detail-header">
+        <div class="reference-info">
+          <span class="reference-title">{{ currentReference?.fileName }}</span>
+          <span class="reference-path">{{ currentReference?.location }}</span>
+        </div>
+        <van-icon name="cross" @click="showReferencePopup = false" />
+      </div>
+      <div class="reference-detail-content">
+        <pre><code>{{ currentReference?.content }}</code></pre>
+      </div>
+    </div>
+  </van-popup>
+
+    <!-- 输入区域 -->
+    <div class="input-container">
+      <van-field
+        v-model="userInput"
+        rows="1"
+        autosize
+        type="textarea"
+        placeholder="请输入消息..."
+        class="message-input"
+        @keypress.enter.prevent="onSendMessage"
+      >
+        <template #button>
+          <van-button 
+            size="small" 
+            type="primary" 
+            :loading="isLoading"
+            :disabled="!userInput.trim() || isLoading"
+            @click="onSendMessage"
+          >
+            发送
+          </van-button>
+        </template>
+      </van-field>
+    </div>
+  </div>
+  </template>
+  
+  <script setup lang="ts">
+  import { ref, onMounted, nextTick, watch } from 'vue'
+  import { useRouter } from 'vue-router'
+  import { showToast } from 'vant'
+  import MarkdownIt from 'markdown-it'
+//   import highlight from 'markdown-it-highlightjs'
+  
+  // 创建 markdown 解析器
+  const md = new MarkdownIt({
+    breaks: true,
+    linkify: true
+  })
+  
+  // 类型定义
+  interface Message {
+    role: 'user' | 'assistant'
+    content: string
+  }
+  
+// 扩展消息类型
+interface ThinkingStep {
+  text: string
+  completed: boolean
+}
+
+interface FileReference {
+  fileName: string
+  type: 'code' | 'document' | 'image'
+  location: string
+  content: string
+}
+
+// 扩展消息接口
+interface Message {
+  role: 'user' | 'assistant'
+  content: string
+  thinking?: boolean
+  thinkingSteps?: ThinkingStep[]
+  references?: FileReference[]
+  showThinking?: boolean // 新增：控制思考过程的显示状态
+  showReferences?: boolean // 新增：控制参考文件的显示状态
+}
+
+// 引用相关状态
+const showReferencePopup = ref(false)
+const currentReference = ref<FileReference | null>(null)
+
+  // 状态管理
+  const router = useRouter()
+  const messages = ref<Message[]>([])
+  const userInput = ref('')
+  const isLoading = ref(false)
+  const messageList = ref<HTMLElement | null>(null)
+  const conversationId = ref<string>('')
+  
+  // Dify API 配置
+  const DIFY_API_KEY = import.meta.env.VITE_DIFY_API_KEY
+  const DIFY_API_URL = import.meta.env.VITE_DIFY_API_URL
+  
+  // 初始化对话
+  onMounted(() => {
+    // 可以添加欢迎消息
+    messages.value.push({
+      role: 'assistant',
+      content: '你好！我是你的AI助手，有什么我可以帮你的吗？'
+    })
+  })
+  
+  // 格式化消息内容（支持 Markdown）
+  const formatMessage = (content: string) => {
+    return md.render(content)
+  }
+  
+  // 滚动到底部
+  const scrollToBottom = async () => {
+    await nextTick()
+    if (messageList.value) {
+      messageList.value.scrollTop = messageList.value.scrollHeight
+    }
+  }
+  
+  // 监听消息列表变化，自动滚动
+  watch(() => messages.value.length, scrollToBottom)
+// 获取文件图标
+const getFileIcon = (type: string) => {
+  switch (type) {
+    case 'code':
+      return 'code-o'
+    case 'document':
+      return 'description'
+    case 'image':
+      return 'photo-o'
+    default:
+      return 'file-o'
+  }
+}
+
+  // 显示引用详情
+const showReferenceDetail = (reference: FileReference) => {
+  currentReference.value = reference
+  showReferencePopup.value = true
+}
+
+// 切换思考过程显示状态
+const toggleThinking = (index: number) => {
+  if (messages.value[index].role === 'assistant') {
+    messages.value[index].showThinking = !messages.value[index].showThinking
+  }
+}
+
+// 切换参考文件显示状态
+const toggleReferences = (index: number) => {
+  if (messages.value[index].role === 'assistant') {
+    messages.value[index].showReferences = !messages.value[index].showReferences
+  }
+}
+  
+  // 修改发送消息函数
+const onSendMessage = async () => {
+  const message = userInput.value.trim()
+  if (!message || isLoading.value) return
+
+  messages.value.push({
+    role: 'user',
+    content: message
+  })
+
+  userInput.value = ''
+  isLoading.value = true
+
+  try {
+    // 添加 AI 思考状态消息时，初始化显示状态
+  const thinkingMessage: Message = {
+    role: 'assistant',
+    content: '',
+    thinking: true,
+    thinkingSteps: [
+      { text: '分析问题', completed: false },
+      { text: '搜索相关文件', completed: false },
+      { text: '生成回答', completed: false }
+    ],
+    showThinking: false, // 默认折叠
+    showReferences: false // 默认折叠
+  }
+    messages.value.push(thinkingMessage)
+
+    const response = await fetch(`${DIFY_API_URL}/chat-messages`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${DIFY_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        conversation_id: conversationId.value,
+        inputs: {},
+        query: message,
+        response_mode: 'streaming',
+        user: '1234567890',
+      }),
+    })
+
+    if (!response.ok) {
+      throw new Error('网络请求失败')
+    }
+
+    const reader = response.body?.getReader()
+    let assistantMessage = ''
+    let references: FileReference[] = []
+
+    // 模拟思考步骤完成
+    const updateThinkingSteps = async () => {
+      for (let i = 0; i < thinkingMessage.thinkingSteps!.length; i++) {
+        await new Promise(resolve => setTimeout(resolve, 1000))
+        thinkingMessage.thinkingSteps![i].completed = true
+      }
+    }
+    updateThinkingSteps()
+
+    while (reader) {
+      const { done, value } = await reader.read()
+      if (done) break
+
+      const chunk = new TextDecoder().decode(value)
+      const lines = chunk.split('\n').filter(line => line.trim())
+
+      for (const line of lines) {
+        if (line.startsWith('data: ')) {
+          try {
+            const data = JSON.parse(line.slice(5))
+            if (data.event === 'message') {
+              assistantMessage += data.answer
+              // 更新最后一条消息
+              thinkingMessage.content = assistantMessage
+            } else if (data.event === 'message_end') {
+              conversationId.value = data.conversation_id
+              // 处理文件引用（这里使用示例数据，实际应该从 API 响应中获取）
+              if (data.metadata) {
+                // references = data.metadata.retriever_resources
+                const retriever_resources = data.metadata.retriever_resources   
+                references = retriever_resources.map((resource: any) => ({
+                  fileName: resource.document_name,
+                  type: resource.data_source_type,
+                  location: resource.location,
+                  content: resource.content
+                }))
+              }
+            }
+          } catch (e) {
+            console.error('解析响应数据失败:', e)
+          }
+        }
+      }
+    }
+
+    // 完成思考，更新消息
+    thinkingMessage.thinking = false
+    thinkingMessage.references = references
+
+  } catch (error) {
+    showToast({
+      message: '发送消息失败，请重试',
+      type: 'fail'
+    })
+    messages.value.pop()
+  } finally {
+    isLoading.value = false
+  }
+}
+  
+  // 返回上一页
+  const onClickLeft = () => {
+    router.back()
+  }
+</script>

@@ -4,7 +4,9 @@ import { createCourseSubjects } from '@/api/classroom';
 import { getSubjectList } from '@/api/subject';
 import { showToast, showSuccessToast } from 'vant';
 import type { Subject } from '@/api/subject/type';
+import { useRouter } from 'vue-router'; // 引入 useRouter
 
+const router = useRouter(); // 使用 router
 const props = defineProps({
   show: {
     type: Boolean,
@@ -427,7 +429,12 @@ const handleSubmit = async () => {
 };
 
 const createNewSubject = () => {
-  window.location.href = '#/subject/create';
+  router.push('/subject/create');
+  
+  // 先保存当前状态，在创建完题目后返回
+  localStorage.setItem('returnPath', router.currentRoute.value.fullPath);
+  
+  visible.value = false;
 };
 </script>
 
