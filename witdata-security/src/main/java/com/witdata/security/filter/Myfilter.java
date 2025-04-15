@@ -40,6 +40,7 @@ public class Myfilter implements Filter {
         if(requestURI.equals("/auth/logout")){
             filterChain.doFilter(servletRequest, servletResponse);
             redisTemplate.delete(REDISKEYLOGIN+"userName");
+            userLearningSessionService.updateUserActivity(redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName"));
         }
 
         if (redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName")==null) {

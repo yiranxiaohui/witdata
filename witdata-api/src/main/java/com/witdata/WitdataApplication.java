@@ -8,7 +8,8 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 @SpringBootApplication
-@MapperScan("com.witdata.mysql.base.mapper")
+@MapperScan({"com.witdata.mysql.base.mapper",
+"com.witdata.mysql.mapper"})
 @EnableTransactionManagement
 @EnableAsync
 @ServletComponentScan
