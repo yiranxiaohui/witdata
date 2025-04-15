@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { deleteUser, getUserInfoList } from '@/api/user';
-import type { User, UserInfo } from '@/api/user/type';
+import type { UserInfo } from '@/api/user/type';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { onMounted, ref } from 'vue';
 import YUserInfoEdit from './components/YUserInfoEdit.vue';

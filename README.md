@@ -89,6 +89,7 @@ docker run -d \
   -e TZ=Asia/Shanghai \
   --restart always \
   -p 12888:12888 \
+  --name witdata \
   web.yunnet.top:12500/witdata:latest
 ```
 2. py服务部署（Docker方式）
