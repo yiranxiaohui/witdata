@@ -30,3 +30,18 @@ export interface CourseDetailResponse {
   msg: string;
   data: CourseDetailData;
 }
+
+export interface CourseSubject {
+  courseId: string;
+  subjectId: string;
+  type: 'EXAM' | 'HOMEWORK';
+  status: 'ACTIVE' | 'INACTIVE';
+  startTime: string;
+  endTime: string;
+}
+
+export interface CourseSubjectResponse {
+  code: number;
+  msg: string;
+  data: any;
+}

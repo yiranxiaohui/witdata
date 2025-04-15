@@ -53,6 +53,8 @@ const fetchCourseList = async () => {
         if (res.code === 200) {
             list.value = res.data || [];
             finished.value = true;
+        }else if (res.code === 420) {
+            showToast('当前没有课程哦');
         } else {
             showToast(res.msg || '获取课程失败');
         }

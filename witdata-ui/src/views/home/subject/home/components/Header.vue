@@ -8,7 +8,7 @@ const props = defineProps({
 });
 
 const back = () => {
-    router.push({ name: 'SubjectList' });
+    router.back();
 }
 // const popover = ref({
 //     showPopover: false,
