@@ -20,6 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -39,10 +40,18 @@ public class QuestionServiceImpl implements QuestionService {
         List<TSubjectQuestion> tSubjectQuestionList = subjectQuestionBaseService.list(queryWrapper);
         if (CollectionUtils.isEmpty(tSubjectQuestionList)) return List.of();
         List<Long> idList = tSubjectQuestionList.stream().map(TSubjectQuestion::getQuestionId).toList();
-        QueryWrapper queryWrapper1 = new QueryWrapper().eq("type", type).in("id", idList);
+        QueryWrapper queryWrapper1 = new QueryWrapper().in("id", idList);
+        if (StringUtils.hasText(type)) {
+            queryWrapper1.eq("type", type);
+        }
         List<TQuestion> tQuestionList = questionBaseService.list(queryWrapper1);
         if (CollectionUtils.isEmpty(tQuestionList)) return List.of();
         return SubjectMapper.INSTANCE.toQuestionDtoList(tQuestionList);
+    }
+
+    @Override
+    public List<QuestionDto> getQuestionListBySubjectId(Long subjectId) {
+        return getQuestionListBySubjectId(subjectId, null);
     }
 
     @Override
@@ -79,6 +88,11 @@ public class QuestionServiceImpl implements QuestionService {
         if (CollectionUtils.isEmpty(questionDtoList)) return List.of();
         questionDtoList.sort(Comparator.comparing(QuestionDto::getUpdated));
         return questionDtoList;
+    }
+
+    @Override
+    public List<QuestionDto> getLatestQuestionListBySubjectId(Long subjectId) {
+        return getLatestQuestionListBySubjectId(subjectId, null);
     }
 
     @Override

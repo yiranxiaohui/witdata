@@ -43,7 +43,7 @@ export const removeSubject = (id: string) => {
 }
 
 export const getQuestionListBySubjectId = (subjectId: string) => {
-    return request.get("/question/list/type", {
+    return request.get("/question/list", {
         params: {
             "subjectId": subjectId
         }

@@ -6,6 +6,7 @@ import com.witdata.common.domain.dto.QuestionDto;
 import com.witdata.common.domain.dto.SubjectQuestionDto;
 import com.witdata.common.service.subject.QuestionService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,8 +17,16 @@ import java.util.List;
 public class QuestionController {
     private final QuestionService questionService;
 
+    @GetMapping("/list")
+    public Result<List<QuestionDto>> getQuestionList (
+            @RequestParam("subjectId") Long subjectId
+    ) {
+        List<QuestionDto> questionDtoList = questionService.getQuestionListBySubjectId(subjectId);
+        return Result.ok(Status.SUCCESS, questionDtoList);
+    }
+
     @GetMapping("/list/type")
-    public Result<List<QuestionDto>> getQuestionList(
+    public Result<List<QuestionDto>> getQuestionListByType (
             @RequestParam("subjectId") Long subjectId,
             @RequestParam(value = "type", defaultValue = "Choice") String type
     ) {
@@ -44,9 +53,16 @@ public class QuestionController {
     }
 
     @GetMapping("/latest")
-    public Result<List<QuestionDto>> getLatestQuestion(@RequestParam("subjectId") Long subjectId,
-                                                       @RequestParam(value = "type", defaultValue = "Choice") String type) {
-        List<QuestionDto> questionDtoList = questionService.getLatestQuestionListBySubjectId(subjectId, type);
+    public Result<List<QuestionDto>> getLatestQuestion(
+            @RequestParam("subjectId") Long subjectId,
+            @RequestParam(value = "type", required = false) String type
+    ) {
+        List<QuestionDto> questionDtoList;
+        if (StringUtils.hasText(type)) {
+            questionDtoList = questionService.getLatestQuestionListBySubjectId(subjectId, type);
+        } else {
+            questionDtoList = questionService.getLatestQuestionListBySubjectId(subjectId);
+        }
         return Result.ok(Status.SUCCESS, questionDtoList);
     }
 

@@ -8,11 +8,15 @@ import java.util.List;
 public interface QuestionService {
     List<QuestionDto> getQuestionListBySubjectId(Long subjectId, String type);
 
+    List<QuestionDto> getQuestionListBySubjectId(Long subjectId);
+
     void createQuestion(SubjectQuestionDto subjectQuestionDto);
 
     void deleteQuestionById(Long questionId);
 
     List<QuestionDto> getLatestQuestionListBySubjectId(Long subjectId, String type);
+
+    List<QuestionDto> getLatestQuestionListBySubjectId(Long subjectId);
 
     QuestionDto getQuestionInfo(Long id);
 
