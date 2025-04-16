@@ -8,6 +8,8 @@ import java.util.List;
 public interface SubjectService {
     List<SubjectDto> getSubjectList();
 
+    List<SubjectDto> getSubjectList(Long userId);
+
     void createSubject(String name, MultipartFile avatar);
 
     SubjectDto getSubjectInfo();

@@ -2,6 +2,7 @@
 import { onMounted } from 'vue';
 import MySubjectList from './components/MySubjectList.vue';
 import { router } from '@/router';
+import SubjectList from './components/SubjectList.vue';
 
 onMounted(() => {
     document.body.addEventListener('touchstart', () => {}, { passive: true });
@@ -24,7 +25,8 @@ const back = () => {
             </div>
         </div>
         <div class="content">
-            <MySubjectList></MySubjectList>
+            <MySubjectList style="height: 50%;"></MySubjectList>
+            <SubjectList style="height: 50%;"></SubjectList>
         </div>
     </div>
 </template>
@@ -73,6 +75,7 @@ const back = () => {
 .content {
     flex: 1;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     padding: 16px;
     overflow: hidden;

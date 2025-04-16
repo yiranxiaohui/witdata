@@ -32,7 +32,7 @@ import com.witdata.mysql.base.service.SubjectQuestionBaseService;
 @Slf4j
 @RequiredArgsConstructor
 public class SubjectServiceImpl implements SubjectService {
-    private final SubjectBaseService SubjectBaseService;
+    private final SubjectBaseService subjectBaseService;
     private final SubjectQuestionBaseService subjectQuestionBaseService;
     private final FileService fileService;
     private final UserService userService;
@@ -40,7 +40,17 @@ public class SubjectServiceImpl implements SubjectService {
 
     @Override
     public List<SubjectDto> getSubjectList() {
-        List<TSubject> tSubjectList = SubjectBaseService.list();
+        return getSubjectList(new QueryWrapper());
+    }
+
+    @Override
+    public List<SubjectDto> getSubjectList(Long userId) {
+        QueryWrapper queryWrapper = new QueryWrapper().eq("creator", userId);
+        return getSubjectList(queryWrapper);
+    }
+
+    public List<SubjectDto> getSubjectList(QueryWrapper queryWrapper) {
+        List<TSubject> tSubjectList = subjectBaseService.list(queryWrapper);
         if (CollectionUtils.isEmpty(tSubjectList)) return List.of();
         List<SubjectDto> subjectDtoList = new ArrayList<>();
         tSubjectList.forEach(tSubject -> {
@@ -63,7 +73,7 @@ public class SubjectServiceImpl implements SubjectService {
                 .created(LocalDateTime.now())
                 .updated(LocalDateTime.now())
                 .build();
-        boolean save = SubjectBaseService.save(tSubject);
+        boolean save = subjectBaseService.save(tSubject);
         if (!save) throw new GlobalException(Status.SAVEERROR);
     }
 
@@ -74,7 +84,7 @@ public class SubjectServiceImpl implements SubjectService {
 
     @Override
     public SubjectDto getSubjectInfoById(Long id) {
-        TSubject tSubject = SubjectBaseService.getById(id);
+        TSubject tSubject = subjectBaseService.getById(id);
         UserVo userVo = userService.getUserVoById(tSubject.getCreator());
         SubjectDto SubjectDto = SubjectMapper.INSTANCE.toSubjectDto(tSubject);
         SubjectDto.setCreator(userVo);
@@ -86,6 +96,6 @@ public class SubjectServiceImpl implements SubjectService {
         // 根据id删除所有题目
         subjectQuestionBaseService.remove(new QueryWrapper().eq("subject_id", id));
         // 根据id删除题集
-        SubjectBaseService.removeById(id);
+        subjectBaseService.removeById(id);
     }
 }

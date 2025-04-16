@@ -4,10 +4,12 @@ import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.SubjectDto;
 import com.witdata.common.service.subject.SubjectService;
+import com.witdata.common.util.IdUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -15,11 +17,17 @@ import java.util.List;
 @RequestMapping("/subject")
 public class SubjectController {
     private final SubjectService subjectService;
+    private final IdUtils idUtils;
 
     @GetMapping("/list")
-    public Result<List<SubjectDto>> getSubjectList() {
-        List<SubjectDto> SubjectList = subjectService.getSubjectList();
-        return Result.ok(Status.SUCCESS, SubjectList);
+    public Result<List<SubjectDto>> getSubjectList(@RequestParam(name = "userId", required = false) Long userId) {
+        List<SubjectDto> subjectList;
+        if (userId == null) {
+            subjectList = subjectService.getSubjectList();
+        } else {
+            subjectList = subjectService.getSubjectList(userId);
+        }
+        return Result.ok(Status.SUCCESS, subjectList);
     }
 
     @PostMapping("/create")

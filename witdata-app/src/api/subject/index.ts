@@ -18,6 +18,14 @@ export const getSubjectList = () => {
     return request.get("/subject/list");
 }
 
+export const getSubjectListByUserId = (userId: string) => {
+    return request.get("/subject/list", {
+        params: {
+            "userId": userId
+        }
+    });
+}
+
 export const getSubjectInfo = (id: string) => {
     return request.get("/subject/info", {
         params: {
