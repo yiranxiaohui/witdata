@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TTag;
 /**
  * 标签表 服务层。
  *
- * @author 20331
- * @since 2025-04-10
+ * @author Admin
+ * @since 2025-04-15
  */
 public interface TagBaseService extends IService<TTag> {
 

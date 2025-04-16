@@ -34,7 +34,7 @@ export const useAuthStore = defineStore('auth', () => {
         });
     }
     async function init() {
-        if (getIsLogin) {
+        if (isLogin.value) {
             router.push("/");
         } else {
             goLogin();

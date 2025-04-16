@@ -2,6 +2,7 @@ package com.witdata.controller.user;
 
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
+import com.witdata.common.domain.dto.RoleDto;
 import com.witdata.common.domain.dto.UserDto;
 import com.witdata.common.domain.vo.UserVo;
 import com.witdata.common.exception.GlobalException;
@@ -75,5 +76,11 @@ public class UserController {
     public Result<String> uploadAvatar(@RequestParam("avatar") MultipartFile avatar) {
         userService.uploadAvatar(avatar);
         return Result.ok(Status.UPLOADSUCCESS);
+    }
+
+    @GetMapping("/role")
+    public Result<RoleDto> getRole(@RequestParam("userId") Long userId) {
+        userService.getRoleByUserId(userId);
+        return Result.ok(Status.SUCCESS);
     }
 }

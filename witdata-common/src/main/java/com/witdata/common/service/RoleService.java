@@ -15,6 +15,8 @@ public interface RoleService {
 
     Set<String> getRoleCodeSetByUserId(Long userId);
 
+    Set<RoleDto> getRoleSetByUserId(Long userId);
+
     void addPerm(RolePermDto rolePerm);
 
     void saveRole(RoleDto roleDto);

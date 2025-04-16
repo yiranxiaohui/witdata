@@ -59,6 +59,13 @@ public class RoleServiceImpl implements RoleService {
     }
 
     @Override
+    public Set<RoleDto> getRoleSetByUserId(Long userId) {
+        List<TRole> tRoleList = getRoleListByUserId(userId);
+        List<RoleDto> roleDtoList = RoleMapper.INSTANCE.toRoleDtoList(tRoleList);
+        return new HashSet<>(roleDtoList);
+    }
+
+    @Override
     public void addPerm(RolePermDto rolePerm) {
         Long roleId = roleBaseService.getOne(new QueryWrapper().eq("name",rolePerm.getRoleName())).getId();
         Long permId = permBaseService.getOne(new QueryWrapper().eq("name",rolePerm.getPermName())).getId();

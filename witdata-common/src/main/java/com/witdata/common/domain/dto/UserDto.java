@@ -8,6 +8,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
+import java.util.List;
+import java.util.Set;
+
 @Data
 @ToString
 @AllArgsConstructor
@@ -37,4 +40,6 @@ public class UserDto {
     private Integer status;
 
     private String roleCode;
+
+    private Set<RoleDto> role;
 }

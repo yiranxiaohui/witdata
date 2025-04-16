@@ -17,8 +17,10 @@ public class QuestionController {
     private final QuestionService questionService;
 
     @GetMapping("/list/type")
-    public Result<List<QuestionDto>> getQuestionList(@RequestParam("subjectId") Long subjectId,
-                                                     @RequestParam(value = "type", defaultValue = "Choice") String type) {
+    public Result<List<QuestionDto>> getQuestionList(
+            @RequestParam("subjectId") Long subjectId,
+            @RequestParam(value = "type", defaultValue = "Choice") String type
+    ) {
         List<QuestionDto> questionDtoList = questionService.getQuestionListBySubjectId(subjectId, type);
         return Result.ok(Status.SUCCESS, questionDtoList);
     }

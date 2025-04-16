@@ -76,6 +76,7 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     public List<QuestionDto> getLatestQuestionListBySubjectId(Long subjectId, String type) {
         List<QuestionDto> questionDtoList = getQuestionListBySubjectId(subjectId, type);
+        if (CollectionUtils.isEmpty(questionDtoList)) return List.of();
         questionDtoList.sort(Comparator.comparing(QuestionDto::getUpdated));
         return questionDtoList;
     }

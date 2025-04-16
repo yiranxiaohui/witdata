@@ -61,3 +61,11 @@ export const getUserIp = async () => {
     const data = res.data as {ip: string}
     return data.ip;
 }
+
+export const getRoleByUserId = (userId: string) => {
+    return request.get("/user/role", {
+        params: {
+            "userId": userId
+        }
+    });
+}

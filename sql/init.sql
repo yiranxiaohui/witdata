@@ -268,15 +268,13 @@ create table t_article_comment (
 drop table if exists t_article_sub_comment;
 CREATE TABLE t_article_sub_comment
 (
-    id BIGINT NOT NULL COMMENT '二级评论ID'
-        PRIMARY KEY,
+    id BIGINT NOT NULL COMMENT '二级评论ID' PRIMARY KEY,
     parent_comment_id BIGINT NOT NULL COMMENT '父评论ID，关联t_article_comment.id',
     article_id BIGINT NULL COMMENT '文章ID',
     user_id BIGINT NULL COMMENT '用户ID',
     content TEXT NULL COMMENT '评论内容',
     created DATETIME NULL COMMENT '创建时间'
 ) engine InnoDB default charset = utf8mb4 comment '文章二级评论表';
-
 
 drop table if exists t_subject;
 create table t_subject (
@@ -294,6 +292,7 @@ create table t_question (
     title text comment '题目',
     type varchar(255) comment '题目类型',
     answer json comment '答案',
+    score int comment '分数',
     created datetime comment '创建时间',
     updated datetime comment '更新时间'
 ) engine InnoDB default charset = utf8mb4 comment '题目表';
@@ -311,6 +310,7 @@ create table t_exercise_records (
     id bigint primary key comment 'ID',
     user_id bigint comment '用户ID',
     question_id bigint comment '题目ID',
+    score float comment '得分',
     create_time datetime comment '创建时间',
     submit_time datetime comment '提交时间',
     user_answer json comment '用户答案',
@@ -320,13 +320,12 @@ create table t_exercise_records (
 drop table if exists user_learning_session;
 create table user_learning_session
 (
-    user_id          bigint                                       not null
-        primary key,
-    starttime        bigint                                       null,
-    totaltime        bigint                      default 0        null,
-    lastactivitytime bigint                                       null,
-    status           enum ('ACTIVE', 'INACTIVE') default 'ACTIVE' null,
-    username         varchar(32)                                  null
+    user_id bigint primary key,
+    starttime bigint,
+    totaltime bigint default 0,
+    lastactivitytime bigint,
+    status enum ('ACTIVE', 'INACTIVE') default 'ACTIVE',
+    username varchar(32)
 )engine InnoDB default charset = utf8mb4 comment '学情分析表';
 
 -- 课程表

@@ -16,6 +16,8 @@ public class QuestionDto {
 
     private String type;
 
+    private Integer score;
+
     private String answer;
 
     private LocalDateTime created;
