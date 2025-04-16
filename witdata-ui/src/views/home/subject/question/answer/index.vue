@@ -132,7 +132,8 @@ const submitAnswer = async () => {
     isRight.value = userAnswer === question.value.answer;
   }
   try {
-    analysis.value = await getAnalysis(question.value.title, (answer.value as string[]).join(', '));
+    console.log('用户答案', answer.value, '题目标题', question.value.title);
+    analysis.value = await getAnalysis(question.value.title, answer.value);
   } catch (error) {
     analysis.value = 'AI解析失败';
   }
