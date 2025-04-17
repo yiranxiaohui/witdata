@@ -3,6 +3,7 @@ package com.witdata.mysql.base.service;
 import com.mybatisflex.core.service.IService;
 import com.witdata.mysql.domain.entity.TUser;
 import com.witdata.mysql.domain.entity.UserLearningSession;
+import jakarta.servlet.http.HttpServletResponse;
 
 import java.util.List;
 
@@ -12,7 +13,7 @@ public interface UserLearningSessionService extends IService<UserLearningSession
 
     void saveUserName(long id, String username, long startTime, long lastTime);
 
-    void updateUserActivity( String username);
+    void updateUserActivity(String username);
 
     UserLearningSession findByUsername(String username);
 

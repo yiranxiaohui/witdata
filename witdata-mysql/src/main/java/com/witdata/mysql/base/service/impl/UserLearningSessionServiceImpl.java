@@ -6,9 +6,11 @@ import com.witdata.mysql.domain.entity.TUser;
 import com.witdata.mysql.domain.entity.UserLearningSession;
 
 import com.witdata.mysql.mapper.UserLearningSessionMapper;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Service;
+
 
 import java.util.List;
 
@@ -18,6 +20,7 @@ import java.util.List;
 public class UserLearningSessionServiceImpl extends ServiceImpl<UserLearningSessionMapper, UserLearningSession> implements UserLearningSessionService {
 
     private final UserLearningSessionMapper userLearningSessionMapper;
+    private final HttpServletResponse httpServletResponse;
 
     @Override
     public TUser selectByUserName(String username) {
@@ -66,21 +69,21 @@ public class UserLearningSessionServiceImpl extends ServiceImpl<UserLearningSess
     public void updateUserActivity(String username) {
         UserLearningSession userActivity = userLearningSessionMapper.findByUserName(username);
         if (userActivity != null) {
-            userActivity.setLastActivityTime(System.currentTimeMillis()); // 更新最后活跃时间
+//            userActivity.setLastActivityTime(System.currentTimeMillis()); // 更新最后活跃时间
             userLearningSessionMapper.save(userActivity);
             if(!isUserInactive(username)){
-                System.out.println("活跃中");
+//                System.out.println("活跃中");
                 userActivity.setStatus("ACTIVE");
                 userLearningSessionMapper.save(userActivity);
             }else{
-                System.out.println("不活跃");
+//                System.out.println("不活跃");
                 userActivity.setStatus("INACTIVE");
                 userLearningSessionMapper.save(userActivity);
                 //计算总时长，打回重新登录
-                System.out.println(userActivity.getTotalTime()+userActivity.getLastActivityTime()-userActivity.getStartTime());
+//                System.out.println(userActivity.getTotalTime()+userActivity.getLastActivityTime()-userActivity.getStartTime());
                 userActivity.setTotalTime(userActivity.getTotalTime()+userActivity.getLastActivityTime()-userActivity.getStartTime());
                 userLearningSessionMapper.save(userActivity);
-                System.out.println("重新登录...");
+//                System.out.println("重新登录...");
             }
 
         } else {
@@ -103,7 +106,7 @@ public class UserLearningSessionServiceImpl extends ServiceImpl<UserLearningSess
         if (userActivity != null) {
             long currentTime = System.currentTimeMillis();
             //多少秒不活跃
-            System.out.println("多少秒不活跃" );
+//            System.out.println("多少秒不活跃" );
             System.out.println(currentTime - userActivity.getLastActivityTime());
 //            return (currentTime - userActivity.getLastActivityTime()) > 600000;  // 10分钟未活跃则认为不活跃
             return (currentTime - userActivity.getLastActivityTime()) > 10000;  // 10秒未活跃则认为不活跃

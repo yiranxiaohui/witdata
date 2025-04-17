@@ -3,8 +3,8 @@ package com.witdata.controller.student;
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.mysql.base.service.UserLearningSessionService;
-import com.witdata.mysql.domain.entity.TUser;
 import com.witdata.mysql.domain.entity.UserLearningSession;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +20,7 @@ public class LearningController {
 
     @GetMapping
     public ResponseEntity<String> receiveHeartbeat(@RequestParam("username") String username) {
-        userLearningSessionService.updateUserActivity(username);  // 更新用户活跃时间
+//        userLearningSessionService.updateUserActivity(username, (HttpServletResponse) httpServletResponse);  // 更新用户活跃时间
         return ResponseEntity.ok("Heartbeat received for user: " + username);
     }
 
