@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { getSubjectListByUserId, getSubjectList, removeSubject } from '@/api/subject';
+import { getSubjectListByUserId,  removeSubject } from '@/api/subject';
 import { Subject } from '@/api/subject/type';
 import MySubject from '@/components/icons/subject/MySubject.vue';
 import { router } from '@/router';
 import { onMounted, ref } from 'vue';
-import { showToast, showDialog } from 'vant';
+import { showToast, showDialog, Empty as VanEmpty, Skeleton as VanSkeleton} from 'vant';
 import { useUserStore } from '@/store/user';
 
 const subjectList = ref([] as Subject[]);
