@@ -61,6 +61,15 @@ const getQuestionTypeLabel = (type: string) => {
     return types[type] || type;
 }
 
+const toData = () => {
+    router.push({
+        name: "ExerciseData",
+        query: {
+            "id": subjectId.value
+        }
+    })
+}
+
 const handleDelete = (questionId: string) => {
     showDialog({
         title: '确认删除',
@@ -96,6 +105,10 @@ const handleDelete = (questionId: string) => {
                 <button class="action-button primary" @click="toCreate">
                     <van-icon name="plus" />
                     <span>创建题目</span>
+                </button>
+                <button class="action-button" @click="toData">
+                    <van-icon name="data" />
+                    <span>做题数据</span>
                 </button>
                 <button class="action-button" disabled>
                     <van-icon name="down" />

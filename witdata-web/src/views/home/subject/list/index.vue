@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
 import MySubjectList from './components/MySubjectList.vue';
+import SubjectList from './components/SubjectList.vue';
 import { router } from '@/router';
 
 onMounted(() => {
@@ -23,6 +24,7 @@ const back = () => {
         </div>
         
         <MySubjectList />
+        <SubjectList />
     </div>
 </template>
 

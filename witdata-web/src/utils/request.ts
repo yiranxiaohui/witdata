@@ -43,7 +43,7 @@ instance.interceptors.response.use(
         if (error.response && error.response.status === 401) {
             console.log('Received 401 Unauthorized:', error.response.data);
             const authStore = useAuthStore();
-            authStore.goLogin();
+            authStore.logout();
         } else {
             showToast(error.message || 'Request failed');
         }

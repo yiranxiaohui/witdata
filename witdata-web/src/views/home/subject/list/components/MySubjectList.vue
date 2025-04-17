@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { getSubjectList, removeSubject } from '@/api/subject';
+import { getSubjectListByUserId, getSubjectList, removeSubject } from '@/api/subject';
 import { Subject } from '@/api/subject/type';
 import { router } from '@/router';
 import { onMounted, ref } from 'vue';
 import { showToast, showDialog } from 'vant';
+import { useUserStore } from '@/store/user';
 
 const subjectList = ref([] as Subject[]);
 const loading = ref(false);
@@ -17,7 +18,9 @@ const toCreate = () => {
 const fetchSubjectList = async () => {
     try {
         loading.value = true;
-        const res = await getSubjectList();
+        const userStore = useUserStore();
+        const res = await getSubjectListByUserId(userStore.getId);
+        // const res = await getSubjectList();
         subjectList.value = res.data;
     } catch (error) {
         showToast('获取题目集失败');

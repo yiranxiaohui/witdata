@@ -15,7 +15,7 @@ const subject = computed(() => props.modelValue);
 const toManage = () => {
   if (subject.value.id != null && subject.value.id != undefined) {
     router.push({
-      name: 'QuestionManage',
+      name: 'SubjectManage',
       query: {
         "id": subject.value.id
       }
