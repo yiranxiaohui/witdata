@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { getQuestionInfo, getLatestQuestions } from '@/api/subject';
 import type { Choice, Question } from '@/api/subject/type';
-// import YHeader from '@/components/YHeader.vue';
+import YHeader from '@/components/YHeader.vue';
 import { onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import ChoiceAnswer from './components/ChoiceAnswer.vue';
@@ -130,6 +130,8 @@ const submitAnswer = async () => {
   } else if (question.value.type === 'Judge') {
     const userAnswer = answer.value === 'true' ? '正确' : answer.value === 'false' ? '错误' : answer.value;
     isRight.value = userAnswer === question.value.answer;
+  } else if (question.value.type === 'Essay') {
+    
   }
   try {
     console.log('用户答案', answer.value, '题目标题', question.value.title);
@@ -142,15 +144,15 @@ const submitAnswer = async () => {
 
 <template>
   <div class="container">
-    <!-- <YHeader :name="'答题'"></YHeader> -->
-    <div class="container-icon">
+    <YHeader :name="'答题'"></YHeader>
+    <!-- <div class="container-icon">
         <div class="icon">
             <van-icon @click="toSubjectHome" name="arrow-left" size="32" />
         </div>
         <div class="center">
             <p style="margin: 0%; font-size: 15px;">答题</p>
         </div>
-    </div>
+    </div> -->
     <div class="content" v-if="question">
       <div class="question-info">
         <div class="type">
