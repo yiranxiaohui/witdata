@@ -16,6 +16,7 @@ Repository
 log/**
 server**
 **/**.jar
+**/node_modules
 
 # Added by cargo
 
