@@ -109,7 +109,8 @@ public class UserLearningSessionServiceImpl extends ServiceImpl<UserLearningSess
 //            System.out.println("多少秒不活跃" );
             System.out.println(currentTime - userActivity.getLastActivityTime());
 //            return (currentTime - userActivity.getLastActivityTime()) > 600000;  // 10分钟未活跃则认为不活跃
-            return (currentTime - userActivity.getLastActivityTime()) > 10000;  // 10秒未活跃则认为不活跃
+//            return (currentTime - userActivity.getLastActivityTime()) > 10000;  // 10秒未活跃则认为不活跃
+            return (currentTime - userActivity.getLastActivityTime()) > 72000000;  // 10秒未活跃则认为不活跃
         }
         return true;  // 默认不活跃
     }
