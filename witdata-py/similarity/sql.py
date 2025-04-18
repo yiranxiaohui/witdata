@@ -1,4 +1,4 @@
-from ast import normalize_sql, ast_to_features
+from sql_ast import normalize_sql, ast_to_features
 from .cosine import weighted_cosine_similarity
 
 def sql_similarity(sql1, sql2):

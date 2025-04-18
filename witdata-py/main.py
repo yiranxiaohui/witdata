@@ -1,5 +1,5 @@
 # 导入AST相关函数
-from ast import normalize_sql, ast_to_features
+from sql_ast import normalize_sql, ast_to_features
 # 导入相似度计算相关函数
 from similarity import sql_similarity
 
