@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TCourseSubjects;
 /**
  * 课程题单表 服务层。
  *
- * @author Admin
- * @since 2025-04-15
+ * @author admin
+ * @since 2025-04-20
  */
 public interface CourseSubjectsBaseService extends IService<TCourseSubjects> {
 

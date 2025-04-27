@@ -1,20 +1,14 @@
 package com.witdata.mysql.base.mapper;
 
-import java.util.List;
-
-import com.witdata.mysql.domain.entity.TUser;
-import org.apache.ibatis.annotations.*;
-
 import com.mybatisflex.core.BaseMapper;
-import com.witdata.mysql.domain.entity.UserLearningSession;
+import com.witdata.mysql.domain.entity.TUserLearningSession;
 
 /**
- *  映射层。
+ * 学情分析表 映射层。
  *
- * @author 20331
- * @since 2025-04-10
+ * @author admin
+ * @since 2025-04-20
  */
-public interface UserLearningSessionBaseMapper extends BaseMapper<UserLearningSession> {
-
+public interface UserLearningSessionBaseMapper extends BaseMapper<TUserLearningSession> {
 
 }

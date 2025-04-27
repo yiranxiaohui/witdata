@@ -1,19 +1,26 @@
 package com.witdata.common.service.subject.impl;
 
+import cn.hutool.http.HttpRequest;
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
+import com.alibaba.fastjson2.JSON;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.QuestionDto;
+import com.witdata.common.domain.dto.SqlCheckDto;
 import com.witdata.common.domain.dto.SubjectQuestionDto;
+import com.witdata.common.domain.req.SQLCompareRequest;
+import com.witdata.common.domain.res.SQLSimilarityResponse;
 import com.witdata.common.exception.GlobalException;
 import com.witdata.common.mapper.SubjectMapper;
 import com.witdata.common.service.subject.QuestionService;
 import com.witdata.common.util.IdUtils;
 import com.witdata.mysql.base.service.QuestionBaseService;
+import com.witdata.mysql.base.service.SqlCheckBaseService;
 import com.witdata.mysql.base.service.SubjectQuestionBaseService;
 import com.witdata.mysql.domain.entity.TQuestion;
+import com.witdata.mysql.domain.entity.TSqlCheck;
 import com.witdata.mysql.domain.entity.TSubjectQuestion;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,9 +30,9 @@ import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 
 @Service
 @RequiredArgsConstructor
@@ -33,6 +40,7 @@ import java.util.List;
 public class QuestionServiceImpl implements QuestionService {
     private final QuestionBaseService questionBaseService;
     private final SubjectQuestionBaseService subjectQuestionBaseService;
+    private final SqlCheckBaseService sqlCheckBaseService;
 
     @Override
     public List<QuestionDto> getQuestionListBySubjectId(Long subjectId, String type) {
@@ -136,5 +144,46 @@ public class QuestionServiceImpl implements QuestionService {
             }
         }
         return true;
+    }
+
+    @Override
+    public void checkSqlContent(SqlCheckDto sqlCheckDto) {
+        System.out.println("sqlCheckDto = " + sqlCheckDto);
+        QueryWrapper queryWrapper = new QueryWrapper()
+                .eq("question_id", sqlCheckDto.getQuestionId());
+        List<TSqlCheck> list = sqlCheckBaseService.list(queryWrapper);
+        if (CollectionUtils.isEmpty(list)) sqlCheckBaseService.save(TSqlCheck.builder()
+                        .id(IdUtils.createId())
+                        .userId(sqlCheckDto.getUserId())
+                        .subjectId(sqlCheckDto.getSubjectId())
+                        .questionId(sqlCheckDto.getQuestionId())
+                        .content(sqlCheckDto.getContent())
+                        .multiplicity(0f)
+                        .createTime(LocalDateTime.now())
+                .build());
+        else {
+            AtomicReference<Float> similarity = new AtomicReference<>(0f);
+            list.forEach(item -> {
+                SQLCompareRequest sqlCompareRequest = SQLCompareRequest.builder()
+                        .sql1(sqlCheckDto.getContent())
+                        .sql2(item.getContent())
+                        .build();
+                String result2 = HttpRequest.post("http://localhost:8000/compare-sql")
+                        .body(JSON.toJSONString(sqlCompareRequest))
+                        .execute().body();
+                SQLSimilarityResponse sqlSimilarityResponse = JSON.parseObject(result2, SQLSimilarityResponse.class);
+                similarity.set((similarity.get() + sqlSimilarityResponse.getSimilarity()) / 2);
+            });
+            sqlCheckBaseService.save(TSqlCheck.builder()
+                    .id(IdUtils.createId())
+                    .userId(sqlCheckDto.getUserId())
+                    .subjectId(sqlCheckDto.getSubjectId())
+                    .questionId(sqlCheckDto.getQuestionId())
+                    .content(sqlCheckDto.getContent())
+                    .multiplicity(similarity.get())
+                    .createTime(LocalDateTime.now())
+                    .build());
+        }
+
     }
 }

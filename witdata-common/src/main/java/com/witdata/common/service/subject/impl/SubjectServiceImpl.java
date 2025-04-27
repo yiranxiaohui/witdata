@@ -1,8 +1,11 @@
 package com.witdata.common.service.subject.impl;
 
+import com.witdata.common.domain.dto.SqlCheckDto;
+import com.witdata.mysql.base.service.SqlCheckBaseService;
 import com.witdata.mysql.base.service.SubjectBaseService;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.SubjectDto;
+import com.witdata.mysql.domain.entity.TSqlCheck;
 import com.witdata.mysql.domain.entity.TSubject;
 import com.witdata.common.domain.vo.UserVo;
 import com.witdata.common.exception.GlobalException;
@@ -25,7 +28,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.witdata.mysql.base.service.QuestionBaseService;
 import com.witdata.mysql.base.service.SubjectQuestionBaseService;
 
 @Service
@@ -36,6 +38,7 @@ public class SubjectServiceImpl implements SubjectService {
     private final SubjectQuestionBaseService subjectQuestionBaseService;
     private final FileService fileService;
     private final UserService userService;
+    private final SqlCheckBaseService sqlCheckBaseService;
     private final IdUtils idUtils;
 
     @Override
@@ -97,5 +100,19 @@ public class SubjectServiceImpl implements SubjectService {
         subjectQuestionBaseService.remove(new QueryWrapper().eq("subject_id", id));
         // 根据id删除题集
         subjectBaseService.removeById(id);
+    }
+
+    @Override
+    public List<SqlCheckDto> getSQLCheckList(Long subjectId) {
+        QueryWrapper queryWrapper = new QueryWrapper().eq("subject_id", subjectId);
+        List<TSqlCheck> list = sqlCheckBaseService.list(queryWrapper);
+        return list.stream().map(item -> SqlCheckDto.builder()
+                .userId(item.getUserId())
+                .subjectId(item.getSubjectId())
+                .questionId(item.getQuestionId())
+                .content(item.getContent())
+                .createTime(item.getCreateTime())
+                .multiplicity(item.getMultiplicity())
+                .build()).toList();
     }
 }

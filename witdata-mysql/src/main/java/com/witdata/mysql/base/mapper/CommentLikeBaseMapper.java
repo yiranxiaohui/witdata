@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TCommentLike;
 /**
  * 评论喜欢表 映射层。
  *
- * @author Admin
- * @since 2025-04-15
+ * @author admin
+ * @since 2025-04-20
  */
 public interface CommentLikeBaseMapper extends BaseMapper<TCommentLike> {
 

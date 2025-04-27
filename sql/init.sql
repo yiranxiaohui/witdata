@@ -317,6 +317,17 @@ create table t_exercise_records (
     is_correct boolean comment '是否正确'
 ) engine InnoDB default charset = utf8mb4 comment '做题记录表';
 
+drop table if exists t_sql_check;
+create table t_sql_check (
+    id bigint primary key comment 'ID',
+    user_id bigint comment '用户ID',
+    subject_id bigint comment '提单ID',
+    question_id bigint comment '题目ID',
+    content text comment 'SQL内容',
+    multiplicity float comment '重复度',
+    create_time datetime comment '创建时间'
+) engine InnoDB default charset = utf8mb4 comment 'SQL语句检查表';
+
 drop table if exists user_learning_session;
 create table user_learning_session
 (

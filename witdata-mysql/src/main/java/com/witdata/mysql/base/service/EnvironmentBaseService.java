@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TEnvironment;
 /**
  * 环境表 服务层。
  *
- * @author Admin
- * @since 2025-04-15
+ * @author admin
+ * @since 2025-04-20
  */
 public interface EnvironmentBaseService extends IService<TEnvironment> {
 

@@ -14,8 +14,8 @@ import lombok.NoArgsConstructor;
 /**
  * 文章喜欢表 实体类。
  *
- * @author Admin
- * @since 2025-04-15
+ * @author admin
+ * @since 2025-04-20
  */
 @Data
 @Builder

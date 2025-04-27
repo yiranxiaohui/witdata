@@ -3,8 +3,6 @@ package com.witdata.mysql.domain.entity;
 import com.mybatisflex.annotation.Id;
 import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
-
-import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -17,8 +15,8 @@ import lombok.NoArgsConstructor;
 /**
  * 角色表 实体类。
  *
- * @author Admin
- * @since 2025-04-15
+ * @author admin
+ * @since 2025-04-20
  */
 @Data
 @Builder
@@ -27,7 +25,6 @@ import lombok.NoArgsConstructor;
 @Table("t_role")
 public class TRole implements Serializable {
 
-    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

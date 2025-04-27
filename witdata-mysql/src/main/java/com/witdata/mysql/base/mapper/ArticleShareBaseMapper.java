@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TArticleShare;
 /**
  * 文章转发表 映射层。
  *
- * @author Admin
- * @since 2025-04-15
+ * @author admin
+ * @since 2025-04-20
  */
 public interface ArticleShareBaseMapper extends BaseMapper<TArticleShare> {
 

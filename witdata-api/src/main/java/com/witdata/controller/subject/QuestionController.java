@@ -3,6 +3,7 @@ package com.witdata.controller.subject;
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
 import com.witdata.common.domain.dto.QuestionDto;
+import com.witdata.common.domain.dto.SqlCheckDto;
 import com.witdata.common.domain.dto.SubjectQuestionDto;
 import com.witdata.common.service.subject.QuestionService;
 import lombok.RequiredArgsConstructor;
@@ -73,9 +74,17 @@ public class QuestionController {
     }
 
     @GetMapping("/submit")
-    public Result<Boolean> validateAnswer(@RequestParam("questionId") Long questionId,
-                                          @RequestParam("userAnswer") String[] userAnswer){
+    public Result<Boolean> validateAnswer(
+            @RequestParam("questionId") Long questionId,
+            @RequestParam("userAnswer") String[] userAnswer
+    ){
         boolean b = questionService.validateAnswer(questionId, userAnswer);
         return Result.ok(Status.SUCCESS, b);
+    }
+
+    @PostMapping("/sql/check")
+    public Result<String> checkSqlContent(@RequestBody SqlCheckDto sqlCheckDto) {
+        questionService.checkSqlContent(sqlCheckDto);
+        return Result.ok(Status.SUCCESS);
     }
 }

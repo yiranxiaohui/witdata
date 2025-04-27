@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TUserFollow;
 /**
  * 关注表 服务层。
  *
- * @author Admin
- * @since 2025-04-15
+ * @author admin
+ * @since 2025-04-20
  */
 public interface UserFollowBaseService extends IService<TUserFollow> {
 

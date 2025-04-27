@@ -2,14 +2,15 @@ package com.witdata.controller.subject;
 
 import com.witdata.common.domain.Result;
 import com.witdata.common.domain.Status;
+import com.witdata.common.domain.dto.SqlCheckDto;
 import com.witdata.common.domain.dto.SubjectDto;
 import com.witdata.common.service.subject.SubjectService;
 import com.witdata.common.util.IdUtils;
+import com.witdata.mysql.domain.entity.TSqlCheck;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -46,5 +47,11 @@ public class SubjectController {
     public Result<String> removeSubject(@RequestParam("id") Long id) {
         subjectService.removeSubject(id);
         return Result.ok(Status.SUCCESS);
+    }
+
+    @GetMapping("/sql/list")
+    public Result<List<SqlCheckDto>> getSQLCheckList(@RequestParam("subjectId") Long subjectId) {
+        List<SqlCheckDto> sqlCheckList = subjectService.getSQLCheckList(subjectId);
+        return Result.ok(Status.SUCCESS, sqlCheckList);
     }
 }

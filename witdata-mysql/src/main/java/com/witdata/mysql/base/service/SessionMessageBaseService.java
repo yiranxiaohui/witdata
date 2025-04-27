@@ -6,8 +6,8 @@ import com.witdata.mysql.domain.entity.TSessionMessage;
 /**
  * 会话消息表 服务层。
  *
- * @author Admin
- * @since 2025-04-15
+ * @author admin
+ * @since 2025-04-20
  */
 public interface SessionMessageBaseService extends IService<TSessionMessage> {
 

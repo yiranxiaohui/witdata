@@ -14,7 +14,7 @@ def sql_similarity(sql1, sql2):
     # 转换为特征
     features1 = ast_to_features(ast1)
     features2 = ast_to_features(ast2)
-    
+
     # 计算相似度
     similarity = weighted_cosine_similarity(features1, features2)
     

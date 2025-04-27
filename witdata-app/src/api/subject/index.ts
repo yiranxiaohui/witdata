@@ -80,3 +80,20 @@ export const getQuestionInfo = (id: string) => {
         }
     })
 }
+
+export const checkSqlContent = (subjectId: string, questionId: string, userId: string, content: string) => {
+    return request.post("/question/sql/check", {
+        "subjectId": subjectId,
+        "questionId": questionId,
+        "userId": userId,
+        "content": content
+    });
+}
+
+export const getSqlCheckData = (subjectId: string) => {
+    return request.get("/subject/sql/list", {
+        params: {
+            "subjectId": subjectId
+        }
+    })
+}

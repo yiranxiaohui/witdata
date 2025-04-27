@@ -65,7 +65,7 @@ const handleDelete = (questionId: string) => {
                 <div class="row">
                     <van-button class="button" type="primary">导入题目</van-button>
                     <van-button class="button" type="primary" @click="toCreate">创建题目</van-button>
-                    <van-button class="button" type="primary" @click="toData">做题数据</van-button>
+                    <van-button class="button" type="primary" @click="toData">查重数据</van-button>
                 </div>
             </div>
             <div class="list">

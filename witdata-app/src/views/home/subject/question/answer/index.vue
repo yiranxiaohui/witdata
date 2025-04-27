@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getQuestionInfo, getLatestQuestions } from '@/api/subject';
+import { getQuestionInfo, getLatestQuestions, checkSqlContent } from '@/api/subject';
 import type { Choice, Question } from '@/api/subject/type';
 import YHeader from '@/components/YHeader.vue';
 import { onMounted, ref, watch } from 'vue';
@@ -9,10 +9,12 @@ import JudgeAnswer from './components/JudgeAnswer.vue';
 import EssayAnswer from './components/EssayAnswer.vue';
 import { getAnalysis } from '@/api/code/codeCompletion';
 import MarkdownRenderer from '@/views/home/code/components/MarkdownRenderer.vue';
+import { useUserStore } from '@/store/user';
 
 const route = useRoute();
 const router = useRouter();
 
+const subjectId = ref('');
 const question = ref({} as Question);
 const answer = ref<string | string[]>([]);  
 const choice = ref({} as Choice);
@@ -84,11 +86,14 @@ onMounted(async () => {
   console.log('完整的 route 对象：', route);
   await fetchLatestQuestionIds();
   const currentId = Array.isArray(route.query.id)
-    ? route.query.id[0]
-    : route.query.id;
+    ? route.query.id[0] as string
+    : route.query.id as string;
   if (currentId) {
     await fetchQuestionInfo(currentId);
   }
+  subjectId.value = Array.isArray(route.query.subjectId)
+    ? route.query.subjectId[0] as string
+    : route.query.subjectId as string;
 });
 
 watch(currentIndex, async () => {
@@ -131,7 +136,11 @@ const submitAnswer = async () => {
     const userAnswer = answer.value === 'true' ? '正确' : answer.value === 'false' ? '错误' : answer.value;
     isRight.value = userAnswer === question.value.answer;
   } else if (question.value.type === 'Essay') {
-    
+    const userStore = useUserStore();
+    const userId = userStore.getId;
+    if (!Array.isArray(answer.value)) {
+      checkSqlContent(subjectId.value, question.value.id, userId, answer.value);
+    }
   }
   try {
     console.log('用户答案', answer.value, '题目标题', question.value.title);
@@ -173,7 +182,7 @@ const submitAnswer = async () => {
           <EssayAnswer v-model="answer" />
         </template>
       </div>
-      <div class="answer-result" v-if="isFinish">
+      <!-- <div class="answer-result" v-if="isFinish">
         <div v-if="isRight">
           <van-tag type="success">回答正确</van-tag>
           <h4>你的答案</h4>
@@ -225,7 +234,7 @@ const submitAnswer = async () => {
           <h4>AI解析</h4>
           <MarkdownRenderer style="width: 100%; line-height: 1.6;" :content="analysis" />
         </div>
-      </div>
+      </div> -->
       <div class="bottom-bar">
         <van-button type="primary" block v-if="!isFinish" @click="submitAnswer">提交答案</van-button>
         <div>

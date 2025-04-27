@@ -21,3 +21,12 @@ export type Choice = {
     isMultiple: boolean,
     correctAnswer: string[]
 }
+
+export type SqlCheck = {
+    userId: string,
+    subjectId: string,
+    questionId: string,
+    content: string,
+    multiplicity: number,
+    createTime: string
+}
