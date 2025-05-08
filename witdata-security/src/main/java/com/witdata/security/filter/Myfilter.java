@@ -43,28 +43,28 @@ public class Myfilter implements Filter {
             userLearningSessionService.updateUserActivity(redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName"));
         }
 
-        if (redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName")==null) {
-            logger.warn("No session or username found, returning 401");
-            httpServletResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED); // 设置 401 状态码
-            httpServletResponse.setContentType("application/json"); // 设置响应类型为 JSON
-//            httpServletResponse.getWriter().write("{\"error\": \"Unauthorized, please login\"}"); // 返回错误信息
-            redisTemplate.delete(REDISKEYLOGIN+"userName");
-            return;
-        }
+//        if (redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName")==null) {
+//            logger.warn("No session or username found, returning 401");
+//            httpServletResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED); // 设置 401 状态码
+//            httpServletResponse.setContentType("application/json"); // 设置响应类型为 JSON
+////            httpServletResponse.getWriter().write("{\"error\": \"Unauthorized, please login\"}"); // 返回错误信息
+//            redisTemplate.delete(REDISKEYLOGIN+"userName");
+//            return;
+//        }
 
 //        String userName = (String) session.getAttribute("username");
         String userName = redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName");
         UserLearningSession byUsername = userLearningSessionService.findByUsername(userName);
 
         // 检查用户状态
-        if (byUsername == null || "INACTIVE".equals(byUsername.getStatus())) {
-            logger.warn("User {} is inactive or not found, returning 401", userName);
-            httpServletResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED); // 设置 401 状态码
-            httpServletResponse.setContentType("application/json"); // 设置响应类型为 JSON
-            httpServletResponse.getWriter().write("{\"error\": \"User inactive or not found, please login\"}"); // 返回错误信息
-            redisTemplate.delete(REDISKEYLOGIN+"userName");
-            return;
-        }
+//        if (byUsername == null || "INACTIVE".equals(byUsername.getStatus())) {
+//            logger.warn("User {} is inactive or not found, returning 401", userName);
+//            httpServletResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED); // 设置 401 状态码
+//            httpServletResponse.setContentType("application/json"); // 设置响应类型为 JSON
+//            httpServletResponse.getWriter().write("{\"error\": \"User inactive or not found, please login\"}"); // 返回错误信息
+//            redisTemplate.delete(REDISKEYLOGIN+"userName");
+//            return;
+//        }
 
         // 用户状态为 ACTIVE，更新活动
         userLearningSessionService.updateUserActivity(userName);
