@@ -26,22 +26,22 @@ public class Myfilter implements Filter {
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain)
             throws IOException, ServletException {
-        HttpServletRequest httpServletRequest = (HttpServletRequest) servletRequest;
-        HttpServletResponse httpServletResponse = (HttpServletResponse) servletResponse;
-        String requestURI = httpServletRequest.getRequestURI();
-
-        logger.debug("Filtering request: {}", requestURI);
-
-        // 排除登录页面，避免干扰
-        if (requestURI.equals("/auth/login") || requestURI.equals("/auth/register") || requestURI.equals("/user/info") || requestURI.equals("/auth/captcha")) {
-            filterChain.doFilter(servletRequest, servletResponse);
-            return;
-        }
-        if(requestURI.equals("/auth/logout")){
-            filterChain.doFilter(servletRequest, servletResponse);
-            redisTemplate.delete(REDISKEYLOGIN+"userName");
-            userLearningSessionService.updateUserActivity(redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName"));
-        }
+//        HttpServletRequest httpServletRequest = (HttpServletRequest) servletRequest;
+//        HttpServletResponse httpServletResponse = (HttpServletResponse) servletResponse;
+//        String requestURI = httpServletRequest.getRequestURI();
+//
+//        logger.debug("Filtering request: {}", requestURI);
+//
+//        // 排除登录页面，避免干扰
+//        if (requestURI.equals("/auth/login") || requestURI.equals("/auth/register") || requestURI.equals("/user/info") || requestURI.equals("/auth/captcha")) {
+//            filterChain.doFilter(servletRequest, servletResponse);
+//            return;
+//        }
+//        if(requestURI.equals("/auth/logout")){
+//            filterChain.doFilter(servletRequest, servletResponse);
+//            redisTemplate.delete(REDISKEYLOGIN+"userName");
+//            userLearningSessionService.updateUserActivity(redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName"));
+//        }
 
 //        if (redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName")==null) {
 //            logger.warn("No session or username found, returning 401");
@@ -53,8 +53,8 @@ public class Myfilter implements Filter {
 //        }
 
 //        String userName = (String) session.getAttribute("username");
-        String userName = redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName");
-        UserLearningSession byUsername = userLearningSessionService.findByUsername(userName);
+//        String userName = redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName");
+//        UserLearningSession byUsername = userLearningSessionService.findByUsername(userName);
 
         // 检查用户状态
 //        if (byUsername == null || "INACTIVE".equals(byUsername.getStatus())) {
@@ -67,7 +67,7 @@ public class Myfilter implements Filter {
 //        }
 
         // 用户状态为 ACTIVE，更新活动
-        userLearningSessionService.updateUserActivity(userName);
+//        userLearningSessionService.updateUserActivity(userName);
         filterChain.doFilter(servletRequest, servletResponse);
     }
 }

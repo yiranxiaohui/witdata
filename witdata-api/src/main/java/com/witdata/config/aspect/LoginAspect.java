@@ -17,6 +17,6 @@ public class LoginAspect {
 
     @AfterReturning("@annotation(asyncLoginLog) && args(loginRequest,..)")
     public void afterLogin(AsyncLoginLog asyncLoginLog, LoginRequest loginRequest) {
-        loginAsyncService.recordLoginInfoAsync(loginRequest); // 异步调用
+//        loginAsyncService.recordLoginInfoAsync(loginRequest); // 异步调用
     }
 }

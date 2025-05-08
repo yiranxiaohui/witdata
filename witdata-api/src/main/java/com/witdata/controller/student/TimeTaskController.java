@@ -30,22 +30,22 @@ public class TimeTaskController {
     /**
      * 每分钟检查一次不活跃用户
      */
-    @Scheduled(fixedRate = 60000)
+//    @Scheduled(fixedRate = 60000)
 //    @Scheduled(fixedRate = 60000)
 //    @Scheduled(fixedRate = 10000)
     public void checkInactiveUsers() {
-        log.info("定时执行-------");
-        List<UserLearningSession> userActivities = userLearningSessionService.getAllUserActivities(redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName"));
-
-        long now = System.currentTimeMillis();
-        for (UserLearningSession userActivity : userActivities) {
-            if ((now - userActivity.getLastActivityTime()) > INACTIVITY_THRESHOLD) {
-                // 用户不活跃，可以在这里处理不活跃用户
-                log.info("多少秒" + (now - userActivity.getLastActivityTime()));
-                userLearningSessionService.updateStatus(userActivity.getUsername());
-                userLearningSessionService.updateUserActivity(userActivity.getUsername());
-                log.info("User " + userActivity.getUsername() + " is inactive.");
-            }
-        }
+//        log.info("定时执行-------");
+//        List<UserLearningSession> userActivities = userLearningSessionService.getAllUserActivities(redisTemplate.opsForValue().get(REDISKEYLOGIN+"userName"));
+//
+//        long now = System.currentTimeMillis();
+//        for (UserLearningSession userActivity : userActivities) {
+//            if ((now - userActivity.getLastActivityTime()) > INACTIVITY_THRESHOLD) {
+//                // 用户不活跃，可以在这里处理不活跃用户
+//                log.info("多少秒" + (now - userActivity.getLastActivityTime()));
+//                userLearningSessionService.updateStatus(userActivity.getUsername());
+//                userLearningSessionService.updateUserActivity(userActivity.getUsername());
+//                log.info("User " + userActivity.getUsername() + " is inactive.");
+//            }
+//        }
     }
 }
