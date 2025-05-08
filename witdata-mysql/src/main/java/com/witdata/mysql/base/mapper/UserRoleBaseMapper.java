@@ -7,7 +7,7 @@ import com.witdata.mysql.domain.entity.TUserRole;
  * 用户角色表 映射层。
  *
  * @author admin
- * @since 2025-04-20
+ * @since 2025-05-09
  */
 public interface UserRoleBaseMapper extends BaseMapper<TUserRole> {
 

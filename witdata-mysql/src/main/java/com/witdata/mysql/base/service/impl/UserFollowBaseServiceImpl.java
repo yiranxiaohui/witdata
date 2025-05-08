@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 关注表 服务层实现。
  *
  * @author admin
- * @since 2025-04-20
+ * @since 2025-05-09
  */
 @Service
 public class UserFollowBaseServiceImpl extends ServiceImpl<UserFollowBaseMapper, TUserFollow> implements UserFollowBaseService {

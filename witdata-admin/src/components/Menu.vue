@@ -137,6 +137,12 @@ const handleClose = () => {
                     </el-icon>
                     <span>社区管理</span>
                 </template>
+                <el-menu-item index="/community/list">
+                    <el-icon>
+                        <Notice />
+                    </el-icon>
+                    <span>社区列表</span>
+                </el-menu-item>
             </el-sub-menu>
             <el-sub-menu index="6" class="item">
                 <template #title>

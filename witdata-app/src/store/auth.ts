@@ -6,6 +6,7 @@ import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import { useUserStore } from "./user";
 import { User } from "@/api/user/type";
+import { useMessageStore } from "./message";
 
 export const useAuthStore = defineStore('auth', () => {
     const isLogin = ref(false)
@@ -44,6 +45,8 @@ export const useAuthStore = defineStore('auth', () => {
             if (get != null && typeof get == 'object') {
                 token.value = get as Token;
                 isLogin.value = true
+                const messageStore = useMessageStore();
+                messageStore.init();
             } else {
                 goLogin();
             }

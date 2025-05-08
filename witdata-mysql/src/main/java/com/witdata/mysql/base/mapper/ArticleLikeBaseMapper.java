@@ -7,7 +7,7 @@ import com.witdata.mysql.domain.entity.TArticleLike;
  * 文章喜欢表 映射层。
  *
  * @author admin
- * @since 2025-04-20
+ * @since 2025-05-09
  */
 public interface ArticleLikeBaseMapper extends BaseMapper<TArticleLike> {
 

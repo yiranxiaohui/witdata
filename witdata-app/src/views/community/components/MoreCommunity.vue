@@ -52,6 +52,7 @@ const toCommunity = (item: Community) => {
     .content {
         display: flex;
         margin-bottom: 10px;
+        width: 100%;
         .item {
             margin-left: 10px;
             margin-right: 10px;

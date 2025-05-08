@@ -7,7 +7,7 @@ import com.witdata.mysql.domain.entity.TSession;
  * 用户会话表 服务层。
  *
  * @author admin
- * @since 2025-04-20
+ * @since 2025-05-09
  */
 public interface SessionBaseService extends IService<TSession> {
 

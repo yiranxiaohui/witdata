@@ -337,7 +337,7 @@ create table user_learning_session
     lastactivitytime bigint,
     status enum ('ACTIVE', 'INACTIVE') default 'ACTIVE',
     username varchar(32)
-)engine InnoDB default charset = utf8mb4 comment '学情分析表';
+) engine InnoDB default charset = utf8mb4 comment '学情分析表';
 
 -- 课程表
 DROP TABLE IF EXISTS `t_courses`;
@@ -401,3 +401,12 @@ CREATE TABLE `t_course_subjects` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_course_user` (`course_id`,`subject_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='课程题单表';
+
+create table t_course_video (
+    id bigint primary key comment '课程视频ID',
+    title varchar(255) comment '标题',
+    teacher varchar(255) comment '教师名',
+    url bigint comment '链接',
+    create_time datetime comment '创建时间',
+    update_time datetime comment '更新时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='课程视频表';

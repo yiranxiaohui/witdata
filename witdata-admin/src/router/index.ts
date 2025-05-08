@@ -75,6 +75,17 @@ const router = createRouter({
 					]
 				},
 				{
+					path: '/community',
+					name: 'Community',
+					children: [
+						{
+							path: 'list',
+							name: 'CommunityList',
+							component: () => import('@/views/community/list/index.vue')
+						}
+					]
+				},
+				{
 					path: '/ai',
 					name: 'Ai',
 					redirect: { name: "Ai" },

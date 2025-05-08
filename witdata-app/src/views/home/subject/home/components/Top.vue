@@ -20,6 +20,12 @@ const toManage = () => {
         });
     }
 }
+
+const toForecast = () => {
+    router.push({
+        name: 'Forecast',
+    });
+}
 </script>
 
 <template>
@@ -32,6 +38,9 @@ const toManage = () => {
         <div class="right">
             <p>{{ subject.name }}</p>
             <p style="font-size: 13px;">创建者：{{ subject.creator.nickname }}</p>
+            <div class="button">
+                <van-button type="primary" @click="toForecast">分数预测</van-button>
+            </div>
             <div class="button">
                 <van-button type="primary" @click="toManage">管理</van-button>
             </div>

@@ -152,6 +152,11 @@ const routes = [
                 component: () => import("@/views/home/subject/exercise/index.vue")
             },
             {
+                name: 'Forecast',
+                path: 'forecast',
+                component: () => import("@/views/home/subject/forecast/index.vue")
+            },
+            {
                 name: 'Question',
                 path: 'question',
                 children: [
