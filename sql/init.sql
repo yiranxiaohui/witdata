@@ -78,7 +78,7 @@ create table t_user_follow (
     user_id bigint comment '用户ID',
     followee_id bigint comment '被关注者ID',
     is_del boolean default false comment '是否删除'
-) engine = InnoDB charset = utf8mb4 comment '关注表';
+) engine = InnoDB charset = utf8mb4 comment '用户关注表';
 
 drop table if exists t_session_message;
 create table t_session_message (
@@ -90,12 +90,12 @@ create table t_session_message (
     read_state boolean not null default false comment '阅读状态：0未读，1已读'
 ) engine = InnoDB charset = utf8mb4 comment '会话消息表';
 
-drop table if exists t_session;
-create table t_session (
+drop table if exists t_user_session;
+create table t_user_session (
     id bigint primary key auto_increment comment '会话ID',
     sender_id bigint comment '发送者ID',
     receiver_id bigint comment '接收者ID',
-    created datetime comment '创建时间'
+    create_time datetime comment '创建时间'
 ) engine = InnoDB charset = utf8mb4 comment '用户会话表';
 
 drop table if exists t_user_instance;
