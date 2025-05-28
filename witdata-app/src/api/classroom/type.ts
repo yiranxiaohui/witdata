@@ -45,3 +45,9 @@ export interface CourseSubjectResponse {
   msg: string;
   data: any;
 }
+
+export interface CourseListResponse {
+  code: number;
+  msg: string;
+  data: Course[];
+}

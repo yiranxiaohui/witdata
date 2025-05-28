@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import Course from './components/Course.vue';
-import Article from './components/Article.vue';
 import Module from './components/Module.vue';
 import { ref } from 'vue';
 import UpdateVersion from '@/components/UpdateVersion.vue';

@@ -245,6 +245,17 @@ const routes = [
         name: 'stuInfo',
         path: '/stuInfo',
         component: () => import('@/views/stu/stuInfo.vue'),
+    },
+    {
+        name: 'Course',
+        path: '/course',
+        children: [
+            {
+                name: 'CourseHome',
+                path: 'home',
+                component: () => import('@/views/home/course/home/index.vue')
+            }
+        ]
     }
 ] as Readonly<RouteRecordRaw[]>;
 

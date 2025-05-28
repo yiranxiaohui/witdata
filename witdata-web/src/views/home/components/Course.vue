@@ -32,12 +32,11 @@ const courses = ref([
   }
 ]);
 
-const navigateToCourse = (courseId: any) => {
+const toHome = () => {
   router.push({
-    path: '/classroom/course',
-    query: { id: courseId }
-  });
-};
+      name: 'CourseHome'
+});
+}
 </script>
 
 <template>
@@ -46,7 +45,7 @@ const navigateToCourse = (courseId: any) => {
       v-for="course in courses" 
       :key="course.id" 
       class="course-card hover-card"
-      @click="navigateToCourse(course.id)"
+      @click="toHome"
     >
       <div class="course-image">
         <img :src="course.image" :alt="course.title">

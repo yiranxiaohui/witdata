@@ -17,7 +17,7 @@ const back = () => {
             <van-icon @click="back" name="arrow-left" size="32" />
         </div>
         <div class="center">
-            <p style="margin: 0%; font-size: 15px;">{{ props.name }}</p>
+            <h2 class="title-area">{{ props.name }}</h2>
         </div>
     </div>
 </template>
@@ -25,11 +25,11 @@ const back = () => {
 <style lang="scss" scoped>
 .container-icon {
     display: flex;
-    background-color: white;
+    // background-color: white;
     flex-basis: 50px;
     flex-direction: row;
     align-items: center;
-    border-bottom: 1px rgba(0, 0, 0, 0.13) solid;
+    // border-bottom: 1px rgba(0, 0, 0, 0.13) solid;
     width: 100%;
     position: relative; /* 为子元素的绝对定位提供参考 */
     .icon {
@@ -45,4 +45,6 @@ const back = () => {
         align-items: center;
     }
 }
+
+
 </style>

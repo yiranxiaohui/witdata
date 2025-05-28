@@ -10,9 +10,7 @@ import YHeader from '@/components/YHeader.vue';
 const router = useRouter();
 const courseCode = ref('');
 
-const onBack = () => {
-  router.back();
-};
+
 
 const onSubmit = async () => {
   try {

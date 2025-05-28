@@ -2,6 +2,7 @@
 import { getCourseSubjectsList, deleteCourseSubjects } from '@/api/classroom';
 import { ref, onMounted } from 'vue';
 import { showToast, showDialog } from 'vant';
+import { Empty as VanEmpty, Skeleton as VanSkeleton } from 'vant';
 import { useRouter } from 'vue-router';
 import CreateSubjectModal from './CreateSubjectModal.vue';
 

@@ -2,7 +2,7 @@
 import { ref, watch, computed } from 'vue';
 import { createCourseSubjects } from '@/api/classroom';
 import { getSubjectList } from '@/api/subject';
-import { showToast, showSuccessToast } from 'vant';
+import { showToast, showSuccessToast, Empty as VanEmpty } from 'vant';
 import type { Subject } from '@/api/subject/type';
 import { useRouter } from 'vue-router'; // 引入 useRouter
 

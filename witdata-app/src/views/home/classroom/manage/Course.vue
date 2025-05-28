@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import { showToast, showConfirmDialog, showSuccessToast } from 'vant';
+import { showConfirmDialog, showSuccessToast } from 'vant';
 import { useUserStore } from '@/store/user';
 import YHeader from '@/components/YHeader.vue';
 import { getCourseListByUserId, deleteCourse } from '@/api/classroom';

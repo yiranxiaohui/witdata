@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { ref, computed, onMounted } from 'vue';
   import { useRouter, useRoute } from 'vue-router';
-  import { showToast, showSuccessToast } from 'vant';
+  import {  showSuccessToast } from 'vant';
   import YHeader from '@/components/YHeader.vue';
   
   interface Teacher {

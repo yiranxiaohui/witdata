@@ -51,12 +51,12 @@ const fetchCourseList = async () => {
     try {
         const res = await getCourseListByUserId(userId);
         if (res.code === 200) {
-            list.value = res.data || [];
+            list.value = Array.isArray(res.data) ? res.data : [];
             finished.value = true;
         }else if (res.code === 420) {
             showToast('当前没有课程哦');
         } else {
-            showToast(res.msg || '获取课程失败');
+            showToast( '获取课程失败');
         }
     } catch (error) {
         showToast('请求失败');
@@ -153,7 +153,7 @@ defineExpose({
                 @cancel="onCancel" /> -->
             <div class="classroom-list">
                 <van-pull-refresh v-model="isLoading" @refresh="onRefresh">
-                    <van-list v-model="loading" :finished="finished" finished-text="没有更多了" @load="onLoad">
+                    <van-list v-model="loading" :finished="finished" finished-text="没有更多了">
                         <van-cell v-for="(item, index) in filteredList" :key="index" :title="item.name"
                             :label="item.description" icon="fire-o">
                             <template #icon>
