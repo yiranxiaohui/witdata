@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Icon } from 'vant'
+import { ref, watch, onMounted, nextTick } from 'vue'
 
 interface Reference {
   title: string;
@@ -8,18 +9,101 @@ interface Reference {
   [key: string]: any;
 }
 
-defineProps({
+const props = defineProps({
   show: Boolean,
   references: {
     type: Array as () => Reference[],
     default: () => []
+  },
+  embed: {
+    type: Boolean,
+    default: false
   }
 })
 
 const emit = defineEmits(['update:show', 'select'])
 
+// 动画和手势相关状态
+const popupRef = ref<HTMLElement | null>(null)
+const startY = ref(0)
+const moveY = ref(0)
+const popupHeight = ref(0)
+const isDragging = ref(false)
+const opacity = ref(1)
+
+// 初始化弹窗高度
+onMounted(() => {
+  if (props.embed) {
+    nextTick(() => {
+      if (popupRef.value) {
+        popupHeight.value = popupRef.value.offsetHeight
+      }
+    })
+  }
+})
+
+// 监听show变化，重置状态
+watch(() => props.show, (newVal) => {
+  if (newVal && props.embed) {
+    moveY.value = 0
+    opacity.value = 1
+    isDragging.value = false
+    nextTick(() => {
+      if (popupRef.value) {
+        popupHeight.value = popupRef.value.offsetHeight
+      }
+    })
+  }
+})
+
+// 关闭弹窗
 const closePopup = () => {
   emit('update:show', false)
+}
+
+// 处理遮罩层点击
+const handleOverlayClick = (e: MouseEvent) => {
+  // 只有点击遮罩层本身才关闭弹窗，防止点击内容区域时关闭
+  if (e.target === e.currentTarget) {
+    closePopup()
+  }
+}
+
+// 处理开始拖拽
+const handleTouchStart = (e: TouchEvent) => {
+  if (!props.embed) return
+  startY.value = e.touches[0].clientY
+  isDragging.value = true
+}
+
+// 处理拖拽中
+const handleTouchMove = (e: TouchEvent) => {
+  if (!isDragging.value || !props.embed) return
+  const currentY = e.touches[0].clientY
+  const diff = currentY - startY.value
+  
+  // 只允许向下拖动
+  if (diff > 0) {
+    moveY.value = diff
+    // 根据拖动距离计算透明度
+    opacity.value = Math.max(0, 1 - diff / (popupHeight.value * 0.8))
+  }
+}
+
+// 处理拖拽结束
+const handleTouchEnd = () => {
+  if (!isDragging.value || !props.embed) return
+  
+  // 如果拖动超过一定距离，则关闭弹窗
+  if (moveY.value > popupHeight.value * 0.3) {
+    closePopup()
+  } else {
+    // 否则恢复原位
+    moveY.value = 0
+    opacity.value = 1
+  }
+  
+  isDragging.value = false
 }
 
 const selectReference = (reference: Reference) => {
@@ -42,7 +126,59 @@ const simplifyUrl = (url: string) => {
 </script>
 
 <template>
+  <!-- 嵌入模式下使用内部弹窗 -->
+  <transition name="fade" v-if="props.embed">
+    <div 
+      v-if="show" 
+      class="reference-panel"
+      @click="handleOverlayClick"
+      :style="{ 'background-color': `rgba(0, 0, 0, ${opacity * 0.5})` }"
+    >
+      <div 
+        ref="popupRef"
+        class="reference-popup embed"
+        :style="{ transform: `translateY(${moveY}px)`, opacity: opacity }"
+        @touchstart="handleTouchStart"
+        @touchmove="handleTouchMove"
+        @touchend="handleTouchEnd"
+      >
+        <!-- 拖动指示条 -->
+        <div class="drag-indicator"></div>
+        
+        <div class="reference-header">
+          <div class="title">参考资料</div>
+          <div class="close-btn" @click="closePopup">
+            <Icon name="cross" />
+          </div>
+        </div>
+        <div class="reference-list">
+          <div 
+            v-for="(ref, index) in references" 
+            :key="index"
+            class="reference-item"
+            @click="selectReference(ref)"
+          >
+            <div class="reference-title">
+              <span class="index">{{ index + 1 }}</span>
+              <span class="text">{{ ref.title }}</span>
+            </div>
+            <div class="reference-content">
+              {{ truncateText(ref.content) }}
+            </div>
+            <div class="reference-url">
+              <Icon name="link" />
+              <span>{{ simplifyUrl(ref.url) }}</span>
+              <Icon name="arrow" class="arrow-icon" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </transition>
+  
+  <!-- 普通模式下使用全屏弹窗 -->
   <van-popup
+    v-else
     :show="show"
     @update:show="(val) => emit('update:show', val)"
     position="bottom"
@@ -87,8 +223,56 @@ const simplifyUrl = (url: string) => {
   border-radius: 16px 16px 0 0;
 }
 
+.reference-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 999;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: background-color 0.3s;
+}
+
 .reference-popup {
   padding: 0 16px;
+  background-color: white;
+  border-radius: 16px 16px 0 0;
+  max-height: 80%;
+  
+  &.embed {
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.2s, opacity 0.2s;
+    transform: translateY(0);
+    
+    .drag-indicator {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 4px;
+      background-color: #ddd;
+      border-radius: 4px;
+    }
+    
+    .reference-header {
+      margin-top: 20px;
+    }
+    
+    .reference-list {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
 
   .reference-header {
     display: flex;
@@ -190,6 +374,32 @@ const simplifyUrl = (url: string) => {
         }
       }
     }
+  }
+}
+
+// 过渡动画
+.fade-enter-active {
+  animation: fade-in 0.3s;
+}
+.fade-leave-active {
+  animation: fade-out 0.3s;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
 </style>

@@ -187,21 +187,49 @@ const parseAIMessage = (msg: string) => {
   }
   
   try {
+    console.log('msg', msg);
     let originalMsg = msg;
-    const thinkOpenTag = originalMsg.indexOf('<think>');
-    const thinkCloseTag = originalMsg.indexOf('</think>');
     
-    if (thinkOpenTag !== -1) {
-      if (thinkCloseTag !== -1) {
-        result.thinking = originalMsg.substring(thinkOpenTag + 7, thinkCloseTag).trim();
-        result.thinkingDone = true;
-        originalMsg = originalMsg.replace(/<think>.*?<\/think>/s, '');
-      } else {
-        result.thinking = originalMsg.substring(thinkOpenTag + 7).trim();
+    // 使用正则表达式找到完整的<think></think>标签对
+    const thinkTagRegex = /<think>([\s\S]*?)<\/think>/;
+    const thinkTagMatch = originalMsg.match(thinkTagRegex);
+    
+    // 检查是否有完整的思考标签对
+    if (thinkTagMatch) {
+      // 有完整的标签对
+      result.thinking = thinkTagMatch[1].trim();
+      result.thinkingDone = true;
+      // 移除完整的思考标签及其内容
+      originalMsg = originalMsg.replace(thinkTagRegex, '');
+    } else {
+      // 没有完整的标签对，检查是否有开始标签
+      const thinkOpenIndex = originalMsg.indexOf('<think>');
+      
+      if (thinkOpenIndex !== -1) {
+        // 有开始标签，提取开始标签之后的所有内容作为思考内容
+        result.thinking = originalMsg.substring(thinkOpenIndex + 7).trim();
         result.thinkingDone = false;
-        originalMsg = '';
+        originalMsg = originalMsg.substring(0, thinkOpenIndex).trim();
+      } else {
+        // 检查是否有不完整的开始标签（如<think、<th等）
+        const partialOpenTagRegex = /<th(?:ink)?(?!\w)/i;
+        const partialOpenMatch = originalMsg.match(partialOpenTagRegex);
+        
+        if (partialOpenMatch) {
+          // 找到了不完整的开始标签，从该位置开始的内容都应该被当作思考内容的一部分
+          const partialIndex = originalMsg.indexOf(partialOpenMatch[0]);
+          // 将整个不完整标签及后续内容都视为思考内容的一部分
+          // 但此时将其作为content的一部分，等待完整标签出现时再处理
+          originalMsg = originalMsg.substring(0, partialIndex).trim();
+        }
       }
     }
+    
+    // 去除任何可能残留的不完整标签
+    originalMsg = originalMsg
+      .replace(/<\/?th(?:ink)?(?!\w)[^>]*>/gi, '') // 移除任何不完整的开始或结束标签
+      .replace(/<think>/g, '')
+      .replace(/<\/think>/g, '');
     
     result.content = originalMsg.trim();
     
@@ -340,14 +368,6 @@ watch(loading, (newVal: boolean, oldVal: boolean) => {
     />
   </div>
 </template>
-
-<style lang="scss">
-.main-content {
-  max-width: 100% !important;
-  padding: 0 !important;
-  width: 100% !important;
-}
-</style>
 
 <style lang="scss" scoped>
 

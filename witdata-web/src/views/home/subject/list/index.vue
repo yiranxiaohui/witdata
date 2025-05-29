@@ -17,7 +17,7 @@ const back = () => {
 <template>
     <div class="subject-list-container">
         <div class="page-header">
-            <h1 class="page-title">刷题训练</h1>
+            <h1 class="page-title">刷题测验</h1>
             <div class="page-description">
                 管理您的题目集，开始刷题之旅
             </div>

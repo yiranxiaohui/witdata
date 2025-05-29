@@ -19,15 +19,15 @@ const navigateTo = (path: string) => {
 const features = [
   { 
     id: 1, 
-    title: 'AI智能问答', 
-    icon: 'bulb-o', 
+    title: '知识图谱', 
+    icon: 'cluster-o', 
     color: '#1989fa',
-    path: '/assistant',
-    description: '通过AI技术解答各类编程问题，加速学习进度' 
+    path: '/knowledge-graph',
+    description: '基于知识图谱的智能问答，助你快速掌握知识' 
   },
   { 
     id: 2, 
-    title: '代码在线编辑', 
+    title: '智能编程', 
     icon: 'edit', 
     color: '#ff6b6b',
     path: '/user/code/list',
@@ -35,7 +35,7 @@ const features = [
   },
   { 
     id: 3, 
-    title: '刷题训练', 
+    title: '刷题测验', 
     icon: 'passed', 
     color: '#07c160',
     path: '/subject',

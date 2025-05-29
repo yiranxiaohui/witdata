@@ -119,8 +119,7 @@ watch(inputText, () => {
     }
     
     :deep(.van-field__button) {
-      align-self: flex-end;
-      margin-bottom: 8px;
+      align-self: center;
     }
   }
   

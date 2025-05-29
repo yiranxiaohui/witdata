@@ -14,9 +14,13 @@ const username = computed(() => userStore.user?.nickname || userStore.user?.user
 // 导航菜单项
 const menuItems = [
 //   { name: '首页', path: '/home', icon: 'home-o' },
-  { name: 'AI助教', path: '/assistant', icon: 'bulb-o' },
-  { name: '社区', path: '/community', icon: 'friends-o' },
-  { name: '消息', path: '/message', icon: 'chat-o' },
+  // { name: 'AI助教', path: '/assistant', icon: 'bulb-o' },
+  { name: '知识图谱', path: '/knowledge-graph', icon: 'cluster-o' },
+  { name: '智能编程', path: '/user/code/list', icon: 'edit' },
+  { name: '刷题测验', path: '/subject', icon: 'orders-o' },
+  { name: '智能教学', path: '/smart-teaching', icon: 'star-o' },
+  { name: '学习社区', path: '/community', icon: 'friends-o' },
+  // { name: '消息', path: '/message', icon: 'chat-o' },
 //   { name: '我的', path: '/my', icon: 'user-o' }
 ];
 
@@ -87,14 +91,18 @@ const logout = () => {
                     <van-icon name="setting-o" />
                     <span>设置</span>
                   </div> -->
-                  <div class="menu-item" @click="router.push('/user/code/list')">
+                  <div class="menu-item" @click="router.push('/message')">
+                    <van-icon name="chat-o" />
+                    <span>我的消息</span>
+                  </div>
+                  <!-- <div class="menu-item" @click="router.push('/user/code/list')">
                     <van-icon name="edit" />
                     <span>在线编程</span>
                   </div>
                   <div class="menu-item" @click="router.push('/subject')">
                     <van-icon name="cluster-o" />
                     <span>刷题测验</span>
-                  </div>
+                  </div> -->
                   <div class="menu-item" @click="router.push('/classroom')">
                     <van-icon name="flower-o" />
                     <span>课堂列表</span>
@@ -163,6 +171,8 @@ const logout = () => {
     .main-nav {
       display: flex;
       flex: 1;
+      // justify-content: center;
+      gap: 8px;
       
       @media (max-width: 768px) {
         display: none;
@@ -171,24 +181,68 @@ const logout = () => {
       .nav-item {
         display: flex;
         align-items: center;
-        padding: 0 16px;
-        height: 60px;
+        padding: 0 32px;
+        height: 40px;
         color: #646566;
         cursor: pointer;
-        transition: all 0.3s;
+        transition: all 0.3s ease;
+        border-radius: 8px;
+        margin: 8px 4px;
+        font-size: 16px;
+        font-weight: 500;
+        position: relative;
+        overflow: hidden;
+        
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          // background: linear-gradient(135deg, #1989fa, #4fc3f7);
+          background: #1989fa;
+          opacity: 0;
+          transition: all 0.3s ease;
+          z-index: -1;
+        }
         
         &:hover {
           color: #1989fa;
+          background-color: rgba(25, 137, 250, 0.08);
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(25, 137, 250, 0.15);
+          
+          &::before {
+            opacity: 0.05;
+          }
         }
         
         &.active {
-          color: #1989fa;
-          font-weight: 500;
-          border-bottom: 2px solid #1989fa;
+          color: #fff;
+          // background: linear-gradient(135deg, #1989fa, #4fc3f7);
+          background: #1989fa;
+          font-weight: 600;
+          transform: translateY(-1px);
+          box-shadow: 0 6px 16px rgba(25, 137, 250, 0.3);
+          
+          &::before {
+            opacity: 1;
+          }
+          
+          .van-icon {
+            transform: scale(1.1);
+          }
+        }
+        
+        .van-icon {
+          transition: all 0.3s ease;
         }
         
         span {
           margin-left: 8px;
+          font-size: 16px;
+          letter-spacing: 0.5px;
         }
       }
     }

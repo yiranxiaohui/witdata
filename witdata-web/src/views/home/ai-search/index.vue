@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, watch, computed } from 'vue'
+import { ref, onMounted, onBeforeUnmount, watch, computed, defineProps } from 'vue'
 import { showToast, showDialog, Icon } from 'vant'
 import { useChatStore } from '@/store/chat'
 import 'highlight.js/styles/github.css'
@@ -42,6 +42,10 @@ const message = computed(() => chatStore.connectionState.searchMessage)
 const loading = computed(() => chatStore.connectionState.searchLoading)
 const error = computed(() => chatStore.connectionState.error)
 
+const props = defineProps({
+  embed: { type: Boolean, default: false }
+})
+
 const initSession = () => {
   if (chatStore.currentSearchSessionId) {
     sessionId.value = chatStore.currentSearchSessionId
@@ -57,12 +61,17 @@ const initSession = () => {
 
 initSession()
 
-const handleSearch = (searchText: string) => {
+const handleSearch = async (searchData: { text: string; model?: string } | string) => {
+  // 处理兼容性，支持旧的字符串格式和新的对象格式
+  const searchText = typeof searchData === 'string' ? searchData : searchData.text
+  const model = typeof searchData === 'object' ? searchData.model : undefined
+  
   historyMessages.value.push({
     type: 'user',
     content: searchText
   } as MessageType)
   
+  // 创建AI消息，初始状态不包含参考资料
   const aiMessage: MessageType = {
     type: 'ai',
     content: '',
@@ -73,7 +82,20 @@ const handleSearch = (searchText: string) => {
   }
   historyMessages.value.push(aiMessage)
   
-  chatStore.sendSearchMessage(sessionId.value, searchText)
+  // 调用sendSearchMessage，传入回调函数来接收参考资料
+  chatStore.sendSearchMessage(sessionId.value, searchText, model, (references: any[]) => {
+    // 更新最后一条AI消息的参考资料信息
+    const lastIndex = historyMessages.value.length - 1;
+    if (lastIndex >= 0 && historyMessages.value[lastIndex].type === 'ai') {
+      historyMessages.value[lastIndex].hasReferences = true;
+      historyMessages.value[lastIndex].references = references;
+      historyMessages.value[lastIndex].referenceCount = references.length;
+      
+      // 保存更新后的消息
+      chatStore.saveSearchMessages(sessionId.value, historyMessages.value);
+    }
+  })
+  
   scrollToBottom()
   shouldAutoScroll.value = true
   
@@ -109,17 +131,28 @@ const handleStopStream = () => {
 }
 
 const clearHistory = () => {
-  if (loading.value) {
-    handleStopStream()
-  }
-  
-  historyMessages.value = []
-  chatStore.clearSearchMessage()
-  
-  chatStore.clearSearchMessages(sessionId.value)
-  
-  sessionId.value = chatStore.generateSessionId()
-  chatStore.currentSearchSessionId = sessionId.value
+  showDialog({
+    title: '清空确认',
+    message: '确定要清空当前会话的所有消息吗？',
+    showCancelButton: true,
+    cancelButtonText: '取消',
+    confirmButtonText: '确定',
+    confirmButtonColor: '#4080ff',
+  }).then(() => {
+    if (loading.value) {
+      handleStopStream()
+    }
+    
+    historyMessages.value = []
+    chatStore.clearSearchMessage()
+    
+    chatStore.clearSearchMessages(sessionId.value)
+    
+    sessionId.value = chatStore.generateSessionId()
+    chatStore.currentSearchSessionId = sessionId.value
+    
+    showToast('会话已清空')
+  }).catch(() => {})
 }
 
 const shouldAutoScroll = ref(true)
@@ -159,97 +192,55 @@ const handleScroll = () => {
 const parseAIMessage = (msg: string) => {
   const result = {
     content: '',
-    references: [] as any[],
     thinking: '',
     thinkingDone: false
   }
   
   try {
+    console.log('msg', msg);
     let originalMsg = msg;
-    const refMatch = originalMsg.match(/联网搜索结果: (.+?)(?=<think>|$)/s);
-    if (refMatch && refMatch[1]) {
-      try {
-        // 提取JSON字符串
-        let jsonText = refMatch[1].trim();
-        
-        // 使用正则表达式直接解析引用资料
-        const refRegex = /\{title="([^"]*)"\s*,\s*url="([^"]*)"\s*,\s*content="([^"]*)"\}/g;
-        let match;
-        const refs = [];
-        
-        while ((match = refRegex.exec(jsonText)) !== null) {
-          refs.push({
-            title: match[1] || '',
-            url: match[2] || '',
-            content: match[3] || ''
-          });
-        }
-
-        if (refs.length > 0) {
-          result.references = refs;
-        } else {
-          console.log('使用备用方案解析引用资料');
-          // 备用方案：尝试标准JSON解析
-          try {
-            // 替换带引号的属性名中的等号为冒号
-            jsonText = jsonText.replace(/(\w+)="([^"]*)"/g, '"$1":"$2"');
-            
-            // 确保属性名有引号
-            jsonText = jsonText.replace(/(\{|\,)\s*(\w+)\s*\:/g, '$1"$2":');
-            
-            // 处理内部的转义引号
-            jsonText = jsonText.replace(/\\"/g, '"').replace(/"{/g, '{').replace(/}"/g, '}');
-            
-            // 处理双引号问题
-            jsonText = jsonText.replace(/=\s*"/g, ':"').replace(/"\s*,/g, '",');
-            
-            // 在解析前检查是否符合JSON格式
-            if (jsonText.startsWith('[{') && jsonText.endsWith('}]')) {
-              const parsedRefs = JSON.parse(jsonText);
-              
-              if (Array.isArray(parsedRefs) && parsedRefs.length > 0) {
-                result.references = parsedRefs.map(ref => ({
-                  title: ref.title || '',
-                  url: ref.url || '',
-                  content: ref.content || ''
-                }));
-              }
-            }
-          } catch (jsonErr) {
-            console.error('JSON解析失败:', jsonErr);
-          }
-        }
-      } catch (e) {
-        console.error('解析引用资料JSON失败:', e, '\n原始文本:', refMatch[1]);
-      }
+    
+    // 使用正则表达式找到完整的<think></think>标签对
+    const thinkTagRegex = /<think>([\s\S]*?)<\/think>/;
+    const thinkTagMatch = originalMsg.match(thinkTagRegex);
+    
+    // 检查是否有完整的思考标签对
+    if (thinkTagMatch) {
+      // 有完整的标签对
+      result.thinking = thinkTagMatch[1].trim();
+      result.thinkingDone = true;
+      // 移除完整的思考标签及其内容
+      originalMsg = originalMsg.replace(thinkTagRegex, '');
+    } else {
+      // 没有完整的标签对，检查是否有开始标签
+      const thinkOpenIndex = originalMsg.indexOf('<think>');
       
-      // 从原始消息中移除引用资料部分，无论解析成功与否
-      originalMsg = originalMsg.replace(/联网搜索结果: .+?(?=<think>|$)/s, '');
-    }
-    
-    // 解析思考过程
-    const thinkOpenTag = originalMsg.indexOf('<think>');
-    const thinkCloseTag = originalMsg.indexOf('</think>');
-    
-    if (thinkOpenTag !== -1) {
-      if (thinkCloseTag !== -1) {
-        // 提取完整的思考内容
-        result.thinking = originalMsg.substring(thinkOpenTag + 7, thinkCloseTag).trim();
-        result.thinkingDone = true;
-        
-        // 从原始消息中移除思考过程部分
-        originalMsg = originalMsg.replace(/<think>.*?<\/think>/s, '');
-      } else {
-        // 思考尚未完成，提取部分内容
-        result.thinking = originalMsg.substring(thinkOpenTag + 7).trim();
+      if (thinkOpenIndex !== -1) {
+        // 有开始标签，提取开始标签之后的所有内容作为思考内容
+        result.thinking = originalMsg.substring(thinkOpenIndex + 7).trim();
         result.thinkingDone = false;
+        originalMsg = originalMsg.substring(0, thinkOpenIndex).trim();
+      } else {
+        // 检查是否有不完整的开始标签（如<think、<th等）
+        const partialOpenTagRegex = /<th(?:ink)?(?!\w)/i;
+        const partialOpenMatch = originalMsg.match(partialOpenTagRegex);
         
-        // 此时还没有最终回答，清空原始消息
-        originalMsg = '';
+        if (partialOpenMatch) {
+          // 找到了不完整的开始标签，从该位置开始的内容都应该被当作思考内容的一部分
+          const partialIndex = originalMsg.indexOf(partialOpenMatch[0]);
+          // 将整个不完整标签及后续内容都视为思考内容的一部分
+          // 但此时将其作为content的一部分，等待完整标签出现时再处理
+          originalMsg = originalMsg.substring(0, partialIndex).trim();
+        }
       }
     }
     
-    // 剩余的内容就是最终的AI回答
+    // 去除任何可能残留的不完整标签
+    originalMsg = originalMsg
+      .replace(/<\/?th(?:ink)?(?!\w)[^>]*>/gi, '') // 移除任何不完整的开始或结束标签
+      .replace(/<think>/g, '')
+      .replace(/<\/think>/g, '');
+    
     result.content = originalMsg.trim();
     
   } catch (e) {
@@ -267,11 +258,7 @@ const watchMessage = (): void => {
       
       const parsedMessage = parseAIMessage(message.value);
       
-      if (parsedMessage.references.length > 0) {
-        lastAIMessage.references = parsedMessage.references;
-        lastAIMessage.hasReferences = true;
-        lastAIMessage.referenceCount = parsedMessage.references.length;
-      }
+      // 注意：参考资料现在从搜索API获取，不再从AI响应中解析
       
       const hasThinkStartTag = message.value.includes('<think>');
       const hasThinkEndTag = message.value.includes('</think>');
@@ -394,7 +381,7 @@ const selectReference = (ref: any) => {
 </script>
 
 <template>
-  <div class="ai-search-container">
+  <div class="ai-search-container" :class="{ embed: props.embed }">
     <div class="web-header">
       <div class="title">AI搜索</div>
       <div class="actions">
@@ -423,17 +410,10 @@ const selectReference = (ref: any) => {
       @update:show="showReferences = $event"
       :references="selectedReferences"
       @select="selectReference"
+      :embed="props.embed"
     />
   </div>
 </template>
-
-<style lang="scss">
-.main-content {
-  max-width: 100% !important;
-  padding: 0 !important;
-  width: 100% !important;
-}
-</style>
 
 <style lang="scss" scoped>
 .ai-search-container {
@@ -506,6 +486,30 @@ const selectReference = (ref: any) => {
     
     &::-webkit-scrollbar-track {
       background-color: #f5f7fa;
+    }
+  }
+  &.embed {
+    .web-header {
+      position: static !important;
+      width: 100% !important;
+      box-shadow: none;
+      border-radius: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: auto;
+    }
+    .chat-content {
+      margin-top: 0 !important;
+      padding-bottom: 80px;
+    }
+    .input-area {
+      position: static !important;
+      width: 100% !important;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: auto;
     }
   }
 }

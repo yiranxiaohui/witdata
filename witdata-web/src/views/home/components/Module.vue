@@ -6,45 +6,45 @@ const router = useRouter();
 // 导航模块
 const modules = [
   { 
-    title: '在线编程', 
-    icon: 'edit', 
+    title: 'AI搜索', 
+    icon: 'search', 
     color: '#1989fa', 
-    path: '/user/code/list',
+    path: '/smart-teaching/ai-search',
     bgColor: '#1989fa10'
   },
   { 
-    title: '刷题测验', 
-    icon: 'cluster-o', 
+    title: '深度分析', 
+    icon: 'bar-chart-o', 
     color: '#07c160', 
-    path: '/subject',
+    path: '/smart-teaching/analysis',
     bgColor: '#07c16010'
   },
   { 
-    title: 'AI搜索', 
-    icon: 'search', 
+    title: '一键作图', 
+    icon: 'photo-o', 
     color: '#ff9800', 
-    path: '/home/ai-search',
+    path: '/smart-teaching/chart',
     bgColor: '#ff980010'
   },
   { 
-    title: '课程中心', 
-    icon: 'flower-o', 
+    title: '一键做PPT', 
+    icon: 'play-circle-o', 
     color: '#ee0a24', 
-    path: '/classroom',
+    path: '/smart-teaching/ppt',
     bgColor: '#ee0a2410'
   },
   { 
-    title: '社区交流', 
-    icon: 'friends-o', 
+    title: '一键出题', 
+    icon: 'notes-o', 
     color: '#7232dd', 
-    path: '/community',
+    path: '/smart-teaching/question',
     bgColor: '#7232dd10'
   },
   { 
-    title: '消息中心', 
-    icon: 'chat-o', 
+    title: '学习社区', 
+    icon: 'friends-o', 
     color: '#1989fa', 
-    path: '/message',
+    path: '/community',
     bgColor: '#1989fa10'
   },
 ];

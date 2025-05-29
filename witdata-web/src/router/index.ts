@@ -23,6 +23,50 @@ const routes = [
         meta: { title: 'AI助手', requiresAuth: true }
     },
     {
+        name: 'KnowledgeGraph',
+        path: '/knowledge-graph',
+        component: () => import('@/views/knowledge-graph/index.vue'),
+        meta: { title: '知识图谱', requiresAuth: true }
+    },
+    {
+        name: 'SmartTeaching',
+        path: '/smart-teaching',
+        redirect: '/smart-teaching/ai-search',
+        component: () => import('@/views/smart-teaching/index.vue'),
+        children: [
+            {
+                name: 'SmartTeachingAiSearch',
+                path: 'ai-search',
+                component: () => import('@/views/smart-teaching/steps/AiSearch.vue'),
+                meta: { title: '深度搜索', step: 'ai-search' }
+            },
+            {
+                name: 'SmartTeachingAnalysis',
+                path: 'analysis',
+                component: () => import('@/views/smart-teaching/steps/Analysis.vue'),
+                meta: { title: '深度分析', step: 'analysis' }
+            },
+            {
+                name: 'SmartTeachingChart',
+                path: 'chart',
+                component: () => import('@/views/smart-teaching/steps/Chart.vue'),
+                meta: { title: '一键作图', step: 'chart' }
+            },
+            {
+                name: 'SmartTeachingPPT',
+                path: 'ppt',
+                component: () => import('@/views/smart-teaching/steps/PPT.vue'),
+                meta: { title: '一键做PPT', step: 'ppt' }
+            },
+            {
+                name: 'SmartTeachingQuestion',
+                path: 'question',
+                component: () => import('@/views/smart-teaching/steps/Question.vue'),
+                meta: { title: '一键出题', step: 'question' }
+            }
+        ]
+    },
+    {
         path: '/community',
         component: () => import('@/views/community/index.vue'),
         meta: { title: '社区', requiresAuth: true }
@@ -71,7 +115,8 @@ const routes = [
     {
         name: 'UserCodeList',
         path: '/user/code/list',
-        component: () => import('@/views/home/code/list/index.vue')
+        component: () => import('@/views/home/code/list/index.vue'),
+        meta: { title: '在线编程', requiresAuth: true }
     },
     {
         name: 'UserInfo',
@@ -124,7 +169,8 @@ const routes = [
             {
                 name: 'SubjectList',
                 path: 'list',
-                component: () => import('@/views/home/subject/list/index.vue')
+                component: () => import('@/views/home/subject/list/index.vue'),
+                meta: { title: '刷题测验', requiresAuth: true }
             },
             {
                 name: 'SubjectCreate',
